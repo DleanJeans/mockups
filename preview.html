@@ -143,10 +143,21 @@ fetch('https://api.github.com/repos/DleanJeans/mockups/git/trees/main?recursive=
     tabs([...new Set(items.map((i) => i.project))])
     show()
     // Each card takes its name from the page's own <title>.
-    for (const item of items) {
+    for (const item of [...items]) {
       fetch(item.href).then((r) => r.text()).then((html) => {
-        const title = new DOMParser().parseFromString(html, 'text/html').title.trim()
-        if (title) { name(item, title); show() }
+        const page = new DOMParser().parseFromString(html, 'text/html')
+        // A page that only links to other pages in its folder is shown as one card per page.
+        const links = page.querySelector('iframe, script') ? [] : [...page.querySelectorAll('li > a[href$=".html"]')]
+        if (links.length > 1) {
+          const parts = links.map((link) => {
+            const part = { ...item, href: item.href + link.getAttribute('href') }
+            card(part)
+            name(part, link.textContent.trim())
+            return part
+          })
+          items.splice(items.indexOf(item), 1, ...parts)
+        } else if (page.title.trim()) name(item, page.title.trim())
+        show()
       }).catch(() => {})
     }
   })
