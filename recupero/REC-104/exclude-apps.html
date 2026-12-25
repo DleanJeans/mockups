@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mac app: exclude apps in Settings</title>
+<meta name="claude:search" content="Mockup of a Mac app Settings window with a Never record list and an Add app menu for excluding apps such as web browsers. Dark macOS style; click Add app, pick an app, confirm, or allow it again.">
+<style>
+body{margin:0;padding:24px 12px;background:#101012;color:#eee;font:13px -apple-system,system-ui,sans-serif}
+.win{max-width:460px;margin:0 auto;background:#1e1e20;border:1px solid #38383c;border-radius:12px;padding:16px;min-height:420px}
+h1{font-size:13px;text-align:center;margin:0 0 16px}
+h2{font-size:13px;margin:0 0 6px}
+.box{background:#2a2a2d;border-radius:8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #38383c;white-space:nowrap}
+.row:last-child{border:0}
+button{font:inherit;color:#eee;background:#4a4a4f;border:0;border-radius:5px;padding:3px 10px;cursor:pointer}
+.muted{color:#999;white-space:normal}
+#menu{margin-top:6px;width:220px;background:#333337;border:1px solid #4a4a4f;border-radius:8px;padding:4px}
+#menu div{padding:4px 10px;border-radius:5px;cursor:pointer}
+#menu div:hover{background:#fbbf24;color:#000}
+#menu small{display:block;color:#999;padding:4px 10px}
+#ask{margin-top:12px;padding:12px;background:#333337;border-radius:10px;text-align:center}
+#ask button{margin:8px 4px 0}
+.red{color:#ff6961}
+[hidden]{display:none}
+p.note{max-width:460px;margin:12px auto;color:#999}
+</style>
+</head>
+<body>
+<div class="win">
+  <h1>Settings</h1>
+  <h2>Never record</h2>
+  <div class="box" id="list"></div>
+  <p><button id="add">Add app… ▾</button></p>
+  <div id="menu" hidden></div>
+  <div id="ask" hidden>
+    <b id="q"></b>
+    <div class="muted">Its history stays. You can allow it again here.</div>
+    <button id="no">Cancel</button><button id="yes">Never record it</button>
+  </div>
+</div>
+<p class="note">Only the Never record section changes. The rest of Settings stays as it is. The menu lists your web browsers first, then other apps that have been recorded.</p>
+<script>
+const groups={Browsers:['Google Chrome','Safari','Arc'],'Recorded apps':['Claude','Terminal','Xcode']};
+const excluded=new Set(['Google Chrome']);let pick;
+const $=id=>document.getElementById(id);
+const el=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e};
+function draw(){
+  $('list').replaceChildren(...[...excluded].sort().map(a=>{const r=el('div','');r.className='row';const b=el('button','Allow again');b.onclick=()=>{excluded.delete(a);draw()};r.append(el('span',a),b);return r}));
+  if(!excluded.size){const r=el('div','Nothing excluded. Every app is recorded.');r.className='row muted';$('list').append(r)}
+  $('menu').replaceChildren(...Object.entries(groups).flatMap(([g,apps])=>{const left=apps.filter(a=>!excluded.has(a));return left.length?[el('small',g),...left.map(a=>{const d=el('div',a);d.onclick=()=>{pick=a;$('q').textContent='Never record '+a+'?';$('menu').hidden=true;$('ask').hidden=false};return d})]:[]}));
+}
+$('add').onclick=()=>{$('menu').hidden=!$('menu').hidden;$('ask').hidden=true};
+$('no').onclick=()=>$('ask').hidden=true;
+$('yes').onclick=()=>{excluded.add(pick);$('ask').hidden=true;draw()};
+draw();
+</script>
+</body>
+</html>

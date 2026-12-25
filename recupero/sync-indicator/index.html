@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sync indicator mockup</title>
+<meta name="claude:search" content="A mockup of a small cloud sync indicator in a dark habit-tracking app's tab header. It shows four states side by side on a phone and in a wide web window: waiting to sync, syncing with a spinner, synced with a check, and a failed sync. Like a cloud upload badge in a mobile app header.">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0b;--app:#121212;--card:#1e1e1e;--ink:#fff;--dim:#8a8a8a;--faint:#555;--green:#4CAF50;--red:#EF9A9A;--blue:#6aa8ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Google Sans',system-ui,sans-serif;padding:24px 16px 48px}
+h1{font-size:34px;line-height:1.1;margin:0 0 6px}
+p.lead{color:var(--dim);margin:0 0 24px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;max-width:1240px}
+.phone{background:var(--app);border-radius:22px;border:1px solid #262626;overflow:hidden}
+.hdr{display:flex;align-items:center;gap:8px;padding:14px 10px 10px 16px}
+.hdr b{font-size:22px;flex:1}
+.hdr .t2{color:var(--faint);font-weight:700;font-size:22px;margin-right:auto}
+.money{color:var(--dim);font-size:13px;display:flex;align-items:center;gap:4px}
+.dots{width:28px;text-align:center;color:var(--dim);font-size:20px;line-height:1}
+.sync{position:relative;width:32px;height:32px;display:grid;place-items:center;border-radius:16px}
+.sync svg{width:20px;height:20px}
+.ring{position:absolute;inset:3px;border:2px solid transparent;border-top-color:var(--blue);border-radius:50%;animation:spin .9s linear infinite}
+.dot{position:absolute;top:6px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.ring{animation:none}}
+.body{padding:8px 16px 18px}
+.row{background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:8px;display:flex;justify-content:space-between;color:#ddd;font-size:14px}
+.row span{color:var(--dim)}
+.cap{padding:12px 16px 16px;border-top:1px solid #222}
+.cap h2{font-size:17px;margin:0 0 2px}
+.cap p{margin:0;color:var(--dim);font-size:14px}
+.web{max-width:1240px;margin-top:28px;background:var(--app);border:1px solid #262626;border-radius:12px;overflow:hidden}
+.bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#1a1a1a;border-bottom:1px solid #262626;color:var(--dim);font-size:13px}
+.bar i{width:10px;height:10px;border-radius:50%;background:#333;display:inline-block}
+.bar span{margin-left:12px;background:#0f0f0f;border-radius:6px;padding:3px 12px;flex:1;max-width:420px}
+.web .hdr{padding:14px 16px}
+.search{flex:1;max-width:420px;margin:0 auto;background:var(--card);border-radius:20px;padding:7px 14px;color:var(--faint);font-size:14px}
+.webstates{display:flex;flex-wrap:wrap;gap:10px;padding:0 16px 14px;color:var(--dim);font-size:13px}
+.webstates div{display:flex;align-items:center;gap:6px;background:#181818;border-radius:10px;padding:4px 10px 4px 4px}
+.nav{display:flex;align-items:center;gap:10px;margin:6px 16px 14px;background:#161616;border:1px solid #262626;border-radius:14px;padding:6px}
+.acct{display:flex;align-items:center;gap:10px;padding:4px 10px 4px 4px;border-right:1px solid #262626;margin-right:4px;width:230px;flex:none}
+.av{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#c08a5a,#5a3a22);flex:none}
+.acct b{display:block;font-size:15px;line-height:1.2}
+.st{display:flex;align-items:center;gap:6px;color:var(--dim);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.led{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+.led.spin{background:none;border:2px solid #333;border-top-color:var(--blue);width:10px;height:10px;animation:spin .9s linear infinite}
+.gear{margin-left:auto;width:34px;height:34px;border-radius:10px;background:#222;display:grid;place-items:center;color:#a99cff}
+.tab{flex:1;text-align:center;color:var(--dim);font-size:12px;padding:6px 0;border-radius:10px}
+.tab.on{background:#262626;color:#fff}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;padding:0 16px 14px}
+.chip{display:flex;align-items:center;gap:10px;background:#161616;border:1px solid #262626;border-radius:12px;padding:8px}
+.notes{max-width:1240px;margin-top:28px;color:#cfcfcf}
+.notes li{margin-bottom:6px}
+</style></head><body>
+<h1>Sync indicator</h1>
+<p class="lead">Phone: a small cloud beside the balance on all five tabs. Web: your account and sync status at the bottom of the sidebar. It appears when something changes and goes away a few seconds after the sync is done. Tap it to open Settings › Cloud sync.</p>
+<h2 style="font-size:22px;margin:0 0 10px">Phone</h2>
+<div class="grid" id="g"></div>
+<h2 style="font-size:22px;margin:28px 0 10px">Web: account and sync at the bottom of the sidebar</h2>
+<div class="web" style="margin-top:0;display:flex;min-height:430px">
+<aside style="width:240px;flex:none;background:#0d0d0d;border-right:1px solid #262626;padding:14px 10px;display:flex;flex-direction:column;gap:4px">
+<b style="font-size:18px;padding:4px 10px 14px">Recupero</b>
+<div class="tab" style="text-align:left;padding:11px 10px;font-size:14px">Cues</div><div class="tab" style="text-align:left;padding:11px 10px;font-size:14px">Cravings</div><div class="tab on" style="text-align:left;padding:11px 10px;font-size:14px">Routines</div><div class="tab" style="text-align:left;padding:11px 10px;font-size:14px">Stats</div><div class="tab" style="text-align:left;padding:11px 10px;font-size:14px">Tasks</div>
+<div style="margin-top:auto;display:flex;align-items:center;gap:10px;padding:8px 4px"><span class="av"></span><div style="min-width:0;flex:1"><b style="font-size:15px">Alex Reed</b><div class="st"><i class="led spin"></i>Syncing…</div></div></div>
+</aside>
+<div style="flex:1"><div class="hdr"><b style="flex:none">Behaviors</b><span class="t2">Timeline</span><span class="money">▭ 120 ₫</span><span class="dots">⋮</span></div>
+<div class="body"><div class="row">Walk outside<span>just now</span></div><div class="row">Drink water<span>1h ago</span></div></div></div></div>
+<div class="chips" id="chips" style="padding:12px 0 0;max-width:1240px"></div>
+<p style="color:var(--dim);max-width:70ch">The four states of the sidebar's account row. Clicking the row opens Settings › Cloud sync. Signed out, it shows "Sign in to sync". On the narrow icon rail only the avatar shows, with a coloured dot (spinner while syncing). On the phone the header cloud above stays.</p>
+<ul class="notes">
+<li>After a change, sync starts after <b>3 seconds</b> (now 15), so the spinner shows up right after a log instead of a long wait.</li>
+<li>Only shows when signed in to Cloud sync. Nothing shows when everything is already synced.</li>
+<li>On the web it also appears when another device's changes come in.</li>
+</ul>
+<script>
+{
+const cloud=(c,extra='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10.5a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.3 9.1 4.5 4.5 0 0 0 7 18z"/>${extra}</svg>`;
+const states=[
+ {name:'Waiting',desc:'A log was just added; sync starts in a moment.',icon:cloud('#bbb')+'<i class="dot"></i>'},
+ {name:'Syncing',desc:'Spinner while uploading and downloading.',icon:'<i class="ring"></i>'+cloud('#bbb','<path d="M12 15v-4m-2 2 2-2 2 2"/>')},
+ {name:'Synced',desc:'Green check for about 2 seconds, then it hides.',icon:cloud('#4CAF50','<path d="m9.5 13 2 2 3.5-3.5"/>')},
+ {name:'Failed',desc:'Stays red until the next sync works. Tap for the error.',icon:cloud('#EF9A9A','<path d="M12 10.5v3m0 2.2v.1"/>')},
+];
+const chipStates=[['Waiting','<i class="led" style="background:var(--blue)"></i>Changes waiting…'],['Syncing','<i class="led spin"></i>Syncing…'],['Synced','<i class="led"></i>Synced just now'],['Failed','<i class="led" style="background:var(--red)"></i>Sync failed, tap to retry']];
+document.getElementById('chips').innerHTML=chipStates.map(([n,t])=>`<div class="chip"><span class="av"></span><div style="min-width:0"><b>Alex Reed</b><div class="st">${t}</div></div></div>`).join('');
+document.getElementById('g').innerHTML=states.map(s=>`<div class="phone"><div class="hdr"><b>Behaviors</b><span class="t2">Timeline</span><span class="sync" title="${s.name}">${s.icon}</span><span class="money">▭ 120 ₫</span><span class="dots">⋮</span></div><div class="body"><div class="row">Walk outside<span>2m ago</span></div><div class="row">Drink water<span>1h ago</span></div></div><div class="cap"><h2>${s.name}</h2><p>${s.desc}</p></div></div>`).join('');
+}
+</script>
+</body></html>

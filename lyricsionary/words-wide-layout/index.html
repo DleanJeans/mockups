@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Words wide layout preview</title>
+<meta name="claude:search" content="A preview of Lyricsionary's Words screen on wide screens: Top shows Common, Seen, Missed and Unsaved as resizable columns, and Unsaved shows one-line rows with hover buttons for Mark 100% and Ignore.  Dark app styling with sample German words; switch between Top and Unsaved and narrow the window to see the one-list phone layout.">
+<style>
+:root{color-scheme:dark;--bg:#0F0F1A;--sf:#1A1A2E;--bd:#2D2D44;--ink:#fff;--ink2:#A0A0B8;--mute:#6C6C80;--p:#6C5CE7;--pl:#A29BFE;--seen:#FF6B6B;--rec:#FDCB6E;--recl:#A3E635;--known:#00B894}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;overflow:hidden}
+.app{display:flex;height:100%}
+.side{width:220px;flex:none;border-right:1px solid var(--bd);padding:20px 14px;display:flex;flex-direction:column;gap:6px;color:var(--ink2);font-size:14px}
+.side b{color:var(--ink);font-size:17px;margin-bottom:14px}
+.side span{padding:8px 10px;border-radius:10px}
+.side span.on{background:var(--p);color:#fff;font-weight:600}
+.main{flex:1;display:flex;flex-direction:column;padding:20px 16px 0;height:100%}
+.title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.flag{width:40px;height:40px;border-radius:50%;border:2px solid var(--bd);display:grid;place-items:center;font-size:18px}
+.seg{display:flex;background:var(--sf);border:1px solid var(--bd);border-radius:20px;padding:3px;gap:2px}
+.seg button{all:unset;cursor:pointer;padding:6px 14px;border-radius:16px;font-weight:600;color:var(--ink2);font-size:14px}
+.seg button.on{background:var(--p);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--pl)}
+.sub{display:flex;justify-content:center;margin-bottom:8px}
+.sub .seg{border-radius:16px;padding:2px}
+.sub .seg button{font-size:12px;padding:3px 14px;border:1px solid transparent}
+.sub .seg button.on{background:#6C5CE733;border-color:#6C5CE788;color:var(--pl)}
+.filters{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:4px;margin-bottom:4px;height:38px;font-size:13px;font-weight:600;color:var(--ink2)}
+.chk{display:flex;align-items:center;gap:8px}
+.chk i{width:16px;height:16px;border:1.5px solid var(--mute);border-radius:4px}
+.sort{color:var(--pl)}
+.pane{flex:1;min-height:0;display:flex}
+.col{flex:1;display:flex;flex-direction:column;min-height:0}
+.dv{width:1px;flex:none;background:var(--bd);position:relative;z-index:2}.dv i{position:absolute;inset:0 -6px;cursor:col-resize;touch-action:none}.dv:hover,.dv.on{background:var(--pl)}body.drag{cursor:col-resize;user-select:none}
+.head{display:flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-bottom:1px solid var(--bd);flex:none}
+.head b{font-size:14px}.head small{font-size:12px;font-weight:600;color:var(--mute)}.head .sort{margin-left:auto;font-size:13px;font-weight:600}
+.list{overflow-y:auto;flex:1;padding-bottom:40px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--bd)}
+.rank{min-width:28px;font-size:13px;color:var(--mute)}
+.w{flex:1}.w b{font-size:17px}.top{display:flex;align-items:center;gap:6px}.top .wl{flex:1}.ipa{font-size:13px;color:var(--mute);margin-left:8px}
+.m,.s{font-size:13px;color:var(--ink2)}
+.cnt{min-width:40px;text-align:right;font-weight:600;color:var(--pl)}
+.tbl{border:1px solid var(--bd);border-radius:14px;overflow:hidden;align-self:stretch;margin-bottom:40px}.tbl .row{padding:9px 14px;gap:12px}.tbl .c{display:flex;align-items:baseline;gap:8px;overflow:hidden;white-space:nowrap}.tbl .c>*{overflow:hidden;text-overflow:ellipsis}.grid{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px;padding:8px 4px 40px;align-content:start}
+.grid .row{border:1px solid var(--bd);border-radius:12px;background:var(--sf)}
+.acts{display:none;gap:2px;align-items:center}
+.row.hv:hover .acts{display:flex}.top .acts{margin-left:auto}
+.act{all:unset;cursor:pointer;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--ink2);position:relative}
+.act:hover{background:#25253D}
+.act:hover::after{content:attr(data-tip);position:absolute;bottom:34px;left:50%;transform:translateX(-50%);background:#25253D;border:1px solid var(--bd);color:#fff;font-size:12px;padding:3px 8px;border-radius:6px;white-space:nowrap;z-index:5}
+.hund{display:inline-flex;flex-direction:column;align-items:center;gap:1.5px;color:#00B894;font:italic 800 12px/1 -apple-system,Inter,sans-serif;letter-spacing:-.3px}
+.hund::after,.hund::before{content:'';order:2;width:23px;height:1.5px;border-radius:1px;background:currentColor}
+.hund::before{order:3}
+.opts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 4px 8px;font-size:13px;color:var(--ink2);border-bottom:1px solid var(--bd);margin-bottom:4px}
+.opt{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--bd);border-radius:14px;background:var(--sf);color:var(--ink2)}
+.opt.on{border-color:#6C5CE788;background:#6C5CE733;color:var(--pl)}
+.opt:focus-visible,.act:focus-visible{outline:2px solid var(--pl)}
+.note{position:fixed;right:12px;bottom:10px;font-size:12px;color:var(--mute)}
+@media(max-width:767px){.side{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="side" id="side"><b>Lyricsionary</b><span>Songs</span><span>Learn</span><span>Review</span><span class="on">Words</span></nav>
+  <main class="main">
+    <div class="title">
+      <div class="flag">🇩🇪</div>
+      <div class="seg" role="tablist">
+        <button data-v="saved">Saved</button><button data-v="top">Top</button><button data-v="unsaved">Unsaved</button>
+      </div>
+      <div style="width:40px;text-align:right;color:var(--ink2)">⌕</div>
+    </div>
+    <div id="body" style="display:flex;flex-direction:column;flex:1;min-height:0"></div>
+  </main>
+</div>
+<div class="note">Sample words. Narrow the window to see the phone layout.</div>
+<script>
+{
+const C={Seen:'var(--seen)',Recognized:'var(--rec)',Recalled:'var(--recl)',Known:'var(--known)'};
+const common=[['ich','I','Known'],['sie','she','Recognized'],['das','the','Recalled'],['ist',"'s",'Known'],['du','you','Known'],['nicht',"won't",'Recalled'],['die','the','Known'],['es','it','Seen'],['und','and','Known'],['der','that','Recognized'],['wir','we','Known'],['was','what','Seen'],['zu','too','Recognized'],['er','he','Recognized'],['ein','a','Known'],['mit','with',null],['den','the','Recalled'],['in','in','Known'],['auf','on',null],['mich','me','Recognized']];
+const seen=[['ich','Known',41,12,30],['du','Known',38,11,29],['nicht','Recalled',27,10,22],['und','Known',25,12,21],['die','Known',24,9,20],['belle',null,20,1,1,'ˈbɛlə','bark'],['mir','Recognized',18,8,15],['es','Seen',17,9,14],['allein',null,9,4,6,'(ʔ)aˈlaɪn','alone'],['sein','Seen',9,6,8],['wieder','Recalled',8,5,7],['Angst',null,6,2,4,'aŋst','fear'],['hoffe',null,6,5,6,'ˈhɔfə','hope'],['Herz','Recognized',6,4,5],['weit',null,4,3,3,'vaɪ̯t','far'],['Nacht','Seen',4,3,4],['damit',null,3,2,2,'daˈmɪt','therefore']];
+const missed=[['vergessen','Seen',6,'today'],['allein','Recognized',5,'yesterday'],['Sehnsucht','Seen',4,'today'],['nie','Recognized',4,'Thursday'],['jemand','Seen',3,'yesterday'],['Traum','Recalled',3,'Monday'],['bleiben','Recognized',2,'today'],['wieder','Recalled',2,'last week'],['schon','Recognized',2,'last week'],['dich','Known',1,'Dec 10'],['Licht','Recalled',1,'Dec 9']];
+const unsaved=[['belle','ˈbɛlə','bark',20,1,1],['allein','(ʔ)aˈlaɪn','alone',9,4,6],['Angst','aŋst','fear',6,2,4],['hoffe','ˈhɔfə','hope',6,5,6],['Details','deˈtaɪ̯s','details',5,1,1],['weit','vaɪ̯t','far',4,3,3],['damit','daˈmɪt','therefore',3,2,2],['dort','dɔʁt','there',3,1,2],['Himmel','ˈhɪməl','sky',3,3,3],['Kreis','kʁaɪ̯s','circles',3,2,2],['passiert','paˈsiːɐ̯t','happen',3,1,2],['Drehen','ˈdʁeːən','turns',2,1,1],['falls','fals','if',2,2,2],['Feuer','ˈfɔʏ̯ɐ','fire',2,1,2],['heute','ˈhɔʏ̯tə','today',2,2,2],['Stimme','ˈʃtɪmə','voice',2,1,1],['tanzen','ˈtant͡sn̩','dance',2,2,2],['verloren','fɛɐ̯ˈloːʁən','lost',2,2,2],['Welt','vɛlt','world',2,2,2],['zusammen','t͡suˈzamən','together',2,1,2]];
+const EYE='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 8.5 4.2 9.5 6-.5.9-1.6 2.5-3.2 3.8M6.2 7.6C4.3 8.9 3 10.8 2.5 12c1 1.8 4.5 6 9.5 6 1.6 0 3-.4 4.3-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+const ICONS={
+  badge:'<span class="hund">100</span>',
+  emoji:'<span style="font-size:18px;line-height:1">💯</span>',
+  percent:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00B894" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 15.5l7-7" stroke-linecap="round"/><circle cx="9" cy="9" r="1.3"/><circle cx="15" cy="15" r="1.3"/></svg>',
+  seal:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00B894" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.5l2.3 1.9 3-.3.9 2.9 2.7 1.4-.9 2.9.9 2.9-2.7 1.4-.9 2.9-3-.3L12 21.5l-2.3-1.9-3 .3-.9-2.9-2.7-1.4.9-2.9-.9-2.9 2.7-1.4.9-2.9 3 .3z"/><path d="M8.5 12.2l2.3 2.3 4.7-4.7" stroke-linecap="round"/></svg>',
+  done:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00B894" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M6.5 12.5l2.5 2.5 5-5.5M11 15l5-5.5"/></svg>'
+};
+const OPT=[['badge','100 badge (your pick)'],['emoji','💯 emoji'],['percent','Percent circle'],['seal','Check seal'],['done','Double check']];
+let icon='badge';
+const CIPA={"ich": "ɪç", "sie": "ziː", "das": "das", "ist": "ɪst", "du": "duː", "nicht": "nɪçt", "die": "diː", "es": "ɛs", "und": "ʊnt", "der": "deːɐ̯", "wir": "viːɐ̯", "was": "vas", "zu": "t͡suː", "er": "eːɐ̯", "ein": "aɪ̯n", "mit": "mɪt", "den": "deːn", "in": "ɪn", "auf": "aʊ̯f", "mich": "mɪç"};
+const pl=(n,a)=>`${n} ${a}${n===1?'':'s'}`;
+const col=l=>l?`style="color:${C[l]}"`:'';
+const rows={
+  common:()=>common.map(([w,m,l],i)=>`<div class="row"><span class="rank">${i+1}</span><div class="w"><b ${col(l)}>${w}</b>${CIPA[w]?`<span class="ipa">/${CIPA[w]}/</span>`:''}<div class="m">${m}</div></div></div>`).join(''),
+  seen:(onTop)=>seen.map(([w,l,c,sg,ln,ipa,m],i)=>{const word=`<b ${col(l)}>${w}</b>${ipa?`<span class="ipa">/${ipa}/</span>`:''}`;return `<div class="row"><span class="rank">${i+1}</span><div class="w">${onTop?`<div class="top"><span class="wl">${word}</span><span class="cnt">×${c}</span></div>`:word}${m?`<div class="m">${m}</div>`:''}<div class="s">${pl(sg,'song')} · ${pl(ln,'line')}</div></div>${onTop?'':`<span class="cnt">×${c}</span>`}</div>`}).join(''),
+  missed:()=>missed.map(([w,l,n,d],i)=>`<div class="row"><span class="rank">${i+1}</span><div class="w"><b ${col(l)}>${w}</b><div class="s">${n===1?'Once':n+' times'} · ${d}</div></div></div>`).join(''),
+  unsaved:(onTop,table)=>unsaved.map(([w,ipa,m,c,sg,ln],i)=>{const word=`<b>${w}</b><span class="ipa">/${ipa}/</span>`,end=`<span class="acts"><button class="act" data-tip="Mark 100%" aria-label="Mark 100%">${ICONS[icon]}</button><button class="act" data-tip="Ignore" aria-label="Ignore">${EYE}</button></span><span class="cnt">×${c}</span>`;if(table)return `<div class="row hv"><span class="rank">${i+1}</span><span class="c" style="width:260px;flex:none">${word}</span><span class="c m" style="flex:1">${m}</span><span class="c s" style="width:130px;flex:none">${pl(sg,'song')} · ${pl(ln,'line')}</span>${end}</div>`;
+return `<div class="row hv"><span class="rank">${i+1}</span><div class="w">${onTop?`<div class="top"><span class="wl">${word}</span>${end}</div>`:word}<div class="m">${m}</div><div class="s">${pl(sg,'song')} · ${pl(ln,'line')}</div></div>${onTop?'':end}</div>`}).join('')
+};
+const counts={common:'5,000',seen:'1,284',missed:'11',unsaved:'642'};
+const L={common:'Common',seen:'Seen',missed:'Missed',unsaved:'Unsaved'};
+let shares=[1/3,1/3,1/3];
+function loadShares(n){let d=Array(n).fill(1/n);try{const v=JSON.parse(localStorage.getItem('words-top-shares-'+n));if(Array.isArray(v)&&v.length===n&&v.every(x=>x>0)&&Math.abs(v.reduce((a,b)=>a+b,0)-1)<.01)d=v}catch(e){}return d}
+document.addEventListener('pointerdown',e=>{
+  const dv=e.target.closest('.dv');if(!dv)return;
+  e.preventDefault();
+  const d=+dv.dataset.d,pane=document.getElementById('pane'),total=pane.clientWidth,start=[...shares],x0=e.clientX,cols=pane.querySelectorAll('.col');
+  dv.classList.add('on');document.body.classList.add('drag');
+  const move=ev=>{const pair=start[d]+start[d+1],min=Math.min(190/total,pair/2),l=Math.max(min,Math.min(pair-min,start[d]+(ev.clientX-x0)/total));shares[d]=l;shares[d+1]=pair-l;cols.forEach((c,i)=>c.style.flex=shares[i])};
+  const up=()=>{removeEventListener('pointermove',move);removeEventListener('pointerup',up);dv.classList.remove('on');document.body.classList.remove('drag');try{localStorage.setItem('words-top-shares-'+shares.length,JSON.stringify(shares))}catch(e){}};
+  addEventListener('pointermove',move);addEventListener('pointerup',up);
+});
+let view=location.hash==='#unsaved'?'unsaved':'top',tab='seen';
+const body=document.getElementById('body');
+const filters=n=>`<div class="filters"><span class="chk"><i></i>Not saved only${n?` · ${n}`:''}</span>${n!==undefined&&tab==='seen'?'<span class="sort">⇅ Appearances</span>':''}</div>`;
+function draw(){
+  const wide=innerWidth>=768;
+  const listW=innerWidth-32-(wide?220:0);
+  if(view==='top'){
+    if(listW>=570){
+      const keys=listW>=760?['common','seen','missed','unsaved']:['common','seen','missed'];
+      shares=loadShares(keys.length);
+      body.innerHTML=`<div class="filters" style="justify-content:flex-start;gap:16px"><span class="chk"><i></i>Not saved only</span><span style="color:var(--mute);font-size:12px;font-weight:400">Seen by</span><span class="sort" style="margin-left:-12px">⇅ Appearances</span></div><div class="pane" id="pane">${keys.map((k,i)=>`${i?`<div class="dv" data-d="${i-1}"><i></i></div>`:''}<div class="col" style="flex:${shares[i]}"><div class="head"><b>${L[k]}</b><small>${counts[k]}</small></div><div class="list">${rows[k](true)}</div></div>`).join('')}</div>`;
+      document.getElementById('pane').dataset.n=keys.length;
+    }else{
+      body.innerHTML=`<div class="sub"><div class="seg">${['common','seen','missed'].map(k=>`<button data-t="${k}" class="${k===tab?'on':''}">${L[k]}</button>`).join('')}</div></div>${tab==='missed'?'':filters(tab==='seen'?'642':'')}<div class="list">${rows[tab]()}</div>`;
+    }
+  }else if(view==='unsaved'){
+    const tbl=listW>=600;
+    const opts=`<div class="opts">Mark 100% icon:${OPT.map(([k,l])=>`<button class="opt ${k===icon?'on':''}" data-i="${k}">${ICONS[k]}${l}</button>`).join('')}<span style="color:var(--mute)">Hover a word to see its buttons.</span></div>`;
+    body.innerHTML=opts+`<div class="list">${tbl?`<div class="tbl">${rows.unsaved(false,true)}</div>`:rows.unsaved()}</div>`;
+  }else{
+    body.innerHTML='<p style="color:var(--ink2);text-align:center;margin-top:60px">Saved stays as it is today.</p>';
+  }
+}
+document.addEventListener('click',e=>{
+  const v=e.target.closest('[data-v]'),t=e.target.closest('[data-t]');
+  if(v){view=v.dataset.v;document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b===v));draw()}
+  if(t){tab=t.dataset.t;draw()}
+  const o=e.target.closest('[data-i]');if(o){icon=o.dataset.i;draw()}
+});
+document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
+new ResizeObserver(draw).observe(document.body);
+}
+</script>
+</body>
+</html>

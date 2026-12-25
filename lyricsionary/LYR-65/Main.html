@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Review done with level progress</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.fill{transition:width 900ms cubic-bezier(.2,.7,.2,1)}
+.gain{transition:width 900ms cubic-bezier(.2,.7,.2,1) 250ms}
+.fade{transition:opacity 400ms ease 900ms}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #0F0F1A; color: #FFFFFF; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 16px 16px 8px">
+    <span style="font-size: 17px; font-weight: 700">Review done</span>
+    <button onClick="{{replay}}" style="background: transparent; border: 1px solid #2D2D44; color: #A29BFE; border-radius: 10px; padding: 6px 12px; font-size: 13px; font-weight: 600; min-height: 32px">Replay</button>
+  </div>
+  <div style="flex: 1; overflow: hidden; padding: 4px 16px 0; display: flex; flex-direction: column; align-items: center; gap: 10px">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#A29BFE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"></path><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"></path></svg>
+    <div style="font-size: 18px; font-weight: 700">8 of 10 right</div>
+    <div style="display: flex; gap: 16px; font-size: 13px; color: #A0A0B8">
+      <span>↗ 3 leveled up</span><span>◷ 24 due left</span>
+    </div>
+
+    <div style="align-self: stretch; background: #1A1A2E; border: 1px solid #2D2D44; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; align-items: baseline; gap: 8px">
+        <span style="font-size: 13px; font-weight: 700">Level progress</span>
+        <span style="font-size: 12px; color: #8C8CA6">the skills this review quizzed</span>
+      </div>
+      <sc-for list="{{langs}}" as="g" hint-placeholder-count="3">
+        <div style="display: flex; flex-direction: column; gap: 7px">
+          <div style="display: flex; align-items: center; gap: 8px">
+            <span style="font-size: 17px">{{g.flag}}</span>
+            <span style="font-size: 15px; font-weight: 700; flex: 1">{{g.name}}</span>
+            <span style="min-width: 44px; text-align: center; font-size: 12px; font-weight: 700; border-radius: 8px; padding: 2px 6px; color: #00B894; background: rgba(0,184,148,0.15)">{{g.points}}</span>
+          </div>
+          <sc-for list="{{g.rows}}" as="r" hint-placeholder-count="2">
+            <div style="{{r.rowStyle}}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A29BFE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.icon}}"></path></svg>
+              <span style="{{r.nameStyle}}">{{r.skill}}</span>
+              <span style="{{r.pillStyle}}">{{r.level}}</span>
+              <div style="flex: 1; position: relative; height: 6px; border-radius: 3px; background: rgba(255,255,255,0.1); overflow: hidden">
+                <div class="fill" style="{{r.baseStyle}}"></div>
+                <div class="gain" style="{{r.gainStyle}}"></div>
+              </div>
+              <span style="{{r.chipStyle}}">{{r.points}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="align-self: stretch; display: flex; flex-direction: column; gap: 8px">
+      <div style="border: 1px solid #00B894; background: rgba(0,184,148,0.12); border-radius: 10px; padding: 8px 10px; font-size: 14px"><b>🇫🇷 parfois</b> <span style="color: #8C8CA6; font-size: 12px">sometimes</span></div>
+      <div style="border: 1px solid #FF6B6B; background: rgba(255,107,107,0.12); border-radius: 10px; padding: 8px 10px; font-size: 14px"><b>🇯🇵 約束</b> <span style="color: #8C8CA6; font-size: 12px">promise</span></div>
+      <div style="text-align: center; font-size: 12px; color: #8C8CA6">… the rest of the reviewed words</div>
+    </div>
+  </div>
+  <div style="padding: 10px 16px 24px; display: flex; gap: 8px; border-top: 1px solid #2D2D44">
+    <button style="flex: 1; min-height: 44px; border-radius: 12px; border: 1px solid #6C5CE7; background: transparent; color: #6C5CE7; font-size: 14px; font-weight: 700">Back to setup</button>
+    <button style="flex: 1; min-height: 44px; border-radius: 12px; border: 1px solid #6C5CE7; background: transparent; color: #6C5CE7; font-size: 14px; font-weight: 700">Done</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { played: false }; }
+  componentDidMount() { this.t = setTimeout(() => this.setState({ played: true }), 600); }
+  componentWillUnmount() { clearTimeout(this.t); }
+  renderVals() {
+    const C = { A1: '#e07a1f', A2: '#3f7fd9', B1: '#2fb866', B2: '#9061e0' };
+    const I = {
+      Meaning: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5zM4 19a2 2 0 0 1 2-2h13',
+      Listening: 'M6 15a6 6 0 1 1 11-3c0 3-3 4-3 6a3 3 0 0 1-6 0',
+      Writing: 'M4 20l4-1 11-11-3-3L5 16l-1 4z',
+      Speaking: 'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',
+      Average: 'M5 20V12M12 20V5M19 20v-9',
+    };
+    const played = this.state.played;
+    const langs = [
+      { flag: '🇫🇷', name: 'French', points: '+125', rows: [
+        ['Meaning', 'A2', 'A2', 0.42, 0.47, '+75'],
+        ['Listening', 'A1', 'A1', 0.80, 0.86, '+50'],
+        ['Average', 'A1', 'A1', 0.88, 0.93, ''],
+      ] },
+      { flag: '🇩🇪', name: 'German', points: '+175', rows: [
+        ['Meaning', 'A1', 'A2', 0.97, 0.04, '+100'],
+        ['Writing', 'A1', 'A1', 0.50, 0.55, '+50'],
+        ['Speaking', 'A1', 'A1', 0.20, 0.22, '+25'],
+        ['Average', 'A1', 'A1', 0.66, 0.71, ''],
+      ] },
+      { flag: '🇯🇵', name: 'Japanese', points: '+25', rows: [
+        ['Meaning', 'A1', 'A1', 0.30, 0.30, '+25'],
+        ['Average', 'A1', 'A1', 0.25, 0.25, ''],
+      ] },
+    ];
+    const pill = (c) => `min-width: 22px; text-align: center; font-size: 11px; font-weight: 700; border: 1px solid ${c}; color: ${c}; background: ${c}2E; border-radius: 8px; padding: 0 5px; transition: all 400ms ease 900ms`;
+    return {
+      langs: langs.map((g) => ({ ...g, rows: g.rows.map(([skill, was, now, from, to, pts]) => {
+        const up = was !== now;
+        const level = played ? now : was;
+        const c = C[level];
+        const avg = skill === 'Average';
+        const base = played && up ? 0 : from;
+        const gain = played ? (up ? to : to - from) : 0;
+        return {
+          skill: up && played ? skill + ' ↑' : skill, level, icon: I[skill],
+          points: avg ? '' : (pts === '+25' && from === to ? '+25' : pts),
+          rowStyle: `display: flex; align-items: center; gap: 8px; padding-left: 4px${avg ? '; padding-top: 6px; border-top: 1px solid #2D2D44' : ''}`,
+          nameStyle: `width: 78px; font-size: 13px; ${avg ? 'font-weight: 700; color: #FFFFFF' : 'color: #C9C9DA'}${up && played ? '; color: ' + C[now] + '; font-weight: 700' : ''}`,
+          pillStyle: pill(c),
+          baseStyle: `position: absolute; left: 0; top: 0; bottom: 0; width: ${Math.round(base * 100)}%; background: ${c}`,
+          gainStyle: `position: absolute; top: 0; bottom: 0; left: ${Math.round(base * 100)}%; width: ${Math.round(gain * 100)}%; background: #00B894`,
+          chipStyle: avg ? 'min-width: 40px' : 'min-width: 40px; text-align: center; font-size: 11px; font-weight: 700; border-radius: 8px; padding: 1px 4px; color: #00B894; background: rgba(0,184,148,0.15)',
+        };
+      }) })),
+      replay: () => { this.setState({ played: false }); clearTimeout(this.t); this.t = setTimeout(() => this.setState({ played: true }), 500); },
+    };
+  }
+}
+</script>
+<script src="../../board.js"></script>
+</body>
+</html>

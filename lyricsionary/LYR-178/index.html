@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long words without the ellipsis</title>
+<meta name="claude:search" content="A live preview of two ways Lyricsionary could show long words and their IPA in full instead of cutting them off with an ellipsis. Dark phone and web mock-ups of word rows play a text that rolls back and forth, or a stacked layout where the IPA moves under the word. Controls switch the option, how the word and IPA move, how often they roll, and reduced motion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0F0F1A;--surface:#1A1A2E;--surfaceL:#25253D;--line:#2D2D44;--ink:#fff;--soft:#A0A0B8;--muted:#6C6C80;--meaning:#D9D9E8;--primary:#6C5CE7;--pl:#A29BFE;--warn:#FDCB6E;--red:#FF6B6B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#15152a;color:var(--ink);font:16px/1.5 "Google Sans",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1180px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:40px;line-height:1.05;margin:0 0 10px}
+h2{font-size:22px;margin:34px 0 10px}
+p.lead{color:var(--soft);margin:0 0 20px;max-width:68ch}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:22px;padding:14px;border-radius:14px;background:#1E1C38}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;min-height:44px;border:0;background:transparent;color:var(--soft);padding:0 14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--primary);color:#fff;font-weight:700}
+.ctl{display:flex;flex-direction:column;gap:4px}
+.ctl>span{font-size:13px;color:var(--soft)}
+label.chk{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}
+label.chk input{width:20px;height:20px;accent-color:var(--primary)}
+button.go{font:inherit;font-size:15px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surfaceL);color:#fff;padding:0 16px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--pl);outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0}
+figcaption{font-weight:700;margin-bottom:10px}
+figcaption span{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.phone{width:100%;max-width:380px;border-radius:30px;border:8px solid #000;background:var(--bg);overflow:hidden;padding:14px 10px 18px;box-shadow:0 20px 60px #0008}
+.ptitle{font-size:22px;font-weight:700;padding:4px 6px 12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:8px;cursor:pointer}
+.top{display:flex;align-items:center;gap:8px}
+.flag{font-size:18px;flex:none}
+.word{font-size:17px;font-weight:700;color:var(--ink);white-space:nowrap}
+.ipa{font-family:"Noto Sans","Google Sans",sans-serif;font-size:13px;color:var(--soft);white-space:nowrap}
+.due{margin-left:auto;padding-left:6px;font-size:11.5px;color:var(--muted);flex:none}
+.due.now{color:var(--warn);font-weight:700}
+.mrow{display:flex;align-items:center;gap:8px;margin-top:4px}
+.pill{display:flex;align-items:center;gap:4px;padding:2px 7px;border-radius:8px;background:var(--surfaceL);font-size:11px;color:var(--soft);flex:none}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--red)}
+.mean{font-size:14px;color:var(--meaning);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pos{font-size:12px;font-style:italic;color:var(--muted);flex:none}
+/* rolling boxes */
+.roll{overflow:hidden;flex:1 1 auto;--l:0px;--r:0px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--l),#000 calc(100% - var(--r)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--l),#000 calc(100% - var(--r)),transparent 100%)}
+.roll>.strip{display:inline-flex;align-items:baseline;gap:8px;will-change:transform;white-space:nowrap}
+.roll.word-box{flex:0 1 auto}
+.roll.ipa-box{flex:0 1 auto;min-width:48px}
+/* now (ellipsis) */
+.cut{overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
+/* stack option */
+.stack .top{align-items:flex-start}
+.stack .wcol{flex:1;display:flex;flex-direction:column}
+.stack .word{white-space:normal;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:anywhere;line-height:1.25}
+.stack .ipa{white-space:normal;overflow-wrap:anywhere;margin-top:1px}
+.stack .due{margin-top:3px}
+/* web table */
+.web{border-radius:14px;border:1px solid var(--line);background:var(--bg);overflow:hidden}
+.webbar{display:flex;gap:6px;padding:10px 12px;background:#0b0b14;border-bottom:1px solid var(--line)}
+.webbar i{width:10px;height:10px;border-radius:50%;background:#33334d}
+.webbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px)}
+@media(max-width:1100px){.webbody{grid-template-columns:minmax(0,1fr)}.panel{border-left:0!important;border-top:1px solid var(--line)}}
+.tbl{overflow-x:auto}
+.thead,.trow{display:grid;grid-template-columns:240px 64px minmax(160px,1fr) 70px;gap:12px;align-items:center;padding:9px 14px;min-width:560px}
+.thead{font-size:12px;color:var(--muted);border-bottom:1px solid var(--line)}
+.trow{border-bottom:1px solid var(--line);cursor:pointer}
+.trow:hover{background:#ffffff08}
+.cell{display:flex;align-items:center;gap:6px;overflow:hidden}
+.trow .due{margin:0;text-align:right;display:block}
+.stack .trow{align-items:start}
+.panel{border-left:1px solid var(--line);padding:14px}
+.phead{display:flex;align-items:center;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.x{width:28px;height:28px;flex:none;display:grid;place-items:center;color:var(--soft);font-size:20px}
+.badge{flex:none;font-size:11px;padding:2px 8px;border-radius:8px;background:#ff6b6b22;color:var(--red);font-weight:700}
+.phead .word{font-size:20px}
+.pipa{margin-top:12px;font-size:15px;color:var(--soft);font-family:"Noto Sans",sans-serif}
+.pdef{margin-top:8px;color:var(--meaning);font-size:15px}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 26px;margin:0;padding:0;list-style:none}
+.spec li{padding:10px 0;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+.spec b{color:var(--ink);display:block;font-size:16px}
+.opt-only{display:contents}
+small.note{display:block;margin-top:24px;color:var(--soft);font-size:13px}
+.where{margin:0;padding-left:20px;color:var(--soft)}
+.where li{margin:4px 0}.where b{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.roll>.strip{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Long words, shown in full</h1>
+<p class="lead">Words like Dachgeschosswohnung and their IPA are cut with “…” today. Pick an option below and watch it play on a phone's Words list and on the web table with Word Details open. The last option, <b>Now</b>, shows today's ellipsis for comparison. Tap a rolling word to stop it, then drag it sideways (on a computer, scroll sideways over it).</p>
+
+<div class="controls" role="group" aria-label="Preview settings">
+  <div class="ctl"><span>Option</span>
+    <div class="seg" id="opt">
+      <button data-v="roll" aria-pressed="true">A · Roll back and forth</button>
+      <button data-v="stack" aria-pressed="false">B · IPA under the word</button>
+      <button data-v="now" aria-pressed="false">Now</button>
+    </div></div>
+  <div class="ctl" id="ctlMove"><span>Word and IPA</span>
+    <div class="seg" id="move">
+      <button data-v="together" aria-pressed="true">Roll together</button>
+      <button data-v="turns" aria-pressed="false">Take turns</button>
+    </div></div>
+  <div class="ctl" id="ctlWhen"><span>How often</span>
+    <div class="seg" id="when">
+      <button data-v="twice" aria-pressed="true">Twice, then rest</button>
+      <button data-v="loop" aria-pressed="false">Keep rolling</button>
+    </div></div>
+  <label class="chk"><input type="checkbox" id="rm"> Reduce motion is on</label>
+  <button class="go" id="replay">Replay</button>
+</div>
+
+<div class="stage" id="stage">
+  <figure>
+    <figcaption>Phone · Words<span>Saved words list, 360 wide</span></figcaption>
+    <div class="phone"><div class="ptitle">Words</div><div id="cards"></div></div>
+  </figure>
+  <figure>
+    <figcaption>Web · Words table with Word Details<span>Word column is 240 wide, like the app</span></figcaption>
+    <div class="web"><div class="webbar"><i></i><i></i><i></i></div>
+      <div class="webbody">
+        <div class="tbl"><div class="thead"><span>Word</span><span>Score</span><span>Meaning</span><span style="text-align:right">Next</span></div><div id="rows"></div></div>
+        <div class="panel" id="panel"></div>
+      </div>
+    </div>
+  </figure>
+</div>
+
+<h2>How option A rolls</h2>
+<ul class="spec">
+  <li><b>Only when it doesn't fit</b>Short words like Haus stay still. Nothing changes for them.</li>
+  <li><b>Wait, glide, rest</b>Waits 1.5 s after the row shows, moves at 40 px a second with a soft start and stop, rests 1.5 s at the end, then comes back.</li>
+  <li><b>A fade, not “…”</b>The side that still has hidden text fades out, so you can tell there's more. At the end the fade moves to the start.</li>
+  <li><b>Twice, then rest</b>Rolls twice when the row first shows, then rests at the start so a list doesn't keep swaying. It rolls again the next time the row shows.</li>
+  <li><b>Rows start a little apart</b>Rows that show together start 0.4 s apart, so the list doesn't move in step.</li>
+  <li><b>Tap to stop, then drag</b>A tap on a rolling word stops it where it is, without opening the word. Then you can drag it back and forth. Swipe to delete waits on that card meanwhile. A tap on a word that isn't moving opens it as before.</li>
+  <li><b>Reduce motion</b>With the phone's reduce motion setting on, nothing rolls: the row falls back to option B.</li>
+  <li><b>Cheap to run</b>The move runs on the UI thread, so it costs no JavaScript time while lists load.</li>
+</ul>
+
+<h2>Where it applies</h2>
+<ul class="where">
+  <li><b>Words, Saved:</b> phone rows and the web table's word column.</li>
+  <li><b>Words, Top and Unsaved:</b> the web table rows. Phone rows there already wrap, so they stay as they are.</li>
+  <li><b>Word Details:</b> the word in the header beside the lyrics on web.</li>
+  <li><b>Review:</b> the IPA under a quiz answer option.</li>
+</ul>
+<small class="note">Sample words. IPA from Wiktionary-style transcriptions; the app shows each word's own.</small>
+</main>
+<script>
+{
+const W=[
+ {f:'🇩🇪',w:'Dachgeschosswohnung',i:'/ˈdaxɡəʃɔsˌvoːnʊŋ/',m:'attic apartment',p:'noun',s:6,d:'Due',now:true,lang:'de'},
+ {f:'🇩🇪',w:'Geschwindigkeitsbegrenzung',i:'/ɡəˈʃvɪndɪçkaɪ̯tsbəˌɡʁɛnt͡sʊŋ/',m:'speed limit',p:'noun',s:22,d:'in 2d',lang:'de'},
+ {f:'🇫🇷',w:'anticonstitutionnellement',i:'/ɑ̃.ti.kɔ̃s.ti.ty.sjɔ.nɛl.mɑ̃/',m:'unconstitutionally',p:'adverb',s:41,d:'in 5d',lang:'fr'},
+ {f:'🇷🇺',w:'достопримечательность',i:'/dəstəprʲɪmʲɪˈt͡ɕætʲɪlʲnəsʲtʲ/',m:'sight, landmark',p:'noun',s:13,d:'Due',now:true,lang:'ru'},
+ {f:'🇩🇪',w:'Haus',i:'/haʊ̯s/',m:'house',p:'noun',s:88,d:'in 9d',lang:'de'},
+];
+const S={opt:'roll',move:'together',when:'twice',rm:false};
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let rollers=[];
+
+function wordIpa(x){
+  const mode=S.rm&&S.opt==='roll'?'stack':S.opt;
+  if(mode==='now')return `<span class="word cut">${esc(x.w)}</span><span class="ipa cut">${esc(x.i)}</span>`;
+  if(mode==='stack')return `<span class="wcol"><span class="word" lang="${x.lang}">${esc(x.w)}</span><span class="ipa">${esc(x.i)}</span></span>`;
+  if(S.move==='together')return `<span class="roll" data-g="a"><span class="strip"><span class="word">${esc(x.w)}</span><span class="ipa">${esc(x.i)}</span></span></span>`;
+  return `<span class="roll word-box" data-g="w"><span class="strip"><span class="word">${esc(x.w)}</span></span></span><span class="roll ipa-box" data-g="i"><span class="strip"><span class="ipa">${esc(x.i)}</span></span></span>`;
+}
+function render(){
+  const mode=S.rm&&S.opt==='roll'?'stack':S.opt;
+  $('stage').className='stage '+mode;
+  $('ctlMove').style.display=$('ctlWhen').style.display=S.opt==='roll'?'':'none';
+  $('cards').innerHTML=W.map((x,k)=>`<div class="card" data-k="${k}" tabindex="0" role="button" aria-label="${esc(x.w)}">
+    <div class="top"><span class="flag">${x.f}</span>${wordIpa(x)}<span class="due${x.now?' now':''}">${x.d}</span></div>
+    <div class="mrow"><span class="pill"><span class="dot"></span>${x.s}%</span><span class="mean">${esc(x.m)}</span><span class="pos">${x.p}</span></div></div>`).join('');
+  $('rows').innerHTML=W.map((x,k)=>`<div class="trow" data-k="${k}" tabindex="0" role="button" aria-label="${esc(x.w)}">
+    <span class="cell top"><span class="flag">${x.f}</span>${wordIpa(x)}</span>
+    <span class="cell"><span class="pill"><span class="dot"></span>${x.s}%</span></span>
+    <span class="cell"><span class="mean">${esc(x.m)}</span><span class="pos">${x.p}</span></span>
+    <span class="due${x.now?' now':''}">${x.d}</span></div>`).join('');
+  const x=W[1];
+  const head=mode==='now'?`<span class="word cut">${esc(x.w)}</span>`:mode==='stack'?`<span class="word" lang="de" style="white-space:normal;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere">${esc(x.w)}</span>`:`<span class="roll" data-g="a"><span class="strip"><span class="word">${esc(x.w)}</span></span></span>`;
+  $('panel').innerHTML=`<div class="phead top" data-k="p"><span class="x" aria-hidden="true">×</span><span class="badge">${x.s}%</span>${head}</div>
+    <div class="pipa">${esc(x.i)}</div><div class="pdef">${esc(x.m)} <span class="pos">${x.p}</span></div>`;
+  start();
+}
+
+/* One rolling box: wait, glide to the end, rest, glide back, rest. Fades sit on the side with hidden text. */
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const WAIT=1500,REST=1500,SPEED=40,FADE=18;
+function plan(box){
+  const strip=box.firstElementChild, over=Math.max(0,strip.scrollWidth-box.clientWidth);
+  return {box,strip,over,glide:Math.max(900,over/SPEED*1000)};
+}
+function place(r,x){
+  r.strip.style.transform=`translateX(${-x}px)`;
+  r.box.style.setProperty('--l',(x>1?FADE:0)+'px');
+  r.box.style.setProperty('--r',(x<r.over-1?FADE:0)+'px');
+}
+function trip(r,t){ // position at time t within one trip, or null when resting at start
+  const g=r.glide;
+  if(t<g)return ease(t/g)*r.over;
+  if(t<g+REST)return r.over;
+  if(t<2*g+REST)return (1-ease((t-g-REST)/g))*r.over;
+  return 0;
+}
+function start(){
+  rollers=[];
+  document.querySelectorAll('[data-k]').forEach((row,idx)=>{
+    const boxes=[...row.querySelectorAll('.roll')].map(plan);
+    boxes.forEach(b=>place(b,0));
+    const moving=boxes.filter(b=>b.over>1);
+    if(!moving.length)return;
+    rollers.push({row,boxes:moving,t0:performance.now()+WAIT+idx%5*400});
+  });
+}
+function hold(row){
+  const r=rollers.find(r=>r.row===row);
+  if(!r||r.held||r.done)return false;
+  r.held=true;
+  r.boxes.forEach(b=>{
+    const at=-(new DOMMatrix(getComputedStyle(b.strip).transform).m41)||0;
+    b.strip.style.transform='none';
+    b.box.style.overflowX='auto';b.box.style.scrollbarWidth='none';b.box.style.touchAction='pan-x';
+    b.box.scrollLeft=at;
+    const f=()=>{b.box.style.setProperty('--l',(b.box.scrollLeft>1?FADE:0)+'px');b.box.style.setProperty('--r',(b.box.scrollLeft<b.over-1?FADE:0)+'px')};
+    b.box.addEventListener('scroll',f);f();
+  });
+  return true;
+}
+function tick(now){
+  for(const r of rollers){
+    if(r.held)continue;
+    let t=now-r.t0;
+    if(t<0){r.boxes.forEach(b=>place(b,0));continue}
+    // one round = every box's trip, one after another when taking turns
+    const trips=r.boxes.map(b=>2*b.glide+2*REST);
+    const turns=S.move==='turns';
+    const round=turns?trips.reduce((a,b)=>a+b,0):Math.max(...trips);
+    const n=Math.floor(t/round);
+    if(S.when==='twice'&&n>=2){r.done=true;r.boxes.forEach(b=>place(b,0));continue}
+    r.done=false;
+    t%=round;
+    let off=0;
+    r.boxes.forEach((b,i)=>{
+      const local=turns?t-off:t;
+      place(b,local<0||local>trips[i]?0:trip(b,local)??0);
+      off+=trips[i];
+    });
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+for(const id of['opt','move','when'])$(id).addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  S[id]=b.dataset.v;
+  $(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  render();
+});
+$('rm').addEventListener('change',e=>{S.rm=e.target.checked;render()});
+$('replay').addEventListener('click',render);
+document.addEventListener('click',e=>{if(!e.target.closest('.roll'))return;const row=e.target.closest('[data-k]');if(row)hold(row)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const row=e.target.closest?.('[data-k]');if(row&&hold(row))e.preventDefault()}});
+try{if(matchMedia('(prefers-reduced-motion: reduce)').matches){S.rm=true;$('rm').checked=true}}catch(e){}
+addEventListener('resize',()=>{clearTimeout(window.__rt);window.__rt=setTimeout(start,200)});
+document.fonts?.ready.then(start);
+render();
+}
+</script>
+</body>
+</html>

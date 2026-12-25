@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Words list with a dot per meaning</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#0F0F1A}
+a{color:#A29BFE}a:hover{color:#ffffff}
+</style>
+</helmet>
+<div style="width: 640px; box-sizing: border-box; padding: 16px 12px; background: #0F0F1A; color: #FFFFFF; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
+  <sc-for list="{{words}}" as="w" hint-placeholder-count="3">
+    <div style="display: flex; align-items: center; gap: 14px; padding: 14px 12px; border-bottom: 1px solid #2D2D44">
+      <div style="display: flex; flex-direction: column; gap: 3px; flex-grow: 1; min-width: 0">
+        <span style="font-size: 17px; font-weight: 600; color: {{w.color}}">{{w.word}}</span>
+        <span style="font-size: 13px; color: #A0A0B8">{{w.meanings}}</span>
+      </div>
+      <div style="display: flex; gap: 4px; align-items: center">
+        <sc-for list="{{w.dots}}" as="d" hint-placeholder-count="2">
+          <span title="{{d.label}}" aria-label="{{d.label}}" style="width: 8px; height: 8px; border-radius: 50%; background: {{d.color}}"></span>
+        </sc-for>
+      </div>
+      <div style="width: 52px; text-align: center; padding: 4px 0; border-radius: 12px; background: #25253D; color: {{w.color}}; font-size: 13px; font-weight: 600">{{w.score}}%</div>
+    </div>
+  </sc-for>
+  <div style="padding: 12px 12px 0; font-size: 12px; color: #A0A0B8; line-height: 1.5">Dots show only on words with two or more meanings, one per meaning in its level color. A word with one meaning looks as it does today.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":640,"height":320}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const band = (v) => (v >= 100 ? '#00B894' : v >= 50 ? '#A3E635' : v >= 25 ? '#FDCB6E' : '#FF6B6B');
+    const list = [
+      { word: 'Schloss', score: 60, senses: [['castle', 100], ['lock', 25]] },
+      { word: 'um', score: 38, senses: [['around', 75], ['at', 25], ['to', 0]] },
+      { word: 'Herz', score: 100, senses: [['heart', 100]] },
+    ];
+    const words = list.map((w) => ({
+      word: w.word,
+      score: w.score,
+      color: band(w.score),
+      meanings: w.senses.map((s) => s[0]).join(', '),
+      dots: w.senses.length > 1 ? w.senses.map((s) => ({ color: band(s[1]), label: s[0] + ' ' + s[1] + '%' })) : [],
+    }));
+    return { words };
+  }
+}
+</script>
+<script src="../../board.js"></script>
+</body>
+</html>

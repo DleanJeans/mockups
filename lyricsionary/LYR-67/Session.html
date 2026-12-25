@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One past review</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0F0F1A}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 980px; box-sizing: border-box; background: #0F0F1A; color: #FFFFFF; font-family: Inter, system-ui, sans-serif; padding: 20px 16px; display: flex; flex-direction: column; gap: 14px">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <button aria-label="Back to review history" style="width: 44px; height: 44px; margin-left: -10px; background: none; border: none; color: #A0A0B8; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <h1 style="margin: 0; font-size: 22px; font-weight: 700">Today, 9:41 PM</h1>
+      <div style="font-size: 13px; color: #A0A0B8">12 min · French, German, Japanese</div>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+    <div style="padding: 10px; border-radius: 10px; background: #1A1A2E; border: 1px solid #2D2D44; text-align: center"><div style="font-size: 20px; font-weight: 700; color: #00B894">8</div><div style="font-size: 12px; color: #A0A0B8">right</div></div>
+    <div style="padding: 10px; border-radius: 10px; background: #1A1A2E; border: 1px solid #2D2D44; text-align: center"><div style="font-size: 20px; font-weight: 700; color: #FF6B6B">2</div><div style="font-size: 12px; color: #A0A0B8">wrong</div></div>
+    <div style="padding: 10px; border-radius: 10px; background: #1A1A2E; border: 1px solid #2D2D44; text-align: center"><div style="font-size: 20px; font-weight: 700; color: #A29BFE">+325</div><div style="font-size: 12px; color: #A0A0B8">points</div></div>
+  </div>
+
+  <div style="display: flex; gap: 8px">
+    <button style="height: 32px; padding: 0 14px; border-radius: 16px; border: 1px solid #6C5CE7; background: #6C5CE7; color: #FFFFFF; font: 600 13px Inter, sans-serif">All 10</button>
+    <button style="height: 32px; padding: 0 14px; border-radius: 16px; border: 1px solid #2D2D44; background: #1A1A2E; color: #A0A0B8; font: 500 13px Inter, sans-serif">Wrong 2</button>
+    <button style="height: 32px; padding: 0 14px; border-radius: 16px; border: 1px solid #2D2D44; background: #1A1A2E; color: #A0A0B8; font: 500 13px Inter, sans-serif">Right 8</button>
+  </div>
+
+  <div style="display: flex; flex-direction: column; border-radius: 12px; background: #1A1A2E; border: 1px solid #2D2D44; overflow: hidden">
+    <sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
+      <a href="#" style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-top: {{r.divider}}">
+        <sc-if value="{{r.right}}" hint-placeholder-val="{{ true }}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00B894" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Right"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l3 3 5-6"/></svg>
+        </sc-if>
+        <sc-if value="{{r.wrong}}" hint-placeholder-val="{{ false }}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Wrong"><circle cx="12" cy="12" r="10"/><path d="M9 9l6 6M15 9l-6 6"/></svg>
+        </sc-if>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+          <div style="font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><span style="font-weight: 600">{{r.word}}</span> <span style="color: #A0A0B8">{{r.meaning}}</span></div>
+          <div style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #8A8AA0">
+            <span style="padding: 1px 6px; border-radius: 6px; background: #25253D; color: #A0A0B8">{{r.lang}}</span>
+            <span>{{r.quiz}}</span>
+            <sc-if value="{{r.repeat}}" hint-placeholder-val="{{ false }}"><span style="color: #FDCB6E">· {{r.repeat}}</span></sc-if>
+          </div>
+        </div>
+        <div style="font-size: 13px; font-weight: 600; color: {{r.pointsColor}}">{{r.points}}</div>
+      </a>
+    </sc-for>
+  </div>
+
+  <button style="height: 48px; border-radius: 12px; border: 1px solid #6C5CE7; background: none; color: #A29BFE; font: 600 15px Inter, sans-serif">Review the 2 wrong words again</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const data = [
+      ['parfois', 'sometimes', 'FR', 'Pick the meaning', true, '+25', ''],
+      ['約束', 'promise', 'JA', 'Meaning from audio', false, '0', 'asked 4 times this week'],
+      ['Sehnsucht', 'longing', 'DE', 'Type in the blank', true, '+50', ''],
+      ['souvenir', 'to remember', 'FR', 'Fill in the blank: pick', true, '+25', ''],
+      ['trotzdem', 'anyway', 'DE', 'Say the word', false, '0', 'asked 3 times this week'],
+      ['夢', 'dream', 'JA', 'Hear the word', true, '+25', ''],
+      ['briller', 'to shine', 'FR', 'Spell from IPA', true, '+50', ''],
+      ['vielleicht', 'maybe', 'DE', 'Pick the meaning', true, '+25', ''],
+      ['涙', 'tears', 'JA', 'Fill in the blank: pick', true, '+25, hint', ''],
+      ['lendemain', 'the next day', 'FR', 'Type what you hear', true, '+100', ''],
+    ];
+    return {
+      rows: data.map((d, i) => ({
+        word: d[0], meaning: d[1], lang: d[2], quiz: d[3], right: d[4], wrong: !d[4],
+        points: d[5], pointsColor: d[4] ? '#00B894' : '#6C6C80', repeat: d[6],
+        divider: i ? '1px solid #2D2D44' : 'none',
+      })),
+    };
+  }
+}
+</script>
+<script src="../../board.js"></script>
+</body>
+</html>

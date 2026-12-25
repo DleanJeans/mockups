@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LYR-142 Top modes mockup</title>
+<meta name="claude:search" content="Mockup of a language app's Review answer pill showing a word's Top rank by missed, seen or common, and a Words Top tab with Common, Seen and Missed modes. Three dark phone screens side by side with word lists.">
+<style>
+:root{color-scheme:dark;--bg:#0F0F1A;--s:#1A1A2E;--sl:#25253D;--ink:#fff;--ink2:#A0A0B8;--mute:#6C6C80;--line:#2D2D44;--p:#6C5CE7;--pl:#A29BFE}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#08080f;color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;padding:24px 16px}
+h1{font-size:28px;line-height:1.1;margin:0 0 6px}p.lead{color:var(--ink2);max-width:760px;margin:0 0 20px}
+h2{font-size:18px;margin:28px 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.phone{width:340px;background:var(--bg);border:1px solid var(--line);border-radius:28px;padding:16px 14px;}
+.cap{color:var(--ink2);font-size:13px;margin:8px 4px 0;max-width:340px}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:16px;padding:6px 10px;font-size:12px;font-weight:600;color:var(--ink2)}
+.pill .ch{color:var(--pl)}
+.pills{display:flex;flex-direction:column;gap:10px;background:var(--s);border-radius:14px;padding:14px}
+.lab{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--mute);text-transform:uppercase}
+.views{display:flex;background:var(--s);border-radius:12px;padding:3px;gap:3px;margin-bottom:10px}
+.views b{flex:1;text-align:center;padding:7px 0;border-radius:9px;font-size:13px;color:var(--ink2);font-weight:600}
+.views b.on{background:var(--p);color:#fff}
+.seg{display:flex;border:1px solid var(--p);border-radius:9px;overflow:hidden;width:max-content}
+.seg i{font-style:normal;padding:5px 12px;font-size:13px;font-weight:700;color:var(--pl)}
+.seg i.on{background:var(--p);color:#fff}
+.bar{display:flex;justify-content:space-between;align-items:center;margin:4px 0 10px}
+.sort{font-size:12px;color:var(--ink2);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.it{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line)}
+.it.hl{background:#6C5CE722;border-radius:10px;border-bottom-color:transparent}
+.n{width:34px;text-align:right;color:var(--mute);font-size:13px}
+.w{flex:1}.w div{font-weight:600;font-size:16px}.w small{color:var(--ink2);font-size:12px}
+.c{color:var(--ink2);font-size:13px}
+.seen{color:#A0A0B8}.rec{color:#fdcb6e}.recl{color:#74b9ff}.kn{color:#55efc4}.un{color:#fff}
+.note{font-size:12px;color:var(--mute);margin:8px 2px 0}
+</style></head><body>
+<h1>Top #n follows Prioritize Most, and Words › Top gets three modes</h1>
+<p class="lead">The pill under a review answer names the mode picked in Prioritize Most and opens Words › Top in that mode, with the word highlighted. Words › Top gets Common, Seen and Missed under the Saved / Top / Unsaved switch.</p>
+
+<h2>1. The pill in a review answer</h2>
+<div class="row"><div>
+<div class="pills" style="width:340px">
+ <span class="lab">Prioritize most: Missed</span>
+ <span class="pill">✕ Top #4 🇫🇷 missed <span class="ch">›</span></span>
+ <span class="lab">Prioritize most: Seen</span>
+ <span class="pill">📊 Top #238 🇫🇷 seen <span class="ch">›</span></span>
+ <span class="lab">Prioritize most: Common</span>
+ <span class="pill">📊 Top #61 🇫🇷 common <span class="ch">›</span></span>
+</div>
+<p class="cap">Missed and Seen rank the word among your saved words of the language. Common is its place on the language's frequency list (of 15,000). A word with no rank in that mode (never missed, not on the list) shows no pill. The chevron shows the pill can be tapped.</p>
+</div></div>
+
+<h2>2. Words › Top, three modes</h2>
+<div class="row">
+ <div><div class="phone">
+  <div class="views"><b>Saved</b><b class="on">Top</b><b>Unsaved</b></div>
+  <div class="bar"><div class="seg"><i class="on">Common</i><i>Seen</i><i>Missed</i></div><span class="sort">🇫🇷</span></div>
+  <div class="it"><span class="n">1</span><div class="w"><div class="kn">de</div><small>of, from</small></div></div>
+  <div class="it"><span class="n">2</span><div class="w"><div class="kn">je</div><small>I</small></div></div>
+  <div class="it"><span class="n">3</span><div class="w"><div class="recl">est</div><small>is</small></div></div>
+  <div class="it"><span class="n">4</span><div class="w"><div class="un">pas</div><small>not · unsaved</small></div><span class="c">✓</span></div>
+  <div class="it"><span class="n">5</span><div class="w"><div class="kn">le</div><small>the</small></div></div>
+  <div class="it hl"><span class="n">61</span><div class="w"><div class="rec">vouloir</div><small>to want</small></div></div>
+  <div class="it"><span class="n">62</span><div class="w"><div class="un">temps</div><small>time · unsaved</small></div><span class="c">✓</span></div>
+  <p class="note">The language's frequency list, whether or not the word is in your songs. Coloured by level; unsaved words in white with a Mark known button. One language at a time (the flag picks it).</p>
+ </div><p class="cap">Common: opened from "Top #61 🇫🇷 common", vouloir highlighted.</p></div>
+
+ <div><div class="phone">
+  <div class="views"><b>Saved</b><b class="on">Top</b><b>Unsaved</b></div>
+  <div class="bar"><div class="seg"><i>Common</i><i class="on">Seen</i><i>Missed</i></div><span class="sort">Appearances ▾</span></div>
+  <div class="it"><span class="n">1</span><div class="w"><div class="kn">je</div><small>42 songs · 310 lines</small></div><span class="c">×812</span></div>
+  <div class="it"><span class="n">2</span><div class="w"><div class="kn">tu</div><small>39 songs · 255 lines</small></div><span class="c">×640</span></div>
+  <div class="it"><span class="n">3</span><div class="w"><div class="recl">mon</div><small>31 songs · 140 lines</small></div><span class="c">×301</span></div>
+  <div class="it"><span class="n">4</span><div class="w"><div class="un">cœur</div><small>22 songs · 61 lines · unsaved</small></div><span class="c">×120</span></div>
+  <div class="it"><span class="n">5</span><div class="w"><div class="rec">jamais</div><small>18 songs · 40 lines</small></div><span class="c">×88</span></div>
+  <p class="note">Today's Top list, unchanged: words in your saved songs by appearances, with the same sort menu and level filter.</p>
+ </div><p class="cap">Seen: what Top shows today.</p></div>
+
+ <div><div class="phone">
+  <div class="views"><b>Saved</b><b class="on">Top</b><b>Unsaved</b></div>
+  <div class="bar"><div class="seg"><i>Common</i><i>Seen</i><i class="on">Missed</i></div><span class="sort">All languages</span></div>
+  <div class="it"><span class="n">1</span><div class="w"><div class="rec">ailleurs</div><small>Wrong 6 times · today</small></div></div>
+  <div class="it"><span class="n">2</span><div class="w"><div class="seen">fièvre</div><small>Wrong 5 times · yesterday</small></div></div>
+  <div class="it"><span class="n">3</span><div class="w"><div class="rec">lorsque</div><small>Wrong 4 times · 3 days ago</small></div></div>
+  <div class="it hl"><span class="n">4</span><div class="w"><div class="recl">pourtant</div><small>Wrong 4 times · last week</small></div></div>
+  <div class="it"><span class="n">5</span><div class="w"><div class="seen">Wörter</div><small>Wrong 3 times · 2 weeks ago</small></div></div>
+  <p class="note">Saved words you answered wrong, most wrong answers first, then the latest miss. Tricky words (missed lately) first, as Review asks them.</p>
+ </div><p class="cap">Missed: opened from "Top #4 🇫🇷 missed", pourtant highlighted.</p></div>
+</div>
+</body></html>

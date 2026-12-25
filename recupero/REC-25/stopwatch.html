@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REC-25 mockup: Craving stopwatch</title>
+<meta name="claude:search" content="Mobile app UI mockup of a Ride it out craving screen where the timer counts up like a stopwatch instead of counting down. Shows the stopwatch ring at three moments, before and after a ten-minute usual-peak mark, plus the list row and the finished screen. Dark theme, dashed blue outline marks what changes.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0b0b;color:#fff;font-family:system-ui,-apple-system,sans-serif;padding:20px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.intro{flex:0 0 100%;max-width:1100px;color:#bbb;font-size:14px;line-height:21px}
+.intro b{color:#fff}
+.phone{background:#121212;border-radius:22px;padding:14px 14px 18px;width:340px;border:1px solid #222}
+h2{font-size:12px;color:#888;margin:0 0 12px;font-weight:600}
+.hdr{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.hdr .ic{width:26px;height:26px;border-radius:7px;background:#7f1d1d;display:flex;align-items:center;justify-content:center;font-size:14px}
+.hdr .name{flex:1;font-size:19px;font-weight:700}
+.hdr .back,.hdr .trash{color:#888;font-size:18px}
+.tone{color:#f87171;font-size:13px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;margin:0 4px 12px}
+.row{display:flex;align-items:center;gap:16px}
+.ring{position:relative;width:140px;height:140px;flex:none}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.time{font-size:32px;font-weight:700;font-variant-numeric:tabular-nums}
+.cap{font-size:11px;color:#888;text-align:center;line-height:14px}
+.cap.past{color:#4ade80;font-weight:600}
+.chart{flex:1}
+.chart .lbl{color:#666;font-size:11px;font-weight:700;letter-spacing:.7px;margin-bottom:8px}
+.bars{height:64px;display:flex;align-items:flex-end;gap:4px}
+.bars i{flex:1;max-width:28px;border-radius:4px 4px 0 0;background:#7f1d1d}
+.bars i:last-child{background:#f87171}
+.best{font-size:12px;color:#888;margin:10px 4px 0}
+.best b{color:#ccc;font-weight:600}
+.sec{margin-top:16px}
+.sl{color:#888;font-size:12px;font-weight:700;letter-spacing:.5px;margin:0 0 8px 2px}
+.scale{display:flex;gap:6px}
+.scale div{flex:1;height:48px;border-radius:11px;background:#2a2a2a;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#888;font-weight:700;font-size:16px}
+.scale small{font-size:9px;font-weight:500}
+.scale .on{background:#f87171;color:#7f1d1d}
+.acts{display:flex;gap:10px;margin-top:16px}
+.btn{flex:1;border-radius:12px;padding:13px 6px;text-align:center;font-weight:700;font-size:14px;background:#2a2a2a;color:#fff}
+.btn.pri{background:#fff;color:#111}
+.btn.bad{border:1px solid #7f1d1d;color:#fca5a5}
+.new{outline:2px dashed #4da3ff;outline-offset:4px;border-radius:10px}
+.note{color:#4da3ff;font-size:12px;margin-top:14px;line-height:17px}
+.list{background:#1e1e1e;border-radius:12px;padding:11px 12px;display:flex;align-items:center;gap:10px}
+.list .ic{width:34px;height:34px;border-radius:9px;background:#7f1d1d;display:flex;align-items:center;justify-content:center}
+.list b{display:block;font-size:15px}
+.list span{font-size:12px;color:#aaa;font-variant-numeric:tabular-nums}
+.was{font-size:12px;color:#666;margin-top:8px;text-decoration:line-through}
+.done{display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 8px 6px;text-align:center}
+.done .chk{width:64px;height:64px;border-radius:50%;background:#4ade80;color:#121212;font-size:36px;display:flex;align-items:center;justify-content:center;font-weight:800}
+.done h3{margin:0;font-size:23px}
+.done .big{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+.done p{margin:0;color:#888;font-size:13px}
+</style></head><body>
+
+<div class="intro"><b>REC-25 · Craving timer as a stopwatch.</b> The timer starts at 0:00 and counts up for as long as you ride the craving. The ring still fills toward 10:00, now labelled as the point where cravings usually fade, so you still have a goal to aim for. Past 10:00 the ring stays full and the clock keeps going. Underneath, your longest ride for this behaviour gives you something to beat. Dashed blue outlines mark what changes; everything else stays as it is.</div>
+
+<div class="phone" id="p1"><h2>1 · JUST STARTED (0:42)</h2></div>
+<div class="phone" id="p2"><h2>2 · MID-RIDE (7:15)</h2></div>
+<div class="phone" id="p3"><h2>3 · PAST THE USUAL PEAK (12:05)</h2></div>
+
+<div class="phone"><h2>4 · CRAVINGS LIST, "RIDING OUT" ROW</h2>
+<div class="list new"><div class="ic">🚬</div><div style="flex:1"><b>Smoking</b><span>Riding out · 7:15</span></div><span style="color:#666">›</span></div>
+<div class="was">Was: "2:45 left" / "Time is up · say how it went"</div>
+<div class="note">The row ticks up every second like the screen does. No more "Time is up" state, since a stopwatch never runs out.</div>
+<h2 style="margin-top:26px">5 · AFTER "I RODE IT OUT"</h2>
+<div class="done"><div class="chk">✓</div><h3>You rode it out</h3><div class="big new">14:48</div><p class="new" style="padding:2px 6px">New longest ride for Smoking</p><p>Smoking cravings beaten this week: 4 · gave in 1</p>
+<div class="btn pri" style="align-self:stretch;margin-top:10px">Done</div></div>
+<div class="note">The finished screen now shows how long you held out, and calls out a new record when you beat it.</div>
+</div>
+
+<script>
+{
+const states=[
+ {id:'p1',t:'0:42',s:42,bars:[4],urge:4,best:'Longest ride: <b>14:20</b>',cap:'peak usually fades<br>by 10:00',btn:"It's passed",pri:false},
+ {id:'p2',t:'7:15',s:435,bars:[4,5,4,3],urge:3,best:'Longest ride: <b>14:20</b>',cap:'peak usually fades<br>by 10:00',btn:"It's passed",pri:false},
+ {id:'p3',t:'12:05',s:725,bars:[4,5,4,3,2,2],urge:2,best:'Longest ride: <b>14:20</b> · 2:15 to beat it',cap:'past the usual peak',past:true,btn:'I rode it out',pri:true},
+];
+const labels={1:'faint',3:'steady',5:'intense'};
+const r=64,c=2*Math.PI*r;
+for(const st of states){
+ const p=Math.min(1,st.s/600);
+ const col=st.past?'#4ade80':'#f87171';
+ const html=`<div class="hdr"><span class="back">‹</span><span class="ic">🚬</span><span class="name">Smoking</span><span class="trash">🗑</span></div>
+ <div class="tone">Ride it out</div>
+ <div class="row"><div class="ring new"><svg width="140" height="140"><circle cx="70" cy="70" r="${r}" fill="none" stroke="#2a2a2a" stroke-width="6"/><circle cx="70" cy="70" r="${r}" fill="none" stroke="${col}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p)}"/></svg>
+ <div class="in"><div class="time">${st.t}</div><div class="cap${st.past?' past':''}">${st.cap}</div></div></div>
+ <div class="chart"><div class="lbl">URGE SO FAR</div><div class="bars">${st.bars.map(b=>`<i style="height:${b*20}%"></i>`).join('')}</div></div></div>
+ <div class="best new">${st.best}</div>
+ <div class="sec"><div class="sl">Right now it's…</div><div class="scale">${[1,2,3,4,5].map(l=>`<div class="${l===st.urge?'on':''}">${l}${labels[l]?`<small>${labels[l]}</small>`:''}</div>`).join('')}</div></div>
+ <div class="sec"><div class="sl">What set it off? ⌄</div></div>
+ <div class="acts"><div class="btn${st.pri?' pri':''}">${st.btn}</div><div class="btn bad">I gave in</div></div>
+ ${st.id==='p1'?'<div class="note">Was a countdown from 10:00 with "left of 10:00". Now it counts up from 0:00, and the ring around it fills toward the 10:00 mark.</div>':''}
+ ${st.id==='p3'?'<div class="note">At 10:00 the ring turns green and the main button switches to "I rode it out", the same moment the countdown used to hit zero. The clock keeps counting.</div>':''}`;
+ document.getElementById(st.id).insertAdjacentHTML('beforeend',html);
+}
+}
+</script>
+</body></html>

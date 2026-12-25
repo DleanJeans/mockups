@@ -1,0 +1,39 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>LYR-106 hover icon buttons</title>
+<style>
+body{margin:0;background:#0f0f1a;color:#e8e8f0;font-family:system-ui,sans-serif;padding:24px}
+h1{font-size:18px}h2{font-size:14px;color:#a0a0b8;margin:28px 0 8px}
+.card{background:#14141f;border-radius:10px;padding:14px 18px;max-width:760px}
+.row{display:flex;align-items:flex-end;gap:0}
+.words{display:flex;align-items:flex-end;gap:7px;font-size:24px}
+.w{display:flex;flex-direction:column;align-items:center}.a{font-size:12px;color:#a0a0b8;line-height:1.2}.t{line-height:1.6}
+.red{color:#ff6b6b}.white{color:#fff}
+.btns{display:flex;align-items:center;gap:var(--gap);height:38px;margin-left:8px}
+.btns svg{width:20px;height:20px;stroke:#a29bfe;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.b{width:var(--bw);height:28px;display:flex;align-items:center;justify-content:center}
+.tr{color:#a29bfe;font-size:20px;margin-top:6px}.legend{display:flex;gap:18px;margin-top:12px;font-size:12px;color:#a0a0b8;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:6px}.legend svg{width:18px;height:18px;stroke:#a29bfe;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style></head><body>
+<h1>LYR-106: icon buttons for the long-press actions (hover, web)</h1>
+<p style="color:#a0a0b8;max-width:760px">Draft. Each action of the long-press sheet becomes an icon button that appears right after the original line while the mouse is over the line block. No circles; 28px wide targets; gap reduced so six fit. Tooltips on hover show the names.</p>
+<h2>Proposed: gap 2px (all six, synced song)</h2>
+<div class="card" style="--gap:2px;--bw:28px"><div class="row">
+<div class="words"><div class="w"><span class="a">two</span><span class="a">/'du.e/</span><span class="t red">due</span></div><div class="w"><span class="a">sips</span><span class="a">/'sor.si/</span><span class="t white">sorsi</span></div><div class="w"><span class="a">&nbsp;</span><span class="a">&nbsp;</span><span class="t white">all'ombra</span></div><div class="w"><span class="a">I</span><span class="a">/mi/</span><span class="t red">mi</span></div><div class="w"><span class="a">dive</span><span class="a">/'tuf.fo/</span><span class="t red">tuffo</span></div><div class="w"><span class="a">down</span><span class="a">/'dʒu/</span><span class="t red">giù</span></div></div>
+<div class="btns" id="b1"></div></div><div class="tr">I dive down for two sips in the shade</div>
+<div class="legend" id="lg"></div></div>
+<h2>Alternative: gap 0 (tighter, 28px targets touching)</h2>
+<div class="card" style="--gap:0px;--bw:28px"><div class="row">
+<div class="words"><div class="w"><span class="a">two</span><span class="a">/'du.e/</span><span class="t red">due</span></div><div class="w"><span class="a">sips</span><span class="a">/'sor.si/</span><span class="t white">sorsi</span></div></div>
+<div class="btns" id="b2"></div></div></div>
+<script>
+const I={
+play:'<path d="M7 4.5v15l12-7.5z" fill="#a29bfe"/>',
+copy:'<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/>',
+edit:'<path d="M12 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-6"/><path d="M18 3.5l2.5 2.5L12 14.5 8.5 15.5 9.5 12z"/>',
+ignore:'<path d="M3 12s3.5-6.5 9-6.5S21 12 21 12s-3.5 6.5-9 6.5S3 12 3 12z"/><circle cx="12" cy="12" r="2.8"/><path d="M4 4l16 16"/>',
+lang:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9S9.5 5.5 12 3z"/>',
+trans:'<path d="M4 6h9M8.5 4v2M6 6c.5 3 2.5 5.5 5.5 7M12 6c-.5 3-3 6-7 8"/><path d="M12 20l4.5-10 4.5 10M13.8 16.5h5.4"/>'};
+const names={play:'Play this line',copy:'Copy',edit:'Edit line',ignore:'Ignore line',lang:'Change language',trans:'Edit translation'};
+const svg=k=>'<svg viewBox="0 0 24 24">'+I[k]+'</svg>';
+for(const id of['b1','b2'])document.getElementById(id).innerHTML=Object.keys(I).map(k=>'<div class="b" title="'+names[k]+'">'+svg(k)+'</div>').join('');
+document.getElementById('lg').innerHTML=Object.keys(I).map(k=>'<span>'+svg(k)+names[k]+'</span>').join('');
+</script></body></html>

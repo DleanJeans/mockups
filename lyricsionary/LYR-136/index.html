@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LYR-136 hint label mockup</title>
+<meta name="claude:search" content="Mockup of the quiz hint controls in a dark language-learning app. The hints sit in their own boxed section with a small label on top and a segmented control below. Phone-sized cards on a dark background show the normal, refresher and later states.">
+<style>
+:root{color-scheme:dark;--bg:#0F0F1A;--sf:#1A1A2E;--sl:#25253D;--pl:#A29BFE;--tx:#fff;--t2:#A0A0B8;--tm:#6C6C80}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#07070d;color:var(--tx);font:16px/1.5 Inter,system-ui,sans-serif;padding:24px 16px}
+h1{font-size:32px;line-height:1.1;margin:0 0 6px}
+p.lead{color:var(--t2);margin:0 0 24px;max-width:70ch}
+.grid{display:flex;flex-wrap:wrap;gap:20px}
+.opt{flex:1 1 340px;max-width:400px}
+.opt h2{font-size:18px;margin:0 0 4px}.opt p{color:var(--t2);font-size:14px;margin:0 0 10px}
+.phone{background:var(--bg);border-radius:24px;border:1px solid var(--sl);padding:20px 16px;display:flex;flex-direction:column;gap:12px}
+.q{color:var(--t2);font-size:14px}.w{font-size:26px;font-weight:700}
+.sec{background:var(--sf);border:1px solid var(--sl);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.lab{font-size:12px;color:var(--tm);font-weight:600;display:flex;align-items:center;gap:6px;padding:0 2px}
+.lab b{color:var(--t2);font-weight:600}.lab s{color:var(--tm)}
+.seg{display:flex;border:1px solid var(--pl);border-radius:10px;overflow:hidden}
+.seg span{flex:1 1 auto;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 6px;color:var(--pl);font-size:13px;font-weight:600;text-align:center}
+.seg span+span{border-left:1px solid var(--pl)}
+.hint{color:var(--t2);font-style:italic;font-size:14px}
+svg{width:16px;height:16px;flex:none}
+.input{border:1px solid var(--sl);background:var(--sf);border-radius:10px;padding:10px 12px;color:var(--tm);font-size:15px}
+</style></head><body>
+<h1>Quiz hints: one section, one segmented control</h1>
+<p class="lead">The hints get their own box. Its label shows once what a hint costs: the +25 this answer would earn, struck through, and +0, and the two hints are halves of one segmented control. A used hint drops out and the other half fills the width.</p>
+<div class="grid" id="g"></div>
+<script>
+{
+const ic={
+bulb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg>',
+list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg>',
+wand:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20 15 9M14 4v3M19 9h-3M17.5 5.5l-2 2M18 14v2M20 15h-2"/></svg>'};
+const top='<div class="q">What does this word mean?</div><div class="w">Sehnsucht</div>';
+const inp='<div class="input">Type the meaning…</div>';
+const sec=(cost,segs,extra='')=>`${extra}<div class="sec"><div class="lab"><b>Hints</b>${cost?' · '+cost:''}</div><div class="seg">${segs.map(([i,t])=>`<span>${ic[i]}${t}</span>`).join('')}</div></div>`;
+const opts=[
+ ['A · Section + segmented','The normal case.',sec('<s>+25</s> <b>+0</b>',[['bulb','Show translation'],['list','Pick from 4']])],
+ ['Refresher','When a hint costs this quiz type its 25 points.',sec('−25 points',[['bulb','Show translation'],['list','Pick from 4']])],
+ ['After "Show translation"','The translation shows above the box; the first half becomes the next hint. Segments size to their text, so Highlight meaning gets more room and stays on one line. The answer already earns +0, so the label drops the points.',sec('',[['wand','Highlight meaning'],['list','Pick from 4']],'<div class="hint">longing, yearning</div>')],
+ ['One hint left','After switching to pick from 4, only one half remains.',sec('',[['wand','Highlight meaning']])],
+];
+document.getElementById('g').innerHTML=opts.map(([h,p,x])=>`<div class="opt"><h2>${h}</h2><p>${p}</p><div class="phone">${top}${x}${inp}</div></div>`).join('');
+}
+</script>
+</body></html>

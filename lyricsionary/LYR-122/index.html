@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LYR-122 Past reviews open as Review done</title>
+<meta name="claude:search" content="Mockup for a language learning app: a past review from Review history opens as the same Review done page shown at the end of a review. Dark phone screens side by side compare a newly saved past review, an older past review with less saved data, the live Review done screen and a wide web layout with a word panel.">
+<style>
+:root{color-scheme:dark;--bg:#0F0F1A;--sf:#1A1A2E;--sl:#25253D;--ink:#fff;--t2:#A0A0B8;--mu:#6C6C80;--bd:#2D2D44;--p:#6C5CE7;--pl:#A29BFE;--ok:#00B894;--bad:#FF6B6B;--warn:#FDCB6E;--new:#fbbf24}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#090912;color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+header{padding:28px 20px 8px;max-width:1300px;margin:auto}
+h1{font-size:34px;line-height:1.1;margin:0 0 10px}
+header p{color:var(--t2);max-width:760px;margin:0 0 6px}
+.legend{display:inline-flex;align-items:center;gap:8px;color:var(--t2);font-size:14px}
+.legend i{width:14px;height:14px;border:2px dashed var(--new);border-radius:4px}
+.row{display:flex;flex-wrap:wrap;gap:28px;justify-content:center;padding:20px;max-width:1300px;margin:auto}
+figure{margin:0;display:flex;flex-direction:column;gap:10px;width:380px;max-width:100%}
+figcaption{font-weight:700}
+figcaption small{display:block;font-weight:400;color:var(--t2);font-size:14px}
+.phone{background:var(--bg);border:1px solid var(--bd);border-radius:28px;padding:14px 14px 0;height:860px;overflow:hidden;display:flex;flex-direction:column}
+.scrollv{flex:1;overflow-y:auto;scrollbar-width:none;padding-bottom:12px}
+.new{outline:2px dashed var(--new);outline-offset:3px;border-radius:10px}
+.top{display:flex;align-items:center;gap:6px;min-height:40px}.top.new{margin-bottom:4px}
+.back{font-size:22px;color:var(--ink);width:28px}
+.ttl{font-size:20px;font-weight:700}
+.cap{font-size:12px;letter-spacing:.06em;font-weight:700;color:var(--t2)}
+.sub{color:var(--t2);font-size:13px;margin:0 0 6px 34px}
+.hero{text-align:center;padding:6px 0 4px}
+.hero svg{width:34px;height:34px;color:var(--pl)}
+.score{font-size:19px;margin:2px 0}
+.hint{color:var(--mu);font-size:13px}
+.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--t2);margin:6px 0 10px}
+.stats b{color:var(--pl)}
+.box{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.box h3{margin:0 0 6px;font-size:14px}
+.box h3 span{font-weight:400;color:var(--mu);font-size:12px;margin-left:6px}
+.lv{display:grid;grid-template-columns:88px 34px minmax(0,1fr) 46px;align-items:center;gap:8px;font-size:13px;margin:5px 0}
+.lv.lang{font-weight:700;font-size:14px;margin-top:9px}
+.lv.sk{color:var(--t2);padding-left:10px}
+.pill{border:1.5px solid var(--mu);color:var(--t2);border-radius:9px;font-size:11px;text-align:center;font-weight:700;padding:0 2px}
+.tr{height:6px;background:var(--sl);border-radius:3px;position:relative;overflow:hidden}
+.tr b,.tr i{position:absolute;top:0;bottom:0;left:0;border-radius:3px}
+.tr i{background:var(--ok)}
+.gn{background:rgba(0,184,148,.15);color:var(--ok);border-radius:7px;text-align:center;font-weight:700;font-size:12px;padding:1px 0}
+.gn.z{background:var(--sl);color:var(--t2)}
+.note{font-size:12px;color:var(--mu);margin-top:6px}
+.chips{display:flex;gap:8px;margin:4px 0 10px}
+.chip{border:1px solid var(--bd);border-radius:16px;padding:4px 12px;font-size:13px;color:var(--t2)}
+.chip.on{background:var(--p);border-color:var(--p);color:#fff}
+.card{border:1px solid;border-radius:12px;padding:9px 10px;margin-bottom:8px;display:flex;flex-direction:column;gap:3px}
+.card.r{border-color:var(--ok);background:rgba(0,184,148,.12)}
+.card.w{border-color:var(--bad);background:rgba(255,107,107,.12)}
+.ct{display:flex;align-items:center;gap:7px}
+.ct .ic{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:10px;color:#0F0F1A;font-weight:900;flex:none}
+.r .ic{background:var(--ok)}.w .ic{background:var(--bad)}
+.wd{font-weight:700;font-size:15px;text-decoration:underline dotted var(--mu);text-underline-offset:3px}
+.mn{margin-left:auto;color:var(--t2);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ln{font-size:14px;line-height:1.4}
+.r .ln em{color:var(--ok);font-style:normal;font-weight:700}
+.w .ln em{color:var(--bad);font-style:normal;font-weight:700}
+.tl{font-size:12px;color:var(--t2);font-style:italic}
+.meta{display:flex;flex-wrap:wrap;gap:2px 8px;font-size:12px;color:var(--mu);align-items:center}
+.meta .pt{margin-left:auto;font-weight:700;font-size:13px}
+.r .pt{color:var(--ok)}.w .pt{color:var(--mu)}
+.meta .rep{color:var(--warn)}
+.link{display:flex;justify-content:center;color:var(--pl);font-weight:600;font-size:14px;padding:10px}
+.dock{border-top:1px solid var(--bd);padding:10px 0 16px;display:flex;flex-direction:column;gap:8px}
+.btn{background:var(--p);border-radius:12px;text-align:center;font-weight:700;padding:11px;font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ob{border:1.5px solid var(--p);border-radius:12px;text-align:center;color:var(--pl);font-weight:700;padding:9px;font-size:14px}
+.wide{width:min(1000px,100%)}
+.web{background:var(--bg);border:1px solid var(--bd);border-radius:14px;display:grid;grid-template-columns:150px minmax(0,1fr) 300px;height:620px;overflow:hidden}
+.side{border-right:1px solid var(--bd);padding:14px;font-size:13px;color:var(--t2);display:flex;flex-direction:column;gap:10px}
+.side b{color:var(--ink)}
+.mid{padding:14px 18px;overflow-y:auto;scrollbar-width:none}
+.panel{border-left:1px solid var(--bd);padding:16px;background:var(--bg)}
+.panel h2{margin:0;font-size:26px}
+.panel .ipa{color:var(--t2)}
+.panel .def{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:10px;margin-top:12px;font-size:14px}
+.card.sel{box-shadow:0 0 0 2px var(--pl)}
+section.notes{max-width:1000px;margin:10px auto 40px;padding:0 20px}
+.notes h2{font-size:24px;margin:28px 0 8px}
+.notes li{margin:6px 0;color:#d6d6e4}
+.notes b{color:#fff}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border-bottom:1px solid var(--bd);padding:7px 6px;text-align:left;vertical-align:top}
+th{color:var(--t2);font-weight:600}
+.y{color:var(--ok)}.n{color:var(--bad)}.m{color:var(--warn)}
+@media(max-width:820px){.web{grid-template-columns:minmax(0,1fr) 240px}.side{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>One page for a finished review</h1>
+  <p>Tapping a review in Review history opens the same Review done page you see at the end of a review, instead of the separate list page. Only the header and the bottom buttons change between a live and a past review.</p>
+  <span class="legend"><i></i> new or changed compared with today's screens</span>
+</header>
+
+<div class="row">
+  <figure>
+    <figcaption>1 · Past review, saved after this change<small>Opened from Review history. Everything the live page has, except "due left".</small></figcaption>
+    <div class="phone"><div class="scrollv" id="p1"></div>
+      <div class="dock new"><div class="btn">Review the 2 wrong words again</div></div>
+    </div>
+  </figure>
+  <figure>
+    <figcaption>2 · Older past review<small>Saved before this change: no lines, no level snapshot, no second tries.</small></figcaption>
+    <div class="phone"><div class="scrollv" id="p2"></div>
+      <div class="dock"><div class="btn">Review the 2 wrong words again</div></div>
+    </div>
+  </figure>
+  <figure>
+    <figcaption>3 · Live Review done<small>Right after a review. Same page, its own header and buttons.</small></figcaption>
+    <div class="phone"><div class="scrollv" id="p3"></div>
+      <div class="dock"><div class="btn">+ 5 more words</div><div class="two"><div class="ob">Back to setup</div><div class="ob">Line by line</div></div></div>
+    </div>
+  </figure>
+</div>
+
+<div class="row">
+  <figure class="wide">
+    <figcaption>4 · Web, wide screen<small>Tapping a word opens it in the right panel (as Review history does today); tapping the line opens the song at that line.</small></figcaption>
+    <div class="web">
+      <div class="side"><b>Lyricsionary</b><span>Learn</span><span>Songs</span><span>Words</span><span style="color:var(--pl)">Review history</span></div>
+      <div class="mid" id="p4"></div>
+      <div class="panel"><h2>capricieuse</h2><div class="ipa">🇫🇷 /ka.pʁi.sjøz/</div><div class="def"><b>capricious</b><br><span style="color:var(--t2)">adj. fem. of capricieux: changing mood without warning</span></div><div class="def" style="color:var(--t2)">Seen in 2 songs · Meaning B1 · Listening A2</div></div>
+    </div>
+  </figure>
+</div>
+
+<section class="notes">
+  <h2>What a past review can show</h2>
+  <table>
+    <tr><th>Part of Review done</th><th>Saved after this change</th><th>Older reviews</th></tr>
+    <tr><td>Score, points, leveled up</td><td class="y">Yes</td><td class="m">Score and points yes; leveled up hidden</td></tr>
+    <tr><td>Missed words right the second time</td><td class="y">Yes, saved from now on</td><td class="n">Hidden (never saved)</td></tr>
+    <tr><td>Level progress bars (before to after)</td><td class="y">Yes, saved when the review ends</td><td class="m">Words gained per skill from the saved points; no bars, just "+0.25"</td></tr>
+    <tr><td>Due left</td><td class="n">Hidden: it only means something right after the review</td><td class="n">Hidden</td></tr>
+    <tr><td>Lyric line and translation on each card</td><td class="y">Yes, saved from now on</td><td class="m">Word and meaning only</td></tr>
+    <tr><td>Quiz type, points, "asked n times this week"</td><td class="y">Yes, on each card (live page gets them too)</td><td class="y">Yes</td></tr>
+    <tr><td>All / Wrong / Right filter</td><td class="y">Yes (live page gets it too)</td><td class="y">Yes</td></tr>
+  </table>
+  <h2>How it works</h2>
+  <ul>
+    <li><b>One component.</b> The Review done body (header line, Level progress, filter, cards) moves into one shared view. The live review and Review history both render it; the old history detail page is removed.</li>
+    <li><b>Cards.</b> Live cards gain a small line under the lyric with the quiz type and points (no points shown when a word earned 0), so both pages show the same cards. Tap the word for its meaning (right panel on wide web, word screen on phone); tap anywhere else on the card to open the song at that line, as now.</li>
+    <li><b>Header.</b> Live: "Review done", plus "See all past reviews" at the bottom. Past: back arrow, "Today, 10:39 PM", then "8 min · French, German".</li>
+    <li><b>Buttons.</b> Live keeps "+5 more words", "Back to setup" and "Line by line". Past gets "Review the n wrong words again", only when some were wrong.</li>
+    <li><b>Saved data.</b> Each saved answer also keeps its line, translation and song; each review keeps its level snapshot and second tries. That adds roughly 1 to 2 KB per review, about 0.5 MB for the 300 reviews kept.</li>
+    <li><b>The just finished review</b> also shows up in Review history, and opening it there looks the same as the live page minus the buttons.</li>
+  </ul>
+</section>
+
+<script>
+{
+const trophy='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8M10 18h4"/></svg>';
+const cefr={A0:'#6C6C80',A1:'#A3E635',A2:'#00CEC9',B1:'#4ade80',B2:'#3498DB',C1:'#e84393'};
+const words=[
+ {w:'capricieuse',f:'🇫🇷',m:'capricious',ok:1,line:['Elle est ','capricieuse',' comme le vent'],tl:'She is fickle like the wind',q:'Type in the blank',pt:34,rep:4},
+ {w:'alles',f:'🇩🇪',m:'all',ok:0,line:['Ich gebe ','alles',' für dich'],tl:'I give everything for you',q:'Fill in the blank: no translation',pt:0,rep:3},
+ {w:'dich',f:'🇩🇪',m:'you',ok:1,line:['Ich will ','dich',' nie mehr sehen'],tl:'',q:'Meaning from IPA',pt:25,rep:4},
+ {w:'aller',f:'🇫🇷',m:'drift away',ok:1,line:['Laisse-moi ','aller'],tl:'Let me go',q:'Hear the word',pt:34,rep:3},
+ {w:'mich',f:'🇩🇪',m:'me',ok:0,line:['Du siehst ','mich',' nicht'],tl:"You don't see me",q:'Meaning from audio',pt:0},
+ {w:'veux',f:'🇫🇷',m:'want',ok:1,line:['Je ne ','veux',' plus te voir'],tl:'',q:'Spell from IPA',pt:38}
+];
+const levels=[
+ {f:'🇫🇷',n:'French',lv:'B1',a:.62,b:.70,g:'+0.08',sk:[['Meaning','C1',.70,.70,'+0'],['Listening','A0',.30,.38,'+0.33']]},
+ {f:'🇩🇪',n:'German',lv:'A0',a:.08,b:.11,g:'+0.06',sk:[['Meaning','A0',.14,.18,'+0.25']]}
+];
+const bar=(lv,a,b)=>`<div class="tr"><b style="width:${b*100}%;background:${cefr[lv]}"></b><i style="left:${a*100}%;width:${(b-a)*100}%"></i></div>`;
+const gn=g=>`<span class="gn${g==='+0'?' z':''}">${g}</span>`;
+const levelBox=(old)=>`<div class="box ${old?'new':''}"><h3>Level progress<span>${old?'words gained in each skill':'words gained in the skills this review quizzed'}</span></h3>${levels.map(l=>
+ `<div class="lv lang"><span>${l.f} ${l.n}</span>${old?'<span></span><span></span>':`<span class="pill" style="border-color:${cefr[l.lv]};color:${cefr[l.lv]}">${l.lv}</span>${bar(l.lv,l.a,l.b)}`}${gn(l.g)}</div>`+
+ l.sk.map(s=>`<div class="lv sk"><span>${s[0]}</span>${old?'<span></span><span></span>':`<span class="pill" style="border-color:${cefr[s[1]]};color:${cefr[s[1]]}">${s[1]}</span>${bar(s[1],s[2],s[3])}`}${gn(s[4])}</div>`).join('')).join('')}
+ ${old?'<div class="note">This review was saved before levels were kept, so only the words gained are shown.</div>':''}</div>`;
+const card=(x,{line=true,meta=true,newMeta=false,sel=false}={})=>`<div class="card ${x.ok?'r':'w'}${sel?' sel':''}"><div class="ct"><span class="ic">${x.ok?'✓':'✕'}</span><span>${x.f}</span><span class="wd">${x.w}</span><span class="mn">${x.m}</span></div>${line?`<div class="ln">${x.line[0]}<em>${x.line[1]}</em>${x.line[2]||''}</div>${x.tl?`<div class="tl">${x.tl}</div>`:''}`:''}${meta?`<div class="meta${newMeta?' new':''}"><span>${x.q}</span>${x.rep?`<span class="rep">· asked ${x.rep} times this week</span>`:''}${x.pt?`<span class="pt">+${x.pt}</span>`:''}</div>`:''}</div>`;
+const chips=(n)=>`<div class="chips ${n?'new':''}"><span class="chip on">All 6</span><span class="chip">Wrong 2</span><span class="chip">Right 4</span></div>`;
+const pastHead=`<div class="top new"><span class="back">‹</span><span class="ttl">Today, 10:39 PM</span></div><div class="sub">8 min · French, German</div>`;
+const hero=(stats,retry)=>`<div class="hero"><span>${trophy}</span><div class="score">4 of 6 right</div>${retry?'<div class="hint">1 of 2 missed words right the second time</div>':''}</div><div class="stats">${stats}</div>`;
+document.getElementById('p1').innerHTML=pastHead+hero('<span><b>+131</b> points</span><span>↗ 1 leveled up</span>',1)+levelBox(false)+chips(1)+words.map(x=>card(x)).join('');
+document.getElementById('p2').innerHTML=pastHead+hero('<span><b>+131</b> points</span>',0)+levelBox(true)+chips(1)+words.map(x=>card(x,{line:false})).join('');
+document.getElementById('p3').innerHTML=`<div class="top"><span class="cap">REVIEW DONE</span></div>`+hero('<span class="new" style="padding:0 4px"><b>+131</b> points</span><span>↗ 1 leveled up</span><span>◷ 1454 due left</span>',1)+levelBox(false)+chips(1)+words.map(x=>card(x,{newMeta:true})).join('')+'<div class="link">See all past reviews ›</div>';
+document.getElementById('p4').innerHTML=pastHead.replace('top new','top')+hero('<span><b>+131</b> points</span><span>↗ 1 leveled up</span>',1)+levelBox(false)+chips(0)+words.map((x,i)=>card(x,{sel:i===0})).join('')+'<div class="dock"><div class="btn">Review the 2 wrong words again</div></div>';
+}
+</script>
+</body>
+</html>

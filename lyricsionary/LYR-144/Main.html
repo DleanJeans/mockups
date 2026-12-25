@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Write, side by side</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#0F0F1A}
+a{color:#A29BFE}a:hover{color:#C4BFFF}
+.card{background:#1A1A2E;border:1px solid #2D2D44;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.lab{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.06em;color:#C9C9DA}
+.code{font-size:10px;font-weight:800;padding:2px 5px;border-radius:4px;background:#25253D;color:#C9C9DA}
+.btn{font:inherit;cursor:pointer;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px}
+textarea{font:inherit;font-size:18px;color:#fff;background:transparent;border:0;outline:0;resize:none;padding:0}
+textarea::placeholder{color:#8C8CA3}
+</style>
+</helmet>
+<div style="width:1440px;height:860px;box-sizing:border-box;display:flex;font-family:Inter,system-ui,sans-serif;color:#fff;background:#0F0F1A">
+  <main style="flex:1;min-width:0;padding:24px 32px;display:flex;flex-direction:column;gap:18px">
+    <header style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+      <div style="display:flex;gap:2px;padding:3px;border:1px solid #2D2D44;border-radius:22px;background:#1A1A2E">
+        <span style="padding:6px 12px;color:#6C6C80;font-size:15px">Song</span>
+        <span style="padding:6px 12px;color:#C9C9DA;font-size:15px;font-weight:600">Review</span>
+        <span style="padding:6px 14px;border-radius:18px;background:#6C5CE7;font-size:15px;font-weight:700">Write</span>
+      </div>
+      <div style="display:flex;flex-direction:column">
+        <h1 style="margin:0;font-size:22px">Write in German</h1>
+        <span style="font-size:13px;color:#A0A0B8">Today: 3 points · 1 sentence</span>
+      </div>
+      <div style="flex:1"></div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <button class="btn" style="padding:8px 14px;border:1px solid #2D2D44;background:#1A1A2E;color:#fff;border-radius:20px;font-size:15px"><span class="code">EN</span>English ▾</button>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A0A0B8" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        <button class="btn" style="padding:8px 14px;border:1px solid #2D2D44;background:#1A1A2E;color:#fff;border-radius:20px;font-size:15px"><span class="code">DE</span>German ▾</button>
+      </div>
+    </header>
+
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:#1A1A2E;border:1px dashed #2D2D44;font-size:14px;color:#A0A0B8">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FDCB6E" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+      Stuck for ideas? <a href="#">Give me a prompt</a>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+      <section class="card" style="min-height:230px">
+        <div class="lab"><span class="code">EN</span>WHAT'S ON YOUR MIND<span style="flex:1"></span><span style="font-weight:400;letter-spacing:0;color:#8C8CA3">any language you know</span></div>
+        <textarea aria-label="What's on your mind" rows="5">It's so cold today that I don't want to leave the house.</textarea>
+      </section>
+      <section class="card" style="min-height:230px;border-color:#6C5CE7;box-shadow:0 0 0 1px #6C5CE7">
+        <div class="lab"><span class="code">DE</span>MY TRANSLATION</div>
+        <textarea aria-label="My translation" rows="5" placeholder="Write it in German"></textarea>
+        <div style="flex:1"></div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#8C8CA3">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8C8CA3" stroke-width="2" aria-hidden="true"><path d="M4 4h6v6H4zM14 14h6v6h-6zM14 4h6v6h-6z"/></svg>
+          Don't know where to begin? <a href="#">Build it from words</a>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" style="flex-direction:row;align-items:center;gap:14px;padding:12px 18px">
+      <div class="lab"><span class="code">DE</span>DEEPL</div>
+      <span style="flex:1;filter:blur(6px);color:#A0A0B8;font-size:16px;user-select:none">Es ist heute so kalt, dass ich das Haus nicht verlassen will.</span>
+      <span style="display:flex;align-items:center;gap:6px;color:#A29BFE;font-size:14px;font-weight:600">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A29BFE" stroke-width="2" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A9.8 9.8 0 0 1 12 5c5 0 9 4.5 10 7-.4 1-1.2 2.3-2.4 3.5M6.6 6.6C4.4 8 2.8 10.1 2 12c1 2.5 5 7 10 7 1.8 0 3.4-.5 4.8-1.3"/></svg>
+        Hidden until you check
+      </span>
+      <span style="display:flex;align-items:center;gap:5px;color:#00B894;font-size:13px">✓ ready</span>
+    </section>
+
+    <div style="display:flex;align-items:center;gap:12px">
+      <span style="flex:1;font-size:13px;color:#8C8CA3;line-height:1.5">DeepL translates as you type and stays blurred until you check. Hint adds the next missing word (no points for it). Several lines are checked one at a time.</span>
+      <button class="btn" style="height:48px;padding:0 20px;border:1px solid #6C5CE7;background:transparent;color:#A29BFE;font-size:16px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A29BFE" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Hint</button>
+      <button class="btn" style="height:48px;width:220px;border:0;background:#6C5CE7;color:#fff;font-size:16px;font-weight:700">Check <span style="font-size:12px;font-weight:500;opacity:.75">Ctrl ⏎</span></button>
+    </div>
+  </main>
+
+  <aside style="width:380px;flex-shrink:0;border-left:1px solid #2D2D44;background:#13131F;padding:24px 20px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;align-items:center;gap:8px">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+      <h2 style="margin:0;font-size:17px">Saved in German</h2>
+      <span style="background:#6C5CE7;border-radius:10px;padding:1px 8px;font-size:12px;font-weight:700">3</span>
+    </div>
+    <span style="font-size:13px;color:#8C8CA3">Recall each one before you reveal it.</span>
+    <div class="card" style="padding:14px;gap:8px">
+      <span style="font-size:15px">I missed the bus again this morning.</span>
+      <span style="filter:blur(5px);color:#A0A0B8;font-size:14px">Ich habe heute Morgen wieder den Bus verpasst.</span>
+      <div style="display:flex;align-items:center;gap:8px;font-size:12px">
+        <span style="background:#00B89426;color:#00B894;border-radius:8px;padding:2px 8px;font-weight:700">6/7</span>
+        <span style="color:#8C8CA3">Yesterday</span><span style="flex:1"></span>
+        <a href="#">Reveal</a><a href="#">Try again</a>
+      </div>
+    </div>
+    <div class="card" style="padding:14px;gap:8px">
+      <span style="font-size:15px">Can you turn the music down a little?</span>
+      <span style="filter:blur(5px);color:#A0A0B8;font-size:14px">Kannst du die Musik ein bisschen leiser machen?</span>
+      <div style="display:flex;align-items:center;gap:8px;font-size:12px">
+        <span style="background:#FDCB6E26;color:#FDCB6E;border-radius:8px;padding:2px 8px;font-weight:700">4/8</span>
+        <span style="color:#8C8CA3">14 Dec</span><span style="flex:1"></span>
+        <a href="#">Reveal</a><span style="color:#8C8CA3">Try again in 3h</span>
+      </div>
+    </div>
+    <div class="card" style="padding:14px;gap:8px">
+      <span style="font-size:15px">so cold</span>
+      <span style="filter:blur(5px);color:#A0A0B8;font-size:14px">so kalt</span>
+      <div style="display:flex;align-items:center;gap:8px;font-size:12px">
+        <span style="background:#00B89426;color:#00B894;border-radius:8px;padding:2px 8px;font-weight:700">2/2</span>
+        <span style="color:#8C8CA3">12 Dec</span><span style="flex:1"></span>
+        <a href="#">Reveal</a><a href="#">Try again</a>
+      </div>
+    </div>
+  </aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":860}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+<script src="../../board.js"></script>
+</body>
+</html>

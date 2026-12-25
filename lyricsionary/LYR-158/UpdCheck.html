@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Loading, checking for updates</title></head>
+<body><x-dc><helmet><style>
+body{margin:0}
+@keyframes bar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.bar{animation:bar 1.3s ease-in-out infinite}.bob{animation:bob 1.8s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.bar,.bob{animation:none}}
+</style></helmet>
+<div style="width: 390px; height: 844px; background: #0F0F1A; font-family: GS, sans-serif; color: #FFFFFF; display: flex; flex-direction: column">
+  <div style="padding: 20px 20px 0; display: flex"><div style="display: flex; border: 1px solid #2D2D44; background: #1A1A2E; border-radius: 999px; padding: 4px 6px"><span style="padding: 7px 14px; font-size: 16px; color: #6C6C80">Song</span><span style="padding: 7px 14px; font-size: 16px; color: #A0A0B8">Review</span><span style="padding: 7px 14px; font-size: 16px; color: #A0A0B8">Write</span></div></div>
+  <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 0 40px">
+    <div class="bob" aria-hidden="true" style="width: 84px; height: 84px; border-radius: 22px; background: #1E1C38; border: 1px solid #2D2D44; display: flex; flex-direction: column; justify-content: center; gap: 9px; padding: 0 16px; box-sizing: border-box">
+      <div style="display: flex; gap: 5px"><div style="flex: 1; height: 7px; border-radius: 4px; background: #3A3A5C"></div><div style="width: 14px; height: 7px; border-radius: 4px; background: #3A3A5C"></div></div>
+      <div style="display: flex; gap: 5px; align-items: center"><div style="width: 10px; height: 7px; border-radius: 4px; background: #3A3A5C"></div><div style="flex: 1; height: 16px; border-radius: 5px; background: #6C5CE7"></div></div>
+      <div style="display: flex; gap: 5px"><div style="width: 20px; height: 7px; border-radius: 4px; background: #3A3A5C"></div><div style="flex: 1; height: 7px; border-radius: 4px; background: #3A3A5C"></div></div>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+      <div style="font-size: 22px; font-weight: 700">Checking for updates</div>
+      <div style="font-size: 15px; color: #A0A0B8">Your review starts right after</div>
+    </div>
+    <div style="width: 180px; height: 4px; border-radius: 2px; background: #25253D; overflow: hidden"><div class="bar" style="width: 40%; height: 4px; border-radius: 2px; background: #A29BFE"></div></div>
+  </div>
+  <nav style="height: 84px; background: #1A1A2E; border-top: 1px solid #2D2D44; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; padding: 0 6px; box-sizing: border-box"><span style="text-align: center; font-size: 14px; color: #A0A0B8">Editor</span><span style="text-align: center; font-size: 14px; color: #A0A0B8">Web</span><span style="text-align: center; font-size: 14px; color: #A29BFE; background: #25253D; border-radius: 14px; padding: 18px 0">Learn</span><span style="text-align: center; font-size: 14px; color: #A0A0B8">Songs</span><span style="text-align: center; font-size: 14px; color: #A0A0B8">Words</span></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+<script src="../../board.js"></script>
+</body></html>

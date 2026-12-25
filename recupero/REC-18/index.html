@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recupero wide screens</title>
+<meta name="claude:search" content="Mockup of a dark habit-tracking app redesigned for wide desktop browser windows. Switch between fifteen screens (routines, timeline, while you were away, settings, cues, cravings, stats, tasks) in a sidebar to compare their wide layouts. Cards sit in grids and columns instead of stretching edge to edge.">
+<style>
+:root{color-scheme:dark;--bg:#121212;--card:#1e1e1e;--in:#2a2a2a;--el:#333;--ink:#fff;--mut:#888;--faint:#666;--bd:#333;--acc:#fbbf24;--red:#f87171;--grn:#4ade80;--blue:#5ab0ff;--pur:#c792ea}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#000;color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif}
+.app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+nav{background:#111;border-right:1px solid var(--bd);padding:18px 10px;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh}
+nav b{font-size:18px;padding:4px 12px 16px}
+nav a{color:var(--mut);text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:600}
+nav a.on{background:var(--in);color:var(--ink)}
+nav small{color:var(--faint);padding:16px 12px 4px;font-size:12px}
+main{background:var(--bg);padding:24px 32px 60px;overflow:hidden}
+.note{max-width:1180px;margin:0 auto 18px;border:1px dashed #5a4a1a;background:#1d180a;color:#e8d9a8;border-radius:12px;padding:10px 14px;font-size:13.5px}
+.note b{color:var(--acc)}
+h1{font-size:30px;margin:0;line-height:1.1}
+.head{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.head .sp{flex:1}
+.ib{width:38px;height:38px;border-radius:10px;background:var(--in);border:1px solid var(--bd);color:var(--ink);display:grid;place-items:center;font-size:16px;cursor:pointer}
+.ib.on{border-color:var(--blue);color:var(--blue)}
+.btn{background:var(--in);border:1px solid var(--bd);color:var(--ink);border-radius:10px;padding:8px 14px;font-weight:600;cursor:pointer;font-size:14px}
+.wrap{max-width:1180px;margin:0 auto}
+.narrow{max-width:760px;margin:0 auto}
+.lbl{color:var(--mut);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:18px 0 8px;display:flex;justify-content:space-between}
+.lbl span{text-transform:none;letter-spacing:0;font-weight:600;color:var(--mut)}
+.card{background:var(--card);border:1px solid #2a2a2a;border-radius:14px;padding:12px 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chip{background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:6px 12px;font-weight:600;font-size:13px;color:var(--mut)}
+.chip.on{border-color:#2e7d32;color:var(--grn);background:#132013}
+.bar{height:5px;background:#2c2c2c;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px}
+.rank{font-size:11px;font-weight:800;padding:1px 5px;border-radius:4px;background:#2a2a2a}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+/* routines */
+.bc{display:grid;grid-template-columns:44px 1fr auto;gap:4px 12px;align-items:center;border-left:3px solid var(--acc)}
+.bc .ic{grid-row:span 3;width:44px;height:44px;border-radius:10px;background:var(--in);display:grid;place-items:center;font-size:22px}
+.bc .nm{font-weight:700;font-size:16px}.bc .t{color:var(--mut);font-size:12px;text-align:right}
+.bc .row{grid-column:2/4;display:flex;align-items:center;gap:8px}.bc .row .bar{flex:1}
+.decay{grid-column:2/4;justify-self:start;background:#2b2410;color:var(--acc);font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px}
+/* timeline */
+.tl{position:relative}
+.tr{display:grid;grid-template-columns:52px 18px 1fr;align-items:center;gap:8px;margin:6px 0}
+.tr .tm{color:var(--mut);font-weight:700;font-size:13px}.tr .dot{width:8px;height:8px;border-radius:50%;background:#ddd;justify-self:center}
+.tr .card{display:flex;align-items:center;gap:10px;padding:9px 12px}.tr .card .d{margin-left:auto;color:var(--mut);font-size:13px}
+.tr.now .tm,.tr.now .card{color:var(--blue)}.tr.now .dot{background:var(--blue);width:12px;height:12px}
+.tr.now .card{background:none;border:0;border-top:1px solid #2b4a6a;border-radius:0;padding:4px 0;font-weight:700}
+.pill{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--mut)}
+/* away */
+.scrim{background:rgba(0,0,0,.55);border-radius:16px;padding:40px 20px}
+.dlg{max-width:900px;margin:0 auto;background:#1a1a1a;border:1px solid var(--bd);border-radius:18px;padding:20px 22px}
+.cols{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.nr{display:grid;grid-template-columns:110px 1fr 44px 48px;gap:10px;align-items:center;padding:9px 12px;background:var(--card);border-radius:10px;margin-bottom:6px;font-size:14px}
+.nr .bar{height:7px}.r{color:var(--red);font-weight:700;text-align:right;font-size:13px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg .chip.on{background:#fff;color:#000;border-color:#fff}
+.foot{display:flex;justify-content:flex-end;margin-top:16px}.cta{background:#fff;color:#000;border:0;border-radius:12px;padding:11px 28px;font-weight:700}
+/* settings */
+.mason{columns:2 420px;column-gap:16px}.mason>section{break-inside:avoid;margin-bottom:6px;display:inline-block;width:100%}
+.sr{display:flex;align-items:center;gap:12px}.sr .sp{flex:1}.sr small{display:block;color:var(--mut);font-size:12px}
+.tog{width:40px;height:22px;border-radius:99px;background:#2e7d32;position:relative}.tog::after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff}.tog.off{background:#444}.tog.off::after{left:3px;right:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.opt{background:var(--card);border:1px solid #2a2a2a;border-radius:12px;padding:10px;text-align:center;font-weight:600;color:var(--mut)}.opt.on{border-color:#ddd;color:#fff}
+/* cues / cravings / tasks two-pane */
+.pane{display:grid;gap:20px;grid-template-columns:minmax(0,420px) minmax(0,1fr);align-items:start}
+.pane.r{grid-template-columns:minmax(0,1fr) minmax(0,440px)}
+.stick{position:sticky;top:16px}
+@media(max-width:1000px){.pane,.pane.r{grid-template-columns:1fr}.app{grid-template-columns:68px 1fr}nav b,nav small,nav a span{display:none}}
+.mc{border:1px dashed #6b5510;background:#1f1a0b;border-radius:12px;padding:10px;font-size:13px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px;text-align:center;color:var(--faint);font-size:11px}.week i{display:block;height:10px;border-radius:6px;background:#2a2a2a;margin-bottom:4px}
+.place{display:flex;gap:10px;align-items:center}.place .ic{width:40px;height:40px;border-radius:10px;background:var(--in);display:grid;place-items:center;font-size:20px}.place .xp{margin-left:auto;color:var(--blue);font-weight:700;font-size:14px}.place small{display:block;color:var(--mut);font-size:12px}
+.need{display:grid;grid-template-columns:150px 1fr 54px;gap:10px;align-items:center;padding:7px 0}.need small{display:block;font-size:11.5px;color:var(--red)}.need .p{text-align:right;font-weight:700;font-size:13px}
+.search{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;color:var(--faint)}
+/* stats */
+.dn{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;max-width:760px}.dn .card{padding:10px 14px;font-weight:700}
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.tile b{font-size:22px}.tile small{color:var(--mut)}.tile .bar{margin:8px 0 4px}.tile .pc{color:var(--grn);font-size:12px;font-weight:700}
+.tabs{display:flex;gap:6px;background:var(--card);border-radius:12px;padding:4px;max-width:520px}.tabs div{flex:1;text-align:center;padding:7px;border-radius:9px;color:var(--mut);font-weight:600;font-size:13px}.tabs .on{background:var(--el);color:#fff}
+.task{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #262626;font-size:14px}.task:last-child{border:0}.cb{width:18px;height:18px;border-radius:5px;border:2px solid #555}
+.scr{display:none}.scr.on{display:block}
+</style></head><body>
+<div class="app">
+<nav id="nav"><b>Recupero</b></nav>
+<main id="main"></main>
+</div>
+<script>
+{
+const ic=(e,c)=>`<div class="ic">${e}</div>`;
+const bar=(w,c)=>`<div class="bar"><i style="width:${w}%;background:${c}"></i></div>`;
+const S=[
+{id:'routines',n:'1 · Routines',note:'Behavior cards sit in a grid of columns (about 300–420px each) instead of one full-width list, so the XP bar stays a readable length. Section headers (Never, Today…) still span the full width.',h:()=>{
+ const b=[['🏊','Swim','F','#888',0,'Never','0/25','#4ade80'],['⏱️','WhatsApp','SS','#f78c6c',27,'26m ago','92/340'],['▶️','YouTube','SS','#f78c6c',50,'1h 19m ago','172/340','','22h 40m'],['💬','Messenger','B','#ddd',21,'1h 23m ago','30/145','','22h 36m'],['✳️','Claude 📱','SSS+','#fbbf24',100,'1h 40m ago','1824 XP','','22h 19m'],['📷','Instagram','C','#4ade80',31,'2h 23m ago','31/100'],['😴','Sleep ❤️','A','#c792ea',46,'2h 38m ago','91/200','#4ade80','4h 21m'],['👽','Reddit 👾','C','#4ade80',78,'10h 27m ago','78/100','#f87171'],['🚌','Vexere','D','#5ab0ff',40,'13h 24m ago','12/30']];
+ const card=x=>`<div class="card bc" style="border-left-color:${x[7]||'#fbbf24'}">${ic(x[0])}<div class="nm">${x[1]}</div><div class="t">${x[5]}</div><div class="row"><span class="rank" style="color:${x[3]}">${x[2]}</span>${bar(x[4],x[3])}<span class="t">${x[6]}</span></div>${x[8]?`<span class="decay">↘ ${x[8]}</span>`:''}</div>`;
+ return `<div class="wrap"><div class="chips"><span class="chip">💊 Daily Supplements</span><span class="chip">🌅 Morning</span><span class="chip">😴 Bedtime</span><span class="chip">🎒 Go out</span><span class="chip">＋</span></div><div class="chips"><span class="chip on">All 245</span>${['🍱 152','💪 12','💊 6','🧼 15','💤 3','👥 2','💻 3','🎤 2','🦋 1','🏋️ 1'].map(c=>`<span class="chip">${c}</span>`).join('')}<span class="chip">+5 ▾</span></div>
+ <div class="lbl">Never</div><div class="grid">${card(b[0])}</div><div class="lbl">Today ★1</div><div class="grid">${b.slice(1).map(card).join('')}</div></div>`}},
+{id:'timeline',n:'2 · Timeline',note:'Timeline becomes a centred column (max ~760px). New <b>flip</b> button (⇅) next to ⋮ swaps the order so Now sits at the top and older logs go down. It remembers your choice. Try it.',h:()=>{
+ const r=[['10:03','🚌','Vexere','3m'],['10:07','▶️','YouTube','6m'],['10:14','📷','Instagram','9m'],['10:53','👽','Reddit','46m'],['12:03','⏱️','WhatsApp','3m'],['13:08','😴','Sleep','7h 46m'],['21:31','✳️','Claude','3m'],['22:07','💬','Messenger','1m'],['23:03','⏱️','WhatsApp','2m']];
+ let rows=r.map(x=>`<div class="tr"><span class="tm">${x[0]}</span><span class="dot"></span><div class="card"><span>${x[1]}</span><b>${x[2]}</b><span class="d">${x[3]}</span></div></div>`);
+ rows.push(`<div class="tr now"><span class="tm">23:33</span><span class="dot"></span><div class="card">Now</div></div>`);
+ if(flip)rows.reverse();
+ return `<div class="narrow"><div class="head"><h1 style="font-size:24px"><span style="color:#666">Behaviors</span>&nbsp; Timeline</h1><span class="sp"></span><span class="pill">${flip?'Now on top':'Now at bottom'}</span><button class="ib ${flip?'on':''}" id="flip" title="Flip timeline">⇅</button><button class="ib">⋮</button></div><div class="tl">${rows.join('')}</div></div>`}},
+{id:'away',n:'3 · While you were away',note:'Becomes a centred dialog (max ~900px) over a dimmed screen instead of a full-width sheet. Needs and Behaviors sit side by side; the button moves to the bottom-right. (Decaying soon from REC-23 goes under Behaviors.)',h:()=>{
+ const n=[['🍽️ Hunger',16,55],['🧼 Hygiene',0,46],['🎮 Fun',49,28,'#fbbf24'],['👥 Social',1,23]];
+ return `<div class="scrim"><div class="dlg"><div class="head" style="margin-bottom:8px"><div class="ib" style="border-radius:50%;color:var(--red)">↘</div><div><b style="font-size:20px">While you were away</b><div style="color:var(--mut);font-size:13px">Since Thu 11:34 PM · 24 h ago</div></div><span class="sp"></span><span style="color:var(--mut)">✕</span></div>
+ <div class="seg" style="margin:10px 0">${['1h','6h','12h','1d','3d','7d','1mo'].map(x=>`<span class="chip ${x=='1d'?'on':''}">${x}</span>`).join('')}<span class="sp" style="flex:1"></span><span class="chip" style="color:var(--red);background:#2a1515">−5 XP</span><span class="chip" style="color:var(--red);background:#2a1515">2 new cravings</span></div>
+ <div class="cols"><div><div class="lbl">Needs <span>down 5% or more</span></div>${n.map(x=>`<div class="nr"><span>${x[0]}</span>${bar(x[1]+x[2],'#7a3d3d')}<span class="r" style="color:${x[3]||'var(--red)'}">${x[1]}%</span><span class="r">−${x[2]}%</span></div>`).join('')}</div>
+ <div><div class="lbl">Behaviors <span>1 decayed</span></div><div class="card place"><div class="ic">🤸</div><div style="flex:1"><b>Pseudo Planche Pushups</b>${bar(30,'#8a7a5a')}</div><div class="r">−5 XP<br><span style="color:#fff">25 XP</span></div></div>
+ <div class="lbl">Decaying soon <span>REC-23</span></div><div class="card" style="color:var(--mut);font-size:13px">Space reserved for the REC-23 section</div></div></div>
+ <div class="foot"><button class="cta">Got it</button></div></div></div>`}},
+{id:'settings',n:'4 · Settings',note:'Sections flow into two columns (masonry) with a max width, so toggles sit next to their labels instead of 1,900px away. One column below ~900px.',h:()=>{
+ const sec=(t,b)=>`<section><div class="lbl">${t}</div>${b}</section>`;
+ return `<div class="wrap"><div class="head"><span style="font-size:22px">‹</span><h1>Settings</h1></div><div class="mason">
+ ${sec('Cloud sync',`<div class="card"><div class="sr">☁️<div class="sp"><b>Alex Reed</b><small>Synced at 11:31 PM · 0 in, 1 out</small></div><button class="btn">Sync now</button><button class="btn" style="color:var(--mut)">Sign out</button></div></div>`)}
+ ${sec('Time format',`<div class="two"><div class="opt on">12-hour<br><b style="font-size:20px">11:34 PM</b></div><div class="opt">24-hour<br><b style="font-size:20px">23:34</b></div></div>`)}
+ ${sec('Day cutoff',`<div class="card"><div class="sr"><span class="sp">Start new day at</span><b>4 AM</b></div><div style="margin:12px 0 4px">${bar(50,'#fff')}</div><div class="sr" style="color:var(--mut);font-size:12px"><span class="sp">Midnight</span>8 AM</div></div>`)}
+ ${sec('App & site logs',`<div class="card sr"><span class="sp">Join app logs closer than</span>−&nbsp;&nbsp;<b>3 min</b>&nbsp;&nbsp;＋</div>`)}
+ ${sec('Rewards',`<div class="card sr"><div class="sp">Money rewards<small>Off hides balances and reward amounts. Your data is kept.</small></div><div class="tog off"></div></div>`)}
+ ${sec('Reminder toast',`<div class="card sr"><div class="sp">Toast while the app is open<small>A habit reminder that fires while Recupero is open shows as a card here.</small></div><div class="tog"></div></div><div class="two" style="margin-top:8px"><div class="opt on">Top</div><div class="opt">Bottom</div></div><div class="opt" style="margin-top:8px">Send test toast</div>`)}
+ ${sec('While you were away',`<div class="card sr"><span class="sp">Show after being away for</span><b>6 h</b></div>`)}
+ ${sec('Updates',`<div class="card sr"><span class="sp">Check for updates</span><button class="btn">Check</button></div>`)}
+ </div></div>`}},
+{id:'cues',n:'5 · Cues',note:'Two panes: <b>Right now</b> (streak, mood/body cards, week strip) stays pinned on the left; <b>Places</b> become a 2–3 column grid on the right. Cues / Reminders switch shrinks to a small segmented control in the header.',h:()=>{
+ const p=[['🏠','Home',237,4214],['🛋️','Living Room',15,846],['🎮','Gaming Cafe',77,402],['🍜','Bún Chả Cô Sáu',9,43],['🍲','Phở Lý Quốc Sư',4,20],['🥛','Moonmilk',3,15],['🛒','Bách Hoá Xanh',3,15],['🏢','996 Space',1,5],['🌐','Reality',0,0]];
+ return `<div class="wrap"><div class="head"><h1>Cues</h1><span class="sp"></span><div class="tabs" style="width:240px"><div class="on">Cues</div><div>Reminders</div></div><button class="ib">⋮</button></div>
+ <div class="pane"><div class="stick"><div class="lbl">Right now <span>tap to log</span></div><div class="card"><div class="sr"><span class="chip" style="padding:2px 8px">🔥 0</span><span class="sp">day streak</span><small style="color:var(--mut)">Check-in <b style="color:var(--blue)">D</b> · 103 XP ›</small></div><div style="margin:10px 0">${bar(58,'#fbbf24')}</div>
+ <div class="two"><div class="mc">😴<br><b>Tired</b><br><span style="color:var(--acc)">7 d ago · still true?</span></div><div class="mc">🥱<br><b>Tired</b><br><span style="color:var(--acc)">8 d ago · still true?</span></div></div>
+ <div class="week">${'SSMTWTF'.split('').map(d=>`<div><i></i>${d}</div>`).join('')}</div></div><p style="color:var(--mut);font-size:13px">XP from behaviours you logged with each cue.</p></div>
+ <div><div class="lbl">Places <span>Manage</span></div><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">${p.map(x=>`<div class="card place"><div class="ic">${x[0]}</div><div><b>${x[1]}</b><small>${x[2]} logs</small></div><span class="xp">${x[3]} XP</span></div>`).join('')}</div></div></div></div>`}},
+{id:'cravings',n:'6 · Cravings',note:'Two panes: <b>Riding out</b>, <b>Urges</b> and <b>Something else?</b> on the left; <b>Needs</b> on the right with bars capped to the pane width. (REC-25 stopwatch lives in the Riding out card.)',h:()=>{
+ const n=[['🥱 Adenosine','13h 56m of sleep clears it',100,'28h','#f87171'],['🧼 Hygiene','Low now',4,'0%','#f87171'],['🏃 Movement','Low now',4,'0%','#f87171'],['👥 Social','Low now',4,'1%','#f87171'],['🏠 Tidiness','Low now',7,'6%','#f87171'],['🍽️ Hunger','Low now',16,'16%','#f87171'],['🎮 Fun','Low in ~2h 39m',49,'49%','#fbbf24'],['🛋️ Comfort','Low in ~1h 30m',55,'55%','#4ade80'],['🧠 Brain Energy','Low tomorrow 10:20 AM',80,'80%','#4ade80'],['💪 Body Energy','Low tomorrow 7:24 PM',91,'91%','#4ade80'],['☀️ Sunlight','rises at 6:23 AM',100,'31/30m','#4ade80']];
+ return `<div class="wrap"><div class="head"><h1>Cravings</h1><span class="sp"></span><button class="ib">⋮</button></div><div class="pane r"><div>
+ <div class="lbl">Riding out</div><div class="card place" style="border-color:#2e7d32"><div class="ic">🎮</div><div><b>Deadlock</b><small>Time is up · say how it went</small></div><span class="xp" style="color:#fff">▶</span></div>
+ <div class="lbl">Urges <span>☰ Board &nbsp; + Add</span></div><div class="card">${[['🔞 PMO','3d 12h ago'],['🎮 Deadlock','1d 8h ago']].map(u=>`<div class="need" style="grid-template-columns:150px 1fr 48px"><div><b>${u[0]}</b><small>Past your line · ${u[1]}</small></div>${bar(100,'#f87171')}<span class="p" style="color:var(--red)">100%</span></div>`).join('')}</div>
+ <div class="lbl">Something else?</div><div class="search">🔍 What do you want to do?</div></div>
+ <div><div class="lbl">Needs <span>↕ By % &nbsp; History › &nbsp; ⚙</span></div><div class="card">${n.map(x=>`<div class="need"><div><b>${x[0]}</b><small style="color:${x[4]=='#4ade80'?'#888':x[4]}">${x[1]}</small></div>${bar(x[2],x[4])}<span class="p" style="color:${x[4]}">${x[3]}</span></div>`).join('')}</div></div></div></div>`}},
+{id:'stats',n:'7 · Stats',note:'Date bar and tabs get a max width; Volume becomes a tile like the others; nutrient tiles fill 3–5 columns evenly (no empty gap on the right).',h:()=>{
+ const t=[['Volume','774','ml',null],['Calorie','286.54','/2500 kcal',11],['Protein','10.37','/60 g',17],['Carb','44.09','/50 g',88],['Fat','7.93','/50 g',16],['Fiber','6.09','/30 g',20],['Sodium','669.7','/2300 mg',29],['Potassium','1385','/3500 mg',40]];
+ return `<div class="wrap"><div class="head"><h1>Stats</h1><span class="sp"></span><button class="ib">⋮</button></div>
+ <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><div class="dn" style="flex:1 1 380px"><div class="card">‹</div><div class="card">Dec 11, 2026 <small style="color:var(--mut)">Today</small></div><div class="card" style="color:#444">›</div></div>
+ <div class="tabs" style="flex:0 1 300px"><div class="on">Metadata 8</div><div>Logs 28</div></div><div class="tabs" style="flex:0 1 300px"><div class="on">Day</div><div>7 days</div><div>Month</div></div></div>
+ <div class="lbl">Food</div><div class="tiles">${t.map(x=>`<div class="card tile"><small>${x[0]}</small><div><b>${x[1]}</b><small>${x[2]}</small></div>${x[3]!=null?bar(x[3],'#4ade80')+`<span class="pc">${x[3]}%</span>`:''}</div>`).join('')}</div></div>`}},
+{id:'tasks',n:'8 · Tasks',note:'Today timeline stays in a readable centre column (max ~720px). On very wide windows a side panel shows <b>Shopping</b> and <b>Later</b> so you can drag or tick them without switching tabs. Search and Add task stay at the bottom corners of the content area.',h:()=>`<div class="wrap"><div class="head"><h1>Tasks</h1><span class="sp"></span><button class="btn">⑂ Projects</button><button class="ib">⋮</button></div>
+ <div class="pane r"><div><div class="chips"><span class="chip" style="border-color:#5ab0ff;color:#fff">Today</span><span class="chip">Shopping 8</span><span class="chip">Later 3</span><span class="chip">Done</span></div>
+ <div class="dn"><div class="card">‹</div><div class="card">Dec 11, 2026 <small style="color:var(--mut)">Today</small></div><div class="card">›</div></div>
+ <div class="card sr" style="margin-top:10px">🎯<div class="sp"><b>No streak yet</b><small>Pick 3 tasks to start</small></div></div>
+ <div class="lbl">Timeline <span style="color:var(--blue)">Pick today's 3</span></div>
+ <div class="card sr"><span style="color:var(--grn)">✅</span><div class="sp"><s style="color:var(--mut)">Pack</s><small>Done 05:30 PM</small></div></div>
+ <div class="tr now" style="grid-template-columns:0 18px 1fr"><span></span><span class="dot"></span><div class="card">Now · 11:36 PM</div></div>
+ <div class="task" style="border:0"><span style="color:var(--acc)">○</span> 🛋️ Comfort gets low <span style="margin-left:auto;color:var(--mut)">1:06 AM</span></div><div class="task"><span style="color:var(--acc)">○</span> 🎮 Fun gets low <span style="margin-left:auto;color:var(--mut)">2:15 AM</span></div>
+ <div style="display:flex;justify-content:space-between;margin-top:40px"><span class="ib" style="border-radius:50%">🔍</span><button class="cta">＋ Add task</button></div></div>
+ <div class="stick"><div class="lbl">Shopping <span>8</span></div><div class="card">${['Eggs','Rice','Bananas','Dish soap'].map(x=>`<div class="task"><span class="cb"></span>${x}</div>`).join('')}<div class="task" style="color:var(--mut)">+4 more</div></div>
+ <div class="lbl">Later <span>3</span></div><div class="card">${['Renew passport','Fix bike light','Call landlord'].map(x=>`<div class="task"><span class="cb"></span>${x}</div>`).join('')}</div></div></div></div>`},
+{id:'behavior-log',n:'9 · Behavior Log',note:'Two columns, capped at ~1180px and centred. <b>Left:</b> XP and decay card, the time row, For, Stack and Notes. <b>Right:</b> Cues (Place, Mood and Body chips wrap inside the column). The Log bar is pinned under both columns at the same width, with Save and Timer beside it.',h:()=>{
+ const chips=a=>a.map(x=>`<span class="chip" style="color:#ddd">${x}</span>`).join('');
+ return `<div class="wrap"><div class="head"><span style="font-size:22px">‹</span><div class="ib" style="width:44px;height:44px;border-radius:12px;background:#d97757;font-size:22px">✳️</div><h1 style="font-size:26px">Claude</h1><span class="sp"></span><button class="ib">☰</button></div>
+ <div class="pane" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div>
+ <div class="card"><div class="lbl" style="margin-top:0">Current habit XP</div><div class="sr"><span class="rank" style="color:#fbbf24">SSS+</span><div class="sp">${bar(100,'#fbbf24')}</div><small style="color:var(--mut)">1830 XP</small></div>
+ <div class="lbl">Last logged</div><div style="font-size:13px">5h 54m ago</div><div class="lbl">Decay</div><div class="sr"><span style="color:#fbbf24">↘</span><div class="sp">${bar(75,'#fbbf24')}</div><b style="color:#fbbf24;font-size:12px">18h 5m</b></div></div>
+ <div class="card sr" style="margin-top:12px"><span class="chip">📅 Today</span><div class="opt sp" style="font-size:20px;color:#fff">06:57 <small>AM</small></div><b style="color:var(--grn)">5m</b><div class="opt sp" style="font-size:20px;color:#fff">07:02 <small>AM</small></div></div>
+ <div class="lbl">For</div><div class="chips">${chips(['🌀 Recupero'])}<span class="chip" style="border-color:#a78bfa;color:#c4b5fd">▬ Lyricsionary</span>${chips(['🪦 Grim Keeper'])}</div>
+ <div class="lbl">Stack</div><button class="btn">＋ Add behaviour</button>
+ <div class="lbl">Notes</div><div class="card" style="height:120px;color:var(--faint)">Optional notes…</div></div>
+ <div><div class="lbl">Cues</div><div class="card">
+ <div class="lbl" style="margin-top:0">Place</div><div class="chips">${chips(['🟢 Bách Hoá Xanh','🏠 Home','🎮 Gaming Cafe','🛋️ Living Room','996 Space','R Reality','🥛 Moonmilk','🏪 Here Mart','🍜 Bún Chả Cô Sáu','🍲 Phở Lý Quốc Sư','+2 ▾'])}</div>
+ <div class="lbl">Mood</div><div class="chips">${chips(['😄 Great','🙂 Good','😐 Okay','😣 Stressed','😔 Low','😴 Tired','🥱 Bored','😒 Irritable','▾'])}</div>
+ <div class="lbl">Body</div><div class="chips">${chips(['🚽 Need to pee','🍽️ Hungry','💧 Thirsty','🥱 Tired','😪 Sleepy','🤕 Aches','🙊 Face Itch','🐒 Body Itch','🤢 Stomach Achy','▾'])}</div></div></div></div>
+ <div style="display:flex;gap:10px;margin-top:24px"><span class="ib" style="width:52px;height:52px">🔖</span><button class="cta" style="flex:1;padding:14px">Log <span style="background:#dcfce7;color:#166534;border-radius:6px;padding:2px 6px;font-size:13px">+5 XP</span></button><span class="ib" style="width:52px;height:52px">⏱</span></div></div>`}},
+{id:'sunlight',n:'10 · Sunlight',note:'Two columns, capped at ~1180px and centred. <b>Left (status and actions):</b> the Now card with both bars, the location warning, the three buttons (Outside Mode, Pause, I\'m outside) as a 3-up row, and Past week. <b>Right (today):</b> the light-through-the-day chart, the map and the enter/exit timeline. The map is shorter (about 260px) and the chart keeps its width, so bars stay readable.',h:()=>{
+ const hrs=[2,3,5,7,9,11,14,17,21,27,33,38,42,44,45,46,47,48,49,50,52,55,60,66,72,80,82,80,79,77,75,70,66,61,55,50,45,40,34,28,22,17,12,8,4];
+ const out=i=>i>=21&&i<=25;
+ const chart=`<div style="display:flex;align-items:flex-end;gap:2px;height:110px">${hrs.map((h,i)=>`<i style="flex:1;height:${h}%;background:${out(i)?'#f2c14b':'#6e5d33'};border-radius:2px"></i>`).join('')}</div>`;
+ const week=[58,30,12,40,22,8,63];
+ return `<div class="wrap"><div class="head"><span style="font-size:22px">‹</span><span style="font-size:28px">☀️</span><div><h1 style="font-size:24px">Sunlight <span style="color:var(--grn);font-size:16px">· 1 h 3 min / 30 min</span></h1><div style="color:var(--mut);font-size:13px">Sun up 06:23 AM – 05:16 PM · ~9k lux now · ~12k lux avg while out</div></div></div>
+ <div class="pane" style="grid-template-columns:minmax(0,420px) minmax(0,1fr)"><div>
+ <div class="lbl" style="margin-top:0">Now</div><div class="card"><div style="color:#f19a9a;font-weight:700;font-size:13px">● Not tracking · location isn't "Allow all the time"</div>
+ <div class="sr" style="margin-top:10px"><span class="sp" style="color:var(--mut)">Minutes outside</span><b style="color:var(--grn)">1 h 3 min</b><small style="color:var(--mut)">/ 30 min</small></div>${bar(100,'#4ade80')}
+ <div class="sr" style="margin-top:10px"><span class="sp" style="color:var(--mut)">Light dose</span><b style="color:var(--grn)">383,185</b><small style="color:var(--mut)">/ 300k lux·min</small></div>${bar(100,'#4ade80')}</div>
+ <div class="card sr" style="margin-top:10px;background:#3a1a1a;border-color:#4a2020;font-size:13px"><span class="sp">Location isn't "Allow all the time", so leaving and arriving at places isn't tracked.</span><b style="color:#f19a9a">Allow</b></div>
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px">${[['🚶','Outside Mode','Off'],['⏸','Pause','Not a saved place'],['✋',"I'm outside",'Balcony, etc.']].map(x=>`<div class="opt" style="color:#fff">${x[0]}<br><b style="font-size:13px">${x[1]}</b><br><small style="color:var(--mut)">${x[2]}</small></div>`).join('')}</div>
+ <div class="lbl">Past week</div><div class="card"><div style="display:flex;align-items:flex-end;gap:8px;height:110px">${week.map((w,i)=>`<div style="flex:1;text-align:center;font-size:11px;color:var(--mut)">${w}<i style="display:block;height:${w*1.4}px;background:${i==6?'#4ade80':'#2f6b45'};border-radius:4px;margin-top:4px"></i></div>`).join('')}</div><div style="display:flex;justify-content:space-between;color:var(--faint);font-size:11px;margin-top:4px">${'SSMTWTF'.split('').map(d=>`<span style="flex:1;text-align:center">${d}</span>`).join('')}</div></div></div>
+ <div><div class="lbl" style="margin-top:0">Today</div><div class="card"><div class="sr" style="margin-bottom:8px"><b class="sp" style="font-size:14px">Light through the day</b><small style="color:var(--mut)">peak ~14k lux</small></div>${chart}<div class="sr" style="color:var(--faint);font-size:11px;margin-top:4px"><span class="sp">06:23 AM</span>05:16 PM</div><small style="color:var(--mut)">Solid yellow: time you were outside</small></div>
+ <div class="card" style="margin-top:10px;height:260px;display:grid;place-items:center;color:var(--mut);background:#1b1d22">The map shows in the phone app</div>
+ <div style="margin-top:10px">
+ <div class="task" style="border:0;color:var(--mut)"><span style="color:var(--blue)">●</span> 🏠 <b style="color:#ddd">Home Home</b> · 12:13 PM – now</div>
+ <div class="card sr"><span style="color:var(--acc)">●</span><div class="sp"><b>11:09 AM – 12:13 PM</b><small>~6k lux at eyes · overcast</small></div><div style="text-align:right"><b style="color:var(--acc)">1 h 3 min</b><small style="color:var(--acc)">383k lux·min</small></div></div>
+ <div class="task" style="border:0;color:var(--mut)"><span style="color:var(--blue)">●</span> 🏠 <b style="color:#ddd">Home Home</b> · 12:00 AM – 11:09 AM</div></div></div></div></div>`}},{id:'need',n:'11 · Need (Social, Hunger…)',note:'Every need row that opens the Need screen (Social, Comfort, Movement, Hygiene, Brain Energy, Hunger, Body Energy, Fun) gets the same two-column layout, capped at ~1180px. <b>Left (how it is):</b> the history chart with its range tabs, People (Social only) or Calorie balance (Hunger only), the check-in choices, the quick-update buttons and Logged today. <b>Right (what to do):</b> What helps with its search, Lowers/Raises this, and How it learned. Check-in and update buttons become a single row instead of wrapping.',h:()=>{
+ const pts=[78,74,70,66,61,57,90,86,81,77,72,68,63,59,55,51,47,44,42];
+ const line=pts.map((p,i)=>`${i*(100/(pts.length-1))},${100-p}`).join(' ');
+ const helps=[['📞','Call a friend','Social','+25','2d ago'],['💬','Messenger','Social','+10','1h ago'],['🍻','Meet up','Social','Full','5d ago'],['🎮','Online game','Fun · Social','+15','3d ago'],['🏋️','Gym class','Movement · Social','+20','Never'],['☕','Coffee with someone','Social','+30','1w ago']];
+ return `<div class="wrap"><div class="head"><span style="font-size:22px">‹</span><span style="font-size:28px">👥</span><div><h1 style="font-size:24px">Social <span style="color:var(--acc);font-size:16px">· 42%</span></h1><div style="color:var(--mut);font-size:13px">Empties in about 3 days · cravings start at 30%</div></div></div>
+ <div class="pane" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div>
+ <div class="card"><div class="chips" style="margin-bottom:6px">${['Day','Week','Month'].map((x,i)=>`<span class="chip ${i==1?'on':''}">${x}</span>`).join('')}<span class="sp" style="flex:1"></span><small style="color:var(--mut);align-self:center">Avg 64% · 9 refills</small></div>
+ <svg viewBox="0 0 100 100" preserveAspectRatio="none" style="width:100%;height:140px"><line x1="0" x2="100" y1="70" y2="70" stroke="#f78c6c" stroke-dasharray="2 2" stroke-width=".5"/><polyline points="${line}" fill="none" stroke="#fbbf24" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg>
+ <small style="color:var(--mut)">Time below 30%: 4 h this week</small></div>
+ <div class="lbl">People · last contact</div><div class="chips">${['🧑 An · 1d','👩 Linh · 3d','👨 Minh · 6d','👵 Mom · 2d'].map(x=>`<span class="chip">${x}</span>`).join('')}</div>
+ <div class="lbl">How social do you feel?</div><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px">${[['😶','0%'],['😕','25%'],['😐','50%'],['🙂','75%'],['😄','100%'],['✏️','Custom']].map(x=>`<div class="opt" style="color:#fff">${x[0]}<br><small style="color:var(--mut)">${x[1]}</small></div>`).join('')}</div>
+ <div class="lbl">Did you just socialise? <span style="margin-left:auto">🕒 Now ▾</span></div><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">${['+10','+25','+50','Full','Custom'].map(x=>`<div class="opt" style="color:#fff">${x}</div>`).join('')}</div>
+ <div class="lbl">Logged today</div>
+ <div class="card sr" style="margin-bottom:8px"><span>💬</span><div class="sp"><b>Messenger</b><small>12 min</small></div><b style="color:var(--grn)">+10</b><small style="color:var(--mut)">11:20 AM</small><span style="color:var(--mut)">✕</span></div>
+ <div class="card sr"><span>👥</span><div class="sp"><b>You checked in</b></div><b style="color:var(--blue)">45%</b><small style="color:var(--mut)">9:05 AM</small><span style="color:var(--mut)">✕</span></div>
+ </div><div>
+ <div class="lbl" style="margin-top:0">What helps</div><div class="card" style="padding:8px 12px;color:var(--mut);margin-bottom:8px">🔍 Search behaviours</div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${helps.map(x=>`<div class="card sr" style="padding:10px 12px"><span style="font-size:20px">${x[0]}</span><div class="sp"><b style="font-size:14px">${x[1]}</b><small>${x[2]} · ${x[4]}</small></div><b style="color:var(--grn);font-size:13px">${x[3]}</b></div>`).join('')}</div>
+ <div class="card" style="margin-top:8px;color:var(--blue);font-weight:600">＋ Add a category or behaviour that helps Social</div>
+ <div class="card" style="margin-top:8px;color:var(--blue);font-weight:600">＋ Fill Social from an app or website</div>
+ <div class="two" style="margin-top:4px"><div><div class="lbl">Lowers this</div><div class="card sr"><span>📱</span><div class="sp"><b style="font-size:14px">Doomscrolling</b><small>−5 per 30 min</small></div></div></div><div><div class="lbl">Raises this</div><div class="card sr"><span>🍻</span><div class="sp"><b style="font-size:14px">Meet up</b><small>Full</small></div></div></div></div>
+ <div class="lbl">How it learned</div><div class="card" style="font-size:13px;color:#ccc">Social empties in about 72 h. Learned from 6 check-ins; your check-ins were 4% lower than predicted on average.</div>
+ </div></div></div>`}},
+{id:'adenosine',n:'12 · Adenosine',note:'Two columns, capped at ~1180px. <b>Left:</b> the Now card with the buildup scale, then Sleeps. <b>Right:</b> the buildup chart (shaded = asleep) and How it works, with the Fitbit row under it. The chart keeps a fixed height so it doesn\'t stretch tall on wide windows.',h:()=>{
+ const p=[10,20,30,40,52,62,70,8,4,14,24,34,44,54,63];
+ const line=p.map((v,i)=>`${i*(100/(p.length-1))},${100-v}`).join(' ');
+ return `<div class="wrap"><div class="head"><span style="font-size:22px">‹</span><span style="font-size:28px">🧠</span><div><h1 style="font-size:24px">Adenosine <span style="color:var(--acc);font-size:16px">· 9 h 40 min awake</span></h1></div><span class="sp"></span><span class="btn">Settings</span></div>
+ <div class="pane" style="grid-template-columns:minmax(0,440px) minmax(0,1fr)"><div>
+ <div class="lbl" style="margin-top:0">Now</div><div class="card"><div class="sr"><b class="sp" style="font-size:20px">9 h 40 min</b><small style="color:var(--mut)">since you woke at 7:12 AM</small></div>
+ <div style="position:relative;height:10px;border-radius:9px;margin:14px 0 6px;background:linear-gradient(90deg,#4ade80 0%,#fbbf24 75%,#f78c6c 100%)"><i style="position:absolute;left:60%;top:-4px;width:3px;height:18px;background:#fff;border-radius:2px"></i></div>
+ <div class="sr" style="color:var(--faint);font-size:11px"><span class="sp">0h</span><span class="sp" style="text-align:center">8h</span><span>16h</span></div>
+ <div style="margin-top:8px;font-size:13px;color:#ccc">Sleepiness rises from about <b>11:10 PM</b>. Coffee now would mask about 2 h.</div></div>
+ <div class="lbl">Sleeps</div><div class="card">${[['Last night','11:48 PM – 7:12 AM','7 h 24 min'],['Thu','12:30 AM – 7:05 AM','6 h 35 min'],['Wed','11:20 PM – 6:50 AM','7 h 30 min']].map(x=>`<div class="sr" style="padding:6px 0"><b class="sp" style="font-size:14px">${x[0]}</b><small style="color:var(--mut)">${x[1]}</small><b style="font-size:14px">${x[2]}</b></div>`).join('')}</div>
+ </div><div>
+ <div class="lbl" style="margin-top:0">Last 2 days</div><div class="card"><svg viewBox="0 0 100 100" preserveAspectRatio="none" style="width:100%;height:170px"><rect x="43" y="0" width="12" height="100" fill="#ffffff10"/><line x1="0" x2="100" y1="20" y2="20" stroke="#666" stroke-dasharray="2 2" stroke-width=".5"/><polyline points="${line}" fill="none" stroke="#a78bfa" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg><small style="color:var(--mut)">Shaded = asleep · dashed line = max</small></div>
+ <div class="lbl">How it works</div><div class="card" style="font-size:13px;color:#ccc;line-height:1.6">Adenosine builds up while you're awake and clears while you sleep. The bar fills over 16 h; it turns amber at 12 h. Data: sleeps from Fitbit and your Sleep logs, since Dec 1.</div>
+ <div class="card sr" style="margin-top:8px"><span>⌚</span><b class="sp" style="font-size:14px">Fitbit connected</b><small style="color:var(--mut)">synced 10 min ago</small></div>
+ </div></div></div>`}},
+{id:'tidiness',n:'13 · Tidiness',note:'The summary (ring, messiest, next to go low, cleaned today) spans the top. Below it, two columns, capped at ~1180px: <b>left</b> the floor plan, <b>right</b> the rooms as a grid of cards (two across when there is room) instead of a full-width list.',h:()=>{
+ const rooms=[['🛏️','Bedroom',72,['Desk 80%','Bed 64%']],['🍳','Kitchen',38,['Sink 22%','Counter 55%']],['🛁','Bathroom',55,['Mirror 60%','Floor 50%']],['🛋️','Living room',81,['Sofa 85%','Table 77%']]];
+ const col=v=>v<40?'#f78c6c':v<60?'#fbbf24':'#4ade80';
+ return `<div class="wrap"><div class="head"><span style="font-size:22px">‹</span><span style="font-size:28px">🧹</span><h1 style="font-size:24px">Tidiness <span style="color:var(--acc);font-size:16px">· 61%</span></h1></div>
+ <div class="card sr" style="gap:20px"><div style="width:74px;height:74px;border-radius:50%;background:conic-gradient(#fbbf24 61%,#2c2c2c 0);display:grid;place-items:center"><div style="width:58px;height:58px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:800">61%</div></div>
+ <div class="sp" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;font-size:14px"><div><small style="color:var(--mut)">Messiest</small><b style="color:#f78c6c">Kitchen sink · 22%</b></div><div><small style="color:var(--mut)">Next to go low</small><b>Bathroom floor · tomorrow</b></div><div><small style="color:var(--mut)">Cleaned today</small><b style="color:var(--grn)">Desk, Sofa</b></div></div></div>
+ <div class="pane" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:6px"><div>
+ <div class="lbl">Floor plan <span style="margin-left:auto;color:var(--blue)">✎ Edit · Hide</span></div>
+ <div class="card" style="display:grid;grid-template-columns:3fr 2fr;grid-template-rows:120px 100px;gap:6px;padding:10px">${[[0,'Living room 81%'],[1,'Kitchen 38%'],[2,'Bedroom 72%'],[3,'Bathroom 55%']].map(([i,t])=>`<div style="border:1.5px solid ${col(rooms[[3,1,0,2][i]][2])};border-radius:8px;display:grid;place-items:center;font-size:13px;color:#ddd;background:#ffffff06">${t}</div>`).join('')}</div>
+ </div><div>
+ <div class="lbl">Rooms <span style="margin-left:auto;color:var(--blue)">＋ Room</span></div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px">${rooms.map(r=>`<div class="card"><div class="sr"><span style="font-size:20px">${r[0]}</span><b class="sp">${r[1]}</b><b style="color:${col(r[2])}">${r[2]}%</b></div>${bar(r[2],col(r[2]))}<div style="margin-top:8px">${r[3].map(s=>`<div class="sr" style="font-size:13px;padding:2px 0"><span class="sp" style="color:#ccc">${s.split(' ')[0]}</span><span style="color:var(--mut)">${s.split(' ')[1]}</span></div>`).join('')}</div><div class="sr" style="font-size:12px;color:var(--blue);margin-top:6px"><span class="sp">＋ Spot</span>Edit room</div></div>`).join('')}</div>
+ </div></div></div>`}}
+,{id:'newbehavior',n:'14 · New Behavior',note:'Centred and capped at ~1080px, in two columns. <b>Left (what it is):</b> emoji and name, the Undesirable / Neutral / Desirable switch, Category as a wrapping grid of chips (no sideways scrolling), Group, then the extra fields (sub-behaviours, alternatives, metadata). <b>Right (how it tracks):</b> Cooldown, Track stars, Track duration, Track XP, Reward money and Private as one card of rows; each option opens in place under its row. The Add button sits at the bottom-right, sized to its text, instead of a full-width bar.',h:()=>{
+ const cats=[['','None'],['🍱','Food'],['💪','GTG'],['💊','Supplements'],['🧼','Hygiene'],['💤','Sleep'],['👥','People'],['💻','Work'],['🎤','Sing'],['🦋','Beauty'],['🏋️','Weight'],['🧑‍🍳','Cooking'],['❤️','Health'],['👾','Fun'],['🛋️','Comfort'],['📱','App']];
+ const opts=[['Cooldown','Limit how often this can be logged',0],['Track stars','Show a 1-3 star rating on Home and Day view',0],['Track duration','Use start and end time for each log',1],['Track XP','Show level, XP bar, and decay',1],['Reward money','',0],['Private','',0]];
+ return `<div class="wrap" style="max-width:1080px"><div class="head"><span style="font-size:22px">‹</span><h1 style="font-size:26px">New Behavior</h1></div>
+ <div class="pane" style="grid-template-columns:minmax(0,1fr) minmax(0,400px)"><div>
+ <div style="display:flex;gap:10px"><div class="card" style="width:52px;display:grid;place-items:center;padding:0">🙂</div><div class="card sp" style="flex:1;color:var(--faint);padding:14px">e.g. Water, Push-ups</div></div>
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--bd);border-radius:12px;overflow:hidden;margin-top:12px;text-align:center;font-weight:600">${['Undesirable','Neutral','Desirable'].map((x,i)=>`<div style="padding:10px;${i==1?'background:#1e3a5f;color:var(--acc)':'color:var(--mut)'}">${x}</div>`).join('')}</div>
+ <div class="lbl">Category</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px">${cats.map((c,i)=>`<div class="opt ${i==0?'on':''}" style="padding:8px 4px">${c[0]?c[0]+'<br>':''}<small style="font-size:12px">${c[1]}</small></div>`).join('')}<div class="opt" style="display:grid;place-items:center;font-size:20px">＋</div></div>
+ <div class="lbl">Group</div><div class="card" style="color:var(--faint)">e.g. Omachi</div>
+ <div class="chips" style="margin-top:8px">${['Cooking','DalatMilk','Laundry','Omachi','Vinamilk','Yogurt'].map(x=>`<span class="chip">${x}</span>`).join('')}</div>
+ <small style="color:var(--mut);font-size:12px">Behaviors in the same group (like flavors of one food) show as chips on the log screen. Each keeps its own XP. The emoji is the group's icon on Routines.</small>
+ </div><div>
+ <div class="lbl" style="margin-top:0">Tracking</div><div class="card" style="padding:0">${opts.map((o,i)=>`<div class="sr" style="padding:12px 14px;${i?'border-top:1px solid #2a2a2a':''}"><span style="width:20px;height:20px;border-radius:5px;border:1.5px solid ${o[2]?'#4ade80':'#666'};background:${o[2]?'#4ade80':'transparent'};color:#000;display:grid;place-items:center;font-size:13px">${o[2]?'✓':''}</span><div class="sp"><b style="font-size:14px">${o[0]}</b>${o[1]?`<small>${o[1]}</small>`:''}</div></div>${o[0]=='Track XP'&&o[2]?`<div style="padding:0 14px 12px 46px;font-size:13px;color:#ccc">Decay after <b class="chip" style="padding:2px 8px">3 days</b> · <span style="color:var(--mut)">☐ Hide Total XP</span></div>`:''}`).join('')}</div>
+ </div></div>
+ <div style="display:flex;justify-content:flex-end;margin-top:22px;border-top:1px solid #2a2a2a;padding-top:14px"><span class="btn" style="background:#fff;color:#000;padding:10px 36px">Add</span></div></div>`}}
+,{id:'details',n:'15 · Behavior Details',note:'Two columns, capped at ~1180px. <b>Left panel (about 380px):</b> the XP card (rank, Current Habit XP, Last logged, Decay) with Today / Week / Month time, the group chips (Recupero, Lyricsionary, Grim Keeper) as a vertical list so each one shows its rank, and the actions (Start timer, Log, ⋯) at the bottom of that panel instead of a bar floating over the list. <b>Right:</b> the logs, grouped by day, with the Gaps toggle. Each log row is a single line (time, sub-behavior chip, duration, XP), so about twice as many fit on screen.',h:()=>{
+ const today=[['04:52 – 04:55 PM','3m','+3'],['12:16 – 12:23 PM','7m','+8'],['11:01 – 11:05 AM','3m','+3'],['08:27 – 08:36 AM','8m','+8'],['08:01 – 08:02 AM','1m','+1']];
+ const yday=[['11:18 – 11:20 PM','2m','+2'],['09:50 – 09:52 PM','1m','+1'],['07:57 – 08:03 PM','6m','+6'],['12:38 – 12:39 PM','1m','+1'],['12:29 – 12:31 PM','1m','+2'],['11:54 – 11:56 AM','1m','+1'],['11:39 – 11:45 AM','6m','+6']];
+ const row=x=>`<div class="card sr" style="padding:10px 14px;margin-bottom:6px"><b style="font-size:15px;min-width:170px">${x[0]}</b><span class="sp" style="display:flex"><span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 6px;border-radius:7px;background:#2b2440;color:#b794ff;font-size:13px;font-weight:700;line-height:1"><i style="width:14px;height:14px;border-radius:4px;background:#1e2a4a;display:grid;place-items:center"><i style="width:8px;height:2px;background:#8fb4ff;border-radius:1px"></i></i>Lyricsionary</span></span><b style="font-size:15px;min-width:40px;text-align:right">${x[1]}</b><b style="color:var(--grn);font-size:13px;min-width:56px;text-align:right">${x[2]} XP</b></div>`;
+ const grp=[['✳️','All','SSS+','#fbbf24',1],['🌿','Recupero','B','#ddd',0],['<i style="width:14px;height:14px;border-radius:4px;background:#1e2a4a;display:grid;place-items:center"><i style="width:8px;height:2px;background:#8fb4ff;border-radius:1px"></i></i>','Lyricsionary','B','#ddd',0],['🪦','Grim Keeper','F','#888',0]];
+ return `<div class="wrap"><div class="head"><span style="font-size:22px">‹</span><span style="width:44px;height:44px;border-radius:12px;background:#d97757;display:grid;place-items:center;font-size:24px">✳️</span><div><h1 style="font-size:24px">Claude</h1><small style="color:var(--mut)">📱</small></div></div>
+ <div class="pane" style="grid-template-columns:minmax(0,380px) minmax(0,1fr)"><div>
+ <div class="card"><div class="lbl" style="margin-top:0">Current Habit XP</div><div class="sr"><span class="rank" style="color:#fbbf24;background:#3a2f10">SSS+</span><span class="sp">${bar(100,'linear-gradient(90deg,#fbbf24,#fde68a)')}</span><small style="color:var(--mut)">1969 XP</small></div>
+ <div class="two" style="margin-top:12px"><div><div class="lbl" style="margin:0 0 2px">Last logged</div>2m ago</div><div><div class="lbl" style="margin:0 0 2px">Decay in</div><b style="color:var(--acc)">23h 57m</b></div></div>
+ <div style="margin-top:8px">${bar(98,'#fbbf24')}</div>
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px">${[['Today','22m'],['Week','1h 48m'],['Month','6h 12m']].map(x=>`<div class="opt" style="padding:6px"><small style="font-size:11px">${x[0]}</small><br><b style="color:#fff;font-size:14px">${x[1]}</b></div>`).join('')}</div></div>
+ <div class="lbl">Group</div><div class="card" style="padding:4px 0">${grp.map(g=>`<div class="sr" style="padding:9px 14px;${g[4]?'background:#2a2a2a':''}"><span>${g[0]}</span><b class="sp" style="font-size:14px">${g[1]}</b><span class="rank" style="color:${g[3]}">${g[2]}</span></div>`).join('')}</div>
+ <div style="display:grid;grid-template-columns:44px 1fr 72px;gap:8px;margin-top:16px"><span class="btn" style="display:grid;place-items:center">⋯</span><span class="btn" style="background:#fff;color:#000;text-align:center;padding:12px">⏱ Start timer</span><span class="btn" style="text-align:center;padding:12px">Log</span></div>
+ </div><div>
+ <div class="lbl" style="margin-top:0">Today <span style="margin-left:auto">Gaps ◯</span></div>${today.map(row).join('')}
+ <div class="lbl">Yesterday</div>${yday.map(row).join('')}
+ </div></div></div>`}}
+
+];
+let flip=false;
+const nav=document.getElementById('nav'),main=document.getElementById('main');
+nav.innerHTML+=S.map(s=>`<a href="#${s.id}" data-id="${s.id}"><span>${s.n}</span></a>`).join('')+'<small>Sample data · phone portrait stays as it is today</small>';
+function show(){const id=(location.hash||'#routines').slice(1);const s=S.find(x=>x.id==id)||S[0];
+ nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.id==s.id));
+ main.innerHTML=`<div class="note"><b>${s.n}.</b> ${s.note}</div>`+s.h();
+ const f=document.getElementById('flip');if(f)f.onclick=()=>{flip=!flip;show()};}
+addEventListener('hashchange',show);show();
+}
+</script></body></html>

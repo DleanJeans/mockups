@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quiz result naming the meaning</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#0F0F1A}
+a{color:#A29BFE}a:hover{color:#ffffff}
+</style>
+</helmet>
+<div style="width: 420px; box-sizing: border-box; padding: 24px 20px; background: #0F0F1A; color: #FFFFFF; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 18px">
+  <div style="font-size: 12px; color: #A0A0B8; text-transform: uppercase; letter-spacing: 0.06em">Fill in the blank</div>
+  <div style="padding: 16px; border-radius: 14px; background: #1A1A2E; border: 1px solid #2D2D44; display: flex; flex-direction: column; gap: 8px">
+    <div style="font-size: 20px; line-height: 1.4">Der Schlüssel passt nicht ins <span style="color: #00B894; font-weight: 700; border-bottom: 2px solid #00B894">Schloss</span></div>
+    <div style="font-size: 14px; color: #A0A0B8">The key doesn't fit the lock</div>
+  </div>
+  <div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: #13302A">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00B894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>
+    <span style="font-size: 15px; font-weight: 600; color: #00B894">Right</span>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 14px; background: #1A1A2E; border: 1px solid #2D2D44">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A29BFE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14zM20 17v4H6.5"></path></svg>
+      <span style="font-size: 13px; flex-grow: 1">Meaning · <span style="color: #FDCB6E">lock</span></span>
+      <span style="font-size: 13px; color: #A0A0B8">25 → <span style="color: #FFFFFF; font-weight: 600">50</span></span>
+      <span style="font-size: 12px; color: #00B894; font-weight: 600; width: 34px; text-align: right">+25</span>
+    </div>
+    <div style="display: flex; gap: 3px; padding-left: 26px">
+      <div style="flex: 1; height: 6px; border-radius: 3px; background: #25253D; overflow: hidden"><div style="height: 100%; width: 100%; background: #A3E635; border-radius: 3px"></div></div>
+      <div style="flex: 1; height: 6px; border-radius: 3px; background: #25253D"></div>
+    </div>
+    <div style="height: 1px; background: #2D2D44"></div>
+    <div style="display: flex; align-items: center; gap: 8px">
+      <span style="font-size: 13px; flex-grow: 1; color: #A0A0B8">Schloss</span>
+      <span style="font-size: 13px; color: #A0A0B8">60% → <span style="color: #FFFFFF; font-weight: 600">63%</span></span>
+    </div>
+  </div>
+  <div style="font-size: 12px; color: #A0A0B8; line-height: 1.5">The answer counts only for the meaning the line uses. “castle” stays at 100. The word's score moves by a share of it, because the word's Meaning is the average of its two meanings.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":420,"height":520}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+<script src="../../board.js"></script>
+</body>
+</html>

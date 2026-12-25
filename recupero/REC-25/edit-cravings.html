@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REC-25 mockup: Edit cravings</title>
+<meta name="claude:search" content="Mobile app UI mockup for editing cravings. Shows a tappable start-time chip under a running stopwatch, a Recent cravings list where rows open an editor, and an edit sheet with start and end times, the outcome and a delete button. Dark theme, dashed blue outline marks new parts.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0b0b;color:#fff;font-family:system-ui,-apple-system,sans-serif;padding:20px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.intro{flex:0 0 100%;max-width:1100px;color:#bbb;font-size:14px;line-height:21px}.intro b{color:#fff}
+.phone{background:#121212;border-radius:22px;padding:14px 14px 18px;width:340px;border:1px solid #222}
+h2{font-size:12px;color:#888;margin:0 0 12px;font-weight:600}
+.hdr{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.ic{width:26px;height:26px;border-radius:7px;background:#7f1d1d;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+.hdr .name{flex:1;font-size:19px;font-weight:700}.hdr .m{color:#888}
+.tone{color:#f87171;font-size:13px;font-weight:700;letter-spacing:.6px;margin:0 4px 12px}
+.ringrow{display:flex;align-items:center;gap:16px}
+.ring{width:140px;height:140px;border-radius:50%;border:6px solid #2a2a2a;border-top-color:#f87171;border-right-color:#f87171;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}
+.time{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}.cap{font-size:11px;color:#888;text-align:center}
+.chip{display:inline-block;background:#2a2a2a;border-radius:9px;padding:6px 11px;font-size:12px;font-weight:700;color:#aaa;margin:12px 4px 0}
+.new{outline:2px dashed #4da3ff;outline-offset:3px}
+.note{color:#4da3ff;font-size:12px;margin-top:14px;line-height:17px}
+.sl{color:#888;font-size:12px;font-weight:700;letter-spacing:.5px;margin:4px 2px 8px}
+.rec{display:flex;align-items:center;gap:10px;padding:10px 6px;border-bottom:1px solid #222}
+.rec .t{flex:1}.rec b{display:block;font-size:14px}.rec span{font-size:12px;color:#888}
+.out{font-size:13px;font-weight:700}
+.dim{opacity:.35}
+.sheet{background:#1e1e1e;border-radius:18px 18px 0 0;padding:16px;margin:0 -14px -18px}
+.sheet h3{margin:0 0 14px;font-size:17px;display:flex;align-items:center;gap:8px}
+.f{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:14px;color:#ccc}
+.f .v{background:#2a2a2a;border-radius:8px;padding:7px 12px;color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+.dur{font-size:12px;color:#888;margin:-2px 0 14px}
+.seg{display:flex;gap:6px;margin-bottom:12px}
+.seg div{flex:1;text-align:center;padding:10px 4px;border-radius:10px;background:#2a2a2a;font-size:13px;font-weight:700;color:#aaa}
+.seg .on{background:#f87171;color:#7f1d1d}
+.chk{display:flex;gap:10px;align-items:flex-start;background:#262626;border-radius:10px;padding:10px;font-size:13px;color:#ddd;line-height:18px;margin-bottom:14px}
+.box{width:18px;height:18px;border-radius:4px;background:#4ade80;color:#121212;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+.acts{display:flex;gap:10px}
+.btn{flex:1;border-radius:12px;padding:12px 6px;text-align:center;font-weight:700;font-size:14px;background:#2a2a2a}
+.btn.pri{background:#fff;color:#111}.btn.del{color:#fca5a5;flex:0 0 auto;padding:12px 16px}
+</style></head><body>
+<div class="intro"><b>REC-25 follow-up · Editing cravings.</b> While a craving is running, you can change when it started. Tapping a Recent craving opens an editor where you can fix the start, the end and how it went, or delete it. Dashed blue outlines mark what's new.</div>
+
+<div class="phone"><h2>1 · RIDING OUT: TAP "STARTED" TO CHANGE IT</h2>
+<div class="hdr"><span class="m">‹</span><span class="ic">🚬</span><span class="name">Smoking</span><span class="m">🗑</span></div>
+<div class="tone">RIDE IT OUT</div>
+<div class="ringrow"><div class="ring"><div class="time">07:15</div><div class="cap">peak usually fades<br>by 10:00</div></div><div style="color:#666;font-size:11px;font-weight:700">URGE SO FAR</div></div>
+<div class="chip new">Started 12:21 AM ✎</div>
+<div class="note">Opens the system time picker, as the Timer's "since 5:08 AM" chip does. The stopwatch jumps to match. A time later than now counts as yesterday.</div>
+</div>
+
+<div class="phone"><h2>2 · CRAVINGS › RECENT: ROWS ARE NOW TAPPABLE</h2>
+<div class="sl">Recent</div>
+<div class="rec new"><span class="ic">🚬</span><div class="t"><b>Smoking</b><span>12m · 07:42 · urge 4/5</span></div><span class="out" style="color:#4ade80">Rode it out</span><span style="color:#555">›</span></div>
+<div class="rec"><span class="ic" style="background:#14532d">🚶</span><div class="t"><b>Walk</b><span>2h · 03:10</span></div><span class="out" style="color:#888">Let it pass</span><span style="color:#555">›</span></div>
+<div class="rec"><span class="ic">📱</span><div class="t"><b>YouTube</b><span>5h · 11:05 · urge 3/5</span></div><span class="out" style="color:#f87171">Gave in</span><span style="color:#555">›</span></div>
+<div class="note">Each row also shows how long that ride lasted.</div>
+</div>
+
+<div class="phone"><h2>3 · EDIT SHEET (TAPPED THE WALK ROW)</h2>
+<div class="dim"><div class="sl">Recent</div><div class="rec"><span class="ic">🚬</span><div class="t"><b>Smoking</b><span>12m</span></div></div></div>
+<div class="sheet new">
+<h3><span class="ic" style="background:#14532d">🚶</span>Walk craving</h3>
+<div class="f">Started<span class="v">9:41 PM</span></div>
+<div class="f">Ended<span class="v">9:44 PM</span></div>
+<div class="dur">Lasted 03:10</div>
+<div class="seg"><div>Let it pass</div><div class="on" style="background:#4ade80;color:#14532d">I did it</div></div>
+<div class="chk"><span class="box">✓</span><span>Also log Walk at 9:44 PM. Tick this if you didn't log it at the time.</span></div>
+<div class="acts"><div class="btn del">Delete</div><div class="btn pri">Save</div></div>
+</div>
+<div class="note">The two outcome buttons use each behaviour's own words: "Rode it out / Gave in" for bad habits, "Let it pass / I did it" for the rest. A craving that was redirected also shows "→ Stretch". Switching to "Gave in" or "I did it" offers to log the behaviour at the end time, since a misclick never created that log. The end can't be earlier than the start or later than now.</div>
+</div>
+</body></html>

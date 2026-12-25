@@ -12,3 +12,5 @@ HTML design mockups, served by GitHub Pages at https://dleanjeans.github.io/mock
    Put that link and a screenshot on the ticket.
 
 The front page lists every mockup by itself; nothing to add by hand.
+
+Design boards that use `{{ }}`, `<sc-if>` or `<sc-for>` are drawn by [board.js](board.js); keep its script tag at the end of the page.

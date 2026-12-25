@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LYR-32 Review pill states mockup</title>
+<meta name="claude:search" content="Mockup of the Song | Review | Write pill switch in a dark language-learning app, showing what the Review badge displays in each state: app start, idle, song open, review loading, review running, review finished. Two options compared: never show the due total, or show it only when idle.">
+<style>
+:root{color-scheme:dark;--bg:#0F0F1A;--sf:#1A1A2E;--sl:#25253D;--bd:#2D2D44;--p:#6C5CE7;--pl:#A29BFE;--tx:#fff;--t2:#A0A0B8;--tm:#6C6C80}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#07070d;color:var(--tx);font:16px/1.5 Inter,system-ui,sans-serif;padding:24px 16px}
+h1{font-size:30px;line-height:1.15;margin:0 0 6px}
+p.lead{color:var(--t2);margin:0 0 20px;max-width:75ch}
+.cols{display:grid;grid-template-columns:minmax(150px,.9fr) minmax(300px,1.1fr) minmax(300px,1.1fr);gap:0;max-width:1120px;border:1px solid var(--sl);border-radius:14px;overflow:hidden}
+.cols>div{padding:14px 14px;border-top:1px solid var(--sl);display:flex;flex-direction:column;justify-content:center;gap:6px}
+.cols>.h{border-top:0;background:var(--sf)}
+.h b{font-size:16px}.h span{color:var(--t2);font-size:13px}
+.st b{font-size:15px}.st span{color:var(--t2);font-size:13px}
+.note{color:var(--t2);font-size:12.5px}
+.ml{display:none;font-size:11px;font-weight:700;color:var(--tm);letter-spacing:.04em}
+.diff{background:rgba(108,92,231,.08)}
+.h .tag,.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;color:#0F0F1A;background:#fbbf24;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+/* the pill, sized like TabSwitch (height 30, radius 15) at 1.25x for legibility */
+.sw{display:inline-flex;height:38px;padding:3px;border-radius:19px;border:1px solid var(--bd);background:var(--sf);align-self:flex-start}
+.o{display:flex;align-items:center;gap:5px;padding:0 11px;border-radius:16px;color:var(--t2);font-size:15px;font-weight:600;white-space:nowrap}
+.o.on{background:var(--p);color:#fff}.o.off{opacity:.35}
+.o svg{width:17px;height:17px;flex:none}
+.bd{min-width:22px;padding:0 5px;border-radius:10px;background:rgba(162,155,254,.18);color:var(--pl);font-size:13px;font-weight:700;text-align:center;line-height:20px}
+.on .bd{background:rgba(255,255,255,.22);color:#fff}
+@media (max-width:720px){.ml{display:block}.cols{grid-template-columns:1fr}.cols>.h:first-child{display:none}.st{background:var(--sf)}}
+</style></head><body>
+<h1>Review pill: what the badge shows, state by state</h1>
+<p class="lead">LYR-32 asked for the due total (e.g. 1097) to either always show when no review runs, or never show. Today's build already does A: the badge only appears inside a review, as position/total. B brings the due total back, but only once the screen has settled with no review, so it can't flash at app start or while a review opens. Rows where the two differ are tinted.</p>
+<div class="cols" id="t"></div>
+<script>
+{
+const I={
+song:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>',
+quiz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5-10-5Z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>',
+write:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h6"/><path d="M18 3l3 3-9 9H9v-3l9-9Z"/></svg>'};
+// pill(selected, badge, songOff)
+const pill=(sel,badge,songOff=true)=>`<div class="sw">${[['song','Song'],['quiz','Review'],['write','Write']].map(([k,l])=>`<div class="o ${k===sel&&!(k==='song'&&songOff)?'on':''} ${k==='song'&&songOff?'off':''}">${I[k]}${l}${k==='quiz'&&badge?`<span class="bd">${badge}</span>`:''}</div>`).join('')}</div>`;
+const rows=[
+ ['App start, first 600 ms','No song open yet; a launch review may be about to open',pill('song',''),pill('song',''),'Nothing in both: this is where 1097 used to flash'],
+ ['Idle, no song, no review','Screen has settled, words are due',pill('song',''),pill('song','1097'),'B: the due total, after the 600 ms wait'],
+ ['Song open, no review','Reading a song in Song mode',pill('song','',false),pill('song','1097',false),'B: same total as idle (not per song)'],
+ ['Review picking / loading','Language and count picker, or building the first quiz',pill('quiz',''),pill('quiz',''),'Nothing in both until the review knows its size'],
+ ['Review running','Third word of a 10-word review',pill('quiz','3/10'),pill('quiz','3/10'),'Position/total, as in LYR-28'],
+ ['Review finished','Done screen',pill('quiz',''),pill('quiz',''),'Nothing; B goes back to the due total once you leave the review'],
+];
+let h='<div class="h"><b>State</b></div><div class="h"><b>A · Never show the due total<span class="tag">LIVE NOW</span></b><span>Badge only inside a review</span></div><div class="h"><b>B · Due total when idle</b><span>Shown only after the screen settles</span></div>';
+for(const [s,d,a,b,n] of rows){const dif=a!==b?' diff':'';h+=`<div class="st${dif}"><b>${s}</b><span>${d}</span></div><div class="${dif}"><span class="ml">A</span>${a}</div><div class="${dif}"><span class="ml">B</span>${b}<span class="note">${n}</span></div>`;}
+document.getElementById('t').innerHTML=h;
+}
+</script>
+</body></html>

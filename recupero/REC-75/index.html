@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REC-75 browser extension mockup</title>
+<meta name="claude:search" content="Mockup of a desktop browser extension that tracks time on websites and logs it to matching behaviors in a habit app. Shows the toolbar popup, the website field in the behavior form on web, and a settings card for installing the extension. Dark UI with a yellow accent.">
+<style>
+:root{color-scheme:dark;--bg:#121212;--card:#1e1e1e;--input:#2a2a2a;--el:#333;--ink:#fff;--mut:#888;--faint:#666;--acc:#fbbf24;--good:#4ade80;--bad:#f87171;--bd:#333}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+main{max-width:1180px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:34px;line-height:1.1;margin:0 0 8px}
+.lede{color:#ccc;max-width:70ch;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;align-items:start}
+.col h2{font-size:17px;margin:0 0 4px}.col p.cap{color:var(--mut);font-size:13px;margin:0 0 12px}
+.frame{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#0c0c0c;border-bottom:1px solid var(--bd);font-size:12px;color:var(--mut)}
+.url{flex:1;background:#1a1a1a;border-radius:999px;padding:4px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ext{width:22px;height:22px;border-radius:6px;background:var(--acc);color:#121212;font-weight:800;display:grid;place-items:center;font-size:12px;outline:2px solid #fff3}
+.pop{padding:14px}
+.pop header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.pop header b{font-size:15px}.pop header span{color:var(--mut);font-size:12px}
+.now{background:var(--input);border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--good);flex:none;box-shadow:0 0 0 3px #4ade8033}
+.now .t{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--acc);font-weight:700}
+.row{display:flex;align-items:center;gap:10px;padding:8px 2px;border-top:1px solid #2a2a2a}
+.fav{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;font-weight:800;font-size:12px;flex:none;color:#fff}
+.nm{flex:1}.nm small{display:block;color:var(--mut);font-size:12px}
+.tm{font-variant-numeric:tabular-nums;white-space:nowrap;flex:none;min-width:48px;text-align:right}
+.track{flex:none;font-size:12px;border:1px solid var(--el);background:none;color:var(--acc);border-radius:8px;padding:4px 8px;cursor:pointer}
+.tag{flex:none;font-size:11px;border-radius:6px;padding:2px 6px;background:#4ade8022;color:var(--good)}
+.tag.u{background:#f8717122;color:var(--bad)}
+.foot{margin-top:12px;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;color:var(--mut);flex-wrap:wrap}
+.btn{background:var(--acc);color:#121212;border:0;border-radius:10px;padding:8px 12px;font-weight:700;font-size:13px;cursor:pointer}
+.btn.g{background:var(--el);color:#fff}
+.form{padding:16px;display:grid;gap:12px}
+label.f{font-size:13px;color:var(--mut)}
+.in{background:var(--el);border-radius:10px;padding:10px 12px;color:#fff}
+.chk{display:flex;gap:10px;align-items:flex-start}
+.box{width:20px;height:20px;border-radius:5px;background:var(--acc);color:#121212;display:grid;place-items:center;font-weight:900;font-size:13px;flex:none;margin-top:2px}
+.chk small{display:block;color:var(--mut);font-size:12px}
+.src{display:grid;gap:6px;background:var(--input);border-radius:10px;padding:10px 12px;font-size:13px}
+.src div{display:flex;justify-content:space-between;gap:8px}.ok{color:var(--good)}.no{color:var(--mut)}
+.note{color:var(--mut);font-size:12px;margin:0}
+.log{display:flex;gap:10px;align-items:center;background:var(--input);border-radius:10px;padding:8px 10px;font-size:13px}
+.chip{font-size:11px;background:#3a6ea533;color:#89b8ef;border-radius:6px;padding:1px 6px}
+.flow{margin-top:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.step{background:var(--card);border-left:3px solid var(--acc);border-radius:10px;padding:12px;font-size:13px;color:#ccc}
+.step b{display:block;color:#fff;margin-bottom:2px}
+</style></head><body><main>
+<h1>Browser extension: website time to behaviors</h1>
+<p class="lede">A Chrome and Firefox extension for your computer. It counts time on the site in your active tab and, the next time Recupero's web app is open, logs it to the behavior that tracks that site, the same way Firefox on your phone already does. The logs then sync to your phone.</p>
+
+<div class="grid">
+<section class="col">
+<h2>1. Toolbar popup</h2>
+<p class="cap">Click the Recupero button in the browser toolbar.</p>
+<div class="frame">
+<div class="bar"><span class="url">youtube.com/watch?v=…</span><span class="ext">R</span></div>
+<div class="pop">
+<header><b>Today on this computer</b><span>since 4 AM</span></header>
+<div class="now"><span class="dot"></span><span>Now on <b>youtube.com</b></span><span class="t">12:41</span></div>
+<div id="sites"></div>
+<div class="foot"><span>Sent to Recupero 3 min ago · 2 visits waiting</span><button class="btn g">Open Recupero</button></div>
+</div></div>
+<p class="note" style="margin-top:8px">Tracked sites show their behavior. Track opens Recupero with a new behavior for that site, already filled in. Untracked sites stay in the browser and are never sent.</p>
+</section>
+
+<section class="col">
+<h2>2. Behavior form on web</h2>
+<p class="cap">The "Auto-track website" field now shows on web too.</p>
+<div class="frame"><div class="form">
+<div><label class="f">Name</label><div class="in">YouTube</div></div>
+<div class="chk"><span class="box">✓</span><div>Auto-track website<small>Log time spent on a site automatically</small></div></div>
+<div class="in">youtube.com</div>
+<div class="src">
+<div><span>Firefox on phone</span><span class="ok">Watching</span></div>
+<div><span>Browser extension on this computer</span><span class="ok">Connected</span></div>
+</div>
+<p class="note">Visits of a minute or more are logged. Time on the phone and on the computer both count.</p>
+<div class="log"><span class="fav" style="background:#e62117">Y</span><span style="flex:1">YouTube · 2:10 to 2:52 PM</span><span class="chip">Computer</span></div>
+</div></div>
+</section>
+
+<section class="col">
+<h2>3. Settings: get the extension</h2>
+<p class="cap">New card on the Settings screen (web), shown until the extension is connected.</p>
+<div class="frame"><div class="form">
+<div style="display:flex;gap:10px;align-items:center"><span class="ext" style="width:30px;height:30px">R</span><div><b>Browser extension</b><br><span class="note">Track time on websites from your computer</span></div></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn">Download for Chrome</button><button class="btn g">Download for Firefox</button></div>
+<p class="note">Unzip, then load it unpacked: chrome://extensions → Developer mode → Load unpacked. Firefox: about:debugging → Load Temporary Add-on.</p>
+<div class="src"><div><span>Status</span><span class="no">Not connected yet</span></div></div>
+</div></div>
+</section>
+</div>
+
+<div class="flow">
+<div class="step"><b>Counts</b>The site in the active tab of the focused window.</div>
+<div class="step"><b>Pauses</b>After 2 min with no mouse or keys, unless the tab is playing sound.</div>
+<div class="step"><b>Waits</b>Visits queue in the browser until a Recupero tab is open.</div>
+<div class="step"><b>Logs</b>Only sites a behavior tracks become logs, then sync to the phone.</div>
+</div>
+</main>
+<script>{
+const sites=[["youtube.com","YouTube","#e62117","1h 05m",1],["reddit.com","Reddit","#ff4500","38m",1],["github.com","","#444","1h 52m",0],["docs.google.com","","#1a73e8","24m",0],["x.com","X","#000","9m",1]];
+document.getElementById('sites').innerHTML=sites.map(([d,b,c,t,tr])=>`<div class="row"><span class="fav" style="background:${c}">${d[0].toUpperCase()}</span><span class="nm">${d}${tr?`<small>${b}</small>`:''}</span>${tr?'<span class="tag">Tracked</span>':'<button class="track">Track</button>'}<span class="tm">${t}</span></div>`).join('');
+}</script>
+</body></html>

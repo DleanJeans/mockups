@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LYR-209 review result mockup</title>
+<meta name="claude:search" content="A mockup of a language app's review quiz result card in a dark theme. It shows two new small lines under the answered word: when the word's next quiz is due and for which skill, and a note that the word had a quiz of another skill earlier today. Three phone frames compare the cases side by side.">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0F0F1A;--surface:#1A1A2E;--light:#25253D;--ink:#fff;--sec:#A0A0B8;--muted:#6C6C80;--border:#2D2D44;--ok:#00B894;--bad:#FF6B6B;--p:#A29BFE}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Google Sans",system-ui,sans-serif;overflow-x:clip}
+header{max-width:1240px;margin:0 auto;padding:28px 16px 8px}
+h1{font-size:32px;line-height:1.1;margin:0 0 10px}
+header p{color:var(--sec);max-width:70ch;margin:0 0 6px}
+.row{max-width:1240px;margin:0 auto;padding:16px;display:flex;flex-wrap:wrap;gap:24px;justify-content:center}
+.col{display:flex;flex-direction:column;gap:10px;align-items:center;width:360px;max-width:100%}
+.cap{font-size:14px;color:var(--sec);text-align:center;max-width:340px}
+.phone{width:360px;max-width:100%;background:var(--surface);border:1px solid var(--border);border-radius:28px;padding:18px 14px 22px;display:flex;flex-direction:column;gap:10px}
+.opt{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px 12px;font-size:15px;color:var(--sec)}
+.opt.ok{border-color:rgba(0,184,148,.55);color:var(--ink)}
+.card{background:#1F3040;border:1px solid rgba(0,184,148,.55);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.card.wrong{background:#33263A;border-color:rgba(255,107,107,.55)}
+.top{display:flex;align-items:center;gap:8px;min-height:26px}
+.lvl{background:#FDCB6E;color:var(--bg);font-size:10px;font-weight:800;border-radius:6px;padding:3px 7px}
+.pill{display:flex;align-items:center;gap:4px;border-radius:6px;padding:2px 9px 2px 6px;font-size:13px;font-weight:700;background:rgba(0,184,148,.16);color:var(--ok)}
+.wrong .pill{background:rgba(255,107,107,.16);color:var(--bad)}
+.aud{margin-left:auto;color:var(--p)}
+.word{font-size:24px;font-weight:700}.ipa{font-size:15px;color:var(--sec);margin-left:10px;font-weight:400}
+.mean{font-size:15px}
+.facts{display:flex;gap:8px;flex-wrap:wrap}.chip{font-size:12px;color:var(--sec);border:1px solid var(--border);border-radius:8px;padding:2px 8px}
+.new{border-top:1px solid rgba(255,255,255,.08);margin-top:4px;padding-top:8px;display:flex;flex-direction:column;gap:4px;outline:2px dashed rgba(162,155,254,.45);outline-offset:3px;border-radius:4px}
+.ln{display:flex;align-items:flex-start;gap:6px;font-size:12px;color:var(--muted);line-height:16px}
+.ln.note{color:var(--sec)}
+.ln svg{flex:none;margin-top:1px}
+.sk{display:inline-flex;align-items:center;gap:3px;color:var(--sec)}
+.line{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px;font-size:16px}
+.line b{color:var(--ok)}.line i{display:block;font-size:13px;color:var(--sec);margin-top:4px}
+.btn{background:#6C5CE7;border-radius:12px;padding:12px;text-align:center;font-weight:700}
+.legend{max-width:1240px;margin:0 auto;padding:8px 16px 32px;color:var(--sec);font-size:14px}
+.legend ul{margin:6px 0 0;padding-left:20px}
+</style></head><body>
+<header>
+<h1>Review result: when the word comes back, and what it was asked earlier today</h1>
+<p>Two small lines at the bottom of the answered word card (dashed outline). Everything above them is the current result screen. Sample words and times.</p>
+</header>
+<div class="row" id="row"></div>
+<div class="legend"><b>How the times work (already pushed)</b>
+<ul>
+<li>Each skill waits 4 hours after its own quiz.</li>
+<li>A quiz of any skill holds the word's other skills off for 1 hour.</li>
+<li>The first line names the skill that comes back first. Its icon is the skill's icon from the skill panel.</li>
+<li>The note shows only when another skill had a quiz on this word earlier today, oldest first, with its time.</li>
+</ul></div>
+<script>
+{
+const clock='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6C6C80" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+const info='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#A0A0B8" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>';
+const icon={Meaning:'<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/>',Listening:'<path d="M7 10a5 5 0 1 1 10 0c0 3-3 4-3 7a3 3 0 0 1-5 1"/>',Writing:'<path d="M4 20l4-1 11-11-3-3L5 16z"/>',Speaking:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'};
+const sk=n=>`<span class="sk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#A0A0B8" stroke-width="2">${icon[n]}</svg>${n}</span>`;
+const phones=[
+ {cap:'A Listening quiz right after a Meaning quiz this morning',ok:true,word:'amour',ipa:'/a.muʁ/',mean:'love',opts:['love','death','light','heart'],next:`Next quiz in 1 hour · ${sk('Meaning')}`,note:`You had a ${sk('Meaning')} quiz on this word earlier today, at 10:02 AM`},
+ {cap:'Two other skills earlier today, answer wrong',ok:false,word:'Herz',ipa:'/hɛʁts/',mean:'heart',opts:['heart','pain','time','night'],next:`Next quiz in 1 hour · ${sk('Writing')}`,note:`You had ${sk('Meaning')} and ${sk('Listening')} quizzes on this word earlier today, at 9:15 AM and 11:40 AM`},
+ {cap:'First quiz of the day for this word: no note',ok:true,word:'luz',ipa:'/luθ/',mean:'light',opts:['light','sea','sky','road'],next:`Next quiz in 1 hour · ${sk('Listening')}`,note:''},
+];
+document.getElementById('row').innerHTML=phones.map(p=>`<div class="col"><div class="phone">
+${p.opts.map((o,i)=>`<div class="opt${i===0?' ok':''}">${o}</div>`).join('')}
+<div class="card${p.ok?'':' wrong'}"><div class="top"><span class="lvl">${p.ok?'38%':'31%'}</span><span class="pill">${p.ok?'✓ Correct':'✕ Wrong'}</span><span class="aud">▶</span></div>
+<div><span class="word">${p.word}</span><span class="ipa">${p.ipa}</span></div><div class="mean">${p.mean}</div>
+<div class="facts"><span class="chip">2 songs · Top #340</span><span class="chip">Don't count</span></div>
+<div class="new"><div class="ln">${clock}<span>${p.next}</span></div>${p.note?`<div class="ln note">${info}<span>${p.note}</span></div>`:''}</div></div>
+<div class="btn">Next</div></div><div class="cap">${p.cap}</div></div>`).join('');
+}
+</script>
+</body></html>

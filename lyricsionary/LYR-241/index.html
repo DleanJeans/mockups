@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LYR-241: One library card for book versions</title>
+<meta name="claude:search" content="Mockup of the Lyricsionary Books list on a phone, where a book and its translations share one card instead of two cards with a Versions link. Two designs: a card with one row per language, each with its own chapter and progress bar, and a compact card with flag chips that switch which version it shows. Dark purple app style with tappable phone frames.">
+<style>
+:root{color-scheme:dark;--bg:#0F0F1A;--sf:#1A1A2E;--sl:#25253D;--bd:#2D2D44;--tx:#fff;--t2:#A0A0B8;--tm:#6C6C80;--pr:#6C5CE7;--pl:#A29BFE;--ok:#00B894}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#07070e;color:var(--tx);font:15px/1.45 "Google Sans",system-ui,sans-serif;overflow-x:clip}
+header{max-width:1240px;margin:0 auto;padding:28px 16px 8px}
+h1{font-size:32px;line-height:1.08;margin:0 0 10px}
+header p{color:var(--t2);max-width:760px;margin:0 0 6px}
+h2{font-size:20px;margin:30px 0 6px}
+.sec{max-width:1240px;margin:0 auto;padding:0 16px 8px}
+.sec>p,.sec li{color:var(--t2);max-width:780px}
+.sec li{margin:4px 0}.sec li b{color:var(--tx)}
+.row{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start;margin-top:14px}
+.cap{font-size:13px;color:var(--t2);margin:8px 2px 0;max-width:360px}
+.cap b{color:var(--tx)}
+.phone{width:360px;max-width:100%;min-height:560px;background:var(--bg);border:1px solid var(--bd);border-radius:24px;padding:16px 12px;position:relative;overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.top b{font-size:24px}
+.imp svg{width:18px;height:18px}
+.imp{background:none;border:0;color:var(--pl);border-radius:10px;padding:0 6px;height:36px;display:flex;align-items:center;gap:6px;font-weight:600;font-size:13px}
+.plain .imp{background:var(--pr);border:0;color:#fff}
+.list{display:flex;flex-direction:column;gap:12px}
+.card{display:flex;gap:12px;background:var(--sf);border-radius:14px;padding:12px;cursor:pointer;border:0;color:inherit;font:inherit;text-align:left;width:100%}
+.card:focus-visible,.vrow:focus-visible,.chip:focus-visible{outline:2px solid var(--pl);outline-offset:2px}
+.ct{flex:1;display:flex;flex-direction:column;gap:4px}
+.tt{font-size:16px;font-weight:600;line-height:1.3}
+.mt{font-size:13px;color:var(--t2)}
+.also{font-size:13px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.saved{color:var(--ok)}
+.lk{font-size:13px;color:var(--pl);display:flex;gap:6px;align-items:flex-start}
+.bar{height:6px;border-radius:3px;background:var(--sl);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:6px;background:var(--pr)}
+.cv{width:52px;height:74px;border-radius:6px;flex:none;position:relative;overflow:hidden;font-size:6.5px;font-weight:700;line-height:1.15;padding:5px;text-align:center}
+.fr{background:linear-gradient(170deg,#7a95b8 0%,#4d6a93 60%,#2a3e60 100%);color:#fff}
+.fr::after{content:"";position:absolute;left:12px;top:26px;width:28px;height:30px;border-radius:50% 50% 40% 40%;background:radial-gradient(circle at 40% 35%,#e9d7c4 0 30%,#c98a5a 31% 45%,transparent 46%),repeating-conic-gradient(#e7b35b 0 12deg,#b55d3d 12deg 24deg,#3e5d8c 24deg 36deg)}
+.en{background:#fff;color:#111}
+.en::after{content:"";position:absolute;left:9px;top:20px;width:34px;height:34px;background:conic-gradient(#e6b21a 0 120deg,#46a08a 120deg 240deg,#d4a017 240deg)}
+.en span{position:absolute;bottom:5px;left:0;right:0;font:600 7px/1 Georgia,serif}
+.vi{background:linear-gradient(160deg,#c44536,#7d1d1d);color:#ffe9c7}
+.vi::after{content:"";position:absolute;left:14px;top:28px;width:24px;height:24px;border-radius:50%;background:#ffd37a;opacity:.85}
+/* stacked covers */
+.stack{position:relative;width:66px;height:80px;flex:none}
+.stack .cv{position:absolute;top:0;left:0;box-shadow:0 2px 6px #0008}
+.stack .cv:nth-child(2){left:8px;top:4px;transform:rotate(4deg);z-index:-1;filter:brightness(.7)}
+.stack .cv:nth-child(3){left:14px;top:7px;transform:rotate(8deg);z-index:-2;filter:brightness(.5)}
+.stack{isolation:isolate}
+/* option A rows */
+.vrows{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.vrow{background:var(--sl);border-radius:10px;padding:8px 10px;display:flex;flex-direction:row;align-items:flex-start;gap:10px;cursor:pointer;border:0;color:inherit;font:inherit;text-align:left;width:100%;min-height:44px}
+.vrow:hover{background:#2d2d4a}
+.vb{flex:1;display:flex;flex-direction:column;gap:2px}
+.cv.sm{width:36px;height:51px;border-radius:4px;font-size:4.5px;padding:3px}
+.cv.sm::after{transform:scale(.69);transform-origin:0 0}
+.cv.sm span{font-size:5px;bottom:3px}
+.vh{display:flex;align-items:center;gap:6px;font-size:14px}
+.vh .fl{font-size:16px}
+.vh{align-items:flex-start}.vh .ln{flex:1;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sv{color:var(--ok);font-size:13px}
+.vh .pc{color:var(--t2);font-size:13px}
+.vc{font-size:12.5px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vrow .bar{height:4px;margin-top:3px}.vrow .bar i{height:4px}
+.dl{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--tx)}
+.dl svg{width:14px;height:14px}
+/* option B chips */
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.chip{height:30px;border-radius:15px;border:1px solid var(--bd);background:var(--sl);color:var(--t2);font:600 13px/1 inherit;display:inline-flex;align-items:center;gap:5px;padding:0 10px;cursor:pointer;min-width:44px}
+.chip .fl{font-size:15px}
+.chip.on{background:var(--pr);border-color:var(--pr);color:#fff}
+.toast{position:absolute;left:12px;right:12px;bottom:14px;background:var(--sl);border-left:3px solid var(--pl);border-radius:10px;padding:10px;font-size:13.5px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+.plain{opacity:.55}
+.pick{display:inline-block;background:var(--pr);color:#fff;font-size:12px;font-weight:600;border-radius:8px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.menu{background:var(--sf);border-radius:16px;padding:12px;margin-top:12px}
+.menu b{display:block;font-size:17px;margin:0 0 6px 8px}
+.mr{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 8px;font-size:15px}
+.mr svg{width:18px;height:18px;flex:none}
+.mr.d{color:#FF6B6B}
+.mr.new{color:var(--pl)}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>One card for a book and its versions</h1>
+<p>Today a book and its translation show as two cards, each with a "Versions" line naming the other. Here they share one card, so that line goes away. Tap the rows and chips to try them. The reader is unchanged: opening a version still shows the other one beside it, as picked in the Versions sheet.</p>
+</header>
+
+<section class="sec">
+<h2>Today</h2>
+<div class="row">
+<div>
+<div class="phone plain" aria-label="Today's Books list">
+<div class="top"><b>Books</b><span class="imp">+ Import EPUB</span></div>
+<div class="list">
+<div class="card"><div class="cv fr">POURQUOI NOUS SOMMES ESSENTIELLEMENT BONS</div><div class="ct"><div class="tt">Pourquoi nous sommes essentiellement bons</div><div class="mt">Richard C. Schwartz · 🇫🇷 · EPUB <span class="saved">· ☁ saved</span></div><div class="mt">1 - Nous sommes tous multiples · 6% read</div><div class="lk">🔗 <span>Versions: 🇬🇧 No Bad Parts</span></div><div class="bar"><i style="width:6%"></i></div></div></div>
+<div class="card"><div class="cv en"><span>No Bad Parts</span></div><div class="ct"><div class="tt">No Bad Parts</div><div class="mt">Richard C. Schwartz · 🇬🇧 · EPUB <span class="saved">· ☁ saved</span></div><div class="mt">Chapter One: We're All Multiple · 4% read</div><div class="lk">🔗 <span>Versions: 🇫🇷 Pourquoi nous sommes essentiellement bons</span></div><div class="bar"><i style="width:4%"></i></div></div></div>
+</div>
+</div>
+<p class="cap">Two cards for one book, linked by the Versions line.</p>
+</div>
+</div>
+
+<h2>A. A row for each version <span class="pick">My pick</span></h2>
+<ul>
+<li><b>Card:</b> just the author line at the top, then the rows. Each version's cover and title sit in its own row.</li>
+<li><b>Rows:</b> one per version: small cover, flag, title and a green cloud when it's saved to Drive, then its chapter, % read and bar. Tap a row to open that version, with the other beside it as today. Tap the author line to open the one you read last.</li>
+<li><b>Import EPUB:</b> an upload icon and light purple text with no fill or outline, in A and B, so it doesn't compete with the cards.</li>
+<li><b>Order:</b> the card sits where its most recent version would, and rows go most recent first.</li>
+</ul>
+<div class="row">
+<div>
+<div class="phone" id="pa">
+<div class="top"><b>Books</b><span class="imp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4m0 0-4 4m4-4 4 4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg>Import EPUB</span></div>
+<div class="list">
+<div class="card" role="group" aria-label="Pourquoi nous sommes essentiellement bons, 2 versions">
+<div class="ct">
+<button class="card" style="padding:0;background:none;display:block" data-t="Opens 🇫🇷 Pourquoi nous sommes essentiellement bons, the one you read last, with 🇬🇧 No Bad Parts beside"><div class="mt">Richard C. Schwartz · EPUB</div></button>
+<div class="vrows">
+<button class="vrow" data-t="Opens 🇫🇷 Pourquoi nous sommes essentiellement bons at chapter 1, with 🇬🇧 No Bad Parts beside"><div class="cv sm fr">POURQUOI NOUS SOMMES</div><div class="vb"><div class="vh"><span class="fl">🇫🇷</span><span class="ln">Pourquoi nous sommes essentiellement bons</span><span class="sv" title="Saved to Drive" aria-label="Saved to Drive">☁</span><span class="pc">6%</span></div><div class="vc">1 - Nous sommes tous multiples</div><div class="bar"><i style="width:6%"></i></div></div></button>
+<button class="vrow" data-t="Opens 🇬🇧 No Bad Parts at Chapter One, with 🇫🇷 Pourquoi nous sommes essentiellement bons beside"><div class="cv sm en"><span>No Bad Parts</span></div><div class="vb"><div class="vh"><span class="fl">🇬🇧</span><span class="ln">No Bad Parts</span><span class="sv" title="Saved to Drive" aria-label="Saved to Drive">☁</span><span class="pc">4%</span></div><div class="vc">Chapter One: We're All Multiple</div><div class="bar"><i style="width:4%"></i></div></div></button>
+</div>
+</div>
+</div>
+<div class="card"><div class="cv vi">MỘT CUỐN SÁCH KHÁC</div><div class="ct"><div class="tt">A book with no versions</div><div class="mt">Some Author · 🇻🇳 · EPUB</div><div class="mt">Chương 3 · 41% read</div><div class="bar"><i style="width:41%"></i></div></div></div>
+</div>
+<div class="toast" role="status"></div>
+</div>
+<p class="cap"><b>Two versions.</b> A book with no versions keeps today's card.</p>
+</div>
+
+<div>
+<div class="phone" id="pa3">
+<div class="top"><b>Books</b><span class="imp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4m0 0-4 4m4-4 4 4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg>Import EPUB</span></div>
+<div class="list">
+<div class="card" role="group" aria-label="No Bad Parts, 3 versions">
+<div class="ct">
+<button class="card" style="padding:0;background:none;display:block" data-t="Opens 🇬🇧 No Bad Parts, the one you read last"><div class="mt">Richard C. Schwartz · EPUB</div></button>
+<div class="vrows">
+<button class="vrow" data-t="Opens 🇬🇧 No Bad Parts, with the version picked in the Versions sheet beside"><div class="cv sm en"><span>No Bad Parts</span></div><div class="vb"><div class="vh"><span class="fl">🇬🇧</span><span class="ln">No Bad Parts</span><span class="sv" title="Saved to Drive" aria-label="Saved to Drive">☁</span><span class="pc">12%</span></div><div class="vc">Chapter Two: Healing and Transformation</div><div class="bar"><i style="width:12%"></i></div></div></button>
+<button class="vrow" data-t="Opens 🇫🇷 Pourquoi nous sommes essentiellement bons"><div class="cv sm fr">POURQUOI NOUS SOMMES</div><div class="vb"><div class="vh"><span class="fl">🇫🇷</span><span class="ln">Pourquoi nous sommes essentiellement bons</span><span class="sv" title="Saved to Drive" aria-label="Saved to Drive">☁</span><span class="pc">6%</span></div><div class="vc">1 - Nous sommes tous multiples</div><div class="bar"><i style="width:6%"></i></div></div></button>
+<button class="vrow" data-t="Downloads the Vietnamese version from Drive, then opens it"><div class="cv sm vi">KHÔNG CÓ</div><div class="vb"><div class="vh"><span class="fl">🇻🇳</span><span class="ln">Không có phần nào xấu</span><span class="pc">Not opened</span></div><div class="dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>Download · 1.2 MB</div></div></button>
+</div>
+</div>
+</div>
+</div>
+<div class="toast" role="status"></div>
+</div>
+<p class="cap"><b>Three versions, one not on this phone</b> (the Vietnamese one is made up for the example). That row gets the Download button that a whole card has today.</p>
+</div>
+
+<div>
+<div class="phone">
+<div class="top"><b>Books</b><span class="imp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4m0 0-4 4m4-4 4 4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg>Import EPUB</span></div>
+<div class="list"><div class="card plain"><div class="ct"><div class="mt">Richard C. Schwartz · EPUB</div><div class="vrow" style="cursor:default"><div class="cv sm fr">POURQUOI</div><div class="vb"><div class="vh"><span class="fl">🇫🇷</span><span class="ln">Pourquoi nous sommes essentiellement bons</span></div></div></div></div></div></div>
+<div class="menu" aria-label="Menu after holding the French row">
+<b>Pourquoi nous sommes essentiellement bons</b>
+<div class="mr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m4 16 5-5 4 4 3-3 4 4"/></svg>Change cover from an EPUB</div>
+<div class="mr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>Reimport from its EPUB</div>
+<div class="mr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Link another version…</div>
+<div class="mr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a4 4 0 0 0 5.7 0M14 10a4 4 0 0 0-5.7 0M4 4l16 16"/></svg>Unlink: show as its own card</div>
+<div class="mr d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Delete</div>
+</div>
+</div>
+<p class="cap"><b>Hold a row</b> for that version's menu, the same one as today, with Unlink saying it gets its own card back. Holding the top of the card opens the menu of the version you read last.</p>
+</div>
+</div>
+
+<h2>B. Flag chips that switch the card</h2>
+<ul>
+<li><b>Card:</b> the same size as one card today. The author line sits above the title, and flag chips with % read sit under the title, so the chapter line drops its own % read.</li>
+<li><b>Chips:</b> tap one to switch the cover, title, chapter and bar to that version, then tap the card to open it. It starts on the version you read last.</li>
+<li><b>Catch:</b> you only see one version's chapter at a time, and opening another version takes two taps.</li>
+</ul>
+<div class="row">
+<div>
+<div class="phone" id="pb">
+<div class="top"><b>Books</b><span class="imp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4m0 0-4 4m4-4 4 4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg>Import EPUB</span></div>
+<div class="list">
+<div class="card" id="bcard" role="group">
+<div class="cv" id="bcv"></div>
+<div class="ct">
+<div class="mt">Richard C. Schwartz · EPUB</div>
+<div class="tt" id="btt"></div>
+<div class="chips" id="bchips"></div>
+<div class="mt" id="bch"></div>
+<div class="bar"><i id="bbar"></i></div>
+</div>
+</div>
+</div>
+<div class="toast" role="status"></div>
+</div>
+<p class="cap"><b>Compact.</b> Tap a chip, then the card.</p>
+</div>
+</div>
+
+<h2>What stays the same</h2>
+<ul>
+<li><b>Linking:</b> "Link as a version of…" and the link list work as today, and a linked book joins the card at once.</li>
+<li><b>Reader:</b> the Versions sheet, the version beside, and book side by side (LYR-229) are untouched, since the books stay separate underneath.</li>
+<li><b>Each version</b> keeps its own place, words, cover and Drive copy.</li>
+</ul>
+</section>
+
+<script>
+{
+const show=(phone,t)=>{const el=phone.querySelector('.toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2600)};
+document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();show(b.closest('.phone'),b.dataset.t)}));
+const vs=[
+{f:'🇫🇷',cls:'fr',cover:'POURQUOI NOUS SOMMES ESSENTIELLEMENT BONS',t:'Pourquoi nous sommes essentiellement bons',ch:'1 - Nous sommes tous multiples',p:6},
+{f:'🇬🇧',cls:'en',cover:'<span>No Bad Parts</span>',t:'No Bad Parts',ch:"Chapter One: We're All Multiple",p:4}];
+let on=0;
+const pb=document.getElementById('pb'),card=document.getElementById('bcard'),chips=document.getElementById('bchips');
+const draw=()=>{const v=vs[on];const cv=document.getElementById('bcv');cv.className='cv '+v.cls;cv.innerHTML=v.cover;
+document.getElementById('btt').innerHTML='';document.getElementById('btt').append(v.t,Object.assign(document.createElement('span'),{className:'sv',textContent:' ☁',title:'Saved to Drive'}));document.getElementById('bch').textContent=v.ch;document.getElementById('bbar').style.width=v.p+'%';
+card.setAttribute('aria-label',v.t);
+chips.innerHTML=vs.map((x,i)=>`<button class="chip${i===on?' on':''}" data-i="${i}" aria-pressed="${i===on}"><span class="fl">${x.f}</span>${x.p}%</button>`).join('')};
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;e.stopPropagation();on=+b.dataset.i;draw()});
+card.addEventListener('click',()=>show(pb,`Opens ${vs[on].f} ${vs[on].t}, with ${vs[1-on].f} ${vs[1-on].t} beside`));
+draw();
+}
+</script>
+</body>
+</html>

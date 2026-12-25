@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LYR-243: Cover grid for Books</title>
+<meta name="claude:search" content="Mockup of a cover grid display mode for the Lyricsionary Books list: big book covers in columns with the title and author under each, a menu button, a thin reading progress bar, and flag pills for a book's linked translations. A list or grid switch sits beside the title. Dark purple app style, a phone frame and a wide frame.">
+<style>
+:root{color-scheme:dark;--bg:#0F0F1A;--sf:#1A1A2E;--sl:#25253D;--bd:#2D2D44;--tx:#fff;--t2:#A0A0B8;--tm:#6C6C80;--pr:#6C5CE7;--pl:#A29BFE;--ok:#00B894}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#07070e;color:var(--tx);font:15px/1.45 "Google Sans",system-ui,sans-serif;overflow-x:clip}
+header{max-width:1240px;margin:0 auto;padding:28px 16px 8px}
+h1{font-size:32px;line-height:1.08;margin:0 0 10px}
+header p{color:var(--t2);max-width:760px;margin:0 0 6px}
+h2{font-size:20px;margin:30px 0 6px}
+.sec{max-width:1240px;margin:0 auto;padding:0 16px 8px}
+.sec li{color:var(--t2);max-width:780px;margin:4px 0}.sec li b{color:var(--tx)}
+.row{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start;margin-top:14px}
+.cap{font-size:13px;color:var(--t2);margin:8px 2px 0;max-width:360px}
+.frame{background:var(--bg);border:1px solid var(--bd);border-radius:24px;padding:16px 12px;position:relative;overflow:hidden}
+.phone{width:360px;max-width:100%}
+.wide{width:1000px;max-width:100%;border-radius:14px;padding:18px 22px}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.top b{font-size:24px;flex:1}
+.imp{color:var(--pl);display:flex;align-items:center;gap:6px;font-weight:600;font-size:13px;padding:0 6px;height:36px}
+.imp svg,.seg svg,.more svg,.dl svg{width:18px;height:18px}
+.seg{display:flex;background:var(--sf);border-radius:10px;padding:3px;gap:2px}
+.seg button{width:38px;height:32px;border:0;border-radius:8px;background:none;color:var(--t2);display:grid;place-items:center;cursor:pointer}
+.seg button.on{background:var(--sl);color:var(--tx)}
+button:focus-visible{outline:2px solid var(--pl);outline-offset:2px}
+.grid{display:grid;gap:18px 12px}
+.phone .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wide .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 18px}
+.tile{display:flex;flex-direction:column;gap:6px;cursor:pointer;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:0}
+.cvw{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:2/3;box-shadow:0 4px 14px #0007}
+.cv{position:absolute;inset:0;padding:10% 9%;display:flex;flex-direction:column;justify-content:space-between;font-weight:800;line-height:1.05}
+.cv .t{font-size:clamp(12px,4.6cqw,20px)}
+.cvw{container-type:inline-size;border:0;padding:0;width:100%;display:block;cursor:pointer;background:none}
+.cv .t{font-size:11cqw}.cv .a{font-size:6cqw;font-weight:600;opacity:.85}
+.prog{position:absolute;left:0;right:0;bottom:0;height:4px;background:#0009}
+.prog i{display:block;height:4px;background:var(--pr)}
+.away .cv{filter:grayscale(.5) brightness(.55)}
+.dlb{position:absolute;inset:auto 8px 10px 8px;display:flex;align-items:center;justify-content:center;gap:6px;background:#0F0F1Acc;border-radius:8px;height:34px;font-size:12.5px;font-weight:600}
+.under{display:flex;gap:4px;align-items:flex-start}
+.txt{flex:1;display:flex;flex-direction:column;gap:1px}
+.tt{font-size:14.5px;font-weight:600;line-height:1.3}
+.au{font-size:13px;color:var(--t2)}
+.sv{color:var(--ok);font-size:12px}
+.more{width:32px;height:32px;margin:-4px -6px 0 0;border:0;background:none;color:var(--t2);display:grid;place-items:center;border-radius:16px;cursor:pointer;flex:none}
+.more:hover{background:var(--sf)}
+.pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}
+.pill{height:28px;min-width:44px;padding:0 9px;border-radius:14px;border:1px solid var(--bd);background:var(--sf);color:var(--t2);font:600 12.5px/1 inherit;display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.pill .fl{font-size:14px}
+.pill.on{border-color:var(--pl);color:var(--tx)}
+.flag{position:absolute;top:6px;right:6px;background:#0F0F1Acc;border-radius:10px;padding:2px 6px;font-size:13px}
+.toast{position:absolute;left:12px;right:12px;bottom:14px;background:var(--sl);border-left:3px solid var(--pl);border-radius:10px;padding:10px;font-size:13.5px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:5}
+.wide .toast{left:auto;right:22px;width:380px}
+.toast.show{opacity:1;transform:none}
+.pick{display:inline-block;background:var(--pr);color:#fff;font-size:12px;font-weight:600;border-radius:8px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.note{font-size:12px;color:var(--tm);margin-top:10px}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>Books as a grid of covers</h1>
+<p>A second way to see Books, from your screenshot: big covers in columns, the title and author under each, and a menu button. A switch beside the title moves between the list of cards and this grid, and the app remembers your choice. Tap a cover, a flag pill or the menu button to try it.</p>
+</header>
+<section class="sec">
+<h2>On a phone</h2>
+<ul>
+<li><b>Two columns</b>, covers at full width, a thin purple bar at the bottom of each cover for how much you've read.</li>
+<li><b>Linked versions</b> share one tile: the cover and title are the version you read last, and a flag pill with its % read for each version sits under the author. Tap a pill to open that version, or the cover for the one you read last.</li>
+<li><b>Menu button</b> (⋮) opens the same menu as holding a card, so it's easy to find on the web too.</li>
+<li><b>Titles wrap</b> to as many lines as they need, since the app never cuts text short.</li>
+</ul>
+<div class="row">
+<div>
+<div class="frame phone" id="ph">
+<div class="top"><b>Books</b><span class="imp" aria-label="Import EPUB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4m0 0-4 4m4-4 4 4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg>Import</span>
+<div class="seg" role="group" aria-label="Display"><button aria-pressed="false" aria-label="List" data-v="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button><button class="on" aria-pressed="true" aria-label="Grid" data-v="grid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button></div></div>
+<div class="grid" data-n="6"></div>
+<div class="toast" role="status"></div>
+</div>
+<p class="cap">The No Bad Parts tile holds the French and English versions. On a phone, "Import EPUB" shortens to "Import" so the switch fits.</p>
+</div>
+</div>
+
+<h2>On a wide screen</h2>
+<ul>
+<li><b>As many columns as fit</b>, about 150 px per cover, in place of the 2 or 3 columns of cards that wide screens have now.</li>
+</ul>
+<div class="row">
+<div>
+<div class="frame wide" id="wd">
+<div class="top"><b>Books</b><span class="imp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4m0 0-4 4m4-4 4 4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg>Import EPUB</span>
+<div class="seg" role="group" aria-label="Display"><button aria-pressed="false" aria-label="List" data-v="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button><button class="on" aria-pressed="true" aria-label="Grid" data-v="grid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button></div></div>
+<div class="grid" data-n="10"></div>
+<div class="toast" role="status"></div>
+</div>
+<p class="cap">The last tile isn't on this device, so its cover dims and carries a Download button.</p>
+</div>
+</div>
+<p class="note">Covers here are plain colour blocks standing in for the real cover pictures.</p>
+</section>
+
+<script>
+{
+const B=[
+{t:'Pourquoi nous sommes essentiellement bons',a:'Richard C. Schwartz',bg:'linear-gradient(170deg,#7a95b8,#2a3e60)',fg:'#fff',p:6,saved:1,vs:[{f:'🇫🇷',p:6,t:'Pourquoi nous sommes essentiellement bons'},{f:'🇬🇧',p:4,t:'No Bad Parts'}]},
+{t:'Nonviolent Communication',a:'Marshall B. Rosenberg',bg:'#f4f1ea',fg:'#6b2f86',p:22,saved:1,f:'🇬🇧'},
+{t:'The Internal Family Systems Workbook',a:'Richard C. Schwartz',bg:'#3fae9a',fg:'#ffe14d',p:0,f:'🇬🇧'},
+{t:'Complex PTSD: From Surviving to Thriving',a:'Pete Walker',bg:'#101a3a',fg:'#fff',p:41,saved:1,f:'🇬🇧'},
+{t:'Coder proprement',a:'Robert C. Martin',bg:'#fff',fg:'#111',p:12,f:'🇫🇷'},
+{t:"L'anomalie",a:'Hervé Le Tellier',bg:'#f3ede0',fg:'#b0302a',p:63,saved:1,f:'🇫🇷'},
+{t:'Mindset',a:'Carol S. Dweck',bg:'#f6f6f6',fg:'#2342a8',p:8,f:'🇬🇧'},
+{t:'Feeling Good: The New Mood Therapy',a:'David D. Burns',bg:'#fff',fg:'#0b2a8a',p:0,f:'🇬🇧'},
+{t:'No More Mr. Nice Guy',a:'Dr. Robert A. Glover',bg:'#efe3b8',fg:'#4b6b6b',p:3,f:'🇬🇧'},
+{t:'Is It You, Me, or Adult A.D.D.?',a:'Gina Pera',bg:'#c7361f',fg:'#ffe9a8',p:0,away:1,size:'1.4 MB',f:'🇬🇧'}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dots='<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>';
+const dl='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>';
+const tile=(b,i)=>`<div class="tile${b.away?' away':''}" data-i="${i}">
+<button class="cvw" data-act="open" aria-label="Open ${esc(b.t)}"><div class="cv" style="background:${b.bg};color:${b.fg}"><span class="t">${esc(b.t)}</span><span class="a">${esc(b.a)}</span></div>${b.vs?'':`<span class="flag">${b.f}</span>`}${b.away?`<span class="dlb">${dl}Download · ${b.size}</span>`:`<span class="prog"><i style="width:${b.p}%"></i></span>`}</button>
+<div class="under"><div class="txt"><span class="tt">${esc(b.t)}${b.saved?' <span class="sv" aria-label="saved to Drive">☁</span>':''}</span><span class="au">${esc(b.a)}</span>${b.vs?`<div class="pills">${b.vs.map((v,j)=>`<button class="pill${j?'':' on'}" data-act="v" data-j="${j}"><span class="fl">${v.f}</span>${v.p}%</button>`).join('')}</div>`:''}</div><button class="more" data-act="menu" aria-label="Menu for ${esc(b.t)}">${dots}</button></div></div>`;
+document.querySelectorAll('.grid').forEach(g=>g.innerHTML=B.slice(0,+g.dataset.n).map(tile).join(''));
+const show=(fr,t)=>{const el=fr.querySelector('.toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2600)};
+document.querySelectorAll('.frame').forEach(fr=>fr.addEventListener('click',e=>{
+const btn=e.target.closest('button');if(!btn)return;
+if(btn.dataset.v){fr.querySelectorAll('.seg button').forEach(x=>{x.classList.toggle('on',x===btn);x.setAttribute('aria-pressed',x===btn)});show(fr,btn.dataset.v==='list'?'Shows the list of cards, with linked versions in one card':'Shows the cover grid');return}
+const b=B[+btn.closest('[data-i]').dataset.i];
+if(btn.dataset.act==='v'){const v=b.vs[+btn.dataset.j],o=b.vs[1-btn.dataset.j];show(fr,`Opens ${v.f} ${v.t}, with ${o.f} ${o.t} beside`)}
+else if(btn.dataset.act==='menu')show(fr,`Opens the menu for ${b.t}: cover, reimport, versions, delete`);
+else show(fr,b.away?`Downloads ${b.t} from Drive, then opens it`:`Opens ${b.t}${b.vs?', the version you read last':''}`);
+}));
+}
+</script>
+</body>
+</html>

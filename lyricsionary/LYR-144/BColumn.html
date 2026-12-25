@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Write, one column</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#0F0F1A}
+a{color:#A29BFE}a:hover{color:#C4BFFF}
+.card{background:#1A1A2E;border:1px solid #2D2D44;border-radius:14px;padding:14px 18px;display:flex;flex-direction:column;gap:8px}
+.lab{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.06em;color:#C9C9DA}
+.code{font-size:10px;font-weight:800;padding:2px 5px;border-radius:4px;background:#25253D;color:#C9C9DA}
+.btn{font:inherit;cursor:pointer;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px}
+textarea{font:inherit;font-size:18px;color:#fff;background:transparent;border:0;outline:0;resize:none;padding:0}
+textarea::placeholder{color:#8C8CA3}
+</style>
+</helmet>
+<div style="width:1440px;height:860px;box-sizing:border-box;display:flex;font-family:Inter,system-ui,sans-serif;color:#fff;background:#0F0F1A">
+  <main style="flex:1;min-width:0;padding:24px 32px;display:flex;flex-direction:column;align-items:center">
+    <div style="width:100%;max-width:720px;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;gap:2px;padding:3px;border:1px solid #2D2D44;border-radius:22px;background:#1A1A2E;align-self:flex-start">
+        <span style="padding:6px 12px;color:#6C6C80;font-size:15px">Song</span>
+        <span style="padding:6px 12px;color:#C9C9DA;font-size:15px;font-weight:600">Review</span>
+        <span style="padding:6px 14px;border-radius:18px;background:#6C5CE7;font-size:15px;font-weight:700">Write</span>
+      </div>
+      <div style="display:flex;align-items:flex-end;gap:12px">
+        <div style="flex:1;display:flex;flex-direction:column">
+          <h1 style="margin:0;font-size:22px">Write in German</h1>
+          <span style="font-size:13px;color:#A0A0B8">Today: 3 points · 1 sentence</span>
+        </div>
+        <button class="btn" style="padding:7px 12px;border:1px solid #2D2D44;background:#1A1A2E;color:#fff;border-radius:20px;font-size:14px"><span class="code">EN</span>English ▾</button>
+        <span style="color:#A0A0B8">→</span>
+        <button class="btn" style="padding:7px 12px;border:1px solid #2D2D44;background:#1A1A2E;color:#fff;border-radius:20px;font-size:14px"><span class="code">DE</span>German ▾</button>
+      </div>
+
+      <section class="card" style="min-height:110px">
+        <div class="lab"><span class="code">EN</span>WHAT'S ON YOUR MIND<span style="flex:1"></span><span style="font-weight:400;letter-spacing:0;color:#8C8CA3">any language you know</span></div>
+        <textarea aria-label="What's on your mind" rows="3">It's so cold today that I don't want to leave the house.</textarea>
+      </section>
+      <section class="card" style="flex-direction:row;align-items:center;gap:12px;padding:12px 18px">
+        <div class="lab"><span class="code">DE</span>DEEPL</div>
+        <span style="flex:1;filter:blur(6px);color:#A0A0B8;font-size:15px">Es ist heute so kalt, dass ich das Haus nicht verlassen will.</span>
+        <span style="color:#A29BFE;font-size:13px;font-weight:600">Hidden until you check</span>
+      </section>
+      <section class="card" style="min-height:130px;border-color:#6C5CE7;box-shadow:0 0 0 1px #6C5CE7">
+        <div class="lab"><span class="code">DE</span>MY TRANSLATION</div>
+        <textarea aria-label="My translation" rows="3" placeholder="Write it in German"></textarea>
+      </section>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="flex:1;font-size:14px;color:#A0A0B8">Don't know where to begin? <a href="#">Build it from words</a></span>
+        <button class="btn" style="height:46px;padding:0 18px;border:1px solid #6C5CE7;background:transparent;color:#A29BFE;font-size:16px">Hint</button>
+        <button class="btn" style="height:46px;width:200px;border:0;background:#6C5CE7;color:#fff;font-size:16px;font-weight:700">Check</button>
+      </div>
+      <span style="font-size:13px;color:#8C8CA3;line-height:1.5">DeepL translates as you type and stays blurred until you check. Hint adds the next missing word (no points for it).</span>
+      <span style="font-size:14px;color:#A0A0B8">Stuck for ideas? <a href="#">Give me a prompt</a></span>
+    </div>
+  </main>
+
+  <aside style="width:380px;flex-shrink:0;border-left:1px solid #2D2D44;background:#13131F;padding:24px 20px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;align-items:center;gap:8px">
+      <h2 style="margin:0;font-size:17px">Saved in German</h2>
+      <span style="background:#6C5CE7;border-radius:10px;padding:1px 8px;font-size:12px;font-weight:700">3</span>
+    </div>
+    <div class="card" style="padding:14px">
+      <span style="font-size:15px">I missed the bus again this morning.</span>
+      <span style="filter:blur(5px);color:#A0A0B8;font-size:14px">Ich habe heute Morgen wieder den Bus verpasst.</span>
+      <div style="display:flex;gap:8px;font-size:12px"><span style="color:#00B894;font-weight:700">6/7</span><span style="color:#8C8CA3">Yesterday</span><span style="flex:1"></span><a href="#">Reveal</a><a href="#">Try again</a></div>
+    </div>
+    <div class="card" style="padding:14px">
+      <span style="font-size:15px">Can you turn the music down a little?</span>
+      <span style="filter:blur(5px);color:#A0A0B8;font-size:14px">Kannst du die Musik ein bisschen leiser machen?</span>
+      <div style="display:flex;gap:8px;font-size:12px"><span style="color:#FDCB6E;font-weight:700">4/8</span><span style="color:#8C8CA3">14 Dec</span><span style="flex:1"></span><a href="#">Reveal</a></div>
+    </div>
+  </aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":860}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+<script src="../../board.js"></script>
+</body>
+</html>

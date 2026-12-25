@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Extension popup mockup</title>
+<meta name="claude:search" content="Mockup of the Lyricsionary browser extension popup with a Read this page button and the version number. It shows the popup before reading, while reading, after reading, and on a page that can't be read.">
+<style>
+body{margin:0;background:#08080f;color:#fff;font:13px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:20px}
+.row{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;align-items:flex-start}
+h2{font-size:13px;color:#a0a0b8;font-weight:600;margin:0 0 8px}
+.pop{width:320px;box-sizing:border-box;background:#1a1a2e;border:1px solid #2d2d44;border-radius:10px;padding:14px}
+header{display:flex;align-items:center;gap:8px;font-size:14px}
+header span{margin-left:auto;color:#a0a0b8;font-size:11px}
+svg{width:16px;height:16px;fill:currentColor;flex:none}
+.logo{width:18px;height:18px;fill:#a29bfe}
+main{margin-top:10px}
+.title{font-weight:700}
+.muted{color:#a0a0b8;font-size:12px}
+.preview{background:#0f0f1a;border-radius:8px;padding:8px 10px;margin:10px 0;color:#cfcfe0;font-size:12px;white-space:pre-line}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;padding:9px;margin-top:8px;border:1px solid #2d2d44;color:#a0a0b8}
+.btn.p{background:#6c5ce7;border-color:#6c5ce7;color:#fff;font-weight:700;padding:10px}
+.spin{width:16px;height:16px;border:2px solid #2d2d44;border-top-color:#a29bfe;border-radius:50%;animation:s .8s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.load{display:flex;align-items:center;gap:10px;color:#a0a0b8;padding:10px 0}
+</style></head><body><div class="row">
+<section><h2>1. Click the icon (nothing is read yet)</h2><div class="pop"><header></header><main>
+<div class="title">Stromae – Papaoutai Lyrics | Genius Lyrics</div><div class="muted">genius.com</div>
+<div class="btn p"><svg viewBox="0 0 24 24"><path d="M3 5h18v2H3zm0 6h18v2H3zm0 6h12v2H3z"/></svg>Read this page</div></main></div></section>
+<section><h2>2. After pressing the button</h2><div class="pop"><header></header><main><div class="load"><div class="spin"></div>Reading the page…</div></main></div></section>
+<section><h2>3. Result (same as today)</h2><div class="pop"><header></header><main>
+<div class="title">Stromae – Papaoutai Lyrics | Genius Lyrics</div><div class="muted">genius.com · French · 48 lines</div>
+<div class="preview">Dites-moi d'où il vient
+Enfin je saurai où je vais
+Maman dit que lorsqu'on cherche bien
+On finit toujours par trouver</div>
+<div class="btn p"><svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>Send to Lyricsionary</div><div class="btn">Copy lyrics</div></main></div></section>
+<section><h2>A page that can't be read</h2><div class="pop"><header></header><main><div class="muted">Open a lyrics page first, then click the button.</div></main></div></section>
+</div>
+<script>
+document.querySelectorAll('header').forEach(h=>h.innerHTML='<svg viewBox="0 0 24 24" class="logo"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg><b>Lyricsionary</b><span>v0.5.0</span>')
+</script></body></html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LYR-237: Word Details context from the version beside</title>
+<meta name="claude:search" content="Mockup of the Lyricsionary Word Details screen for a book read side by side with a translation. The context card shows the matching sentence from the other version instead of a DeepL translation, and a sheet lets the reader pick the right sentence when the match is wrong. Dark purple app style, three phone screens: matched, picking, and no sure match.">
+<style>
+:root{color-scheme:dark;--bg:#0F0F1A;--sf:#1A1A2E;--sl:#25253D;--bd:#2D2D44;--tx:#fff;--t2:#A0A0B8;--tm:#6C6C80;--pr:#6C5CE7;--pl:#A29BFE;--seen:#FF6B6B;--rec:#FDCB6E;--kn:#00B894}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#07070e;color:var(--tx);font:15px/1.45 "Google Sans",system-ui,sans-serif;overflow-x:clip}
+header{max-width:1240px;margin:0 auto;padding:28px 16px 8px}
+h1{font-size:32px;line-height:1.08;margin:0 0 10px}
+header p,.sec>p,.sec li{color:var(--t2);max-width:780px}
+h2{font-size:20px;margin:30px 0 6px}
+.sec{max-width:1240px;margin:0 auto;padding:0 16px 8px}
+.sec li{margin:6px 0}.sec li b{color:var(--tx)}
+.row{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start;margin-top:14px}
+.cap{font-size:13px;color:var(--t2);margin:8px 2px 0;max-width:340px}
+.cap b{color:var(--tx)}
+.phone{width:340px;height:700px;background:var(--bg);border:1px solid var(--bd);border-radius:24px;padding:14px 12px 10px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.top .bk{width:36px;height:36px;border-radius:18px;background:var(--sf);display:grid;place-items:center;color:var(--tx)}
+.top .bk svg{width:18px;height:18px}
+.word{font-size:26px;font-weight:700}
+.ipa{color:var(--t2);font-size:14px;margin:-2px 0 10px}
+.lbl{font-size:12px;color:var(--tm);margin:6px 2px 6px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:12px}
+.ctx{font-size:16px;line-height:1.5}
+.ctx mark{background:none;color:var(--seen);font-weight:700}
+.tr{color:var(--t2);font-size:14px;line-height:1.5;margin-top:6px}
+.tr .fl{margin-right:4px}
+.from{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;color:var(--tm)}
+.from svg{width:13px;height:13px;color:var(--pl);flex:none}
+.chapter{font-size:12px;color:var(--tm);margin-top:4px}
+.def{display:flex;align-items:center;gap:8px;margin-top:12px;background:var(--sl);border-radius:10px;padding:10px}
+.def .em{font-size:18px}
+.def span{flex:1;font-size:14px}
+.def i{font-style:normal;font-size:11px;color:var(--tm)}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.act{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--bd);background:none;color:var(--pl);font:600 13px/1.2 inherit;cursor:pointer}
+.act svg{width:16px;height:16px}
+.act.main{background:var(--pr);border-color:var(--pr);color:#fff}
+.act:focus-visible,.sent:focus-visible,.btn:focus-visible{outline:2px solid var(--pl);outline-offset:2px}
+.miss{display:flex;gap:8px;align-items:flex-start;margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(253,203,110,.08);color:var(--t2);font-size:13px}
+.miss svg{width:16px;height:16px;color:var(--rec);flex:none;margin-top:2px}
+.dim{opacity:.35;pointer-events:none}
+.sheet{position:absolute;left:0;right:0;bottom:0;top:120px;background:var(--sf);border-radius:18px 18px 0 0;border-top:1px solid var(--bd);display:flex;flex-direction:column;padding:10px 14px 12px}
+.sheet .grip{width:36px;height:4px;border-radius:2px;background:var(--bd);margin:0 auto 10px}
+.sheet b{font-size:16px}
+.quote{margin:8px 0 6px;padding:8px 10px;border-radius:10px;background:var(--sl);font-size:14px;line-height:1.45}
+.quote mark{background:none;color:var(--seen);font-weight:700}
+.hint{font-size:12px;color:var(--tm);margin:0 2px 8px}
+.list{flex:1;overflow-y:auto;scrollbar-width:thin;padding-right:2px}
+.para{font-size:11px;color:var(--tm);margin:8px 2px 4px}
+.sent{display:flex;gap:8px;width:100%;text-align:left;padding:8px 10px;margin-bottom:4px;border-radius:10px;border:1px solid transparent;border-left:3px solid transparent;background:none;color:var(--t2);font:14px/1.45 inherit;cursor:pointer}
+.sent .ck{width:18px;height:18px;border-radius:9px;border:2px solid var(--tm);flex:none;margin-top:1px;display:grid;place-items:center}
+.sent .ck svg{width:12px;height:12px;opacity:0}
+.sent.on{background:var(--sl);color:var(--tx);border-left-color:var(--pl)}
+.sent.on .ck{background:var(--pr);border-color:var(--pr)}
+.sent.on .ck svg{opacity:1}
+.sent.sug{border-color:var(--bd);border-style:dashed;border-left-style:solid}
+.foot{display:flex;gap:8px;margin-top:10px}
+.btn{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--bd);background:none;color:var(--t2);font:600 14px/1.2 inherit;cursor:pointer}
+.btn.main{background:var(--pr);border-color:var(--pr);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.dl{font-size:12px;color:var(--tm);text-align:center;margin-top:8px}
+.dl a{color:var(--pl)}
+.qs{counter-reset:q;padding-left:0;list-style:none}
+.qs li{counter-increment:q;padding-left:30px;position:relative;margin:10px 0}
+.qs li::before{content:counter(q);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:11px;background:var(--pr);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+</style>
+</head>
+<body>
+<header>
+<h1>Word Details takes its context from the version beside</h1>
+<p>Reading a book side by side, a tapped word's context gets the matching sentence of the other version as its translation, even when one sentence there is two here. When the match is wrong, Pick sentence lets you choose it from that version's paragraph. DeepL is only the fallback.</p>
+<p style="font-size:13px;color:var(--tm)">Sample text: a German book read with an English version beside it. The phones are live: tap Pick sentence, then tap sentences in the sheet.</p>
+</header>
+
+<div class="sec">
+<div class="row">
+  <div>
+    <div class="phone" id="p1">
+      <div class="top"><span class="bk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></span><span class="word">Köchin</span></div>
+      <div class="ipa">/ˈkœçɪn/ · noun</div>
+      <div class="lbl">Contexts</div>
+      <div class="card">
+        <div class="ctx">Die <mark>Köchin</mark> der Frau Grubach, seiner Zimmervermieterin, die ihm jeden Tag gegen acht Uhr früh das Frühstück brachte, kam diesmal nicht.</div>
+        <div class="tr" id="tr1"><span class="fl">🇬🇧</span><span id="tr1t"></span></div>
+        <div class="from" id="from1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h10M4 17h7"/></svg><span id="from1t"></span></div>
+        <div class="chapter">Der Process · Chapter 1</div>
+        <div class="def"><span class="em">👩‍🍳</span><span>cook</span><i>tap a word above to pick it</i></div>
+        <div class="acts">
+          <button class="act"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.4z"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z" opacity=".7"/></svg>Explain in Google</button>
+          <button class="act" id="pick1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>Pick sentence</button>
+        </div>
+      </div>
+    </div>
+    <p class="cap"><b>Matched.</b> The German sentence is two sentences in the English version, so both come across, joined. The line under it says where it came from. Pick sentence replaces Translate in DeepL.</p>
+  </div>
+
+  <div>
+    <div class="phone">
+      <div class="dim">
+        <div class="top"><span class="bk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></span><span class="word">Köchin</span></div>
+        <div class="ipa">/ˈkœçɪn/ · noun</div>
+      </div>
+      <div class="sheet">
+        <div class="grip"></div>
+        <b>Pick the sentence from 🇬🇧 The Trial</b>
+        <div class="quote">Die <mark>Köchin</mark> der Frau Grubach, seiner Zimmervermieterin, die ihm jeden Tag gegen acht Uhr früh das Frühstück brachte, kam diesmal nicht.</div>
+        <p class="hint">Tap a sentence to use it. Tap the one next to it to add it too.</p>
+        <div class="list" id="list"></div>
+        <div class="foot">
+          <button class="btn" id="cancel">Cancel</button>
+          <button class="btn main" id="use">Use</button>
+        </div>
+        <div class="dl">Not in this version? <a href="#" id="deepl">Translate in DeepL</a></div>
+      </div>
+    </div>
+    <p class="cap"><b>Picking.</b> The sheet lists the version's sentences around the paired paragraph, one paragraph before and after. The current match is ticked; the dashed one is the next best guess. Use saves the pick on this context, and every word you save from this sentence gets it too.</p>
+  </div>
+
+  <div>
+    <div class="phone">
+      <div class="top"><span class="bk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></span><span class="word">verhaftet</span></div>
+      <div class="ipa">/fɛɐ̯ˈhaftət/ · verb</div>
+      <div class="lbl">Contexts</div>
+      <div class="card">
+        <div class="ctx">Jemand mußte Josef K. verleumdet haben, denn ohne daß er etwas Böses getan hätte, wurde er eines Morgens <mark>verhaftet</mark>.</div>
+        <div class="miss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>No sure match in 🇬🇧 The Trial for this sentence.</span></div>
+        <div class="chapter">Der Process · Chapter 1</div>
+        <div class="def"><span class="em">🚓</span><span>arrested</span><i>suggested</i></div>
+        <div class="acts">
+          <button class="act main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>Pick sentence</button>
+          <button class="act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h8M8 3v2M6 5c0 4 3 7 6 8M10 5c0 4-3 7-6 8M13 21l4-10 4 10M14.5 18h5"/></svg>Translate in DeepL</button>
+        </div>
+      </div>
+    </div>
+    <p class="cap"><b>No sure match.</b> When the lengths don't line up (the version merged or rewrote the paragraph), nothing is guessed. Pick sentence is the main button, and DeepL stays beside it.</p>
+  </div>
+</div>
+
+<h2>What changes behind it</h2>
+<ul>
+<li><b>Better matching:</b> today a sentence carries over only when its paragraph pair has the same number of sentences. The build pairs sentences inside each paragraph pair by length, one to one, one to two or two to one, and keeps a match only when it's sure.</li>
+<li><b>Both layouts:</b> the matched sentence goes to Word Details on wide screens and to the word sheet (and its Look up) on phones, the same as today.</li>
+<li><b>Picks stay:</b> a picked sentence is saved with the context, so it shows next time and in review, like a DeepL translation does now. Delete translation still clears it.</li>
+<li><b>Books with no version beside:</b> no change, Translate in DeepL works as before.</li>
+</ul>
+
+<h2>Questions</h2>
+<ol class="qs">
+<li>Is Pick sentence the right name, or would you like "Wrong sentence?" or "Change sentence"?</li>
+<li>Should the picker list only the paired paragraph, or one paragraph before and after as shown?</li>
+<li>For a context saved before this change that already has a DeepL translation, should it switch to the matched sentence, or keep DeepL until you pick?</li>
+</ol>
+</div>
+
+<script>
+{
+const S=[
+ {p:'Paragraph 1',t:'Someone must have been telling lies about Josef K., because one morning, without having done anything wrong, he was arrested.'},
+ {p:'Paragraph 2',t:'The cook who worked for Mrs Grubach, his landlady, brought him his breakfast every day at about eight.'},
+ {p:'',t:'This time she did not come.'},
+ {p:'',t:'That had never happened before.'},
+ {p:'',t:'K. waited a while, looking from his pillow at the old woman across the street, who was watching him with a curiosity quite unlike her.'},
+ {p:'Paragraph 3',t:'Then, both puzzled and hungry, he rang.'}
+];
+let sel=new Set([1,2]),saved=new Set(sel);
+const sug=3;
+const list=document.getElementById('list'),use=document.getElementById('use');
+const ck='<span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></span>';
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function draw(){
+ list.innerHTML=S.map((s,i)=>(s.p?`<div class="para">${esc(s.p)}</div>`:'')+`<button class="sent${sel.has(i)?' on':''}${!sel.has(i)&&i===sug?' sug':''}" data-i="${i}" aria-pressed="${sel.has(i)}">${ck}<span>${esc(s.t)}</span></button>`).join('');
+ use.disabled=!sel.size;
+ use.textContent=sel.size>1?`Use ${sel.size} sentences`:'Use';
+}
+function card(){
+ const t=[...saved].sort((a,b)=>a-b).map(i=>S[i].t).join(' ');
+ document.getElementById('tr1t').textContent=t;
+ const same=saved.size===2&&saved.has(1)&&saved.has(2);
+ document.getElementById('from1t').textContent=same?'From The Trial, matched':'From The Trial, picked by you';
+}
+list.addEventListener('click',e=>{
+ const b=e.target.closest('.sent');if(!b)return;
+ const i=+b.dataset.i;
+ if(sel.has(i)){
+  const arr=[...sel].sort((a,b)=>a-b);
+  // Only an end can be taken off, so the pick stays one run of sentences
+  if(i===arr[0]||i===arr[arr.length-1])sel.delete(i);else sel=new Set([i]);
+ }else{
+  const arr=[...sel].sort((a,b)=>a-b);
+  if(arr.length&&(i===arr[0]-1||i===arr[arr.length-1]+1))sel.add(i);else sel=new Set([i]);
+ }
+ draw();
+});
+use.addEventListener('click',()=>{saved=new Set(sel);card()});
+document.getElementById('cancel').addEventListener('click',()=>{sel=new Set(saved);draw()});
+document.getElementById('deepl').addEventListener('click',e=>e.preventDefault());
+document.getElementById('pick1').addEventListener('click',()=>list.scrollIntoView({behavior:'smooth',block:'center'}));
+draw();card();
+}
+</script>
+</body>
+</html>

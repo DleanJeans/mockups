@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REC-23 mockup: Decaying soon</title>
+<meta name="claude:search" content="Mobile app UI mockup of a While you were away dialog in a dark theme, with Needs and Behaviors decayed sections and a new Decaying soon section at the end listing behaviors whose next XP decay is close, with time left and XP at risk. Two states shown.">
+<style>
+body{margin:0;background:#0b0b0b;color:#fff;font-family:system-ui,-apple-system,sans-serif;padding:20px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.col{width:360px}
+h2{font-size:12px;letter-spacing:.08em;color:#888;margin:0 0 10px;font-weight:600}
+.dialog{background:#1a1a1a;border:1px solid #2e2e2e;border-radius:22px;overflow:hidden}
+.hdr{display:flex;align-items:center;gap:12px;padding:16px 8px 0 18px}
+.hicon{width:40px;height:40px;border-radius:20px;background:rgba(248,113,113,.14);display:flex;align-items:center;justify-content:center;color:#f87171;font-size:20px}
+.ht{flex:1}.title{font-size:19px;font-weight:800}.sub{font-size:13px;color:#888;margin-top:2px}
+.x{color:#888;font-size:20px;padding:8px}
+.tabs{display:flex;gap:6px;padding:12px 18px 0}
+.tab{border-radius:14px;padding:5px 11px;font-size:13px;font-weight:700;color:#aaa;background:#2a2a2a}.tab.sel{background:#fff;color:#000}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px 4px}
+.chip{height:28px;border-radius:14px;padding:0 11px;display:flex;align-items:center;font-size:13px;font-weight:700;background:rgba(248,113,113,.13);color:#f87171}
+.chip.amber{background:rgba(249,168,37,.14);color:#F9A825}
+.list{padding:0 12px 4px}
+.sec{display:flex;justify-content:space-between;align-items:flex-end;padding:12px 4px 8px;font-size:12px;color:#666}
+.sec b{font-weight:700;letter-spacing:1px}
+.row{height:62px;margin-bottom:8px;background:#2a2a2a;border-radius:14px;display:flex;align-items:center;gap:11px;padding:0 12px}
+.ic{width:30px;text-align:center;font-size:22px}
+.body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.line{display:flex;align-items:center;gap:7px}
+.name{flex:1;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lost{color:#f87171;font-size:13px;font-weight:800}
+.pill{font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px;color:#111}
+.track{flex:1;height:6px;border-radius:3px;background:#333;overflow:hidden;position:relative}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+.risk{position:absolute;top:0;bottom:0;border-radius:0 3px 3px 0;background:repeating-linear-gradient(135deg,currentColor 0 3px,transparent 3px 6px);opacity:.9}
+.xp{color:#ccc;font-size:12px;font-weight:700;min-width:52px;text-align:right}
+.was{font-size:11px;font-weight:800;color:#888;text-decoration:line-through}
+.soon{display:flex;align-items:center;gap:4px;border-radius:8px;padding:2px 7px;font-size:12px;font-weight:800}
+.soon.y{color:#F9A825;background:rgba(249,168,37,.14)}.soon.r{color:#D32F2F;background:rgba(211,47,47,.16)}
+.warn{font-size:11px;font-weight:800;color:#f87171}
+.foot{padding:12px 16px 16px;border-top:1px solid #262626}
+.btn{background:#fff;color:#000;border-radius:12px;text-align:center;padding:12px;font-weight:800}
+.new{outline:2px dashed #4da3ff;outline-offset:3px;border-radius:14px}
+.note{color:#4da3ff;font-size:12px;margin-top:12px;line-height:17px}
+.dim{opacity:.55}
+</style></head><body>
+
+<div class="col"><h2>1 · DIALOG WITH THE NEW SECTION AT THE END</h2>
+<div class="dialog">
+ <div class="hdr"><div class="hicon">↘</div><div class="ht"><div class="title">While you were away</div><div class="sub">Since yesterday, 11:42 PM</div></div><div class="x">✕</div></div>
+ <div class="tabs"><span class="tab sel">Last opened (9h)</span><span class="tab">1d</span><span class="tab">3d</span><span class="tab">1w</span></div>
+ <div class="chips"><span class="chip">−46 XP</span><span class="chip">▾ 1 rank drop</span><span class="chip amber new">3 decaying soon</span></div>
+ <div class="list">
+  <div class="sec"><b>NEEDS</b><span>down 10% or more</span></div>
+  <div class="row dim"><div class="ic">😴</div><div class="body"><div class="line"><span class="name">Sleep</span><span class="lost">−18%</span></div><div class="line"><div class="track"><div class="fill" style="width:42%;background:#fbbf24"></div></div><span class="xp">42%</span></div></div></div>
+  <div class="sec"><b>BEHAVIORS</b><span>2 decayed</span></div>
+  <div class="row dim"><div class="ic">📖</div><div class="body"><div class="line"><span class="name">Read</span><span class="lost">−30 XP</span></div><div class="line"><span class="pill" style="background:#60a5fa">D</span><span class="was">▾ C</span><div class="track"><div class="fill" style="width:88%;background:#60a5fa"></div></div><span class="xp">172 XP</span></div></div></div>
+  <div class="row dim"><div class="ic">🧘</div><div class="body"><div class="line"><span class="name">Meditate</span><span class="lost">−16 XP</span></div><div class="line"><span class="pill" style="background:#d4a373">E</span><div class="track"><div class="fill" style="width:40%;background:#d4a373"></div></div><span class="xp">49 XP</span></div></div></div>
+
+  <div class="new">
+  <div class="sec"><b>DECAYING SOON</b><span>soonest first</span></div>
+  <div class="row"><div class="ic">🏃</div><div class="body"><div class="line"><span class="name">Run</span><span class="soon r">↘ −20 XP in 45m</span></div><div class="line"><span class="pill" style="background:#4ade80">C</span><span class="warn">→ D</span><div class="track" style="color:#D32F2F"><div class="fill" style="width:8%;background:#4ade80"></div><div class="risk" style="left:0;width:8%"></div></div><span class="xp">228 XP</span></div></div></div>
+  <div class="row"><div class="ic">💪</div><div class="body"><div class="line"><span class="name">Workout</span><span class="soon r">↘ −12 XP in 2h</span></div><div class="line"><span class="pill" style="background:#e2e8f0">B</span><div class="track" style="color:#D32F2F"><div class="fill" style="width:55%;background:#e2e8f0"></div><div class="risk" style="left:43%;width:12%"></div></div><span class="xp">414 XP</span></div></div></div>
+  <div class="row"><div class="ic">🎸</div><div class="body"><div class="line"><span class="name">Guitar</span><span class="soon y">↘ −8 XP in 9h</span></div><div class="line"><span class="pill" style="background:#d4a373">E</span><div class="track" style="color:#F9A825"><div class="fill" style="width:62%;background:#d4a373"></div><div class="risk" style="left:50%;width:12%"></div></div><span class="xp">61 XP</span></div></div></div>
+  </div>
+ </div>
+ <div class="foot"><div class="btn">Got it</div></div>
+</div>
+<div class="note">Dashed blue = new (older rows dimmed here only to make the new part stand out). Lists behaviors whose next decay is in its amber or red window (the same colors as the decay pill on the Behaviors screen, e.g. daily: under 12h, weekly: under 3 days). Undesirable behaviors are left out, since decay helps them. The striped end of the bar is the XP the next decay takes; "→ D" shows when it would drop a rank. Rows pop in after the decayed ones; tap opens the behavior. Always based on now, whatever time tab is picked.</div>
+</div>
+
+<div class="col"><h2>2 · NOTHING DECAYED, BUT SOME ARE CLOSE</h2>
+<div class="dialog">
+ <div class="hdr"><div class="hicon">↘</div><div class="ht"><div class="title">While you were away</div><div class="sub">Since 2:10 PM</div></div><div class="x">✕</div></div>
+ <div class="tabs"><span class="tab">Last opened (2h)</span><span class="tab sel">1d</span><span class="tab">3d</span><span class="tab">1w</span></div>
+ <div class="chips"><span class="chip amber new">1 decaying soon</span></div>
+ <div class="list">
+  <div class="sec"><b>NOTHING DROPPED</b><span></span></div>
+  <div class="new">
+  <div class="sec"><b>DECAYING SOON</b><span>soonest first</span></div>
+  <div class="row"><div class="ic">🎸</div><div class="body"><div class="line"><span class="name">Guitar</span><span class="soon y">↘ −8 XP in 9h</span></div><div class="line"><span class="pill" style="background:#d4a373">E</span><div class="track" style="color:#F9A825"><div class="fill" style="width:62%;background:#d4a373"></div><div class="risk" style="left:50%;width:12%"></div></div><span class="xp">61 XP</span></div></div></div>
+  </div>
+ </div>
+ <div class="foot"><div class="btn">Got it</div></div>
+</div>
+<div class="note">When a time tab shows no drops, the "Nothing dropped in this time" message shrinks to a small line so the Decaying soon list still fits. The dialog still only pops up on its own when something actually dropped; this section never opens it by itself.</div>
+</div>
+</body></html>

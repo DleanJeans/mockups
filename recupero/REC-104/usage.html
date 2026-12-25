@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Mac app usage mockup</title>
+<meta name="claude:search" content="Clickable mockup of a Mac menu bar app that tracks time per app. It shows the menu bar panel, a window with day, week, app and settings views, and the matching auto-track field in Recupero's Edit Behavior screen, with two versions to choose from. Dark look, sample numbers.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#121212;--card:#1e1e1e;--in:#2a2a2a;--up:#333;--ink:#fff;--soft:#ccc;--mute:#a3a3a3;--line:#3a3a3a;--desk:#1d5a45;--go:#4ade80}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,-apple-system,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:0 0 10px;letter-spacing:-.02em}
+h2{font-size:24px;line-height:1.2;margin:0 0 6px}
+p{margin:0;color:var(--soft);max-width:66ch}
+.wrap{max-width:1160px;margin:0 auto;padding:36px 16px}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{background:none;border:0;padding:0;text-align:start}
+:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+.btn{background:var(--up);border-radius:8px;min-height:44px;padding:0 16px;font-weight:500;text-align:center}
+.t{font-variant-numeric:tabular-nums;white-space:nowrap}
+.mute{color:var(--mute);font-size:14px}
+.desk{background:var(--desk)}
+.bar{background:#0e3428;font-size:14px}
+.bar div{max-width:1160px;margin:0 auto;padding:0 16px;display:flex;gap:18px;align-items:center;justify-content:flex-end;min-height:44px}
+.bar b{margin-inline-end:auto;font-weight:600}
+#mb{display:flex;gap:7px;align-items:center;background:#ffffff26;border-radius:6px;padding:0 10px;min-height:44px;font-weight:600}
+.scene{max-width:1160px;margin:0 auto;padding:10px 16px 44px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.win,.pan{background:var(--card);border-radius:12px;box-shadow:0 18px 50px #0007}
+.pan{padding:18px;order:2}
+.big{font-size:38px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.row{display:flex;align-items:center;gap:10px;width:100%;min-height:44px}
+.row>.n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ic{flex:none;width:26px;height:26px;border-radius:7px;color:#121212;font-weight:700;font-size:13px;display:grid;place-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.head{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.dots{display:flex;gap:7px}.dots i{width:12px;height:12px;border-radius:50%;background:#555}
+.seg{display:flex;background:var(--in);border-radius:9px;padding:3px;margin-inline-start:auto}
+.seg button{min-height:38px;padding:0 14px;border-radius:7px;font-size:14px;font-weight:500;color:var(--soft)}
+.seg button[aria-pressed=true]{background:#4b4b4b;color:#fff}
+.body{padding:20px 20px 24px;min-height:520px}
+.strip{position:relative;height:44px;background:var(--in);border-radius:8px;overflow:hidden;margin-top:14px}
+.strip i{position:absolute;top:0;bottom:0}
+.ax{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin:6px 0 14px}
+.app{display:grid;grid-template-columns:26px 92px minmax(0,1fr) 62px 118px;gap:12px;align-items:center;width:100%;min-height:46px;border-radius:8px}
+.app:hover{background:#ffffff0d}
+.app .tr i,.meter i{display:block;height:10px;border-radius:5px}
+.app .t{text-align:end}.app .l{font-size:13px;color:var(--mute);text-align:end}
+.cols{display:flex;gap:8px;align-items:flex-end;height:230px;margin:18px 0 8px}
+.cols div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px;color:var(--mute);gap:2px}
+.cols i{display:block;border-radius:3px}
+.set{display:flex;align-items:center;gap:14px;min-height:56px;border-bottom:1px solid var(--line);padding:6px 0}
+.set>span{flex:1}.set small{display:block;color:var(--mute);font-size:13px}
+.set select{background:var(--in);border:0;border-radius:8px;min-height:44px;padding:0 10px;font-size:16px}
+.sw{flex:none;width:52px;height:44px;position:relative}
+.sw::before{content:"";position:absolute;inset:8px 0;border-radius:14px;background:#555}
+.sw::after{content:"";position:absolute;top:11px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff}
+.sw[aria-checked=true]::before{background:#2E7D32}.sw[aria-checked=true]::after{left:27px}
+.phones{display:grid;align-items:start;grid-template-columns:repeat(2,minmax(0,412px));gap:28px;margin-top:22px}
+.ph{background:var(--bg);border:1px solid var(--line);border-radius:26px;padding:20px 16px}
+.ph h3{margin:0 0 14px;font-size:19px}
+.fld{background:var(--card);border-radius:12px;padding:14px;margin-bottom:10px;display:grid;grid-template-columns:24px minmax(0,1fr);gap:4px 12px}
+.ck{width:24px;height:24px;border-radius:6px;background:var(--go);color:#121212;display:grid;place-items:center;font-weight:700}
+.ck.off{background:none;border:2px solid #666}
+.fld>div{grid-column:2}.fld .h{font-size:13px;color:var(--mute)}
+.pick{display:flex;align-items:center;gap:10px;margin-top:10px}.pick .n{flex:1}.pick small{display:block;color:var(--mute);font-size:13px}
+.list{background:var(--in);border-radius:10px;margin-top:8px;padding:4px 10px}
+.log{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.log .n{flex:1}.tag{font-size:13px;background:#1e3a5f;border-radius:6px;padding:2px 8px}.tag.p{background:var(--up)}
+.ch{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.ch button{min-height:48px;padding:8px 16px;border-radius:10px;border:2px solid var(--line);font-weight:500}
+.ch button[aria-pressed=true]{border-color:var(--go);background:#14532d}
+[hidden]{display:none!important}
+@media(max-width:860px){.scene{grid-template-columns:minmax(0,1fr)}.pan{order:0}.phones{grid-template-columns:minmax(0,412px)}}
+@media(max-width:560px){.body{padding:16px 14px;min-height:0}.app{grid-template-columns:26px minmax(0,1fr) 62px;row-gap:4px;padding:8px 0}.app .tr{grid-column:2/4;grid-row:2}.app .l{grid-column:2/4;grid-row:3;text-align:start}.app .t{grid-column:3;grid-row:1}.seg{margin:0;width:100%}.seg button{flex:1;text-align:center;padding:0 4px}.bar .x{display:none}}
+</style></head><body>
+<div class="wrap" style="padding-bottom:26px"><h1>Mac app usage mockup</h1><p>Tap around: open an app, switch to Week or Settings, pause it. Sample numbers throughout.</p></div>
+<div class="desk"><div class="bar"><div><b>Finder</b><button id="mb" aria-label="Open the panel"></button><span class="x">Wi-Fi</span><span class="t">Thu Dec 24 &nbsp;4:14 PM</span></div></div>
+<div class="scene"><section class="pan" id="pan" aria-label="Menu bar panel"></section>
+<section class="win" aria-label="App window"><div class="head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><b id="ttl"></b><span class="seg" id="tabs"></span></div><div class="body" id="body"></div></section></div></div>
+<div class="wrap"><h2>In Recupero: pick the Mac app on a behavior</h2><p>The list shows apps your Mac has seen, with the last 7 days. This needs one choice from you.</p>
+<div class="ch" id="ch"><button data-v="A">A. One field, phone and Mac (my pick)</button><button data-v="B">B. Two separate fields</button></div>
+<div class="phones"><div class="ph"><h3>Edit behavior: Claude</h3><div id="fld"></div></div>
+<div class="ph"><h3>Claude, today</h3><div id="logs"></div><p class="mute" style="margin-top:12px">Mac sessions of a minute or more become logs. Time on the phone and on the Mac both count, as with websites now.</p></div></div></div>
+<script>{
+const $=i=>document.getElementById(i),A={X:['Xcode','#5ab0ff','Coding'],C:['Chrome','#f2b84b'],L:['Claude','#f78c6c','Claude'],M:['Messenger','#c792ea'],N:['Notes','#89ddff'],F:['Finder','#9aa4b2'],T:['Terminal','#7bd88f']};
+const S=[['C',540,580],['X',580,642],['M',642,658],['T',658,670],['X',780,826],['L',826,862],['C',862,902],['L',910,926],['M',926,941],['N',945,960],['F',960,974]];
+const H={X:[90,0,75,130,110,64,0,45,118,99,142,96,120],C:[70,52,81,60,77,90,40,66,58,71,64,88,70],L:[20,0,34,41,28,50,12,30,44,39,38,61,45],M:[25,30,18,22,41,33,50,28,19,24,22,35,18],T:[8,0,6,14,9,5,0,4,11,7,10,15,12],N:[5,9,12,0,7,14,3,8,10,6,12,14,9],F:[9,6,11,8,13,7,4,10,9,12,8,12,12]};
+const tot=k=>S.reduce((s,x)=>s+(x[0]===k?x[2]-x[1]:0),0),keys=Object.keys(A).sort((a,b)=>tot(b)-tot(a));
+for(const k in H)H[k].push(tot(k));
+const sum=S.reduce((s,x)=>s+x[2]-x[1],0),d=m=>m>=60?`${Math.floor(m/60)}h ${String(Math.round(m%60)).padStart(2,'0')}m`:`${Math.round(m)}m`;
+const c=m=>`${(Math.floor(m/60)+11)%12+1}:${String(m%60).padStart(2,'0')} ${m<720?'AM':'PM'}`;
+const ic=k=>`<span class="ic" style="background:${A[k][1]}" aria-hidden="true">${A[k][0][0]}</span>`;
+let view='Day',paused='',menu=0,showT=true,on={login:true,vid:true},pick='A',open=false;
+const rank=n=>[...keys].sort((a,b)=>H[b].slice(-n).reduce((x,y)=>x+y)-H[a].slice(-n).reduce((x,y)=>x+y));
+const icon='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="6.4"/><path d="M8 4.4V8l2.4 1.6"/></svg>';
+const pan=()=>{$('mb').innerHTML=icon+(paused?'Paused':showT?d(sum):'');
+$('pan').innerHTML=`<div class="mute">${paused?`Paused ${paused}`:'Today'}</div><div class="big t">${d(sum)}</div><div style="margin-top:10px">${keys.slice(0,4).map(k=>`<button class="row" data-a="${k}">${ic(k)}<span class="n">${A[k][0]}</span><span class="t">${d(tot(k))}</span></button>`).join('')}<div class="row mute"><span class="n">3 others</span><span class="t">${d(keys.slice(4).reduce((s,k)=>s+tot(k),0))}</span></div></div>${menu?`<div class="list">${['for 15 minutes','for 1 hour','until tomorrow'].map(x=>`<button class="row" data-p="${x}">Pause ${x}</button>`).join('')}</div>`:''}<div class="two"><button class="btn" data-m="1">${paused?'Resume':'Pause'}</button><button class="btn" data-v="Day">Open</button></div>`};
+const V={Day:()=>`<div class="big t">${d(sum)}</div><div class="mute">Thu, Dec 24</div><div class="strip" role="img" aria-label="Apps in front through the day">${S.map(x=>`<i style="left:${(x[1]-480)/6}%;width:${(x[2]-x[1])/6}%;background:${A[x[0]][1]}"></i>`).join('')}</div><div class="ax"><span>8 AM</span><span>1 PM</span><span>6 PM</span></div>${keys.map(k=>`<button class="app" data-a="${k}">${ic(k)}<span>${A[k][0]}</span><span class="tr"><i style="width:${tot(k)/tot(keys[0])*100}%;background:${A[k][1]}"></i></span><span class="t">${d(tot(k))}</span><span class="l">${A[k][2]?`logs to ${A[k][2]}`:'not linked'}</span></button>`).join('')}`,
+Week:()=>{const w=[0,1,2,3].map(i=>keys.map(k=>[k,H[k][10+i]])),t=w.map(x=>x.reduce((s,y)=>s+y[1],0)),all=t.reduce((a,b)=>a+b),mx=Math.max(...t);return `<div class="big t">${d(all)}</div><div class="mute">Dec 21 to 27, ${d(all/4)} a day so far</div><div class="cols">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((n,i)=>`<div>${w[i]?`<span class="t">${(t[i]/60).toFixed(1)}h</span>`+[...w[i]].reverse().map(y=>`<i style="height:${y[1]/mx*165}px;background:${A[y[0]][1]}"></i>`).join(''):''}<span>${n}</span></div>`).join('')}</div>${rank(4).map(k=>{const s=H[k].slice(10).reduce((a,b)=>a+b);return `<button class="row" data-a="${k}">${ic(k)}<span class="n">${A[k][0]}</span><span class="t">${d(s)}</span></button>`}).join('')}`},
+Settings:()=>{const sw=(k,v,n,s)=>`<div class="set"><span>${n}${s?`<small>${s}</small>`:''}</span><button class="sw" role="switch" aria-checked="${v}" aria-label="${n}" data-s="${k}"></button></div>`;return sw('login',on.login,'Start at login')+sw('showT',showT,'Show today\'s total in the menu bar','Off shows only the icon')+`<div class="set"><span>Pause when I step away<small>After no mouse or keys for</small></span><select id="idle" aria-label="Pause after"><option>2 min</option><option>5 min</option><option>10 min</option></select></div>`+sw('vid',on.vid,'Keep counting during video and calls')+`<div class="set"><span>Recupero<small>Connected. 2 apps linked, last sent 3 min ago</small></span><button class="btn">Send now</button></div><div class="set"><span>Never record<small>Passwords, System Settings</small></span><button class="btn">Edit</button></div><div class="set" style="border:0;flex-wrap:wrap"><span style="flex:1 1 160px">History<small>Kept on this Mac</small></span><button class="btn">Export CSV</button><button class="btn" style="color:#EF9A9A">Delete</button></div>`}};
+const app=k=>{const h=H[k],mx=Math.max(...h,1);return `<button class="btn" data-v="Day">Back to the day</button><div style="display:flex;gap:12px;align-items:center;margin:18px 0 4px">${ic(k)}<h2 style="margin:0">${A[k][0]}</h2></div><div class="mute">${A[k][2]?`Logs to ${A[k][2]} in Recupero`:'Not linked. Pick it in Recupero, under Edit behavior'}</div><div class="cols" style="height:150px" role="img" aria-label="Last 14 days">${h.map((v,i)=>`<div><i style="height:${v/mx*140}px;background:${A[k][1]};opacity:${i===13?1:.55}"></i></div>`).join('')}</div><div class="ax"><span>Dec 11</span><span>Today, ${d(tot(k))}</span></div>${S.filter(x=>x[0]===k).map(x=>`<div class="row"><span class="n t">${c(x[1])} to ${c(x[2])}</span><span class="t">${d(x[2]-x[1])}</span></div>`).join('')}`};
+const win=()=>{$('tabs').innerHTML=['Day','Week','Settings'].map(x=>`<button data-v="${x}" aria-pressed="${x===view}">${x}</button>`).join('');$('ttl').textContent=A[view]?A[view][0]:view==='Settings'?'Settings':'Usage';$('body').innerHTML=A[view]?app(view):V[view]()};
+const mac=`<div class="pick"><span class="n">Claude<small>Mac, 4h 08m in 7 days</small></span><button class="btn" data-o="1" aria-expanded="false">Change</button></div>`;
+const list=()=>open?`<div class="list">${rank(7).map(k=>`<button class="row" data-o="1">${ic(k)}<span class="n">${A[k][0]}</span><span class="t mute">${d(H[k].slice(7).reduce((a,b)=>a+b))}</span></button>`).join('')}</div>`:'';
+const fld=()=>{const m=mac.replace('4h 08m',d(H.L.slice(7).reduce((a,b)=>a+b))).replace('"false"',`"${open}"`),ph=`<div class="pick"><span class="n">Claude<small>Phone</small></span><button class="btn" disabled>Change</button></div>`,ck='<span class="ck">✓</span>';
+$('fld').innerHTML=(pick==='A'?`<div class="fld">${ck}<div>Auto-track app usage<div class="h">Log time spent in an app automatically</div>${ph}${m}${list()}</div></div>`:`<div class="fld">${ck}<div>Auto-track app usage<div class="h">Log time spent in an app automatically</div>${ph}</div></div><div class="fld">${ck}<div>Auto-track Mac app<div class="h">Log time spent in an app on your Mac</div>${m}${list()}</div></div>`)+`<div class="fld"><span class="ck off"></span><div>Auto-track website<div class="h">Log time spent on a site automatically</div></div></div>`;
+for(const b of $('ch').children)b.setAttribute('aria-pressed',b.dataset.v===pick)};
+$('logs').innerHTML=[[910,926,1],[826,862,1],[725,739,0]].map(x=>`<div class="log"><span class="n t">${c(x[0])} to ${c(x[1])}</span><span class="tag ${x[2]?'':'p'}">${x[2]?'Mac':'Phone'}</span><b class="t">${d(x[1]-x[0])}</b></div>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.dataset;
+if(b.id==='mb'){$('pan').hidden=!$('pan').hidden;return}
+if(b.parentNode.id==='ch'){pick=q.v;fld();return}
+if(q.o){open=!open;fld();return}
+if(q.a)view=q.a;if(q.v)view=q.v;
+if(q.m){if(paused){paused='';menu=0}else menu=!menu}
+if(q.p){paused=q.p;menu=0}
+if(q.s){if(q.s==='showT')showT=!showT;else on[q.s]=!on[q.s]}
+pan();if(q.a||q.v||q.s)win()});
+pan();win();fld();
+}</script></body></html>

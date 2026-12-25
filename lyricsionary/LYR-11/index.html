@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LYR-11 song pill mockup</title>
+<meta name="claude:search" content="Mockup of the Lyricsionary quiz header song pill states: Starting song, Playing, and the renamed Can't play warning, shown on a dark phone-style header row.">
+<style>
+body{background:#12121c;color:#eee;font-family:system-ui,sans-serif;margin:0;padding:20px;max-width:520px}
+h1{font-size:18px}h2{font-size:13px;color:#9a9ab5;margin:22px 0 8px;font-weight:600}
+.row{display:flex;align-items:center;justify-content:space-between;background:#1e1e30;border-radius:12px;padding:12px 14px}
+.t b{display:block;font-size:15px}.t span{font-size:12px;color:#9a9ab5}
+.pill{display:flex;align-items:center;gap:5px;border-radius:16px;border:1px solid;padding:5px 10px;font-size:12px;font-weight:800}
+.start{background:rgba(253,203,110,.12);border-color:rgba(253,203,110,.4);color:#fdcb6e}
+.play{background:rgba(29,185,84,.14);border-color:rgba(29,185,84,.4);color:#1DB954}
+.disc{background:rgba(255,159,67,.14);border-color:rgba(255,159,67,.4);color:#ff9f43}
+.card{background:#1a1a2e;border:1px solid #2c2c48;border-radius:14px;padding:14px;font-size:13px}
+.tg{display:flex;justify-content:space-between;align-items:center;height:36px}
+.sw{width:36px;height:20px;border-radius:10px;background:#3a3a58;position:relative}.sw:after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#ddd}
+.sw.on{background:#1DB954}.sw.on:after{left:18px}
+.note{color:#ff9f43;background:rgba(255,159,67,.1);border-radius:8px;padding:8px 10px;margin:4px 0 8px;font-size:12px}
+.sec{color:#9a9ab5;font-weight:700;letter-spacing:.5px;font-size:12px;margin:10px 0 6px}
+.cbtn{background:#1DB954;color:#fff;font-weight:700;text-align:center;border-radius:10px;padding:10px}
+.off{background:rgba(255,107,107,.14);border-color:rgba(255,107,107,.4);color:#ff6b6b}
+.spin{width:11px;height:11px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:s .8s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+svg{width:14px;height:14px;fill:currentColor}
+p{font-size:13px;color:#b8b8d0;line-height:1.5}
+</style></head><body>
+<h1>LYR-11: song pill states</h1>
+<p>Same spot as today: right end of the song name/artist row in the quiz header. Each state cross-fades into the next.</p>
+<h2>1. Quiz appears, trying to play (new)</h2>
+<div class="row"><div class="t"><b>Menteuse</b><span>Lorenzo</span></div><div class="pill start"><div class="spin"></div>Starting song…</div></div>
+<h2>2a. It worked: shows ~2s, then fades out (as now)</h2>
+<div class="row"><div class="t"><b>Menteuse</b><span>Lorenzo</span></div><div class="pill play"><svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3z"/></svg>Playing</div></div>
+<h2>2b. It failed: the warning pill, renamed from "No song" to "Can't play"</h2>
+<div class="row"><div class="t"><b>Menteuse</b><span>Lorenzo</span></div><div class="pill off"><svg viewBox="0 0 24 24"><path d="M12 3v7.17l4.9 4.9V7h4V3zM3.3 4 2 5.3l10 10A4 4 0 1 0 14 17v-.7l5.7 5.7 1.3-1.3z"/></svg>Can't play</div></div>
+<h2>3. Tapping "Can't play" → "Opening" (yellow, spinner) → "Playing" (unchanged flow)</h2>
+<div class="row"><div class="t"><b>Menteuse</b><span>Lorenzo</span></div><div class="pill start"><div class="spin"></div>Opening</div></div>
+<h1 style="margin-top:34px">LYR-45: Spotify disconnected</h1>
+<p>Song mode is on but Spotify isn't connected (never connected, or sign-in expired). Same spot in the quiz header. Orange-grey, to tell it apart from the red "Can't play" (Spotify is reachable but the song won't play).</p>
+<h2>Spotify disconnected: pill</h2>
+<div class="row"><div class="t"><b>Menteuse</b><span>Lorenzo</span></div><div class="pill disc"><svg viewBox="0 0 24 24"><path d="M17 7h-4v2h4a3 3 0 0 1 0 6h-4v2h4a5 5 0 0 0 0-10zM7 7a5 5 0 0 0 0 10h4v-2H7a3 3 0 0 1 0-6h4V7zM8 11h8v2H8z"/></svg>Connect Spotify</div></div>
+<h2>Tap: popup</h2>
+<div class="row" style="flex-direction:column;align-items:stretch;gap:8px"><b style="font-size:14px">Spotify isn't connected</b><span style="font-size:13px;color:#b8b8d0">Connect it and Lyricsionary can play each quiz's song for you.</span><div style="height:42px;border-radius:12px;background:#1DB954;color:#06140b;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px">Connect Spotify</div><div style="text-align:center;color:#9a9ab5;font-weight:700;font-size:13px;padding:6px">Quiz without the song</div></div>
+<p>"Connect Spotify" opens the Spotify connect screen. "Quiz without the song" hides the pill until the next review. Not shown when song mode is off.</p>
+<h1 style="margin-top:34px">LYR-46: Music settings</h1>
+<p>The two toggles are always shown and move above the Spotify connection (YouTube Music can sit next to Spotify later). If either is on and nothing is connected, an orange note says so.</p>
+<h2>Not connected, a toggle is on</h2>
+<div class="card"><div class="tg"><span>Autoplay from Songs</span><i class="sw on"></i></div><div class="tg"><span>Song mode (plays quiz song from start)</span><i class="sw on"></i></div><div class="note">Needs a music service. Connect Spotify below to use these.</div><div class="sec">SPOTIFY</div><div class="cbtn">Connect Spotify</div></div>
+<h2>Connected</h2>
+<div class="card"><div class="tg"><span>Autoplay from Songs</span><i class="sw on"></i></div><div class="tg"><span>Song mode (plays quiz song from start)</span><i class="sw on"></i></div><div class="sec">SPOTIFY</div><div style="font-size:13px">Connected <span style="color:#ff6b6b;margin-left:8px">Disconnect</span></div></div>
+<h2>Not connected, both toggles off: no note</h2>
+<div class="card"><div class="tg"><span>Autoplay from Songs</span><i class="sw"></i></div><div class="tg"><span>Song mode (plays quiz song from start)</span><i class="sw"></i></div><div class="sec">SPOTIFY</div><div class="cbtn">Connect Spotify</div></div>
+<p>Wording choice: "Starting song…" while trying, "Can't play" on failure. Also planned: shorten the wait before the failure shows, if the retries allow it safely.</p>
+</body></html>

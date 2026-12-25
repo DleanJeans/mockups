@@ -1,0 +1,34 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Word of the day rotation mockup</title><meta name="claude:search" content="A mockup of a dark phone-width card showing a word of the day with flag buttons for each language. The card rotates between languages every seven seconds with a progress bar; tapping a flag jumps to it.">
+<style>
+body{margin:0;background:#0F0F1A;color:#fff;font-family:system-ui,sans-serif;padding:24px;display:flex;flex-direction:column;align-items:center;gap:20px}
+.note{max-width:340px;color:#a0a0b8;font-size:13px;line-height:1.5}
+.wrap{width:340px;display:flex;flex-direction:column;gap:8px}
+.card{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid #2A2A40;background:#1A1A2E;display:flex;flex-direction:column;gap:3px;position:relative;overflow:hidden}
+.h{display:flex;align-items:center;gap:6px;margin-bottom:2px}
+.t{font-size:11px;font-weight:700;color:#a0a0b8;text-transform:uppercase;letter-spacing:.5px;flex:1}
+.flags{display:flex;gap:6px}
+.f{width:32px;height:32px;border-radius:9px;border:1px solid #2A2A40;background:#0F0F1A;font-size:15px;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.55}
+.f.on{opacity:1;border-color:#6C5CE7;background:#2d2760}
+.w{font-size:18px;font-weight:700}.d{font-size:13px;color:#a0a0b8}
+.l{font-size:13px;font-style:italic;margin-top:4px}.l b{color:#a29bfe}
+.s{font-size:11px;color:#6b6b85}
+.bar{position:absolute;left:0;bottom:0;height:2px;background:#6C5CE7;width:0}
+.bar.run{animation:go 7s linear forwards}@keyframes go{to{width:100%}}
+</style></head><body>
+<div class="note">Word of the day, one card per language you haven't excluded. A rounded-square flag button per language sits above the card. The card switches to the next language every 7 seconds (thin bar at the bottom shows the time left) and loops. Tapping a flag jumps to it and restarts the timer. With only one language: no flags, no rotation. Live demo below.</div>
+<div class="wrap"><div class="flags" id="fl"></div>
+<div class="card" id="c">
+<div class="h"><span>☀️</span><span class="t">Word of the day</span></div>
+<div class="w" id="w"></div><div class="d" id="d"></div><div class="l" id="l"></div><div class="d" id="tr" style="font-style:italic;font-size:12px"></div><div class="s" id="s"></div>
+<div class="bar" id="b"></div></div></div>
+<script>
+const D=[{f:'🇫🇷',w:'en face',d:'across',l:'Quelques mètres <b>en face</b> de moi',t:'A few meters across from me',s:'Magnétisme'},
+{f:'🇪🇸',w:'ventana',d:'window',l:'Mira por la <b>ventana</b>',t:'She looks out the window',s:'Canción'},
+{f:'🇩🇪',w:'Sehnsucht',d:'longing',l:'Die <b>Sehnsucht</b> bleibt',t:'The longing stays',s:'Lied'}];
+let i=0,tm;const $=id=>document.getElementById(id);
+$('fl').innerHTML=D.map((x,k)=>`<div class="f" onclick="go(${k})">${x.f}</div>`).join('');
+function go(k){i=k;const x=D[i];$('w').textContent=x.w;$('d').textContent=x.d;$('l').innerHTML=x.l;$('tr').textContent=x.t;$('s').textContent=x.s;
+[...document.querySelectorAll('.f')].forEach((e,n)=>e.classList.toggle('on',n==i));
+const b=$('b');b.classList.remove('run');void b.offsetWidth;b.classList.add('run');clearTimeout(tm);tm=setTimeout(()=>go((i+1)%D.length),7000)}
+go(0)
+</script></body></html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Word Details with a Meaning bar per meaning</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#0F0F1A}
+a{color:#A29BFE}a:hover{color:#ffffff}
+</style>
+</helmet>
+<div style="width: 420px; box-sizing: border-box; padding: 24px 20px; background: #0F0F1A; color: #FFFFFF; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 20px">
+  <div style="display: flex; align-items: center; gap: 12px">
+    <div style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1">
+      <h1 style="margin: 0; font-size: 28px; font-weight: 700; color: #A3E635">Schloss</h1>
+      <div style="font-size: 14px; color: #A0A0B8">/ʃlɔs/ · German</div>
+    </div>
+    <div style="padding: 4px 10px; border-radius: 12px; background: #25253D; color: #A3E635; font-size: 13px; font-weight: 600">{{score}}%</div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="font-size: 14px; font-weight: 600">Meanings</div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px">
+      <sc-for list="{{meanings}}" as="m" hint-placeholder-count="2">
+        <div style="display: flex; flex-direction: column; gap: 5px; padding: 7px 12px 6px; border-radius: 16px; background: #25253D; border: 1px solid #6C5CE7; min-width: 96px">
+          <div style="display: flex; align-items: center; gap: 8px">
+            <span style="font-size: 13px; color: #FFFFFF; flex-grow: 1">{{m.name}}</span>
+            <span style="font-size: 11px; color: #A0A0B8">{{m.count}}</span>
+          </div>
+          <div style="height: 3px; border-radius: 2px; background: #1A1A2E; overflow: hidden">
+            <div style="height: 100%; width: {{m.pct}}; background: {{m.color}}; border-radius: 2px"></div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="font-size: 12px; color: #A0A0B8">The thin line under each pill is that meaning's Meaning bar, in its level color.</div>
+  </div>
+
+  <div style="display: flex; gap: 14px; padding: 16px; border-radius: 14px; background: #1A1A2E; border: 1px solid #2D2D44">
+    <div style="display: flex; flex-direction: column; gap: 10px; flex-grow: 1; min-width: 0">
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+        <div style="display: flex; align-items: center; gap: 8px; padding-left: {{r.indent}}">
+          <sc-if value="{{r.isSkill}}" hint-placeholder-val="{{true}}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A29BFE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.icon}}"></path></svg>
+          </sc-if>
+          <sc-if value="{{r.isSense}}" hint-placeholder-val="{{false}}">
+            <svg width="12" height="18" viewBox="0 0 12 18" fill="none" stroke="#6C6C80" stroke-width="1.5" aria-hidden="true"><path d="M3 0 V10 H11"></path></svg>
+          </sc-if>
+          <span style="width: {{r.nameW}}; font-size: {{r.size}}; color: {{r.nameColor}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.name}}</span>
+          <div style="flex-grow: 1; display: flex; gap: 3px">
+            <div style="flex: 1; height: 6px; border-radius: 3px; background: #25253D; overflow: hidden"><div style="height: 100%; width: {{r.w1}}; background: {{r.fill}}; border-radius: 3px"></div></div>
+            <div style="flex: 1; height: 6px; border-radius: 3px; background: #25253D; overflow: hidden"><div style="height: 100%; width: {{r.w2}}; background: {{r.fill}}; border-radius: 3px"></div></div>
+          </div>
+          <span style="width: 26px; text-align: right; font-size: 12px; color: #A0A0B8">{{r.value}}</span>
+        </div>
+      </sc-for>
+      <div style="font-size: 12px; color: #6C6C80">Tap a skill or a meaning to set it</div>
+    </div>
+    <div style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 50%; box-sizing: border-box; border: 5px solid #25253D; border-top-color: #A3E635; border-right-color: #A3E635; transform: rotate(45deg); display: flex; align-items: center; justify-content: center">
+      <span style="transform: rotate(-45deg); font-size: 13px; font-weight: 700">{{score}}%</span>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 12px; background: #1A1A2E; border: 1px dashed #2D2D44">
+    <div style="font-size: 13px; font-weight: 600; color: #FDCB6E">Next in Review: “lock”</div>
+    <div style="font-size: 12px; color: #A0A0B8; line-height: 1.45">Review asks the weakest meaning first, using a line saved with it, so “Der Schlüssel passt nicht ins Schloss” comes up and the castle lines wait.</div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <span style="font-size: 14px; font-weight: 600; flex-grow: 1">Quiz types</span>
+      <span style="font-size: 12px; color: #A0A0B8">for</span>
+      <div style="display: flex; border: 1px solid #6C5CE7; border-radius: 9px; overflow: hidden">
+        <span style="padding: 5px 10px; font-size: 12px; color: #A29BFE">castle</span>
+        <span style="padding: 5px 10px; font-size: 12px; color: #FFFFFF; background: #6C5CE7; border-left: 1px solid #6C5CE7">lock</span>
+      </div>
+    </div>
+    <div style="font-size: 12px; color: #A0A0B8; line-height: 1.45">The table's Meaning ticks follow the meaning picked here. Listening, Writing and Speaking ticks stay the same for both.</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"meaningRule":{"editor":"enum","options":["Average of meanings","Main meaning only"],"default":"Average of meanings"},"$preview":{"width":420,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const rule = this.props.meaningRule ?? 'Average of meanings';
+    const band = (v) => (v >= 100 ? '#00B894' : v >= 50 ? '#A3E635' : v >= 25 ? '#FDCB6E' : '#FF6B6B');
+    const senses = [
+      { name: 'castle', count: 3, value: 100 },
+      { name: 'lock', count: 1, value: 25 },
+    ];
+    const meaning = rule === 'Main meaning only' ? 100 : Math.round(senses.reduce((a, s) => a + s.value, 0) / senses.length);
+    const others = [
+      { name: 'Listening', value: 75, icon: 'M6 8.5a6 6 0 1 1 12 0c0 6-6 5-6 11a3 3 0 0 1-6 0' },
+      { name: 'Writing', value: 50, icon: 'M17 3l4 4L8 20H4v-4L17 3z' },
+      { name: 'Speaking', value: 50, icon: 'M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM19 10v2a7 7 0 0 1-14 0v-2M12 19v3' },
+    ];
+    const score = Math.round((meaning + others.reduce((a, s) => a + s.value, 0)) / 4);
+    const bar = (v) => ({ w1: Math.min(100, v * 2) + '%', w2: Math.max(0, v * 2 - 100) + '%' });
+    const skill = (name, value, icon) => ({ name, value, icon, isSkill: true, isSense: false, indent: '0px', nameW: '70px', size: '13px', nameColor: '#FFFFFF', fill: '#A29BFE', ...bar(value) });
+    const rows = [
+      skill('Meaning', meaning, 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14zM20 17v4H6.5'),
+      ...senses.map((s) => ({ name: s.name, value: s.value, isSkill: false, isSense: true, indent: '8px', nameW: '72px', size: '12px', nameColor: '#A0A0B8', fill: band(s.value), ...bar(s.value) })),
+      ...others.map((o) => skill(o.name, o.value, o.icon)),
+    ];
+    const meanings = senses.map((s) => ({ name: s.name, count: s.count, pct: s.value + '%', color: band(s.value) }));
+    return { rows, meanings, score };
+  }
+}
+</script>
+<script src="../../board.js"></script>
+</body>
+</html>

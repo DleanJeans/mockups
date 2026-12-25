@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Accent keys per language</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0F0F1A}
+.k{min-width:34px;height:34px;padding:0 8px;box-sizing:border-box;border-radius:9px;border:1px solid #2D2D44;background:#1A1A2E;color:#fff;font:500 16px 'Google Sans',system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center}
+</style>
+</helmet>
+<div style="width: 760px; box-sizing: border-box; padding: 32px; background: #0F0F1A; color: #fff; font-family: 'Google Sans', system-ui, sans-serif; display: flex; flex-direction: column; gap: 14px">
+  <h1 style="margin: 0 0 4px; font-size: 22px; font-weight: 700">Keys per language</h1>
+  <p style="margin: 0 0 6px; font-size: 13px; line-height: 1.5; color: #A0A0B8">Lowercase shown; ⇧ turns each into its capital. Order puts the most used letters first.</p>
+  <sc-for list="{{ rows }}" as="r" hint-placeholder-count="9">
+    <div style="display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 12px; align-items: start; padding: 10px 0; border-top: 1px solid #2D2D44">
+      <div style="font-size: 14px; font-weight: 500; padding-top: 7px">{{ r.name }}</div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <div style="display: flex; flex-wrap: wrap; gap: 6px">
+          <sc-for list="{{ r.keys }}" as="c" hint-placeholder-count="6">
+            <span class="k">{{ c }}</span>
+          </sc-for>
+        </div>
+        <sc-if value="{{ r.hasNote }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size: 12px; line-height: 1.5; color: #A0A0B8">{{ r.note }}</div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":760,"height":860}}'>
+const ROWS = [
+  { name: 'French', keys: ['é','è','ê','ë','à','â','ç','î','ï','ô','û','ù','ü','œ'] },
+  { name: 'German', keys: ['ä','ö','ü','ß'], note: '⇧ + ß gives ẞ.' },
+  { name: 'Spanish', keys: ['á','é','í','ó','ú','ñ','ü','¿','¡'] },
+  { name: 'Portuguese', keys: ['ã','õ','á','â','à','ç','é','ê','í','ó','ô','ú'] },
+  { name: 'Italian', keys: ['à','è','é','ì','ò','ù'] },
+  { name: 'Vietnamese', keys: ['ă','â','đ','ê','ô','ơ','ư','◌̀','◌́','◌̉','◌̃','◌̣'], note: 'Tone keys add the mark to the letter before the cursor, e.g. ơ then ◌́ gives ớ.' },
+  { name: 'Turkish', keys: ['ç','ğ','ı','İ','ö','ş','ü'] },
+  { name: 'Polish', keys: ['ą','ć','ę','ł','ń','ó','ś','ź','ż'] },
+  { name: 'English, Japanese, Korean, Chinese…', keys: [], note: 'No row: nothing to add, or typed with the system input method.' },
+];
+class Component extends DCLogic {
+  renderVals() {
+    return { rows: ROWS.map((r) => ({ ...r, hasNote: !!r.note, note: r.note || '' })) };
+  }
+}
+</script>
+<script src="../../board.js"></script>
+</body>
+</html>

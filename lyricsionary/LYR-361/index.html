@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reimport progress bar mockup</title>
+<meta name="claude:search" content="A mockup of book cards in a language-learning app while books are being reimported. Each card shows its own loading bar and percentage, in the list, in linked versions and in the cover grid, and two books run at once.">
+<style>
+body{margin:0;background:#05050a;color:#fff;font:16px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:28px;justify-content:center;padding:24px}
+figure{margin:0;width:360px;max-width:100%}
+figcaption{color:#A0A0B8;font-size:14px;line-height:1.4;margin-bottom:10px;min-height:40px}
+.screen{background:#0F0F1A;padding:16px;border-radius:16px;border:1px solid #2D2D44;display:flex;flex-direction:column;gap:12px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700}
+.top span{font-size:16px;color:#A29BFE;font-weight:600}
+.card{background:#1A1A2E;border-radius:14px;padding:12px;display:flex;gap:12px}
+.cover{width:52px;height:74px;border-radius:6px;background:#25253D;flex:none}
+.info{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.t{font-weight:600}.s{color:#A0A0B8;font-size:13px}
+.bar{height:6px;border-radius:3px;background:#25253D;overflow:hidden}.bar i{display:block;height:100%;background:#6C5CE7}
+.load .bar i{background:#00CEC9}
+.load .s{color:#00CEC9}
+.group{background:#1A1A2E;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.group .card{background:#25253D}.group .bar{background:#0F0F1A}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{display:flex;flex-direction:column;gap:6px;font-size:13px}.tile .cover{width:100%;height:150px}
+</style></head><body>
+<figure><figcaption>List: two books reimporting at once. The teal bar takes the reading bar's place until that book is done. Import keeps its normal icon.</figcaption>
+<div class="screen"><div class="top">Books<span>⤒ Import</span></div>
+<div class="card load"><div class="cover"></div><div class="info"><div class="t">Momo</div><div class="s">Reimporting… 68%</div><div class="bar"><i style="width:68%"></i></div></div></div>
+<div class="card load"><div class="cover"></div><div class="info"><div class="t">Der kleine Prinz</div><div class="s">Reimporting… 21%</div><div class="bar"><i style="width:21%"></i></div></div></div>
+<div class="card"><div class="cover"></div><div class="info"><div class="t">Siddhartha</div><div class="s">Kapitel 3 · 34% read</div><div class="bar"><i style="width:34%"></i></div></div></div>
+</div></figure>
+<figure><figcaption>Linked versions: the bar sits in that version's row.</figcaption>
+<div class="screen"><div class="group"><div class="s">Richard C. Schwartz · EPUB</div>
+<div class="card load"><div class="cover"></div><div class="info"><div class="t">🇫🇷 Pourquoi nous sommes essentiellement bons ☁</div><div class="s">Reimporting… 45%</div><div class="bar"><i style="width:45%"></i></div></div></div></div></div></figure>
+<figure><figcaption>Grid: the bar and percentage go under the cover.</figcaption>
+<div class="screen"><div class="grid">
+<div class="tile load"><div class="cover"></div><div class="bar"><i style="width:68%"></i></div><div class="s">68%</div><div>Momo</div></div>
+<div class="tile"><div class="cover"></div><div class="bar"><i style="width:34%"></i></div><div class="s">34%</div><div>Siddhartha</div></div>
+</div></div></figure>
+</body></html>

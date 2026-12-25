@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pill states and ranges</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+a{color:#A29BFE}a:hover{color:#fff}
+</style>
+</helmet>
+<div style="width: 1000px; height: 700px; box-sizing: border-box; background: #0F0F1A; padding: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; color: #fff">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-size: 22px">The pill, by Prioritize Most</h1>
+<div style="font-size: 13px; color: #A0A0B8">Before the answer (plain, not tappable)</div>
+<div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
+<div style="display: flex; align-items: center; gap: 12px"><span style="display: inline-flex; align-items: center; gap: 4px; border: 1px solid #2D2D44; border-radius: 16px; padding: 5px 10px; font-size: 12px; font-weight: 600; color: #A0A0B8; white-space: nowrap"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#A0A0B8" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V14M10 20V9M16 20V4M22 20H2"></path></svg><span>Top #12 seen</span></span><span style="font-size: 12px; color: #6C6C80">Seen: exact rank</span></div>
+<div style="display: flex; align-items: center; gap: 12px"><span style="display: inline-flex; align-items: center; gap: 4px; border: 1px solid #2D2D44; border-radius: 16px; padding: 5px 10px; font-size: 12px; font-weight: 600; color: #A0A0B8; white-space: nowrap"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#A0A0B8" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9 9l6 6M15 9l-6 6"></path></svg><span>Top #7 missed</span></span><span style="font-size: 12px; color: #6C6C80">Missed: exact rank</span></div>
+<div style="display: flex; align-items: center; gap: 12px"><span style="display: inline-flex; align-items: center; gap: 4px; border: 1px solid #6C5CE7; border-radius: 16px; padding: 5px 10px; font-size: 12px; font-weight: 600; color: #A0A0B8; white-space: nowrap"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#A0A0B8" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9 9l6 6M15 9l-6 6"></path></svg><span style="color: #fff">Missed 3 times</span></span><span style="font-size: 12px; color: #6C6C80">Phone, Missed tapped: swaps to the count (tap again for Top #7)</span></div>
+<div style="display: flex; align-items: center; gap: 12px"><span style="display: inline-flex; align-items: center; gap: 4px; border: 1px solid #2D2D44; border-radius: 16px; padding: 5px 10px; font-size: 12px; font-weight: 600; color: #A0A0B8; white-space: nowrap"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#A0A0B8" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9 9l6 6M15 9l-6 6"></path></svg><span>Top #7 missed</span><span style="width: 1px; align-self: stretch; background: #2D2D44"></span><span>3 times</span></span><span style="font-size: 12px; color: #6C6C80">Web, Missed: always shown, no tap</span></div>
+<div style="display: flex; align-items: center; gap: 12px"><span style="display: inline-flex; align-items: center; gap: 4px; border: 1px solid #2D2D44; border-radius: 16px; padding: 5px 10px; font-size: 12px; font-weight: 600; color: #A0A0B8; white-space: nowrap"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#A0A0B8" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V14M10 20V9M16 20V4M22 20H2"></path></svg><span>Top #50-100 common</span></span><span style="font-size: 12px; color: #6C6C80">Common: a range</span></div>
+</div>
+<div style="font-size: 13px; color: #A0A0B8; margin-top: 10px">After the answer (unchanged: exact rank, tap opens Words › Top)</div>
+<div style="display: inline-flex; align-self: flex-start; align-items: center; border: 1px solid rgba(255,255,255,0.22); border-radius: 16px; font-size: 12px; font-weight: 600; color: #A0A0B8"><span style="padding: 6px 10px">3 songs · 5 sentences</span><span style="width: 1px; align-self: stretch; margin: 6px 0; background: rgba(255,255,255,0.22)"></span><span style="padding: 6px 10px; display: inline-flex; gap: 4px; align-items: center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#A0A0B8" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V14M10 20V9M16 20V4M22 20H2"></path></svg><span>Top #61 common</span></span></div>
+<div style="font-size: 12px; line-height: 1.6; color: #A0A0B8; margin-top: 10px">No pill when there is no rank: a word off the frequency list or in a language without one (Common), or one never answered wrong (Missed). Same as under the answer today.</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-size: 22px">Common ranges</h1>
+<div style="font-size: 13px; line-height: 1.5; color: #A0A0B8">The lists hold 15,000 words per language. Ranges grow 1-2-5 (each about twice the last), so the top words get narrow ranges and rare ones wide ones. Even the narrowest (1-50) holds 50 words, so it hints at how common the word is without naming it.</div>
+<t-table style="border-collapse: collapse; font-size: 13px; color: #fff">
+<t-thead><t-tr><t-th style="text-align: left; padding: 6px 12px; color: #A0A0B8; border-bottom: 1px solid #2D2D44">Word's place</t-th><t-th style="text-align: left; padding: 6px 12px; color: #A0A0B8; border-bottom: 1px solid #2D2D44">Pill says</t-th></t-tr></t-thead>
+<t-tbody>
+<t-tr><t-td style="padding: 6px 12px; border-bottom: 1px solid #2D2D44">1 to 50</t-td><t-td style="padding: 6px 12px; border-bottom: 1px solid #2D2D44">Top #1-50 common</t-td></t-tr>
+<t-tr><t-td style="padding: 6px 12px; border-bottom: 1px solid #2D2D44">51 to 100</t-td><t-td style="padding: 6px 12px; border-bottom: 1px solid #2D2D44">Top #50-100 common</t-td></t-tr>
+<t-tr><t-td style="padding: 6px 12px; border-bottom: 1px solid #2D2D44">101 to 200</t-td><t-td style="padding: 6px 12px; border-bottom: 1px solid #2D2D44">Top #100-200 common</t-td></t-tr>
+<t-tr><t-td style="padding: 6px 12px; border-bottom: 1px solid #2D2D44">201 to 500</t-td><t-td style="padding: 6px 12px; border-bottom: 1px solid #2D2D44">Top #200-500 common</t-td></t-tr>
+<t-tr><t-td style="padding: 6px 12px; border-bottom: 1px solid #2D2D44">501 to 1,000</t-td><t-td style="padding: 6px 12px; border-bottom: 1px solid #2D2D44">Top #500-1,000 common</t-td></t-tr>
+<t-tr><t-td style="padding: 6px 12px; border-bottom: 1px solid #2D2D44">1,001 to 2,000</t-td><t-td style="padding: 6px 12px; border-bottom: 1px solid #2D2D44">Top #1,000-2,000 common</t-td></t-tr>
+<t-tr><t-td style="padding: 6px 12px; border-bottom: 1px solid #2D2D44">2,001 to 5,000</t-td><t-td style="padding: 6px 12px; border-bottom: 1px solid #2D2D44">Top #2,000-5,000 common</t-td></t-tr>
+<t-tr><t-td style="padding: 6px 12px; border-bottom: 1px solid #2D2D44">5,001 to 10,000</t-td><t-td style="padding: 6px 12px; border-bottom: 1px solid #2D2D44">Top #5,000-10,000 common</t-td></t-tr>
+<t-tr><t-td style="padding: 6px 12px; border-bottom: 1px solid #2D2D44">10,001 to 15,000</t-td><t-td style="padding: 6px 12px; border-bottom: 1px solid #2D2D44">Top #10,000-15,000 common</t-td></t-tr>
+</t-tbody>
+</t-table>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1000,"height":700}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+<script src="../../board.js"></script>
+</body>
+</html>

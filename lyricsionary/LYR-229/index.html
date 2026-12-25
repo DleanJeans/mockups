@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LYR-229: Book side by side as a top/bottom split</title>
+<meta name="claude:search" content="Mockup of the Lyricsionary book reader on a phone, where a second version of the book (a translation) shows in its own pane under the book instead of between paragraphs. A quick switch pill on the button row turns the split on, and the lower pane follows the upper one as you scroll. Dark purple app style, three phone screens: today, switched off and switched on.">
+<style>
+:root{color-scheme:dark;--bg:#0F0F1A;--sf:#1A1A2E;--sl:#25253D;--bd:#2D2D44;--tx:#fff;--t2:#A0A0B8;--tm:#6C6C80;--pr:#6C5CE7;--pl:#A29BFE;--seen:#FF6B6B;--rec:#FDCB6E;--rcl:#A3E635;--kn:#00B894}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#07070e;color:var(--tx);font:15px/1.45 "Google Sans",system-ui,sans-serif;overflow-x:clip}
+header{max-width:1240px;margin:0 auto;padding:28px 16px 8px}
+h1{font-size:32px;line-height:1.08;margin:0 0 10px}
+header p{color:var(--t2);max-width:760px;margin:0 0 6px}
+h2{font-size:20px;margin:30px 0 6px}
+.sec{max-width:1240px;margin:0 auto;padding:0 16px 8px}
+.sec>p,.sec li{color:var(--t2);max-width:780px}
+.sec li{margin:4px 0}.sec li b{color:var(--tx)}
+.row{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start;margin-top:14px}
+.cap{font-size:13px;color:var(--t2);margin:8px 2px 0;max-width:340px}
+.cap b{color:var(--tx)}
+.phone{width:340px;height:700px;background:var(--bg);border:1px solid var(--bd);border-radius:24px;padding:14px 12px 10px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.hd{display:flex;gap:10px;align-items:flex-start}
+.cover{width:30px;height:42px;border-radius:4px;background:linear-gradient(160deg,#3d6b5a,#1f3a33);flex:none;display:grid;place-items:center;font-size:9px;color:#cfe;font-weight:700}
+.ttl{flex:1}
+.ttl b{display:block;font-size:17px;line-height:1.2}
+.ttl span{font-size:12px;color:var(--t2)}
+.pills{display:flex;gap:6px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap}
+.pill{height:32px;min-width:44px;padding:0 11px;border-radius:16px;border:1px solid var(--bd);background:var(--sf);display:inline-flex;align-items:center;justify-content:center;gap:5px;color:var(--t2);font:600 13px/1 inherit;cursor:pointer}
+.pill svg{width:16px;height:16px}
+.pill.on{background:var(--pr);border-color:var(--pr);color:#fff}
+.pill.quick{border-color:var(--pl);color:var(--pl)}
+.pill.quick .fl{font-size:14px}
+.pill:focus-visible,.x:focus-visible{outline:2px solid var(--pl);outline-offset:2px}
+.ctl{display:flex;gap:6px;margin-top:10px}
+.ib{width:40px;height:40px;border-radius:8px;background:var(--sf);display:grid;place-items:center;color:var(--tx)}
+.ib svg{width:18px;height:18px}
+.chap{flex:1;height:40px;border-radius:8px;background:var(--sf);display:flex;align-items:center;gap:6px;padding:0 12px;color:var(--t2);font-size:14px}
+.lbl{font-size:12.5px;color:var(--tm);margin-top:8px}
+.page{flex:1;overflow-y:auto;margin-top:10px;padding-right:2px;scrollbar-width:thin}
+.split{flex:1;display:flex;flex-direction:column;margin-top:10px;min-height:0}
+.pane{overflow-y:auto;min-height:0;scrollbar-width:thin;padding-right:2px}
+.pane.b{background:var(--sf);border-radius:0 0 12px 12px;padding:4px 10px 10px}
+.bar{flex:none;display:flex;align-items:center;gap:6px;padding:12px 8px 6px;background:var(--sf);border-radius:12px 12px 0 0;border-top:1px solid var(--bd);margin-top:6px;cursor:row-resize;touch-action:none;user-select:none;position:relative}
+.bar .grip{position:absolute;left:50%;top:4px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--bd)}
+.mc{width:26px;height:36px;border-radius:4px;border:0;background:linear-gradient(160deg,#6a4b8f,#2d1f45);color:#e9dcff;font:700 8px/1 inherit;display:grid;place-items:center;cursor:pointer;flex:none}
+.vch{flex:1;height:36px;border-radius:8px;border:0;background:var(--sl);display:flex;align-items:center;gap:6px;padding:0 10px;color:var(--t2);font:14px/1.2 inherit;cursor:pointer;text-align:left}
+.vch span{flex:1}
+.bar .pill{height:36px}
+.mc:focus-visible,.vch:focus-visible{outline:2px solid var(--pl);outline-offset:2px}
+.vs{display:none;align-items:center;gap:4px;background:var(--sf);padding:0 8px 6px}
+.vs.open{display:flex}
+.vs input{flex:1;height:36px;border-radius:8px;border:0;background:var(--sl);color:var(--tx);font:16px inherit;padding:0 10px}
+.vs .ct{font-size:12px;color:var(--tm);min-width:30px;text-align:right}
+.vs button{width:32px;height:36px;border:0;background:none;color:var(--pl);cursor:pointer;display:grid;place-items:center}
+.vs button svg{width:18px;height:18px}
+mark{background:rgba(253,203,110,.3);color:var(--tx);border-radius:3px}
+mark.cur{background:rgba(253,203,110,.65)}
+.x{width:30px;height:30px;border-radius:15px;display:grid;place-items:center;color:var(--t2);background:none;border:0;cursor:pointer;margin-top:4px}
+.x svg{width:16px;height:16px}
+.p{margin:0 0 14px;line-height:1.15}
+.w{display:inline-flex;flex-direction:column;align-items:flex-start;vertical-align:bottom;margin:0 4px 6px 0;font-size:16px}
+.w i{font-style:normal;font-size:10px;color:var(--pl);line-height:1.1;min-height:11px}
+.w.s{color:var(--seen)}.w.r{color:var(--rec)}.w.c{color:var(--rcl)}.w.k{color:var(--kn)}
+.tr{color:var(--t2);font-size:14px;line-height:1.45}
+.inl{border-left:2px solid var(--bd);padding-left:10px;margin:-6px 0 14px}
+.bp{margin:0 0 12px;padding:4px 0 4px 10px;border-left:2px solid transparent;transition:border-color .2s,color .2s}
+.bp.hit{border-left-color:var(--pl);color:#d4d4e4}
+.sheet{position:absolute;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;padding:14px}
+.sheet.open{display:flex}
+.sh{width:100%;background:var(--sf);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.sh b{font-size:17px}
+.sh p{margin:0 0 4px;color:var(--t2);font-size:13px}
+.opt{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 10px;border-radius:8px;cursor:pointer;color:var(--t2)}
+.opt.on{background:var(--sl);color:var(--tx);font-weight:600}
+.opt .rd{width:18px;height:18px;border-radius:9px;border:2px solid var(--t2);flex:none}
+.opt.on .rd{border-color:var(--pr);box-shadow:inset 0 0 0 3px var(--sl),inset 0 0 0 9px var(--pr)}
+.note{font-size:12px;color:var(--tm);margin-top:4px}
+.qs{counter-reset:q;padding-left:0;list-style:none}
+.qs li{counter-increment:q;padding-left:30px;position:relative;margin:10px 0}
+.qs li::before{content:counter(q);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:11px;background:var(--pr);color:#fff;font:700 12px/22px inherit;text-align:center}
+/* No panel (v3): the lower pane sits on the page itself, split off by a thin line */
+.np .bar{background:none;border-radius:0;border-top:1px solid var(--bd);padding:12px 0 6px;margin-top:4px}
+.np .vch{background:var(--sf)}
+.np .vs{background:none;padding:0 0 6px}
+.np .pane.b{background:none;border-radius:0;padding:4px 0 0}
+.np .bp{padding-left:10px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>Book side by side, as a top/bottom split</h1>
+<p>LYR-229, version 3: the lower pane as a panel, and a no-panel option (last phone). The other version gets its own pane under the book, in place of the lines between paragraphs. When side by side is off, a pill on the button row turns it on in one tap.</p>
+<p class="note">Sample text: the opening of Kafka's Die Verwandlung, with a plain English version written for this mockup. Tap the pills, scroll the book and drag the bar in the two working phones.</p>
+</header>
+
+<section class="sec">
+<div class="row" id="phones"></div>
+</section>
+
+<section class="sec">
+<h2>How it behaves</h2>
+<ul>
+<li><b>Where the split shows:</b> phones, and wide screens while Word Details or Book settings take the right side (both put the version inline today). Wide screens with nothing on the right keep the two columns.</li>
+<li><b>The lower pane follows the book:</b> as you scroll the book, the version scrolls to the paragraph that pairs with the first one on screen, marked with a thin purple edge. You can scroll the lower pane on its own; it catches up the next time the book moves.</li>
+<li><b>The bar on the lower pane (v2):</b> one row with the version's mini-cover, its chapter picker and a search button, in that order. Drag the bar's empty edge or the grip to give either pane more room (it remembers your size).</li>
+<li><b>Panel or no panel (v3):</b> the third phone gives the lower pane a card background. The fourth drops it: the version sits on the page background like the book, split off by a thin line, so the screen reads as one page cut in two.</li>
+<li><b>Mini-cover:</b> opens the Versions sheet, to pick another version or This book alone (side by side off).</li>
+<li><b>Chapter picker:</b> lists the version's chapters; picking one moves the book above to the chapter that pairs with it, so the two stay together.</li>
+<li><b>Search:</b> opens a search row under the bar that finds words in the version only. Matches are marked, the arrows step through them, and the book above follows to the paired paragraph.</li>
+<li><b>Quick switch:</b> with side by side off and the book linked to a version, a pill with that version's flag and a split icon sits on the button row, after the Versions pill. One tap turns it on with the version you showed last, else the one opened most recently. It hides while side by side is on; the lit Versions pill or the mini-cover turns it off.</li>
+<li><b>Line by line books:</b> where sentences pair one to one, the lower pane still shows paragraphs, and the meaning above a word still comes from its paired sentence, as now.</li>
+</ul>
+
+<h2>Questions for you</h2>
+<ol class="qs">
+<li>Panel (third phone) or no panel (fourth phone)?</li>
+<li>Should the split also replace the two columns on wide screens, or only take the place of the inline text as above?</li>
+<li>Is the mini-cover opening the Versions sheet what you had in mind, or should it do something else (for example, read the version instead)?</li>
+<li>Is the button row with the search and settings pills the right place for the quick switch, or would you like it on the chapter row?</li>
+</ol>
+</section>
+
+<script>
+{
+const DE=[
+"Als Gregor Samsa eines Morgens aus unruhigen Träumen erwachte, fand er sich in seinem Bett zu einem ungeheueren Ungeziefer verwandelt.",
+"Er lag auf seinem panzerartig harten Rücken und sah, wenn er den Kopf ein wenig hob, seinen gewölbten, braunen Bauch.",
+"»Was ist mit mir geschehen?« dachte er. Es war kein Traum. Sein Zimmer, ein richtiges, nur etwas zu kleines Menschenzimmer, lag ruhig zwischen den vier wohlbekannten Wänden.",
+"Gregors Blick richtete sich dann zum Fenster, und das trübe Wetter machte ihn ganz melancholisch.",
+"»Wie wäre es, wenn ich noch ein wenig weiterschliefe und alle Narrheiten vergäße«, dachte er, aber das war gänzlich undurchführbar, denn er war gewöhnt, auf der rechten Seite zu schlafen.",
+"»Ach Gott«, dachte er, »was für einen anstrengenden Beruf habe ich gewählt! Tagaus, tagein auf der Reise.«",
+"Er fühlte ein leichtes Jucken oben auf dem Bauch und schob sich auf dem Rücken langsam näher zum Bettpfosten, um den Kopf besser heben zu können.",
+"Er sah auf die Weckuhr hin, die auf dem Kasten tickte. »Himmlischer Vater!« dachte er. Es war halb sieben Uhr, und die Zeiger gingen ruhig vorwärts."];
+const EN=[
+"When Gregor Samsa woke one morning from troubled dreams, he found himself changed in his bed into a monstrous vermin.",
+"He lay on his hard, shell-like back and, when he lifted his head a little, saw his curved brown belly.",
+"“What has happened to me?” he thought. It was no dream. His room, a proper human room, only a little too small, lay quiet between its four familiar walls.",
+"Then Gregor looked towards the window, and the dull weather made him quite gloomy.",
+"“What if I slept a little longer and forgot all this nonsense,” he thought, but that was quite impossible, for he was used to sleeping on his right side.",
+"“Oh God,” he thought, “what a tiring job I have chosen! Day in, day out on the road.”",
+"He felt a slight itch up on his belly and slowly pushed himself on his back closer to the bedpost, so he could lift his head better.",
+"He looked at the alarm clock ticking on the chest of drawers. “Heavenly Father!” he thought. It was half past six, and the hands were moving calmly on."];
+const VCH=['Chapter One','Chapter Two','Chapter Three'];
+const SAVED={erwachte:['k','woke up'],Träumen:['c','dreams'],Ungeziefer:['s','vermin'],verwandelt:['r','changed'],Rücken:['k','back'],Bauch:['c','belly'],geschehen:['r','happened'],Traum:['k','dream'],Zimmer:['k','room'],Wänden:['c','walls'],Fenster:['k','window'],trübe:['s','dull'],Wetter:['k','weather'],Narrheiten:['s','follies'],gewöhnt:['r','used to'],Beruf:['c','job'],Reise:['k','trip'],Jucken:['s','itch'],Bettpfosten:['s','bedpost'],Weckuhr:['r','alarm clock'],Zeiger:['s','hands'],ruhig:['c','calmly']};
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const words=t=>t.split(' ').map(w=>{const k=w.replace(/[^\p{L}]/gu,''),s=SAVED[k];return `<span class="w ${s?s[0]:''}"><i>${s?esc(s[1]):''}</i>${esc(w)}</span>`}).join('');
+const IC={
+lang:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5h9M8.5 3v2M6 5c.6 3 2.8 6 6 8M11 5c-.8 3.4-3.6 7-7 9"/><path d="M13 21l4-9 4 9M14.4 18h5.2"/></svg>',
+search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5" stroke-linecap="round"/></svg>',
+pick:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13l4 4L16 7M11 16l1 1L22 7"/></svg>',
+cog:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" stroke-linecap="round"/></svg>',
+hide:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>',
+split:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M4 12h16"/><path d="M8 7.5h8M8 16.5h5" stroke-linecap="round"/></svg>',
+back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>',
+fwd:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>',
+down:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>',
+up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 15l6-6 6 6"/></svg>',
+down2:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>',
+x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
+const head=(on,quick)=>`<div class="hd"><div class="cover">DV</div><div class="ttl"><b>Die Verwandlung</b><span>Franz Kafka</span></div></div>
+<div class="pills"><button class="pill ${on?'on':''}" data-a="versions" aria-label="Versions">${IC.lang}</button>${quick?`<button class="pill quick" data-a="quick" aria-label="Show The Metamorphosis side by side"><span class="fl">🇬🇧</span>${IC.split}</button>`:''}<span class="pill">${IC.search}</span><span class="pill">${IC.pick}</span><span class="pill">${IC.cog}</span><span class="pill">${IC.hide}</span></div>
+<div class="ctl"><span class="ib">${IC.back}</span><span class="chap">Erstes Kapitel · 1/3 ${IC.down}</span><span class="ib">${IC.fwd}</span></div>`;
+const today=()=>`<div><div class="phone">${head(true,false)}<div class="lbl">With 🇬🇧 The Metamorphosis</div><div class="page">${DE.map((t,i)=>`<div class="p">${words(t)}</div><div class="tr inl">${i===0?'🇬🇧 ':''}${esc(EN[i])}</div>`).join('')}</div></div><p class="cap"><b>Today.</b> The version's text sits under each paragraph, so the book is broken up and you scroll twice as far.</p></div>`;
+const live=(id,on,np)=>`<div><div class="phone${np?' np':''}" id="${id}" data-on="${on?1:0}"></div><p class="cap">${np?'<b>Side by side on, no panel.</b> The same split and bar, but the lower pane sits on the page itself: no card background, just a thin line with the grip above the bar. The chapter picker matches the book’s own chapter button.':on?'<b>Side by side on.</b> The book on top, the version in its own pane below. The bar on the lower pane has the version’s mini-cover, chapters and search. Scroll the book and the lower pane follows; drag the bar’s edge to resize.':'<b>Side by side off.</b> The new pill after Versions (🇬🇧 + split icon) turns it on in one tap. Try it.'}</p></div>`;
+const ph=document.getElementById('phones');
+ph.innerHTML=today()+live('p1',false)+live('p2',true)+live('p3',true,true);
+const render=el=>{
+  const on=el.dataset.on==='1',r=+(el.dataset.r||0.58);
+  el.innerHTML=head(on,!on)+(on?`<div class="split"><div class="pane a" style="flex:${r}">${DE.map((t,i)=>`<div class="p" data-i="${i}">${words(t)}</div>`).join('')}</div><div class="bar" aria-label="The version beside: drag to resize"><span class="grip"></span><button class="mc" data-a="versions" aria-label="Versions">TM</button><button class="vch" data-a="vchap"><span>🇬🇧 ${esc(VCH[+(el.dataset.vc||0)])} · ${+(el.dataset.vc||0)+1}/3</span>${IC.down}</button><button class="pill" data-a="vsearch" aria-label="Search The Metamorphosis">${IC.search}</button></div><div class="vs"><input type="search" placeholder="Search The Metamorphosis" aria-label="Search The Metamorphosis"><span class="ct"></span><button data-a="vprev" aria-label="Previous match">${IC.up}</button><button data-a="vnext" aria-label="Next match">${IC.down2}</button><button data-a="vclose" aria-label="Close search">${IC.x}</button></div><div class="pane b" style="flex:${1-r}">${EN.map((t,i)=>`<div class="bp tr" data-i="${i}">${esc(t)}</div>`).join('')}</div></div>`:`<div class="page">${DE.map(t=>`<div class="p">${words(t)}</div>`).join('')}</div>`)+
+  `<div class="sheet"><div class="sh"><b>Versions</b><p>Show another version beside this book, paragraph by paragraph.</p><div class="opt ${on?'':'on'}" data-a="off"><span class="rd"></span>This book alone</div><div class="opt ${on?'on':''}" data-a="quick"><span class="rd"></span>🇬🇧 The Metamorphosis</div></div></div><div class="sheet chs"><div class="sh"><b>Chapters of The Metamorphosis</b><p>The book above moves to the chapter that pairs with the one you pick.</p>${VCH.map((c,i)=>`<div class="opt ${i===+(el.dataset.vc||0)?'on':''}" data-a="vpick" data-i="${i}"><span class="rd"></span>${c}</div>`).join('')}</div></div>`;
+  if(on)wire(el);
+};
+const wire=el=>{
+  const a=el.querySelector('.pane.a'),b=el.querySelector('.pane.b'),bar=el.querySelector('.bar'),split=el.querySelector('.split');
+  const sync=()=>{const top=a.scrollTop,ps=[...a.querySelectorAll('.p')];let i=0;for(const p of ps){if(p.offsetTop-a.offsetTop+p.offsetHeight*0.5>top){i=+p.dataset.i;break}}
+    b.querySelectorAll('.bp').forEach(x=>x.classList.toggle('hit',+x.dataset.i===i));const t=b.querySelector(`.bp[data-i="${i}"]`);b.scrollTo({top:t.offsetTop-b.offsetTop-4,behavior:'smooth'})};
+  let raf=0;a.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(sync)});sync();
+  const vs=el.querySelector('.vs'),inp=vs.querySelector('input'),ct=vs.querySelector('.ct');let hits=[],at=0;
+  const show=()=>{b.querySelectorAll('mark').forEach(m=>m.classList.remove('cur'));const m=hits[at];if(!m){ct.textContent=inp.value.trim()?'0':'';return}m.classList.add('cur');ct.textContent=`${at+1}/${hits.length}`;b.scrollTo({top:m.offsetTop-b.offsetTop-30,behavior:'smooth'})};
+  const find=()=>{const q=inp.value.trim().toLowerCase();b.querySelectorAll('.bp').forEach(x=>{const t=EN[+x.dataset.i];if(!q){x.textContent=t;return}let o='',i=0,lt=t.toLowerCase(),j;while((j=lt.indexOf(q,i))>=0){o+=esc(t.slice(i,j))+'<mark>'+esc(t.slice(j,j+q.length))+'</mark>';i=j+q.length}x.innerHTML=o+esc(t.slice(i))});hits=[...b.querySelectorAll('mark')];at=0;show()};
+  inp.addEventListener('input',find);inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&hits.length){at=(at+1)%hits.length;show()}});
+  el.vsearch={open:()=>{vs.classList.add('open');inp.focus()},close:()=>{vs.classList.remove('open');inp.value='';find()},step:d=>{if(hits.length){at=(at+d+hits.length)%hits.length;show()}}};
+  bar.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;bar.setPointerCapture(e.pointerId);const box=split.getBoundingClientRect();
+    const mv=ev=>{const r=Math.min(.78,Math.max(.3,(ev.clientY-box.top)/box.height));el.dataset.r=r;a.style.flex=r;b.style.flex=1-r};
+    const up=()=>{bar.removeEventListener('pointermove',mv);bar.removeEventListener('pointerup',up)};bar.addEventListener('pointermove',mv);bar.addEventListener('pointerup',up)});
+};
+['p1','p2','p3'].forEach(id=>{const el=document.getElementById(id);render(el);el.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const s=el.querySelector('.sheet');
+  if(t.dataset.a==='versions'){s.classList.add('open');return}
+  if(t.dataset.a==='vchap'){el.querySelector('.chs').classList.add('open');return}
+  if(t.dataset.a==='vpick'){el.dataset.vc=t.dataset.i;render(el);return}
+  if(t.dataset.a==='vsearch'){el.vsearch.open();return}
+  if(t.dataset.a==='vclose'){el.vsearch.close();return}
+  if(t.dataset.a==='vprev'||t.dataset.a==='vnext'){el.vsearch.step(t.dataset.a==='vnext'?1:-1);return}
+  if(t.dataset.a==='quick'){el.dataset.on='1';render(el);return}
+  if(t.dataset.a==='off'){el.dataset.on='0';render(el);return}});
+  el.addEventListener('click',e=>{if(e.target.classList.contains('sheet'))e.target.classList.remove('open')})});
+}
+</script>
+</body>
+</html>

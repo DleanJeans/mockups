@@ -1,0 +1,37 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Sunlight pause for bus rides</title><meta name="claude:search" content="A mock-up of a phone app screen for pausing sunlight tracking. It shows a Pause panel with a pinned pause and new set-time pause buttons for riding a bus or car, and the button state after pausing. Dark app UI."><style>
+body{margin:0;align-items:flex-start;background:#121212;font-family:Roboto,Arial,sans-serif;color:#fff;display:flex;flex-wrap:wrap;gap:24px;padding:20px;color-scheme:dark}
+.ph{width:360px;max-width:100%;background:#1e1e1e;border-radius:16px;padding:14px;box-sizing:border-box}
+.cap{color:#888;font-size:12px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
+.row{display:flex;gap:6px}.btn{flex:1;text-align:center;background:#2a2a2a;border:1px solid #2a2a2a;border-radius:12px;padding:9px 4px}
+.btn.open{border-color:#fbbf24}.btn.on{background:#fbbf24;border-color:#fbbf24;color:#1a1300}.btn.on .d{color:#1a1300}
+.ic{font-size:16px}.l{font-size:13px;font-weight:700}.d{font-size:11px;color:#888}
+.card{background:#2a2a2a;border-radius:10px;padding:12px;margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.t{font-size:14px;font-weight:700}.x{font-size:12px;color:#888;line-height:16px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{border:1px solid #555;border-radius:14px;padding:5px 11px;font-size:13px}
+.new{outline:2px dashed #5ab0ff;outline-offset:3px;border-radius:6px}
+.tr{display:flex;justify-content:space-between;align-items:center}.tl{color:#ccc;font-size:14px}.tv{background:#333;border-radius:8px;padding:8px 14px;font-size:16px;font-weight:700}
+.info{width:16px;height:16px;border-radius:8px;border:1.5px solid #888;color:#888;display:flex;align-items:center;justify-content:center;font:italic 700 10px Georgia,serif}.tip{background:#333;border-radius:8px;padding:10px 12px;font-size:12px;line-height:16px;color:#ccc;position:relative;margin-top:4px}.tip:before{content:"";position:absolute;top:-6px;left:var(--a,150px);border:6px solid transparent;border-top:0;border-bottom-color:#333}
+hr{border:0;border-top:1px solid #333;margin:2px 0;width:100%}
+.note{color:#5ab0ff;font-size:11px;margin-top:10px}
+</style></head><body>
+<div class="ph"><div class="cap">1 · Tap Pause</div>
+<div class="row"><div class="btn"><div class="ic">🚶</div><div class="l">Outside Mode</div><div class="d">Off</div></div>
+<div class="btn open"><div class="ic">⏸</div><div class="l">Pause</div><div class="d">Not a saved place</div></div>
+<div class="btn"><div class="ic">✋</div><div class="l">I'm outside</div><div class="d">Balcony, etc.</div></div></div>
+<div class="card"><div class="chips new" style="align-items:center"><div class="chip">📍 Pause here</div><div class="info">i</div></div>
+<hr><div class="new" style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;gap:8px;align-items:center"><div class="t">Inside a vehicle</div><div class="info">i</div></div>
+<div class="tr"><span class="tl">Pause until</span><span style="display:flex;gap:8px;align-items:center"><span class="tv">10:15 AM</span><span class="chip">⏸ Pause</span></span></div></div>
+</div><div class="note">Dashed blue = changed. The "Pause here" title is gone; its explanation, and the vehicle one, moved behind ⓘ buttons (see 3). Tapping the time opens the phone's clock picker (starts 1 h from now). A time earlier than now means tomorrow. The old 30 min / 1 h / 2 h chips are gone; when location fails, this same picker is the fallback.</div></div>
+<div class="ph"><div class="cap">2 · After tapping Pause</div>
+<div class="row"><div class="btn"><div class="ic">🚶</div><div class="l">Outside Mode</div><div class="d">Off</div></div>
+<div class="btn on"><div class="ic">▶</div><div class="l">Paused</div><div class="d">until 10:15 AM</div></div>
+<div class="btn"><div class="ic">✋</div><div class="l">I'm outside</div><div class="d">Balcony, etc.</div></div></div>
+<div class="note">Moving doesn't end this pause. Tap Paused to resume early.</div></div>
+<div class="ph"><div class="cap">3 · Tapping ⓘ</div>
+<div class="card"><div class="chips" style="align-items:center"><div class="chip">📍 Pause here</div><div class="info" style="border-color:#fbbf24;color:#fbbf24">i</div></div>
+<div class="tip">Somewhere you haven't saved as a place? Drops a temporary pin here (10 m). Counting resumes and the pin is removed when you leave it.</div></div>
+<div class="card" style="margin-top:12px"><div style="display:flex;gap:8px;align-items:center"><div class="t">Inside a vehicle</div><div class="info" style="border-color:#fbbf24;color:#fbbf24">i</div></div>
+<div class="tip" style="--a:118px">A pin ends as soon as you move. Pause for a set time instead. It ends by itself, or tap Paused to resume.</div></div>
+<div class="note">Tap ⓘ again, or anywhere else, to hide it. The icon is small (16 px) but its tap area stays finger-sized.</div></div>
+</body></html>

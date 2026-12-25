@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REC-27 mockup: Already outside</title>
+<meta name="claude:search" content="Mobile app UI mockup of a Sunlight sheet with three action buttons and a new Already outside card. Shows three states: Outside Mode on while still inside a place's exit radius, after tapping, and when you are clear of the radius. Dark theme, dashed blue outline marks new parts.">
+<style>
+body{margin:0;background:#111;color:#eee;font-family:system-ui,sans-serif;padding:20px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.panel{background:#1c1c1c;border-radius:18px;padding:16px;width:340px}
+h2{font-size:12px;letter-spacing:.08em;color:#888;margin:0 0 12px;font-weight:500}
+.row{display:flex;gap:6px}
+.btn{flex:1;background:#2a2a2a;border:1px solid #2a2a2a;border-radius:12px;padding:9px 4px;text-align:center}
+.btn b{display:block;font-size:13px}.btn span{font-size:11px;color:#888}.btn i{font-style:normal;font-size:18px;display:block}
+.on{background:#fbbf24;border-color:#fbbf24}.on b,.on span,.on i{color:#1a1300}
+.hint{font-size:11px;color:#777;line-height:15px;margin:8px 4px 0}
+.card{background:#262626;border-radius:12px;padding:12px;margin-top:8px}
+.card h3{margin:0 0 4px;font-size:14px}.card p{margin:0 0 10px;font-size:12px;color:#999;line-height:17px}
+.chip{display:inline-block;border:1px solid #555;border-radius:999px;padding:7px 12px;font-size:13px}
+.chip.primary{background:#fbbf24;border-color:#fbbf24;color:#1a1300;font-weight:700}
+.new{outline:2px dashed #4da3ff;outline-offset:3px}
+.info{display:inline-flex;width:16px;height:16px;border-radius:50%;border:1px solid #888;color:#aaa;font-size:11px;align-items:center;justify-content:center;margin-left:6px;font-style:normal;vertical-align:middle}
+.bubble{background:#333;border-radius:10px;padding:10px;font-size:12px;color:#ddd;line-height:17px;margin:0 0 10px}
+.note{color:#4da3ff;font-size:12px;margin-top:12px;line-height:17px}
+</style></head><body>
+
+<div class="panel"><h2>1 · OUTSIDE MODE ON, STILL INSIDE HOME'S EXIT RADIUS (62 m of 150 m)</h2>
+<div class="row">
+<div class="btn on"><i>🚶</i><b>Outside Mode</b><span>On · 4m</span></div>
+<div class="btn"><i>⏸</i><b>Pause</b><span>Not a saved place</span></div>
+<div class="btn"><i>✋</i><b>I'm outside</b><span>Balcony, etc.</span></div></div>
+<div class="hint">Following you about every second, even with the screen off. Uses more battery, so stop it once you're back.</div>
+<div class="card new"><div class="bubble">You're still inside Home's exit radius, so Sunlight counts you as indoors. Standing outside about to move? Start counting now.</div>
+<span class="chip primary">☀️ Already outside</span><i class="info">i</i></div>
+<div class="note">Dashed blue = new. No title (it repeated the button). The explanation sits behind the ⓘ next to the button (shown open here); tap again to hide it. Card shows only while Outside Mode is on and you are inside a saved place's exit radius.</div></div>
+
+<div class="panel"><h2>2 · AFTER TAPPING</h2>
+<div class="row">
+<div class="btn on"><i>🚶</i><b>Outside Mode</b><span>On · 4m</span></div>
+<div class="btn"><i>⏸</i><b>Pause</b><span>Not a saved place</span></div>
+<div class="btn"><i>✋</i><b>I'm outside</b><span>Balcony, etc.</span></div></div>
+<div class="hint">Following you about every second, even with the screen off. Uses more battery, so stop it once you're back.</div>
+<div class="card new"><h3>Counting you as outside since 3:42 PM<i class="info">i</i></h3>
+<span class="chip">⏹ Stop</span></div>
+<div class="note">ⓘ (closed): counting stays on while you're near Home and stops when you walk back inside its arrival radius (100 m). Stop ends the outside count now (time so far is kept) and goes back to 1.</div></div>
+
+<div class="panel"><h2>3 · CLEAR OF THE EXIT RADIUS (OR OUTSIDE MODE OFF)</h2>
+<div class="row">
+<div class="btn on"><i>🚶</i><b>Outside Mode</b><span>On · 9m</span></div>
+<div class="btn"><i>⏸</i><b>Pause</b><span>Not a saved place</span></div>
+<div class="btn"><i>✋</i><b>I'm outside</b><span>Balcony, etc.</span></div></div>
+<div class="hint">Following you about every second, even with the screen off. Uses more battery, so stop it once you're back.</div>
+<div class="note">No card: Sunlight already counts you as outside, so the button is hidden.</div></div>
+</body></html>

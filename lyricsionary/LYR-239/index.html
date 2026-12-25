@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LYR-239: Next chapter button redesigns</title>
+<meta name="claude:search" content="Mockup of four redesigns for the button at the end of a chapter in the Lyricsionary book reader, shown side by side on dark phone screens with today's full-width purple button for comparison. Quiet card, text link, chapter opener and small arrow styles, plus the pick shown in the top/bottom split and at the end of the book.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0F0F1A;--sf:#1A1A2E;--sl:#25253D;--bd:#2D2D44;--tx:#fff;--t2:#A0A0B8;--tm:#6C6C80;--pr:#6C5CE7;--pl:#A29BFE;--seen:#FF6B6B;--rec:#FDCB6E;--rcl:#A3E635;--kn:#00B894}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#07070e;color:var(--tx);font:16px/1.5 "Google Sans",system-ui,sans-serif;overflow-x:clip}
+header,.sec{max-width:1240px;margin:0 auto;padding:0 16px}
+header{padding-top:28px}
+h1{font-size:34px;line-height:1.08;margin:0 0 10px}
+header p,.sec>p{color:var(--t2);max-width:760px;margin:0 0 8px}
+h2{font-size:21px;margin:34px 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start;margin-top:14px}
+figure{margin:0;width:320px}
+figcaption{font-size:14px;color:var(--t2);margin:10px 2px 0}
+figcaption b{color:var(--tx);display:block;font-size:16px;margin-bottom:2px}
+.rec{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--pr);border-radius:10px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.phone{height:520px;background:var(--bg);border:1px solid var(--bd);border-radius:24px;padding:14px 14px 0;display:flex;flex-direction:column;overflow:hidden}
+.ctl{display:flex;gap:6px;margin-bottom:12px;flex:none}
+.ib{width:40px;height:40px;border-radius:8px;background:var(--sf);display:grid;place-items:center;color:var(--tx);flex:none}
+.ib svg,.chev svg{width:18px;height:18px}
+.chap{flex:1;min-height:40px;border-radius:8px;background:var(--sf);display:flex;align-items:center;padding:4px 12px;color:var(--t2);font-size:14px;line-height:1.25}
+.page{flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:34px}
+.p{margin:0 0 14px;line-height:1.15}
+.w{display:inline-flex;flex-direction:column;vertical-align:bottom;margin:0 4px 6px 0;font-size:16px}
+.w i{font-style:normal;font-size:10px;color:var(--pl);line-height:1.1;min-height:11px}
+.w.s{color:var(--seen)}.w.r{color:var(--rec)}.w.c{color:var(--rcl)}.w.k{color:var(--kn)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--pl);outline-offset:3px}
+
+/* Today */
+.today{display:block;margin:12px auto 0;background:var(--pr);border:0;border-radius:12px;padding:10px 18px;min-height:44px;color:#fff;font-weight:600;font-size:15px}
+
+/* A: quiet card */
+.end{display:flex;align-items:center;gap:10px;color:var(--tm);font-size:13px;margin:10px 0 14px}
+.end::before,.end::after{content:"";flex:1;height:1px;background:var(--bd)}
+.card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;min-height:56px}
+.card:active{background:var(--sl)}
+.card .t{flex:1}
+.card small{display:block;font-size:13px;color:var(--tm);margin-bottom:2px}
+.card span{font-size:16px;line-height:1.3}
+.chev{color:var(--pl);flex:none;display:grid}
+
+/* B: text link */
+.orn{text-align:center;color:var(--tm);letter-spacing:6px;margin:8px 0 10px}
+.link{display:block;margin:0 auto;background:none;border:0;padding:8px 12px;min-height:44px;text-align:center}
+.link b{display:block;color:var(--pl);font-size:15px;font-weight:600}
+.link span{display:block;color:var(--t2);font-size:14px;margin-top:2px}
+
+/* C: chapter opener */
+.open{text-align:center;padding-top:6px}
+.open small{display:block;color:var(--tm);font-size:13px}
+.open h3{font-size:20px;line-height:1.25;margin:4px 6px 14px;font-weight:700}
+.ghost{background:none;border:1px solid var(--pl);color:var(--pl);border-radius:22px;min-height:44px;padding:0 20px;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.ghost svg{width:16px;height:16px}
+
+/* D: small arrow */
+.prog{height:4px;border-radius:2px;background:var(--sl);margin:6px 0 6px;overflow:hidden}
+.prog i{display:block;height:100%;width:8%;background:var(--pl)}
+.progl{font-size:13px;color:var(--tm);margin-bottom:14px}
+.arow{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;padding:0;text-align:left}
+.arow .t{flex:1}
+.arow small{display:block;font-size:13px;color:var(--tm)}
+.arow span{font-size:16px;line-height:1.3}
+.circ{width:44px;height:44px;border-radius:22px;background:var(--pr);display:grid;place-items:center;color:#fff;flex:none}
+.circ svg{width:20px;height:20px}
+
+/* Split */
+.top{flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:14px}
+.bar{border-top:1px solid var(--bd);padding:12px 0 6px;position:relative;flex:none}
+.bar::before{content:"";position:absolute;top:4px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--bd)}
+.barrow{display:flex;gap:8px;align-items:center}
+.mc{width:24px;height:34px;border-radius:3px;background:linear-gradient(160deg,#3d6b5a,#1f3a33);flex:none}
+.vch{flex:1;min-height:36px;border-radius:8px;background:var(--sf);display:flex;align-items:center;padding:4px 10px;color:var(--t2);font-size:13px;line-height:1.25}
+.bot{height:150px;overflow:hidden;color:var(--t2);font-size:14px;line-height:1.45;padding:4px 0 0 10px;flex:none}
+
+/* End of book */
+.fin{text-align:center;color:var(--t2);font-size:15px}
+
+.notes{max-width:780px;color:var(--t2);padding-left:20px}
+.notes li{margin:6px 0}.notes b{color:var(--tx)}
+footer{max-width:1240px;margin:30px auto 40px;padding:0 16px;font-size:13px;color:var(--tm)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>A quieter Next chapter button</h1>
+<p>Today's button is a full-width purple call to action, which is louder than anything else on a reading page. Each design below keeps the full chapter title (no cut-off text) and a tap target of at least 44px, but uses the reader's own colours: the dark surface, the thin border lines and the light purple used for links.</p>
+<p>I'd go with <b style="color:var(--tx)">A, the quiet card</b>. It matches the chapter picker at the top of the page, reads as "the end of this chapter" at a glance, and long titles wrap cleanly. Tell me a letter, or what to change.</p>
+</header>
+
+<section class="sec">
+<h2>Four options, next to today's</h2>
+<div class="row" id="opts"></div>
+</section>
+
+<section class="sec">
+<h2>Option A in the other places it shows</h2>
+<p>The same footer sits at the bottom of the book's pane in the top/bottom split (LYR-229), and the last chapter shows "The end" in its place.</p>
+<div class="row" id="more"></div>
+<ul class="notes">
+<li><b>Split:</b> the card fills the top pane's width like the paragraphs above it, so it never runs under the bar or into the version pane.</li>
+<li><b>Wide web:</b> it keeps the page's 820px reading width, so it stays the width of the text column rather than stretching across the screen.</li>
+<li><b>The end:</b> the same divider with "The end of the book", in place of a bare grey line.</li>
+</ul>
+</section>
+<footer>Sample text in the phones is made up for this mockup. Colours and sizes come from the app's theme.</footer>
+
+<script>
+{
+const chev='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+const arr='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const left='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>';
+const next="2 - Pourquoi les parties s'amalgament";
+const W=(t,c='',m='')=>`<span class="w ${c}"><i>${m}</i>${t}</span>`;
+const text=`<div class="p">${W('Le','k')}${W('soir','c','evening')}${W('tombait','s','was falling')}${W('sur','k')}${W('la','k')}${W('ville,','r','town')}${W('et','k')}${W('chacun','r','everyone')}${W('rentrait','s','went home')}${W('chez','c')}${W('soi.','k')}</div>
+<div class="p">${W('Il','k')}${W('ferma','s','closed')}${W('le','k')}${W('carnet','s','notebook')}${W('sans','c','without')}${W('rien','k')}${W('dire,','k')}${W('certain','r')}${W('que','k')}${W('la','k')}${W('suite','s','the rest')}${W('viendrait','r','would come')}${W('demain.','k')}</div>`;
+const head=`<div class="ctl"><div class="ib">${left}</div><div class="chap">1 - Un début · 1/12</div><div class="ib">${chev}</div></div>`;
+const foot={
+today:`<button class="today">Next chapter: ${next}</button>`,
+A:`<div class="end">End of chapter 1</div><button class="card"><div class="t"><small>Next chapter</small><span>${next}</span></div><div class="chev">${chev}</div></button>`,
+B:`<div class="orn">· · ·</div><button class="link"><b>Next chapter →</b><span>${next}</span></button>`,
+C:`<div class="end">End of chapter 1</div><div class="open"><small>Chapter 2 of 12</small><h3>Pourquoi les parties s'amalgament</h3><button class="ghost">Keep reading ${arr}</button></div>`,
+D:`<div class="prog"><i></i></div><div class="progl">Chapter 1 of 12 done</div><button class="arow"><div class="t"><small>Up next</small><span>${next}</span></div><div class="circ">${arr}</div></button>`
+};
+const opts=[
+['today','Today','A full-width purple pill, the loudest thing on the page.'],
+['A','A. Quiet card','A thin "End of chapter 1" divider, then a dark card with the next title and a light purple arrow. Same look as the chapter picker.',1],
+['B','B. Text link','Just a light purple link and the title under it, after a small break mark. The calmest, but easy to scroll past.'],
+['C','C. Chapter opener','Shows the next chapter like the opening of a new page, with an outlined Keep reading button. More of a pause between chapters.'],
+['D','D. Small arrow','A thin progress line through the book, then the title with a round purple arrow. Keeps a touch of colour without the big pill.']
+];
+const phone=(inner)=>`<div class="phone">${head}<div class="page">${inner}</div></div>`;
+document.getElementById('opts').innerHTML=opts.map(([k,t,d,r])=>`<figure>${phone(text+foot[k])}<figcaption><b>${t}${r?'<span class="rec">My pick</span>':''}</b>${d}</figcaption></figure>`).join('');
+const split=`<div class="phone">${head}<div class="top">${text}${foot.A}</div><div class="bar"><div class="barrow"><div class="mc"></div><div class="vch">🇬🇧 1 - A beginning · 1/12</div><div class="ib" style="width:36px;height:36px">${chev}</div></div></div><div class="bot">Evening was falling over the town, and everyone was going home. He closed the notebook without a word, sure that the rest would come tomorrow.</div></div>`;
+const last=`<div class="phone"><div class="ctl"><div class="ib">${left}</div><div class="chap">12 - La fin · 12/12</div><div class="ib" style="opacity:.4">${chev}</div></div><div class="page">${text}<div class="end">The end of the book</div></div></div>`;
+document.getElementById('more').innerHTML=`<figure>${split}<figcaption><b>A in the top/bottom split</b>The card ends the book's pane, above the bar.</figcaption></figure><figure>${last}<figcaption><b>A on the last chapter</b>The divider says the book is over.</figcaption></figure>`;
+}
+</script>
+</body>
+</html>

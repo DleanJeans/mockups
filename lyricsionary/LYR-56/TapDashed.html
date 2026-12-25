@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tap a dashed pill</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0F0F1A}
+a{color:#A29BFE}a:hover{color:#fff}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:36px;box-sizing:border-box;padding:6px 12px;border-radius:18px;font:500 14px Inter,system-ui,sans-serif;cursor:pointer}
+.solid{background:#6C5CE7;border:1.5px solid #6C5CE7;color:#fff}
+.dashed{background:transparent;border:1.5px dashed #6C6C80;color:#A0A0B8}
+.count{font-size:11px;font-weight:700;background:rgba(255,255,255,.22);border-radius:9px;padding:1px 6px}
+.pos{font-size:12px;font-style:italic;color:#8A8AA0}
+.card{background:#1A1A2E;border:1px solid #2D2D44;border-radius:16px;overflow:hidden}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #0F0F1A; color: #FFFFFF; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #2D2D44">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+<div style="font-size: 17px; font-weight: 700">Word Details</div>
+</div>
+<div style="padding: 18px 16px 0; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: baseline; gap: 12px">
+<div style="font-size: 34px; font-weight: 800">wer</div>
+<div style="font-size: 18px; color: #A0A0B8">/veːr/</div>
+<div style="margin-left: auto; font-size: 12px; color: #A0A0B8; border: 1px solid #2D2D44; border-radius: 10px; padding: 3px 8px">German · pron.</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: baseline; justify-content: space-between">
+<div style="font-size: 14px; font-weight: 600">Meanings</div>
+<div style="font-size: 11px; color: #8A8AA0">dashed = from Wiktionary</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button class="pill solid" aria-label="someone, used in 1 context">someone<span class="count">1</span></button>
+<button class="pill solid" aria-label="who, used in 1 context">who<span class="count">1</span></button>
+<button class="pill solid" aria-label="whoever, used in 1 context" style="box-shadow: 0 0 0 3px rgba(162,155,254,.45)">whoever<span class="count">1</span></button>
+</div>
+</div><div style="font-size: 14px; font-weight: 600; margin-top: 4px">Contexts</div><div style="font-size: 12px; color: #8A8AA0">2 more contexts above</div><div class="card" style="border-color: #A29BFE; box-shadow: 0 0 0 2px rgba(162,155,254,.35)">
+<div style="display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #25253D">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A29BFE" stroke-width="2" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+<div style="font-size: 14px; font-weight: 700">No song yet</div><div style="font-size: 13px; color: #A0A0B8">· add a line</div><span style="margin-left: auto; font-size: 11px; font-weight: 700; color: #0F0F1A; background: #A29BFE; border-radius: 8px; padding: 2px 7px">NEW</span>
+</div>
+<div style="padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 18px; font-weight: 600"><span style="color: #6C6C80">Type or paste a line…</span></div>
+<div style="font-size: 14px; font-style: italic; color: #A0A0B8"><span style="color: #6C6C80">Translation</span></div>
+<div style="background: #0F0F1A; border: 1px solid #2D2D44; border-radius: 10px; padding: 10px 12px; font-size: 15px">whoever</div>
+</div>
+</div><div style="font-size: 12px; color: #8A8AA0; text-align: center">Unsaved until you tap Save. Remove the card to undo.</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+<script src="../../board.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Notification quiz result with skill points</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+.n{background:#2a3428;border-radius:24px;padding:20px 22px 14px;display:flex;gap:16px;color:#e3e8df}
+.ic{width:44px;height:44px;border-radius:50%;background:#f4f4f6;display:flex;align-items:center;justify-content:center;flex:none}
+.ic span{width:22px;height:22px;border-radius:6px;background:#2b2a4c}
+.app{font-size:15px;color:#c3cbbf}
+.t{font-size:17px;font-weight:500;margin-top:6px;color:#f1f4ee}
+.b{font-size:15px;color:#c3cbbf;margin-top:2px;white-space:pre-line;line-height:1.45}
+.acts{display:flex;gap:8px;margin-top:12px}
+.act{font:500 14px Roboto,sans-serif;color:#b9d6a8;background:#3a4637;border:0;border-radius:18px;padding:10px 18px;min-height:40px}
+.lbl{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5d6b58;margin:0 0 10px}
+.cap{font-size:14px;color:#4c5848;margin:10px 4px 0;line-height:1.45}
+</style>
+</helmet>
+<div style="width:1200px;box-sizing:border-box;padding:48px 56px;background:#eef1ea;font-family:Roboto,sans-serif;display:flex;flex-direction:column;gap:32px">
+<div>
+<h1 style="margin:0;font-size:34px;color:#1f261d">Notification quiz: show skill points and a Next quiz button</h1>
+<p style="margin:8px 0 0;font-size:16px;color:#4c5848;max-width:900px;line-height:1.5">The result notification that replaces the quiz after you answer. The title says right or wrong plus what changed, the body keeps the answer and adds each tested skill before and after, and a Next quiz button sends another due word straight away without opening the app.</p>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px">
+
+<div>
+<p class="lbl">Today</p>
+<div class="n"><div class="ic"><span></span></div><div style="flex:1">
+<div class="app">Lyricsionary · 9:02 AM</div>
+<div class="t">Correct</div>
+<div class="b">wenn means if</div>
+</div></div>
+<p class="cap">No sign of what the answer did to the word, and getting another quiz means waiting hours or opening the app.</p>
+</div>
+
+<div>
+<p class="lbl">Proposed · right answer (Pick the meaning)</p>
+<div class="n"><div class="ic"><span></span></div><div style="flex:1">
+<div class="app">Lyricsionary · 9:02 AM</div>
+<div class="t">Correct · Meaning +25</div>
+<div class="b">wenn means if
+Meaning 25% → 50% · word 25% → 38%</div>
+<div class="acts"><button class="act">Next quiz</button></div>
+</div></div>
+<p class="cap">Collapsed, Android shows only the title, so the gain sits there. Expanded, the body shows the exact before and after.</p>
+</div>
+
+<div>
+<p class="lbl">Proposed · typed answer counts two skills</p>
+<div class="n"><div class="ic"><span></span></div><div style="flex:1">
+<div class="app">Lyricsionary · 1:00 PM</div>
+<div class="t">Correct · Writing +25, Meaning +25</div>
+<div class="b">Herz
+Writing 0% → 25% · Meaning 50% → 75%</div>
+<div class="acts"><button class="act">Next quiz</button></div>
+</div></div>
+<p class="cap">Type in the blank counts toward Writing and Meaning, same as in Review.</p>
+</div>
+
+<div>
+<p class="lbl">Proposed · wrong answer</p>
+<div class="n"><div class="ic"><span></span></div><div style="flex:1">
+<div class="app">Lyricsionary · 5:00 PM</div>
+<div class="t">Not quite · Meaning −25</div>
+<div class="b">wenn means if
+Meaning 50% → 25% · word 38% → 25%</div>
+<div class="acts"><button class="act">Next quiz</button></div>
+</div></div>
+<p class="cap">When a wrong answer takes nothing away, the line reads “Meaning 25% · no change”.</p>
+</div>
+
+<div>
+<p class="lbl">Proposed · right, but no room to grow</p>
+<div class="n"><div class="ic"><span></span></div><div style="flex:1">
+<div class="app">Lyricsionary · 7:00 PM</div>
+<div class="t">Correct</div>
+<div class="b">Sonne means sun
+Meaning 50% · easy quizzes stop at 50</div>
+<div class="acts"><button class="act">Next quiz</button></div>
+</div></div>
+<p class="cap">Same reasons the in-app result gives: “easy quizzes stop at 50” or “one hard answer counts a day”.</p>
+</div>
+
+<div>
+<p class="lbl">After tapping Next quiz with nothing due</p>
+<div class="n"><div class="ic"><span></span></div><div style="flex:1">
+<div class="app">Lyricsionary · 7:01 PM</div>
+<div class="t">All caught up</div>
+<div class="b">No words are due right now.</div>
+</div></div>
+<p class="cap">Otherwise the result is replaced by a new quiz at once. The regular schedule carries on as before.</p>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":1100}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+<script src="../../board.js"></script>
+</body>
+</html>

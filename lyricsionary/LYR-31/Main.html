@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phone progress sidebar</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#A29BFE}a:hover{color:#fff}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 1160px; box-sizing: border-box; background: #0F0F1A; font-family: Inter, system-ui, sans-serif; color: #fff; display: flex; justify-content: flex-end">
+<div style="width: 300px; background: #1A1A2E; border-left: 1px solid #2D2D44; padding: 20px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+
+<div style="display: flex; align-items: center; gap: 10px">
+<div style="width: 36px; height: 36px; border-radius: 18px; background: #6C5CE7; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px">AR</div>
+<div style="flex: 1; min-width: 0">
+<div style="font-size: 15px; font-weight: 600">Alex Reed</div>
+<div style="font-size: 12px; color: #A0A0B8; display: flex; align-items: center; gap: 5px"><span style="width: 7px; height: 7px; border-radius: 4px; background: #00B894; display: inline-block"></span>Synced 3 min ago</div>
+</div>
+<button aria-label="Settings" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #2D2D44; background: #25253D; color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A29BFE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+</button>
+</div>
+
+<div style="background: #25253D; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: #A0A0B8">TODAY</div>
+<div style="font-size: 12px; color: #A0A0B8">20 / 20 answers</div>
+</div>
+<div style="height: 6px; border-radius: 3px; background: #00B894"></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{rings}}" as="r" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+<div style="width: 46px; height: 46px; border-radius: 23px; border: 4px solid {{r.ring}}; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">{{r.code}}</div>
+<div style="font-size: 12px; color: {{r.daysColor}}; font-weight: 600">{{r.days}}d</div>
+</div>
+</sc-for>
+</div>
+<div style="font-size: 11px; color: #A0A0B8">Tap a ring for its streak calendar</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div style="background: #25253D; border-radius: 12px; padding: 10px 8px"><div style="font-size: 20px; font-weight: 700; color: #FDCB6E">15</div><div style="font-size: 11px; color: #A0A0B8">day streak</div></div>
+<div style="background: #25253D; border-radius: 12px; padding: 10px 8px"><div style="font-size: 20px; font-weight: 700">108</div><div style="font-size: 11px; color: #A0A0B8">saved this week</div></div>
+<div style="background: #25253D; border-radius: 12px; padding: 10px 8px"><div style="font-size: 20px; font-weight: 700">446</div><div style="font-size: 11px; color: #A0A0B8">answers this week</div></div>
+</div>
+
+<div style="background: #25253D; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 13px; font-weight: 600">Last 7 days</div>
+<div style="display: flex; align-items: flex-end; gap: 8px; height: 56px">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="7">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px">
+<div style="width: 100%; height: {{b.h}}px; border-radius: 4px; background: #A29BFE"></div>
+<div style="font-size: 10px; color: #A0A0B8">{{b.d}}</div>
+</div>
+</sc-for>
+</div>
+<div style="font-size: 12px; color: #A0A0B8">38m today · 7h 35m in 7 days</div>
+</div>
+
+<div style="background: #25253D; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 13px; font-weight: 600">1,659 words by score</div>
+<div style="display: flex; height: 10px; border-radius: 5px; overflow: hidden"><div style="flex: 1083; background: #E17055"></div><div style="flex: 141; background: #FDCB6E"></div><div style="flex: 53; background: #A29BFE"></div><div style="flex: 382; background: #00B894"></div></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); font-size: 11px; color: #A0A0B8"><div><b style="color: #fff; font-size: 13px">1083</b><br>0–24%</div><div><b style="color: #fff; font-size: 13px">141</b><br>25–49%</div><div><b style="color: #fff; font-size: 13px">53</b><br>50–99%</div><div><b style="color: #fff; font-size: 13px">382</b><br>100%</div></div>
+</div>
+
+<div style="background: #25253D; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center"><div style="font-size: 13px; font-weight: 600">Vocabulary level</div><div style="font-size: 12px; color: #A29BFE; border: 1px solid #2D2D44; border-radius: 10px; padding: 3px 8px">Meaning</div></div>
+<sc-for list="{{levels}}" as="l" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; justify-content: space-between; font-size: 13px"><span style="font-weight: 600">{{l.name}}</span><span style="color: {{l.badge}}; font-weight: 700; font-size: 12px">{{l.level}}</span></div>
+<div style="height: 4px; border-radius: 2px; background: #2D2D44"><div style="height: 4px; border-radius: 2px; width: {{l.pct}}; background: {{l.badge}}"></div></div>
+<div style="font-size: 11px; color: #A0A0B8">{{l.sub}}</div>
+</div>
+</sc-for>
+</div>
+
+<div style="background: #25253D; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: #FDCB6E">WORD OF THE DAY</div>
+<div style="font-size: 18px; font-weight: 700">entasse</div>
+<div style="font-size: 13px; color: #A0A0B8">pile up</div>
+<div style="font-size: 13px; font-style: italic">Puis j'<b style="color: #A29BFE">entasse</b>, ouais</div>
+<div style="font-size: 11px; color: #6C6C80">ÉTINCELLE</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button style="height: 44px; border-radius: 12px; border: 0; background: #6C5CE7; color: #fff; font: inherit; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path><path d="M21 3v5h-5"></path></svg>Check for updates</button>
+<button style="height: 44px; border-radius: 12px; border: 1px solid #2D2D44; background: #25253D; color: #fff; font: inherit; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9"></path><path d="M6.3 6.3a8 8 0 1 0 11.4 0"></path></svg>Restart app</button>
+</div>
+<div style="font-size: 11px; color: #6C6C80; text-align: center">Lyricsionary · v1.0 · swipe from the right to open</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1160}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const on = '#FDCB6E', off = '#6C5CE7';
+    return {
+      rings: [
+        { code: 'FR', days: 15, ring: on, daysColor: on },
+        { code: 'DE', days: 4, ring: on, daysColor: on },
+        { code: 'PT', days: 0, ring: '#2D2D44', daysColor: '#A0A0B8' },
+        { code: 'IT', days: 2, ring: off, daysColor: '#A0A0B8' },
+      ],
+      bars: [['F',8],['S',44],['S',26],['M',6],['T',4],['W',4],['T',20]].map(([d,h]) => ({ d, h })),
+      levels: [
+        { name: 'French', level: 'C1', badge: '#E84393', pct: '70%', sub: '13,632 words · 2,368 to C2' },
+        { name: 'German', level: 'A0', badge: '#A0A0B8', pct: '16%', sub: '103 words · 547 to A1' },
+        { name: 'Italian', level: 'A0', badge: '#A0A0B8', pct: '3%', sub: '13 words · 487 to A1' },
+        { name: 'Portuguese', level: 'A0', badge: '#A0A0B8', pct: '2%', sub: '12 words · 488 to A1' },
+      ],
+    };
+  }
+}
+</script>
+<script src="../../board.js"></script>
+</body>
+</html>

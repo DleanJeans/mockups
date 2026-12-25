@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lyricsionary launch screen preview</title>
+<meta name="claude:search" content="A preview of Lyricsionary's startup loading screen on a phone, before and after a change. Two dark phone screens play a simulated app start: the old one sits low with a looping bar, the new one sits in the middle and its bar fills step by step. A replay button and a choice of start with or without an app update.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0F0F1A;--ink:#fff;--soft:#A0A0B8;--line:#2D2D44;--track:#25253D;--fill:#A29BFE;--primary:#6C5CE7}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#15152a;color:var(--ink);font:16px/1.5 "Google Sans",system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:28px 16px 40px}
+h1{font-size:34px;line-height:1.1;margin:0 0 8px}
+p.lead{color:var(--soft);margin:0 0 20px;max-width:64ch}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+button,select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#1E1C38;color:var(--ink);padding:0 16px}
+button.go{background:var(--primary);border-color:var(--primary);font-weight:700}
+button:focus-visible,select:focus-visible{outline:3px solid var(--fill);outline-offset:2px}
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
+figure{margin:0}
+figcaption{font-weight:700;margin-bottom:10px}
+figcaption span{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.phone{position:relative;aspect-ratio:9/18.5;max-width:340px;border-radius:34px;border:8px solid #000;background:var(--bg);overflow:hidden;box-shadow:0 20px 60px #0008}
+.status{position:absolute;top:0;left:0;right:0;height:30px;display:flex;justify-content:space-between;padding:6px 20px;font-size:12px;color:#ddd}
+.mid{position:absolute;left:0;right:0;top:50%;border-top:1px dashed #ffffff30}
+.mid::after{content:"middle of the screen";position:absolute;right:8px;top:-18px;font-size:11px;color:#ffffff60}
+.box{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;padding:0 30px}
+.group{display:flex;flex-direction:column;align-items:center;gap:18px;transition:opacity .2s}
+.mark{width:70px;height:70px;border-radius:18px;background:#1E1C38;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:7px;padding:0 13px;animation:bob 1.8s ease-in-out infinite}
+.row{display:flex;gap:4px;align-items:center}.l{height:6px;border-radius:3px;background:#3A3A5C}.w{flex:1;height:13px;border-radius:4px;background:var(--primary)}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.title{font-size:19px;font-weight:700;text-align:center}
+.detail{font-size:13px;color:var(--soft);text-align:center;min-height:20px}
+.track{width:150px;height:4px;border-radius:2px;background:var(--track);overflow:hidden;position:relative}
+.bar{position:absolute;inset:0;border-radius:2px;background:var(--fill);transform:translateX(-100%)}
+.sweep{width:40%;animation:sweep 1.3s ease-in-out infinite}
+@keyframes sweep{from{transform:translateX(-40%)}to{transform:translateX(250%)}}
+.step{margin-top:10px;font-size:14px;color:var(--soft);min-height:42px}
+.step b{color:var(--ink)}
+small{display:block;margin-top:26px;color:var(--soft);font-size:13px}
+@media(prefers-reduced-motion:reduce){.mark,.sweep{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Launch screen: centered, with a bar that fills</h1>
+<p class="lead">The left phone is the screen as it is now: it sits below the middle and its bar only loops. The right phone is the change: the group sits on the middle line, and the bar moves forward each time a real step of the start finishes, creeping within a step but never past its end. When the app is ready the bar fills to the end before the screen fades.</p>
+<div class="controls">
+  <button class="go" id="replay">Replay the start</button>
+  <select id="scenario" aria-label="Kind of start">
+    <option value="plain">Start with no update</option>
+    <option value="update">Start that downloads an update</option>
+  </select>
+</div>
+<div class="phones">
+  <figure>
+    <figcaption>Now<span>Sits low, bar loops</span></figcaption>
+    <div class="phone" id="old"></div>
+  </figure>
+  <figure>
+    <figcaption>After this change<span>Centered, bar fills with the steps</span></figcaption>
+    <div class="phone" id="new"></div>
+    <div class="step" id="stepNote" aria-live="polite"></div>
+  </figure>
+</div>
+<small>Step timings here are made up to show the movement; the real ones depend on the phone and the saved words.</small>
+</main>
+<script>
+{
+const screen = (id) => {
+  const el = document.getElementById(id);
+  el.innerHTML = '<div class="status"><span>9:41</span><span>5G 87%</span></div><div class="mid"></div>' +
+    '<div class="box"><div class="group"><div class="mark"><div class="row"><div class="l" style="flex:1"></div><div class="l" style="width:11px"></div></div><div class="row"><div class="l" style="width:8px"></div><div class="w"></div></div><div class="row"><div class="l" style="width:16px"></div><div class="l" style="flex:1"></div></div></div>' +
+    '<div><div class="title"></div><div class="detail"></div></div><div class="track"><div class="bar"></div></div></div></div>';
+  return { box: el.querySelector('.box'), group: el.querySelector('.group'), title: el.querySelector('.title'), detail: el.querySelector('.detail'), bar: el.querySelector('.bar'), el };
+};
+const old = screen('old'), now = screen('new');
+// Old: the box starts below the status bar (top padding), so its middle is low
+old.box.style.top = '9%';
+old.bar.classList.add('sweep');
+old.bar.style.transform = '';
+// New: the whole screen
+now.box.style.top = '9%';
+const fit = () => {
+  const p = now.el.getBoundingClientRect(), b = now.box.getBoundingClientRect();
+  now.group.style.transform = `translateY(${p.top + p.height / 2 - (b.top + b.height / 2)}px)`;
+};
+new ResizeObserver(fit).observe(now.el);
+const W = { 'update check': 3, 'update download': 6, 'update resume': 1, 'saved review': 1, 'launch review': 3, 'on screen': 3 };
+let timers = [], shown = 0, anim;
+const setBar = (f, ms) => {
+  f = Math.max(f, shown); shown = f;
+  now.bar.style.transition = `transform ${ms}ms cubic-bezier(.2,.7,.3,1)`;
+  now.bar.style.transform = `translateX(${(f - 1) * 100}%)`;
+};
+const text = (t, d) => { for (const s of [old, now]) { s.title.textContent = t; s.detail.textContent = d || ''; } };
+const note = (html) => { document.getElementById('stepNote').innerHTML = html; };
+function play() {
+  timers.forEach(clearTimeout); timers = []; shown = 0;
+  now.bar.style.transition = 'none'; now.bar.style.transform = 'translateX(-100%)';
+  for (const s of [old, now]) s.group.style.opacity = 1;
+  const update = document.getElementById('scenario').value === 'update';
+  let steps = ['update check', 'update resume', 'saved review', 'launch review', 'on screen'];
+  let base = 0, done = [];
+  const frac = (part = 0, partStep) => {
+    const total = steps.reduce((s, x) => s + W[x], 0);
+    let d = done.reduce((s, x) => s + W[x], 0) + (partStep ? W[partStep] * part : 0);
+    return base + (1 - base) * d / total;
+  };
+  const next = () => { const st = steps.find((s) => !done.includes(s)); return st ? base + (1 - base) * (done.reduce((s, x) => s + W[x], 0) + W[st]) / steps.reduce((s, x) => s + W[x], 0) : 1; };
+  const finish = (s) => { done.push(s); const f = frac(); setBar(f, 250); timers.push(setTimeout(() => setBar(f + (next() - f) * 0.8, 2400), 260)); };
+  const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+  let t = 0;
+  text('Checking for updates', 'Just a second'); note('<b>Update check</b> running');
+  at(30, () => setBar(next() * 0.8, 3000));
+  t += 1400;
+  if (update) {
+    at(t, () => {
+      base = frac(); steps = ['update download', ...steps.filter((s) => !done.includes(s) && s !== 'update check')]; done = []; base = (() => { return shown; })();
+      setBar(shown, 200);
+      text('Downloading an update', "The app restarts when it's done"); note('<b>Update download</b>: the bar follows the bytes received');
+    });
+    for (let i = 1; i <= 10; i++) at(t + i * 260, () => setBar(frac(i / 10, 'update download'), 240));
+    t += 2800;
+    at(t, () => { setBar(1, 300); text('Restarting with the new version', 'Back in a second'); note('<b>Restarting</b>: the bar is full'); });
+    at(t + 1500, () => { for (const s of [old, now]) s.group.style.opacity = 0; note('The app restarts into the update'); });
+    return;
+  }
+  at(t, () => { finish('update check'); text('Getting things ready'); note('<b>Saved review</b> loading'); });
+  t += 300;
+  at(t, () => { finish('update resume'); finish('saved review'); note('<b>Launch review</b> being built'); });
+  t += 1200;
+  at(t, () => { finish('launch review'); text('Preparing your review', '24 words due · French, Spanish'); note('<b>Review</b> drawing on screen'); });
+  t += 1500;
+  at(t, () => { setBar(1, 300); note('The review is on screen: the bar fills, then the loading screen fades'); });
+  at(t + 380, () => { for (const s of [old, now]) s.group.style.opacity = 0; });
+}
+document.getElementById('replay').addEventListener('click', play);
+document.getElementById('scenario').addEventListener('change', play);
+play();
+}
+</script>
+</body>
+</html>

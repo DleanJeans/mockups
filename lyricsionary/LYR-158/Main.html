@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Loading, lyric lines</title></head>
+<body><x-dc><helmet><style>
+body{margin:0}
+@keyframes hop{0%,26%{left:0;width:56px}33%,59%{left:66px;width:76px}66%,92%{left:152px;width:78px}100%{left:0;width:56px}}
+@keyframes ul{0%,26%{left:10px}33%,59%{left:86px}66%,92%{left:173px}100%{left:10px}}
+@keyframes fade{0%,100%{opacity:.55}50%{opacity:1}}
+.hl{animation:hop 3.6s ease-in-out infinite}.ul{animation:ul 3.6s ease-in-out infinite}.pulse{animation:fade 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.hl,.ul,.pulse{animation:none}}
+</style></helmet>
+<div style="width: 390px; height: 844px; background: radial-gradient(circle at 50% 38%, #24223F 0%, #0F0F1A 70%); font-family: GS, sans-serif; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 44px">
+  <div aria-hidden="true" style="width: 230px; display: flex; flex-direction: column; gap: 22px">
+    <div style="display: flex; gap: 10px"><div style="flex: 1; height: 16px; border-radius: 8px; background: #3A3A5C"></div><div style="width: 60px; height: 16px; border-radius: 8px; background: #3A3A5C"></div></div>
+    <div style="position: relative; width: 230px; height: 56px">
+      <div style="position: absolute; left: 8px; top: 11px; width: 40px; height: 16px; border-radius: 8px; background: #3A3A5C"></div>
+      <div style="position: absolute; left: 76px; top: 11px; width: 56px; height: 16px; border-radius: 8px; background: #3A3A5C"></div>
+      <div style="position: absolute; left: 162px; top: 11px; width: 58px; height: 16px; border-radius: 8px; background: #3A3A5C"></div>
+      <div class="hl" style="position: absolute; left: 0; top: 0; width: 56px; height: 38px; border-radius: 12px; background: #6C5CE7; display: flex; align-items: center; justify-content: center"><div style="width: calc(100% - 16px); height: 16px; border-radius: 8px; background: #FFFFFF"></div></div>
+      <div class="ul" style="position: absolute; left: 10px; top: 48px; width: 36px; height: 5px; border-radius: 3px; background: #FDCB6E"></div>
+    </div>
+    <div style="display: flex; gap: 10px"><div style="width: 84px; height: 16px; border-radius: 8px; background: #3A3A5C"></div><div style="flex: 1; height: 16px; border-radius: 8px; background: #3A3A5C"></div></div>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+    <div style="font-size: 26px; font-weight: 700; letter-spacing: 0.2px">Lyricsionary</div>
+    <div class="pulse" style="font-size: 15px; color: #A0A0B8">Getting your review ready…</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+<script src="../../board.js"></script>
+</body></html>

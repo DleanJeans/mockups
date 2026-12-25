@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LYR-247: Word Details placement in Book</title>
+<meta name="claude:search" content="Mockup of the Lyricsionary book reader on a wide web screen, drawn with the app's own Word Details, sidebar and Book Display Settings. Word Details can open on the right side, as a popover beside the tapped word, or on the left in the sidebar's place or beside the collapsed sidebar. A live window you can click.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0F0F1A;--sf:#1A1A2E;--sl:#25253D;--bd:#2D2D44;--tx:#fff;--t2:#A0A0B8;--tm:#6C6C80;--pr:#6C5CE7;--pl:#A29BFE;--seen:#FF6B6B;--kn:#00B894;--sel:rgba(108,92,231,.18)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#07070e;color:var(--tx);font:16px/1.5 "Google Sans Flex","Google Sans","Product Sans",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+svg{flex:none}
+header,.sec{max-width:1320px;margin:0 auto;padding:0 16px}
+header{padding-top:28px}
+h1{font-size:32px;line-height:1.1;margin:0 0 10px}
+header p,.sec li{color:var(--t2);max-width:820px}
+.sec li{margin:6px 0}.sec li b{color:var(--tx)}
+h2{font-size:20px;margin:30px 0 6px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:16px 0 12px}
+.grp{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.grp>span{color:var(--tm);font-size:13px;margin-right:4px}
+.tchip{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--bd);background:var(--sf);color:var(--t2);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:7px}
+.tchip.on{background:var(--pr);border-color:var(--pr);color:#fff}
+button:focus-visible,.wd-w:focus-visible{outline:2px solid var(--pl);outline-offset:2px}
+.hint{color:var(--tm);font-size:13px}
+
+/* the app window, drawn at 1280x800 and scaled to fit */
+.stage{width:100%;position:relative}
+.win{width:1280px;height:800px;transform-origin:0 0;position:absolute;left:0;top:0;background:var(--bg);border:1px solid var(--bd);border-radius:12px;overflow:hidden;display:flex;font-size:14px;line-height:1.4}
+
+/* sidebar (CustomTabBar) */
+.side{width:220px;flex:none;background:var(--sf);border-right:1px solid var(--bd);padding:20px 12px 12px;display:flex;flex-direction:column}
+.logo{display:flex;gap:10px;align-items:center;padding:0 8px 16px;font-size:17px;font-weight:700}
+.div{height:1px;background:var(--bd);margin:0 4px 12px}
+.nav{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 12px;border-radius:10px;border-left:3px solid transparent;margin-bottom:4px;color:var(--tm);font-size:15px;font-weight:500}
+.nav.on{background:#6C5CE722;border-left-color:var(--pr);color:var(--pr);font-weight:600}
+.prog{flex:1;padding:12px 4px;display:grid;gap:10px;align-content:start}
+.prog .h{font-size:12px;color:var(--t2);font-weight:600}
+.strk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t2)}
+.strk .b{flex:1;height:6px;border-radius:3px;background:var(--bd);overflow:hidden}.strk .b i{display:block;height:100%;background:var(--kn)}
+.foot{display:grid;gap:12px;padding:12px 4px 0}
+.vbtns{display:flex;gap:8px}
+.vbtn{flex:1;height:36px;border-radius:10px;border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;gap:6px;color:var(--t2);font-size:13px;font-weight:600}
+.acct{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--t2)}
+.av{width:30px;height:30px;border-radius:50%;background:linear-gradient(140deg,#e2a26b,#b45c3d);display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px}
+.sync{width:8px;height:8px;border-radius:50%;background:var(--kn)}
+.side.col{width:64px;padding:20px 8px 12px;align-items:center}
+.side.col .logo{padding:0 0 16px}
+.side.col .nav{padding:0;justify-content:center;width:48px;border-left:0}
+.side.col .foot{justify-items:center;padding:12px 0 0}
+.colbtn{width:40px;height:36px;border-radius:10px;border:1px solid var(--bd);display:grid;place-items:center;color:var(--t2)}
+
+/* reader (ReadScreen) */
+.main{flex:1;display:flex;flex-direction:column;padding:16px 16px 0 16px;position:relative}
+.hd{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}
+.cover{width:34px;height:50px;flex:none;border-radius:3px;background:linear-gradient(170deg,#f2e6cf 0 58%,#c9473f 58%);padding:5px 2px 0;font-size:5px;font-weight:700;color:#3b2c25;line-height:1.15;text-align:center;overflow:hidden}
+.ttl{flex:1}.ttl b{display:block;font-size:20px;font-weight:700;line-height:1.25}.ttl span{font-size:13px;color:var(--t2)}
+.pills{display:flex;gap:6px;padding-top:2px}
+.pill{height:32px;width:44px;border-radius:16px;border:1px solid var(--bd);background:var(--sf);display:grid;place-items:center;color:var(--t2)}
+.pill.q{width:auto;padding:0 10px;display:flex;align-items:center;gap:4px;border-color:var(--pl);color:var(--pl)}
+.pill.on{background:var(--pr);border-color:var(--pr);color:#fff}
+.ctl{display:flex;gap:6px;margin-bottom:12px}
+.ib{min-width:40px;height:40px;border-radius:8px;background:var(--sf);display:grid;place-items:center}
+.chap{flex:1;display:flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:8px;background:var(--sf);color:var(--t2)}
+.body{flex:1;display:flex;min-height:0;position:relative}
+.page{flex:1;overflow:auto;padding:0 8px 60px 0;scrollbar-width:thin;scrollbar-color:var(--bd) transparent}
+.row{display:flex;gap:28px;margin-bottom:18px}
+.col1{flex:1}
+.para{font-size:20px;line-height:32px;display:flex;flex-wrap:wrap;align-items:flex-end;column-gap:6px}
+.ver{flex:1;font-size:20px;line-height:46px;color:var(--t2)}
+.wd-w{display:inline-flex;flex-direction:column;align-items:center;cursor:pointer;color:var(--kn);border-radius:4px}
+.wd-w .a{font-size:10px;line-height:14px;min-height:14px;margin-bottom:-6px;color:var(--t2);font-weight:400}
+.wd-w.n{color:var(--tx)}
+.wd-w.sel{color:var(--pr);font-weight:700}
+.page .wd-w:hover .t{background:var(--sl);border-radius:4px}
+.showui{position:absolute;right:14px;bottom:14px;width:34px;height:34px;border-radius:17px;background:var(--sf);border:1px solid var(--bd);display:grid;place-items:center;color:var(--t2);z-index:4}
+
+/* Word Details (WordLookupScreen embedded), as in the requester's screenshots */
+.wdp{display:flex;flex-direction:column;background:var(--bg);height:100%;min-height:0}
+.wh{display:flex;align-items:center;gap:6px;padding:10px 12px;background:var(--sf);border-bottom:1px solid var(--bd)}
+.wh .x{padding:4px;display:grid;place-items:center}
+.wh .tt{flex:1;display:flex;align-items:center;justify-content:center;gap:8px}
+.wh .tt b{font-size:20px;font-weight:700}
+.badge{font-size:11px;font-weight:700;padding:1px 7px;border-radius:9px;background:var(--seen);color:#1a0d10}
+.badge.k{background:var(--kn)}
+.wh .hi{padding:5px;display:grid;place-items:center;color:var(--t2)}
+.wh .hi.del{color:var(--seen)}
+.wsc{flex:1;overflow:auto;padding:14px 14px 20px;scrollbar-width:thin;scrollbar-color:var(--bd) transparent}
+.lb{font-size:15px;font-weight:700;margin:0 0 8px}
+.box{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:12px;background:var(--sf);border:1px solid var(--bd);font-size:15px;margin-bottom:16px}
+.box .sp{flex:1}
+.dash{display:flex;align-items:center;gap:10px;height:42px;padding:0 16px;border-radius:12px;border:1px dashed var(--bd);color:var(--pl);font-weight:600;margin:-8px 0 14px}
+.lnk{display:flex;align-items:center;gap:8px;color:var(--pl);font-weight:600;font-size:15px;margin-bottom:18px}
+.btns{display:flex;gap:8px;margin-bottom:14px}
+.obtn{display:flex;align-items:center;gap:8px;height:38px;padding:0 13px;border-radius:12px;background:var(--sf);border:1px solid var(--bd);font-size:14px;color:var(--pl)}
+.obtn b{color:var(--tx);font-weight:400}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:16px}
+.sk{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.skr{display:flex;align-items:center;gap:8px;font-size:14px;min-height:26px}
+.skr .n{width:84px;display:flex;align-items:center;gap:7px}
+.skr .v{color:var(--tm);font-size:13px;display:flex;align-items:center;gap:5px}
+.skr .bars{flex:1;display:flex;gap:3px}.skr .bars i{flex:1;height:4px;border-radius:2px;background:var(--sl)}
+.ring{width:52px;height:52px;border-radius:50%;border:4px solid var(--sl);display:grid;place-items:center;font-weight:700;font-size:14px}
+.tap{font-size:12px;color:var(--tm);margin-top:4px}
+.qz{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:14px}.qz span{color:var(--t2);flex:1}
+.hist{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:12px;background:var(--sf);border:1px solid var(--bd);color:var(--seen);font-size:15px;margin-bottom:16px}
+.hist .sp{flex:1}.hist small{color:var(--tm);font-size:13px}
+.note{height:44px;border-radius:12px;background:var(--sf);border:1px solid var(--bd);padding:0 14px;display:flex;align-items:center;color:var(--tm);font-size:15px;margin-bottom:16px}
+.mchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.mc{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:17px;border:1px dashed var(--bd);font-size:15px}
+.mc i{font-style:italic;font-size:12px;color:var(--tm)}
+.mc.on{background:var(--pr);border:1px solid var(--pr);font-weight:600}
+.mc.on em{font-style:normal;font-size:11px;background:rgba(255,255,255,.22);border-radius:8px;padding:0 6px}
+.ctx{background:var(--sf);border:1px solid var(--bd);border-radius:14px;overflow:hidden}
+.ctx .top{display:flex;align-items:center;gap:7px;padding:9px 12px;background:var(--sl);font-size:13px}
+.ctx .top b{font-weight:700}.ctx .top span{color:var(--t2);flex:1}
+.ctx .in{padding:12px}
+.cs{display:flex;flex-wrap:wrap;column-gap:4px;align-items:flex-end;font-size:15px;line-height:22px}
+.cs .wd-w{cursor:default}
+.cs .wd-w.sel{color:var(--pl)}
+.ct{font-style:italic;color:var(--t2);font-size:14px;margin:8px 0}
+.ct mark{background:rgba(108,92,231,.35);color:#fff;border-radius:4px;padding:0 2px}
+.cm{font-size:12.5px;color:var(--tm);display:flex;align-items:center;gap:6px}
+.min{display:flex;height:42px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);margin:10px 0 8px;overflow:hidden}
+.min span:first-child{width:46px;display:grid;place-items:center;border-right:1px solid var(--bd);color:var(--t2)}
+.min span:last-child{display:flex;align-items:center;padding:0 12px;font-size:15px}
+.tiny{display:flex;gap:6px;margin-bottom:10px}
+.tiny span{height:26px;padding:0 9px;border-radius:13px;border:1px solid var(--bd);font-size:12px;color:var(--t2);display:flex;align-items:center;gap:4px}
+.tiny span.d{border-style:dashed;border-color:var(--pr);color:var(--pl)}
+.wk{font-size:11px;font-weight:700;letter-spacing:.8px;color:var(--tm);margin-bottom:6px}
+.wkc{display:flex;flex-wrap:wrap;gap:6px}
+.wkc span{height:30px;padding:0 10px;border-radius:12px;background:var(--bg);border:1px solid var(--bd);display:flex;align-items:center;gap:4px;font-size:14px}
+.wkc i{font-size:12px;color:var(--tm)}
+.cact{display:flex;justify-content:center;gap:18px;margin-top:12px;color:var(--pl);font-weight:600;font-size:14px}
+.cact span{display:flex;align-items:center;gap:6px}
+.addc{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:12px;border:1px dashed var(--pr);color:var(--pl);font-weight:600;margin-top:12px}
+.wbar{border-top:1px solid var(--bd);border-radius:14px 14px 0 0;background:var(--bg);padding:6px 12px 12px}
+.grab{width:36px;height:4px;border-radius:2px;background:var(--tm);margin:0 auto 8px}
+.seg{display:flex;padding:3px;border-radius:12px;border:1px solid var(--bd);margin-bottom:10px}
+.seg span{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:30px;border-radius:9px;color:var(--t2);font-weight:600;font-size:14px}
+.seg span.on{background:var(--pr);color:#fff}
+.save{height:44px;border-radius:12px;display:grid;place-items:center;font-weight:600;font-size:15px;background:#3a3270;color:#6e6a99}
+.save.go{background:var(--pr);color:#fff}
+
+/* places */
+.right{width:440px;flex:none;margin-left:16px;margin-right:-16px;border-left:1px solid var(--bd)}
+.vcol{position:absolute;top:0;bottom:0;right:-16px;width:50%;padding-left:14px;background:var(--bg)}
+.vcol>.wdp,.vcol>.set{border-left:1px solid var(--bd)}
+.left{width:440px;flex:none;border-right:1px solid var(--bd)}
+.pop{position:absolute;width:420px;z-index:6;border:1px solid var(--bd);border-radius:16px;background:var(--bg);box-shadow:0 20px 60px rgba(0,0,0,.65),0 0 0 1px rgba(162,155,254,.1)}
+.pop .wdp{border-radius:16px;overflow:hidden}
+.pop .arw{position:absolute;width:16px;height:16px;transform:rotate(45deg);border:1px solid var(--bd)}
+.pop.below .arw{top:-9px;background:var(--sf);border-right:0;border-bottom:0}
+.pop.above .arw{bottom:-9px;background:var(--bg);border-left:0;border-top:0}
+
+/* Book Display Settings (BookSettingsPanel) */
+.set{height:100%;overflow:auto;background:var(--bg)}
+.set .sh{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--bd)}
+.set .sh b{font-size:20px;font-weight:700}
+.set .sb{padding:0 20px 20px}
+.sl{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--tm);margin:18px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;background:var(--sf);border:1px solid var(--bd);font-size:13px;font-weight:600;color:var(--t2)}
+.chip.on{background:var(--pr);border-color:var(--pr);color:#fff}
+.size{display:flex;align-items:center;gap:10px}
+.sz{min-width:44px;height:40px;border-radius:10px;background:var(--bg);border:1px solid var(--bd);display:grid;place-items:center;font-weight:700;font-size:15px}
+.trk{flex:1;height:6px;border-radius:3px;background:var(--bd);overflow:hidden}.trk i{display:block;width:40%;height:6px;background:var(--pr)}
+.tiles{display:flex;gap:10px;margin-top:20px}
+.tile{flex:1;border-radius:12px;border:1px solid var(--bd);background:var(--sf);padding:14px;display:grid;gap:4px;font-size:14px;font-weight:600}
+.tile svg{color:var(--t2)}.tile.on svg{color:var(--pl)}
+.tile.on{border-color:var(--pr);background:var(--sel)}.tile small{font-size:12px;color:var(--t2);font-weight:400}
+.newsec{border:1px dashed var(--pl);border-radius:12px;padding:0 12px 12px;margin:14px -12px 0}
+.newsec .sl{color:var(--pl)}
+.newsec p{font-size:12px;color:var(--t2);margin:8px 0 0}
+@media(prefers-reduced-motion:no-preference){.pop{animation:in .14s ease-out}@keyframes in{from{opacity:0;transform:translateY(-4px)}}}
+footer{height:60px}
+</style>
+</head>
+<body>
+<header>
+<h1>Word Details in Book on web: right, popover or left</h1>
+<p>The app as it is, with one new choice in Book Display Settings for where Word Details opens. Word Details itself stays exactly the same in all three places.</p>
+</header>
+
+<section class="sec">
+<div class="bar">
+  <div class="grp" id="modes"><span>Word Details opens</span></div>
+  <div class="grp"><span>Try with</span>
+    <button class="tchip" id="tSide" aria-pressed="false">Side by side</button>
+    <button class="tchip" id="tCol" aria-pressed="false">Sidebar collapsed</button>
+    <button class="tchip" id="tHide" aria-pressed="false">Menus hidden</button>
+  </div>
+  <span class="hint">Click any word on the page. The cog opens Book Display Settings, where the new row is.</span>
+</div>
+<div class="stage" id="stage"><div class="win" id="win"></div></div>
+<p class="hint" style="margin-top:8px">Sample page: the first sentence is from your screenshot, the rest is written for the mockup. The collapsed sidebar follows LYR-248.</p>
+</section>
+
+<section class="sec">
+<h2>How each place behaves</h2>
+<ul>
+<li><b>Right side (default):</b> exactly as today. Side by side, it still takes the version's column (LYR-240).</li>
+<li><b>Popover:</b> the same Word Details in a floating card, 420 px wide, under the word, or above it when there's more room there. The page doesn't move. Another word moves it; X, Esc or a click on empty page closes it; it closes when its word scrolls out of view.</li>
+<li><b>Left:</b> takes the full sidebar's place, and the sidebar comes back when you close it. With the sidebar collapsed (LYR-248), the narrow column stays and Word Details sits beside it. With menus hidden, it sits at the page's left edge.</li>
+<li><b>Side by side:</b> Popover and Left leave both columns in place.</li>
+<li><b>Setting:</b> a "Word Details opens" row in Book Display Settings, wide screens only. Phones keep the sheet. Book reader only; Words and Review history keep their right panel.</li>
+</ul>
+</section>
+<footer></footer>
+
+<script>
+{
+const P=(d,w=1.6)=>`<svg width="ICON" height="ICON" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const I={
+ notes:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/>',
+ school:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+ library:'<path d="M4 4v16M8 4v16M12 5l4 15M17 4l3 16"/>',
+ book:'<path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6zM12 6v14.5"/>',
+ down:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+ reload:'<path d="M20 12a8 8 0 1 1-2.4-5.7L20 8.5M20 4v4.5h-4.5"/>',
+ cog:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5l2 2.6 3.2-.6.7 3.2 2.9 1.5-1.3 3 1.3 3-2.9 1.5-.7 3.2-3.2-.6-2 2.6-2-2.6-3.2.6-.7-3.2-2.9-1.5 1.3-3-1.3-3 2.9-1.5.7-3.2 3.2.6z"/>',
+ lang:'<path d="M4 6h9M8.5 4v2M6 6c0 4 3 7 6 8M11 6c-.5 3-3 6-6 8M13 20l4-9 4 9M14.5 17h5"/>',
+ split:'<path d="M5 9h14M5 15h14"/>',
+ search:'<circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/>',
+ checks:'<path d="M3 13l4 4 9-10M11 17l9-10"/>',
+ expand:'<path d="M14 4h6v6M10 20H4v-6M20 4l-6 6M4 20l6-6"/>',
+ contract:'<path d="M20 4l-6 6M14 5v5h5M4 20l6-6M10 19v-5H5"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>',fwd:'<path d="M9 5l7 7-7 7"/>',chev:'<path d="M6 9l6 6 6-6"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ open:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+ copy:'<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+ eyeoff:'<path d="M3 3l18 18M10.6 6.1A9 9 0 0 1 12 6c5 0 9 6 9 6a15 15 0 0 1-2.6 3.1M6.6 7.6C4.3 9.2 3 12 3 12s4 6 9 6a8 8 0 0 0 3.5-.8"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+ trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ vol:'<path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 7a7 7 0 0 1 0 10"/>',
+ robot:'<rect x="5" y="9" width="14" height="10" rx="3"/><path d="M12 5v4M9 14h.01M15 14h.01"/>',
+ refresh:'<path d="M20 12a8 8 0 1 1-2.4-5.7L20 8.5"/>',
+ ear:'<path d="M7 9a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-5 2"/><path d="M10 9a2 2 0 0 1 4 0"/>',
+ pen:'<path d="M4 20l4-1L19 8l-3-3L5 16z"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ lock:'<rect x="6" y="11" width="12" height="9" rx="2" fill="currentColor"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>',
+ bmark:'<path d="M6 3h12v18l-6-4-6 4z" fill="currentColor"/>',
+ smile:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/>',
+ eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ swap:'<path d="M4 8h14l-3-3M20 16H6l3 3"/>',
+ addc:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+ g:'<path d="M20 12.2H12v3.3h4.6A5 5 0 1 1 15 8.3l2.4-2.4A8.5 8.5 0 1 0 20.5 12c0-.6 0-1.1-.1-1.6"/>',
+ happy:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/>',
+ lines:'<path d="M5 8h14M5 12h14M5 16h14"/>',
+ resize:'<path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/>',
+ spark:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+ palette:'<path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 1.5-2-.6-1.4.4-2.5 1.8-2.5H18a3 3 0 0 0 3-3A9 9 0 0 0 12 3z"/>',
+ pRight:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M14 4v16"/>',
+ pPop:'<path d="M4 5h16v11h-7l-4 4v-4H4z"/>',
+ pLeft:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 4v16"/>'
+};
+const ic=(n,s=18,w)=>P(I[n],w).replace(/ICON/g,s);
+
+// Sample page: the first sentence is from the requester's screenshot, the rest is written for the mockup
+const paras=[
+ {fr:"Ce diagnostic nous donne le sentiment d'être défaillants, l'estime de nous-mêmes chute et nous avons tellement honte que nous tentons de cacher nos défauts pour présenter au monde entier une image parfaite.",
+  en:"The diagnosis makes you feel defective, your self-esteem drops, and your feelings of shame lead you to attempt to hide any flaws and present a perfect image to the world."},
+ {fr:"Pourtant, chacune de ces parties cherche à nous protéger. Quand nous les écoutons avec curiosité, elles se détendent peu à peu et laissent la place à un calme plus profond.",
+  en:"Yet each of these parts is trying to protect us. When we listen to them with curiosity, they slowly relax and make room for a deeper calm."},
+ {fr:"Il ne s'agit pas de les combattre ni de les faire taire, mais de les accueillir comme on accueillerait un enfant inquiet qui frappe à la porte.",
+  en:"It is not about fighting them or silencing them, but about learning to welcome them as we would welcome a worried child knocking at the door."},
+ {fr:"Cette attitude demande du courage, car elle nous oblige à regarder ce que nous évitons depuis longtemps.",
+  en:"This attitude takes courage, because it makes us look at what we have long avoided."},
+ {fr:"Peu à peu, une confiance nouvelle apparaît : celle de savoir que, sous les blessures, quelque chose en nous reste intact.",
+  en:"Little by little, a new trust appears: the trust of knowing that, beneath the wounds, something in us remains intact."},
+ {fr:"Alors les parties qui nous paraissaient si encombrantes deviennent des alliées, et le dialogue intérieur change de ton.",
+  en:"Then the parts that seemed so cumbersome become allies, and the inner dialogue changes its tone."}
+];
+// Saved words: their meaning shows above the word, as in the reader with Meaning on
+const saved={
+ 'défaillants':{m:'defective',ipa:'/de.fa.jɑ̃/',alts:[['faulty','adj.'],['failing','adj.'],['fainting','adj.'],['faint','v.'],['weaken','v.'],['falter','v.'],['fail','v.']]},
+ 'nous-mêmes':{m:'ourselves',ipa:'/nu.mɛm/',alts:[['us','pron.']]},
+ 'tentons':{m:'attempt',ipa:'/tɑ̃.tɔ̃/',alts:[['try','v.'],['tempt','v.']]},
+ 'protéger':{m:'protect',ipa:'/pʁɔ.te.ʒe/',alts:[['shield','v.'],['guard','v.']]},
+ 'détendent':{m:'relax',ipa:'/de.tɑ̃d/',alts:[['loosen','v.'],['ease','v.']]},
+ 'accueillir':{m:'welcome',ipa:'/a.kœ.jiʁ/',alts:[['host','v.'],['receive','v.']]},
+ 'blessures':{m:'wounds',ipa:'/blɛ.syʁ/',alts:[['injuries','n.'],['hurts','n.']]},
+ 'encombrantes':{m:'cumbersome',ipa:'/ɑ̃.kɔ̃.bʁɑ̃t/',alts:[['bulky','adj.']]}
+};
+// New words: not saved, plain white. Every other word is known (green)
+const fresh=new Set(['honte','taire','inquiet','frappe','évitons','apparaît','alliées','chute']);
+const POS={'v.':'verb','adj.':'adjective','n.':'noun','pron.':'pronoun'};
+const clean=w=>w.replace(/^[«(“"]+|[.,:;!?»)”"]+$/g,'');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const START={word:'défaillants',pi:0,k:7};
+const st={mode:'pop',side:false,col:false,hide:false,settings:false,...START};
+const MODES=[['right','Right side','pRight'],['pop','Popover','pPop'],['left','Left','pLeft']];
+const win=document.getElementById('win'),stage=document.getElementById('stage');
+
+function kindOf(w){const c=clean(w).toLowerCase();return saved[c]?'s':fresh.has(c)?'n':'k'}
+function wordSpan(w,cls,attrs){const s=saved[clean(w).toLowerCase()];return `<span class="wd-w ${cls}" ${attrs}><span class="a">${s?esc(s.m):''}</span><span class="t">${esc(w)}</span></span>`}
+function tokens(text,pi){
+ return text.split(' ').map((w,k)=>{
+  const sel=st.word&&st.pi===pi&&st.k===k;
+  return wordSpan(w,sel?'sel':kindOf(w)==='k'?'':'n',`data-p="${pi}" data-k="${k}" role="button" tabindex="0"`);
+ }).join('');
+}
+function ctxSentence(pi,k){return paras[pi].fr.split(' ').map((w,i)=>wordSpan(w,i===k?'sel':kindOf(w)==='k'?'':'n','')).join('')}
+function wordDetails(){
+ const w=clean(paras[st.pi].fr.split(' ')[st.k]),key=w.toLowerCase(),s=saved[key],kind=kindOf(w);
+ const pct=kind==='k'?'100%':'0%',savedNow=kind!=='n';
+ const en=esc(paras[st.pi].en);
+ const tr=s?en.replace(new RegExp('\\b('+s.m+')\\b','i'),'<mark>$1</mark>'):en;
+ const meanings=s?`<div class="lb">Meanings</div><div class="mchips"><span class="mc on">${esc(s.m)} <em>1</em></span>${s.alts.map(([a,p])=>`<span class="mc">${esc(a)} <i>${p}</i></span>`).join('')}</div>`:'';
+ return `<div class="wdp">
+ <div class="wh"><button class="x" data-close aria-label="Close">${ic('x',22,2.2)}</button>
+  <div class="tt">${savedNow?`<span class="badge ${kind==='k'?'k':''}">${pct}</span>`:''}<b>${esc(w)}</b></div>
+  <span class="hi">${ic('open',19)}</span><span class="hi">${ic('copy',19)}</span><span class="hi">${ic('eyeoff',19)}</span><span class="hi del">${ic('trash',19)}</span></div>
+ <div class="wsc">
+  <div class="lb">Language</div><div class="box"><span>🇫🇷</span>French<span class="sp"></span>${ic('chev',18)}</div>
+  <div class="lb">Pronunciation</div><div class="box">${esc(s?s.ipa:'/'+key+'/')}<span class="sp"></span><span style="color:var(--t2)">${ic('x',16)}</span></div>
+  <div class="dash">${ic('plus',18)}Add IPA</div>
+  <div class="lnk">${ic('g',17,2.4)}Find IPA on Google</div>
+  <div class="btns"><span class="obtn">${ic('vol',17)}${ic('robot',17)}<b>Voice</b></span><span class="obtn">${ic('refresh',17)}<b>Fetch audio</b></span></div>
+  <div class="lb">Skills</div>
+  <div class="card"><div class="sk"><div>
+   <div class="skr"><span class="n">${ic('book',17)}Meaning</span><span class="bars"><i></i><i></i></span><span style="color:var(--t2);width:24px;text-align:center">0</span></div>
+   <div class="skr"><span class="n" style="color:var(--tm)">${ic('ear',17)}Listening</span><span class="v">No audio</span></div>
+   <div class="skr"><span class="n">${ic('pen',17)}Writing</span><span class="v">${ic('lock',13)}Meaning 50% to unlock</span></div>
+   <div class="skr"><span class="n">${ic('mic',17)}Speaking</span><span class="v">${ic('lock',13)}Meaning 50% to unlock</span></div>
+   <div class="tap">Tap a skill to set it</div></div><div class="ring">${pct}</div></div>
+   <div class="qz"><b>Quiz types</b><span>0 of 14 right</span>${ic('chev',18)}</div></div>
+  <div class="lb">History</div><div class="hist">${ic('bmark',18)}Saved at 0%<span class="sp"></span><small>Today</small></div>
+  <div class="lb">Note</div><div class="note">A mnemonic, a grammar tip…</div>
+  ${meanings}
+  <div class="lb">Contexts</div>
+  <div class="ctx"><div class="top">${ic('book',16)}<b>Pourquoi nous sommes essentiellement bons</b><span>· Richard C. Schwartz</span>${ic('x',16)}</div>
+   <div class="in"><div class="cs">${ctxSentence(st.pi,st.k)}</div>
+   ${st.side?`<div class="ct">${tr}</div><div class="cm">${ic('book',14)}From No Bad Parts, matched</div>`:''}
+   <div class="cm" style="margin-top:4px">1 - Nous sommes tous multiples</div>
+   <div class="min"><span>${ic('smile',20)}</span><span>${s?esc(s.m):''}</span></div>
+   <div class="tiny"><span class="d">set type ${ic('chev',12)}</span><span>${ic('eye',13)}above</span><span>+ IPA</span></div>
+   ${s?`<div class="wk">WIKTIONARY</div><div class="wkc">${s.alts.map(([a,p])=>`<span><i>${POS[p]}</i>${esc(a)}</span>`).join('')}</div>`:''}
+   <div class="cact"><span>${ic('g',16,2.4)}Explain in Google</span><span>${ic('swap',16)}Pick sentence</span></div></div></div>
+  <div class="addc">${ic('addc',18)}Add context</div>
+ </div>
+ <div class="wbar"><div class="grab"></div><div class="seg"><span class="on">${ic('book',16)}Wiktionary</span><span>${ic('g',15,2.4)}Google</span></div>
+  <div class="save ${savedNow?'':'go'}">${savedNow?'Saved':'Save word'}</div></div>
+ </div>`;
+}
+function settings(){
+ const ch=(l,n,on)=>`<span class="chip ${on?'on':''}">${ic(n,18)}${l}</span>`;
+ return `<div class="set"><div class="sh"><b>Book Display Settings</b><button data-closeset aria-label="Close Book display settings">${ic('x',24,2)}</button></div><div class="sb">
+ <div class="sl">Text size</div><div class="size"><span class="sz">A-</span><span class="trk"><i></i></span><b style="min-width:32px;text-align:center">20</b><span class="sz">A+</span></div>
+ <div class="sl">Line spacing</div><div class="chips">${ch('Compact','lines')}${ch('Normal','lines',1)}${ch('Roomy','lines')}</div>
+ <div class="newsec"><div class="sl">Word Details opens (new)</div><div class="chips">${MODES.map(([m,l,n])=>`<button class="chip ${st.mode===m?'on':''}" data-mode="${m}" aria-pressed="${st.mode===m}">${ic(n,18)}${l}</button>`).join('')}</div>
+ <p>Wide screens only. Left takes the sidebar's place, or sits beside it when it's collapsed.</p></div>
+ <div class="sl">Above words</div><div class="chips">${ch('Emoji','happy')}${ch('Meaning','book',1)}${ch('IPA','vol')}</div>
+ <div class="sl">Words</div><div class="chips">${ch('Wide spacing','resize')}${ch('Label gap 0','swap')}${ch('New words','spark')}${ch('Quiet 100% Meaning','checks')}</div>
+ <div class="tiles"><span class="tile on">${ic('palette',22)}Mastery colors<small>On</small></span><span class="tile">${ic('vol',22)}Auto-play audio<small>Off</small></span><span class="tile on">${ic('expand',22)}Tap page to hide menus<small>On</small></span></div>
+ </div></div>`;
+}
+function sidebar(){
+ if(st.col) return `<div class="side col"><div class="logo" style="color:var(--pr)">${ic('notes',26)}</div>
+  <div class="nav on" title="Read">${ic('school',20)}</div><div class="nav" title="Books">${ic('library',20)}</div><div class="nav" title="Words">${ic('book',20)}</div>
+  <div style="flex:1"></div><div class="foot"><span class="colbtn" title="Updates">${ic('down',17)}</span><span class="colbtn" title="Reload">${ic('reload',17)}</span><span class="av">A</span><span class="sync" title="Synced"></span><span style="color:var(--t2)">${ic('cog',20)}</span></div></div>`;
+ return `<div class="side"><div class="logo"><span style="color:var(--pr)">${ic('notes',26)}</span>Lyricsionary</div><div class="div"></div>
+  <div class="nav on">${ic('school',20)}Read</div><div class="nav">${ic('library',20)}Books</div><div class="nav">${ic('book',20)}Words</div>
+  <div class="prog"><div class="div" style="margin:0 0 4px"></div><div class="h">Streaks</div>
+   <div class="strk">🇫🇷<span class="b"><i style="width:70%"></i></span>12</div><div class="strk">🇩🇪<span class="b"><i style="width:35%"></i></span>4</div></div>
+  <div class="foot"><div class="vbtns"><span class="vbtn">${ic('down',15)}Updates</span><span class="vbtn">${ic('reload',15)}Reload</span></div><div class="div" style="margin:0 4px"></div>
+   <div class="acct"><span class="av">A</span><span style="flex:1;color:var(--tx)">Alex</span><span class="sync"></span><span>${ic('cog',20)}</span></div></div></div>`;
+}
+function render(){
+ const open=!!st.word&&!st.settings;
+ const leftOpen=open&&st.mode==='left';
+ const showSide=!st.hide&&!(leftOpen&&!st.col);
+ const rightPanel=st.settings||(open&&st.mode==='right');
+ const inCol=rightPanel&&st.side;
+ const panel=st.settings?settings():wordDetails();
+ const rows=paras.map((p,i)=>`<div class="row"><div class="col1 para">${tokens(p.fr,i)}</div>${st.side?`<div class="ver">${esc(p.en)}</div>`:''}</div>`).join('');
+ const head=st.hide?'':`<div class="hd"><div class="cover">POURQUOI NOUS SOMMES ESSENTIELLEMENT BONS</div><div class="ttl"><b>Pourquoi nous sommes essentiellement bons</b><span>Richard C. Schwartz</span></div>
+  <div class="pills"><span class="pill ${st.side?'on':''}">${ic('lang',16)}</span><button class="pill q ${st.side?'on':''}" data-side aria-label="Side by side"><span>🇬🇧</span>${ic('split',18,2)}</button><span class="pill">${ic('search',16)}</span><span class="pill">${ic('checks',16)}</span><button class="pill ${st.settings?'on':''}" data-set aria-label="Book display settings">${ic('cog',16)}</button><button class="pill" data-hide aria-label="Hide the menus">${ic('expand',16)}</button></div></div>
+  <div class="ctl"><span class="ib">${ic('back',18,2)}</span><span class="chap">1 - Nous sommes tous multiples · 2/14${ic('chev',14)}</span><span class="ib">${ic('fwd',18,2)}</span></div>`;
+ win.innerHTML=`${showSide?sidebar():''}${leftOpen?`<div class="left">${wordDetails()}</div>`:''}
+ <div class="main">${head}<div class="body" id="body"><div class="page" id="page">${rows}</div>
+ ${rightPanel&&!inCol?`<div class="right">${panel}</div>`:''}${inCol?`<div class="vcol">${panel}</div>`:''}</div>
+ ${st.hide?`<button class="showui" data-hide aria-label="Show the menus">${ic('contract',18)}</button>`:''}</div>`;
+ if(open&&st.mode==='pop')placePop();
+ document.querySelectorAll('#modes .tchip').forEach(b=>{const on=b.dataset.mode===st.mode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ tog('tSide',st.side);tog('tCol',st.col);tog('tHide',st.hide);
+ win.querySelector('#page').addEventListener('scroll',()=>{if(st.word&&st.mode==='pop'&&!st.settings)placePop()});
+}
+function tog(id,on){const b=document.getElementById(id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
+function placePop(){
+ const body=win.querySelector('#body'),page=win.querySelector('#page');
+ const el=page.querySelector('.wd-w.sel');if(!el)return;
+ let pop=body.querySelector('.pop');
+ if(!pop){pop=document.createElement('div');pop.className='pop';pop.innerHTML=wordDetails()+'<span class="arw"></span>';body.appendChild(pop)}
+ const s=scale(),br=body.getBoundingClientRect(),r=el.querySelector('.t').getBoundingClientRect(),pr=page.getBoundingClientRect();
+ // its word left the page's view: the popover closes
+ if(r.bottom<pr.top||r.top>pr.bottom){st.word=null;render();return}
+ const x=(r.left-br.left)/s,y=(r.top-br.top)/s,w=r.width/s,h=r.height/s,bh=body.clientHeight,bw=body.clientWidth;
+ const below=bh-(y+h)>=y;
+ const ph=Math.min(600,Math.max(220,(below?bh-(y+h):y)-24));
+ pop.style.height=ph+'px';
+ pop.className='pop '+(below?'below':'above');
+ pop.style.top=(below?y+h+12:y-ph-12)+'px';
+ const left=Math.min(Math.max(0,x+w/2-210),bw-424);
+ pop.style.left=left+'px';
+ pop.querySelector('.arw').style.left=Math.min(Math.max(16,x+w/2-left-8),388)+'px';
+}
+function scale(){return stage.clientWidth/1280}
+function fit(){const s=scale();win.style.transform=`scale(${s})`;stage.style.height=(800*s)+'px'}
+function pick(t){const p=+t.dataset.p,k=+t.dataset.k;if(st.word&&st.pi===p&&st.k===k&&st.mode==='pop'){st.word=null}else{st.word=clean(paras[p].fr.split(' ')[k]);st.pi=p;st.k=k;st.settings=false}render()}
+win.addEventListener('click',e=>{
+ const w=e.target.closest('.page .wd-w');if(w){pick(w);return}
+ if(e.target.closest('[data-close]')){st.word=null;render();return}
+ if(e.target.closest('[data-closeset]')){st.settings=false;render();return}
+ if(e.target.closest('[data-set]')){st.settings=!st.settings;render();return}
+ if(e.target.closest('[data-hide]')){st.hide=!st.hide;render();return}
+ if(e.target.closest('[data-side]')){st.side=!st.side;render();return}
+ const m=e.target.closest('[data-mode]');if(m){st.mode=m.dataset.mode;render();return}
+ if(st.mode==='pop'&&st.word&&e.target.closest('.page')){st.word=null;render()}
+});
+win.addEventListener('keydown',e=>{const w=e.target.closest&&e.target.closest('.page .wd-w');if(w&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(w)}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&st.word&&!st.settings){st.word=null;render()}});
+document.getElementById('modes').insertAdjacentHTML('beforeend',MODES.map(([m,l,n])=>`<button class="tchip" data-mode="${m}">${ic(n,17)}${l}</button>`).join(''));
+document.getElementById('modes').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;st.mode=b.dataset.mode;if(!st.word)Object.assign(st,START);st.settings=false;render()});
+document.getElementById('tSide').onclick=()=>{st.side=!st.side;render()};
+document.getElementById('tCol').onclick=()=>{st.col=!st.col;render()};
+document.getElementById('tHide').onclick=()=>{st.hide=!st.hide;render()};
+const ro=new ResizeObserver(()=>{fit();if(st.word&&st.mode==='pop'&&!st.settings)placePop()});ro.observe(stage);
+fit();render();
+}
+</script>
+</body>
+</html>
