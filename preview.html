@@ -87,7 +87,9 @@ function card(item) {
   const screen = a.appendChild(el('div', 'thumb')).appendChild(el('div', 'screen'))
   screen.dataset.src = item.href
   item.title = a.appendChild(el('div', 'name'))
-  item.meta = a.appendChild(el('div', 'meta', cap(item.project)))
+  item.meta = a.appendChild(el('div', 'meta'))
+  item.where = item.meta.appendChild(el('span', '', cap(item.project)))
+  item.when = item.meta.appendChild(el('span'))
   name(item, '')
   item.node = a
   seen.observe(screen)
@@ -105,6 +107,14 @@ function name(item, title) {
   item.title.replaceChildren(el('span', 'code', ticket), text)
 }
 
+// Each page says when it was made: <meta name="mockup-date" content="2026-12-25T10:22:00+07:00">
+function when(item, page) {
+  const d = new Date(page.querySelector('meta[name="mockup-date"]')?.content)
+  if (isNaN(d)) return
+  const year = d.getFullYear() === new Date().getFullYear() ? undefined : 'numeric'
+  item.date = d.toLocaleString('en-US', { month: 'short', day: 'numeric', year, hour: 'numeric', minute: '2-digit' })
+}
+
 function show() {
   const q = $('search').value.trim().toLowerCase()
   const byTicket = (a, b) => (b.number - a.number) || a.code.localeCompare(b.code)
@@ -112,7 +122,11 @@ function show() {
   const list = items
     .filter((i) => (!project || i.project === project) && `${i.code} ${i.name}`.toLowerCase().includes(q))
     .sort($('sort').value === 'name' ? byName : byTicket)
-  for (const i of list) i.meta.hidden = !!project
+  for (const i of list) {
+    i.where.hidden = !!project
+    i.when.textContent = (project || !i.date ? '' : ' · ') + i.date
+    i.meta.hidden = !!project && !i.date
+  }
   // Cards are ordered with CSS: moving one in the page would reload its preview.
   $('cards').querySelector('.empty')?.remove()
   for (const i of items) {
@@ -161,11 +175,15 @@ fetch('https://api.github.com/repos/DleanJeans/mockups/git/trees/main?recursive=
             const part = { ...item, href: item.href + link.getAttribute('href') }
             card(part)
             name(part, link.textContent.trim())
+            fetch(part.href).then((r) => r.text()).then((html) => { when(part, new DOMParser().parseFromString(html, 'text/html')); show() }).catch(() => {})
             return part
           })
           item.node.remove()
           items.splice(items.indexOf(item), 1, ...parts)
-        } else if (page.title.trim()) name(item, page.title.trim())
+        } else {
+          if (page.title.trim()) name(item, page.title.trim())
+          when(item, page)
+        }
         show()
       }).catch(() => {})
     }
