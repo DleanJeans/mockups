@@ -31,6 +31,7 @@ main{padding-top:28px;padding-bottom:60px}
 iframe{position:absolute;top:0;left:0;width:1000px;height:700px;border:0;transform-origin:0 0;pointer-events:none}
 .name{margin:12px 12px 0;overflow-wrap:anywhere}
 .meta{margin:2px 12px 0;color:#9a9a9a;font-size:14px}
+.code{color:#9a9a9a;margin-right:.45em}
 .list{grid-template-columns:1fr;gap:4px}
 .list .card{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;padding:12px 4px;border-bottom:1px solid #2c2c2c}
 .list .card:hover{background:#242424}
@@ -84,19 +85,30 @@ function card(item) {
   a.href = item.href
   const screen = a.appendChild(el('div', 'thumb')).appendChild(el('div', 'screen'))
   screen.dataset.src = item.href
-  item.title = a.appendChild(el('div', 'name', item.code))
-  a.appendChild(el('div', 'meta', `${item.code} · ${cap(item.project)}`))
+  item.title = a.appendChild(el('div', 'name'))
+  item.meta = a.appendChild(el('div', 'meta', cap(item.project)))
+  name(item, '')
   item.node = a
   seen.observe(screen)
+}
+
+// The ticket code leads the name in gray, so it is cut from wherever the page's title already has it.
+function name(item, title) {
+  const ticket = item.number ? item.code : ''
+  let text = (title || (ticket ? '' : item.code)).replace(/^\d+\s*·\s*/, '')
+  if (ticket) text = text.replace(new RegExp(`\\(${ticket}\\)|\\b${ticket}\\b|^(LYR|REC):`, 'g'), '').replace(/^[\s:·—-]+|[\s:·—-]+$/g, '')
+  item.name = text
+  item.title.replaceChildren(el('span', 'code', ticket), text)
 }
 
 function show() {
   const q = $('search').value.trim().toLowerCase()
   const byTicket = (a, b) => (b.number - a.number) || a.code.localeCompare(b.code)
-  const byName = (a, b) => a.title.textContent.localeCompare(b.title.textContent)
+  const byName = (a, b) => (a.name || a.code).localeCompare(b.name || b.code)
   const list = items
-    .filter((i) => (!project || i.project === project) && `${i.code} ${i.title.textContent}`.toLowerCase().includes(q))
+    .filter((i) => (!project || i.project === project) && `${i.code} ${i.name}`.toLowerCase().includes(q))
     .sort($('sort').value === 'name' ? byName : byTicket)
+  for (const i of list) i.meta.hidden = !!project
   $('cards').replaceChildren(...(list.length ? list.map((i) => i.node) : [el('p', 'empty', 'No mockups match.')]))
 }
 
@@ -131,7 +143,7 @@ fetch('https://api.github.com/repos/DleanJeans/mockups/git/trees/main?recursive=
     for (const item of items) {
       fetch(item.href).then((r) => r.text()).then((html) => {
         const title = new DOMParser().parseFromString(html, 'text/html').title.trim()
-        if (title && title !== item.code) { item.title.textContent = title; show() }
+        if (title) { name(item, title); show() }
       }).catch(() => {})
     }
   })
