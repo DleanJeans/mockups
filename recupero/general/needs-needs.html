@@ -1,0 +1,336 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="mockup-date" content="2026-11-07T16:36:51+07:00">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0a0a;color:#e8e8e8;font-family:-apple-system,"Inter","Helvetica Neue",Arial,sans-serif;font-size:13px}
+.board{width:2000px;padding:24px 22px 28px;display:block}
+.board.on{display:block}
+.cols{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+h2{font-size:17px;font-weight:700;margin-bottom:8px;color:#fff}
+.pick{background:#f5c518;color:#111;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px;vertical-align:middle;margin-left:4px}
+.desc{color:#b5b5b5;font-size:11.5px;line-height:1.55;min-height:150px}
+.desc b{color:#fff}
+.phone{background:#121212;border:1px solid #262626;border-radius:20px;height:600px;padding:16px 12px 10px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.phone.sel{border-color:#f5c518}
+.title{font-size:18px;font-weight:700;color:#fff;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.seg{display:flex;background:#1c1c1c;border-radius:9px;padding:3px;margin-bottom:12px}
+.seg div{flex:1;text-align:center;padding:6px 0;font-size:11.5px;color:#999;border-radius:7px}
+.seg .a{background:#333;color:#fff;font-weight:600}
+.lbl{font-size:9.5px;letter-spacing:1.2px;color:#8a8a8a;font-weight:700;margin:10px 2px 6px;display:flex;justify-content:space-between}
+.lbl span{letter-spacing:0;font-weight:500;color:#6b6b6b}
+.card{background:#1a1a1a;border-radius:10px;padding:10px}
+.row{background:#1a1a1a;border-radius:9px;padding:9px 10px;display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.row .e{font-size:16px;width:20px;text-align:center}
+.row .t{flex:1}
+.row .t b{display:block;font-size:12.5px;color:#eee;font-weight:600}
+.row .t i{font-style:normal;font-size:10px;color:#808080}
+.xp{font-size:10.5px;color:#9a9a9a}
+.need{display:flex;align-items:center;gap:8px;padding:6px 2px}
+.need .e{font-size:15px;width:20px;text-align:center}
+.need .n{width:58px;font-size:12px;font-weight:600}
+.bar{flex:1;height:9px;background:#2a2a2a;border-radius:5px;position:relative;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.bar .th{position:absolute;top:-1px;bottom:-1px;width:1.5px;background:#ffffff55}
+.pct{width:32px;text-align:right;font-size:11.5px;font-weight:700}
+.sub{font-size:9.5px;color:#7a7a7a;margin:-3px 0 3px 28px}
+.g{background:#4ade80}.y{background:#fbbf24}.r{background:#f87171}
+.cg{color:#4ade80}.cy{color:#fbbf24}.cr{color:#f87171}
+.nav{margin-top:auto;display:flex;justify-content:space-around;border-top:1px solid #222;padding-top:8px}
+.nav div{text-align:center;font-size:9px;color:#777;padding:4px 8px;border-radius:8px}
+.nav div span{display:block;font-size:13px;margin-bottom:2px}
+.nav .a{background:#222;color:#fff}
+.dim{opacity:.35}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#1b1b1b;border-top-left-radius:16px;border-top-right-radius:16px;padding:12px 14px 14px;border-top:1px solid #2c2c2c}
+.grab{width:34px;height:4px;background:#444;border-radius:2px;margin:0 auto 10px}
+.btn{background:#fff;color:#111;font-weight:700;text-align:center;border-radius:9px;padding:10px;font-size:12.5px}
+.btn2{background:#262626;color:#ddd;text-align:center;border-radius:9px;padding:9px;font-size:12px}
+.chip{display:inline-block;background:#232323;border:1px solid #333;border-radius:14px;padding:4px 9px;font-size:11px;margin:0 4px 6px 0;color:#ddd}
+.chip.on{border-color:#4ade80;color:#4ade80}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:#1a1a1a;border-radius:12px;padding:10px;text-align:center}
+.ring{width:74px;height:74px;margin:2px auto 6px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring div{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:17px;flex-direction:column;line-height:1.1}
+.ring div small{font-size:10.5px;font-weight:700}
+.tile b{display:block;font-size:12px}
+.tile i{font-style:normal;font-size:9.5px;color:#808080}
+.kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #242424;font-size:11.5px}
+.kv:last-child{border:0}
+.kv span{color:#9a9a9a}
+.notes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-top:22px}
+.note{background:#141414;border:1px solid #262626;border-radius:12px;padding:14px 16px}
+.note.p{border-color:#6b5a12;background:#1a1706}
+.note h3{font-size:13.5px;margin-bottom:8px;color:#fff}
+.note li{font-size:11.5px;color:#bdbdbd;line-height:1.6;margin-left:16px}
+.note li b{color:#fff}
+.notif{background:#2a2a2ae8;border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.notif .h{font-size:10px;color:#999;margin-bottom:4px;display:flex;justify-content:space-between}
+.notif b{font-size:12.5px}
+.notif p{font-size:11.5px;color:#ccc;margin-top:2px}
+.acts{display:flex;gap:6px;margin-top:8px}
+.acts div{flex:1;background:#3a3a3a;border-radius:8px;text-align:center;padding:6px 0;font-size:11px}
+.tone{border-left:3px solid #4ade80}
+.slider{height:6px;background:linear-gradient(90deg,#f87171,#fbbf24 40%,#4ade80);border-radius:3px;position:relative;margin:14px 4px 6px}
+.slider i{position:absolute;top:-6px;width:18px;height:18px;border-radius:9px;background:#fff;border:3px solid #121212}
+</style></head><body>
+
+<!-- ================= BOARD 13 : placement ================= -->
+<div class="board" id="b13">
+<div class="cols">
+
+<!-- A -->
+<div>
+<h2>A · Needs panel on the Cues tab <span class="pick">PICK</span></h2>
+<p class="desc">A compact Sims-style panel sits <b>at the top of the Cues tab</b>, above Places, Moods and Body. Four bars, each coloured by level (green, amber, red) with a faint tick where the <b>craving line</b> is. Under each bar: when it next crosses a line. It's the first thing you see on the tab, without a new tab or more nav. Tap a bar to open the quick sheet (col 4).</p>
+<div class="phone sel">
+<div class="title">Cues</div>
+<div class="seg"><div class="a">Cues</div><div>Reminders</div></div>
+<div class="lbl">NEEDS <span>updated now</span></div>
+<div class="card">
+ <div class="need"><div class="e">🍽️</div><div class="n">Hunger</div><div class="bar"><i class="y" style="width:38%"></i><b class="th" style="left:30%"></b></div><div class="pct cy">38%</div></div>
+ <div class="sub">Craving in ~40 min</div>
+ <div class="need"><div class="e">💧</div><div class="n">Thirst</div><div class="bar"><i class="r" style="width:22%"></i><b class="th" style="left:30%"></b></div><div class="pct cr">22%</div></div>
+ <div class="sub cr">Craving now · drink water?</div>
+ <div class="need"><div class="e">🧼</div><div class="n">Hygiene</div><div class="bar"><i class="g" style="width:71%"></i><b class="th" style="left:30%"></b></div><div class="pct cg">71%</div></div>
+ <div class="sub">Craving tomorrow 09:10</div>
+ <div class="need"><div class="e">⚡</div><div class="n">Energy</div><div class="bar"><i class="g" style="width:64%"></i><b class="th" style="left:25%"></b></div><div class="pct cg">64%</div></div>
+ <div class="sub">Craving ~21:30</div>
+</div>
+<div class="lbl">PLACES <span>+ Add</span></div>
+<div class="row"><div class="e">🏠</div><div class="t"><b>Home</b><i>Lv 9</i></div><div class="xp">2,140 XP</div></div>
+<div class="row"><div class="e">🏢</div><div class="t"><b>Office</b><i>Lv 6</i></div><div class="xp">980 XP</div></div>
+<div class="lbl">MOODS</div>
+<div class="row"><div class="e">😐</div><div class="t"><b>Okay</b><i>Lv 4</i></div><div class="xp">410 XP</div></div>
+<div class="nav"><div class="a"><span>👁</span>Cues</div><div><span>🔥</span>Cravings</div><div><span>⇄</span>Routines</div><div><span>📅</span>Day</div><div><span>✓</span>Tasks</div></div>
+</div>
+</div>
+
+<!-- B -->
+<div>
+<h2>B · Its own Needs tab</h2>
+<p class="desc">Cues gets a third segment, <b>Needs</b>, first in the row. Each need is a big ring tile with the time to its next craving. Roomier, easier to tap, and space for a mini chart later. Downside: one more tap to see it, and Cues then has three tabs to keep in sync.</p>
+<div class="phone">
+<div class="title">Cues</div>
+<div class="seg"><div class="a">Needs</div><div>Cues</div><div>Reminders</div></div>
+<div class="tiles">
+ <div class="tile"><div class="ring"><svg width="74" height="74"><circle cx="37" cy="37" r="31" stroke="#2a2a2a" stroke-width="7" fill="none"/><circle cx="37" cy="37" r="31" stroke="#fbbf24" stroke-width="7" fill="none" stroke-dasharray="74 195" stroke-linecap="round"/></svg><div>🍽️<small class="cy">38%</small></div></div><b>Hunger</b><i>Craving in ~40 min</i></div>
+ <div class="tile"><div class="ring"><svg width="74" height="74"><circle cx="37" cy="37" r="31" stroke="#2a2a2a" stroke-width="7" fill="none"/><circle cx="37" cy="37" r="31" stroke="#f87171" stroke-width="7" fill="none" stroke-dasharray="43 195" stroke-linecap="round"/></svg><div>💧<small class="cr">22%</small></div></div><b>Thirst</b><i class="cr">Craving now</i></div>
+ <div class="tile"><div class="ring"><svg width="74" height="74"><circle cx="37" cy="37" r="31" stroke="#2a2a2a" stroke-width="7" fill="none"/><circle cx="37" cy="37" r="31" stroke="#4ade80" stroke-width="7" fill="none" stroke-dasharray="138 195" stroke-linecap="round"/></svg><div>🧼<small class="cg">71%</small></div></div><b>Hygiene</b><i>Tomorrow 09:10</i></div>
+ <div class="tile"><div class="ring"><svg width="74" height="74"><circle cx="37" cy="37" r="31" stroke="#2a2a2a" stroke-width="7" fill="none"/><circle cx="37" cy="37" r="31" stroke="#4ade80" stroke-width="7" fill="none" stroke-dasharray="125 195" stroke-linecap="round"/></svg><div>⚡<small class="cg">64%</small></div></div><b>Energy</b><i>~21:30</i></div>
+</div>
+<div class="lbl">TODAY</div>
+<div class="row"><div class="e">🍳</div><div class="t"><b>Breakfast</b><i>08:05 · Hunger +55%</i></div></div>
+<div class="row"><div class="e">🥤</div><div class="t"><b>Water</b><i>10:40 · Thirst +40%</i></div></div>
+<div class="row"><div class="e">🚿</div><div class="t"><b>Shower</b><i>07:30 · Hygiene → 100%</i></div></div>
+<div class="nav"><div class="a"><span>👁</span>Cues</div><div><span>🔥</span>Cravings</div><div><span>⇄</span>Routines</div><div><span>📅</span>Day</div><div><span>✓</span>Tasks</div></div>
+</div>
+</div>
+
+<!-- C -->
+<div>
+<h2>C · Bars inside the Body section</h2>
+<p class="desc">No new block: the existing <b>Body</b> rows Hungry, Thirsty and Tired turn into Hunger, Thirst and Energy bars, plus a new Hygiene row. Pee and Aches stay one-off sensations. Cleanest model (the needs <i>are</i> body cues), but the bars sit below Places and Moods, so you scroll to see them.</p>
+<div class="phone">
+<div class="title">Cues</div>
+<div class="seg"><div class="a">Cues</div><div>Reminders</div></div>
+<div class="lbl">PLACES <span>+ Add</span></div>
+<div class="row"><div class="e">🏠</div><div class="t"><b>Home</b><i>Lv 9</i></div><div class="xp">2,140 XP</div></div>
+<div class="row"><div class="e">🏢</div><div class="t"><b>Office</b><i>Lv 6</i></div><div class="xp">980 XP</div></div>
+<div class="lbl">MOODS</div>
+<div class="row"><div class="e">😐</div><div class="t"><b>Okay</b><i>Lv 4</i></div><div class="xp">410 XP</div></div>
+<div class="lbl">BODY</div>
+<div class="row" style="flex-wrap:wrap"><div class="e">🍽️</div><div class="t"><b>Hunger</b></div><div class="pct cy">38%</div><div class="bar" style="flex-basis:100%;margin-left:29px;height:6px"><i class="y" style="width:38%"></i><b class="th" style="left:30%"></b></div></div>
+<div class="row" style="flex-wrap:wrap"><div class="e">💧</div><div class="t"><b>Thirst</b></div><div class="pct cr">22%</div><div class="bar" style="flex-basis:100%;margin-left:29px;height:6px"><i class="r" style="width:22%"></i><b class="th" style="left:30%"></b></div></div>
+<div class="row" style="flex-wrap:wrap"><div class="e">🧼</div><div class="t"><b>Hygiene</b></div><div class="pct cg">71%</div><div class="bar" style="flex-basis:100%;margin-left:29px;height:6px"><i class="g" style="width:71%"></i><b class="th" style="left:30%"></b></div></div>
+<div class="row" style="flex-wrap:wrap"><div class="e">⚡</div><div class="t"><b>Energy</b></div><div class="pct cg">64%</div><div class="bar" style="flex-basis:100%;margin-left:29px;height:6px"><i class="g" style="width:64%"></i><b class="th" style="left:25%"></b></div></div>
+<div class="row"><div class="e">🚽</div><div class="t"><b>Need to pee</b><i>Lv 2</i></div><div class="xp">60 XP</div></div>
+<div class="nav"><div class="a"><span>👁</span>Cues</div><div><span>🔥</span>Cravings</div><div><span>⇄</span>Routines</div><div><span>📅</span>Day</div><div><span>✓</span>Tasks</div></div>
+</div>
+</div>
+
+<!-- Quick sheet -->
+<div>
+<h2>Tap a need: quick sheet</h2>
+<p class="desc">Works with any of A, B or C. <b>Refill</b> lists the behaviours that fill this need, most used first; tapping one opens the normal log form. <b>How hungry are you?</b> is a 1-second check-in: drag to where you feel you are. That correction is what teaches the decay rate (see board 14). <b>Details</b> opens the need's settings.</p>
+<div class="phone">
+<div class="title dim">Cues</div>
+<div class="seg dim"><div class="a">Cues</div><div>Reminders</div></div>
+<div class="card dim" style="height:150px"></div>
+<div class="sheet">
+ <div class="grab"></div>
+ <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-size:20px">🍽️</span><div style="flex:1"><b style="font-size:14px">Hunger · 38%</b><div style="font-size:10px;color:#888">Empty in ~3h 20m · craving in ~40 min</div></div></div>
+ <div class="lbl">REFILL</div>
+ <div class="row" style="background:#232323"><div class="e">🍱</div><div class="t"><b>Lunch</b><i>+60% · usually 12:30</i></div><div class="xp">Log ›</div></div>
+ <div class="row" style="background:#232323"><div class="e">🍌</div><div class="t"><b>Banana</b><i>+15%</i></div><div class="xp">Log ›</div></div>
+ <div class="row" style="background:#232323"><div class="e">🍜</div><div class="t"><b>Instant noodles</b><i>+35% · undesirable</i></div><div class="xp">Log ›</div></div>
+ <div class="lbl">HOW HUNGRY ARE YOU? <span>teaches the rate</span></div>
+ <div class="slider"><i style="left:22%"></i></div>
+ <div style="display:flex;justify-content:space-between;font-size:9.5px;color:#777;margin-bottom:10px"><span>Starving</span><span>Peckish</span><span>Full</span></div>
+ <div style="display:flex;gap:8px"><div class="btn2" style="flex:1">Details</div><div class="btn" style="flex:2">Set to 22%</div></div>
+</div>
+</div>
+</div>
+
+<!-- Notification -->
+<div>
+<h2>Crossing a line: notification</h2>
+<p class="desc">Each need has two lines. <b>Craving</b> (default 30%) puts it in the Cravings tab. <b>Nudge</b> (default 15%) also sends a push. Because decay is predictable, the push is <b>scheduled ahead</b> as a local notification (same engine as time reminders) and re-scheduled on every log, so it works with the app closed. Actions log the top refills directly; <b>Not yet</b> counts as a check-in.</p>
+<div class="phone" style="background:linear-gradient(#1d2733,#11161d)">
+<div style="text-align:center;font-size:40px;font-weight:300;color:#fff;margin:18px 0 2px">15:42</div>
+<div style="text-align:center;font-size:11px;color:#aaa;margin-bottom:18px">Saturday 7 November</div>
+<div class="notif"><div class="h"><span>RECUPERO</span><span>now</span></div><b>💧 Thirst is at 15%</b><p>You last drank 3h 10m ago. Grab some water?</p>
+<div class="acts"><div>🥤 Water</div><div>🍵 Tea</div><div>Not yet</div></div></div>
+<div class="notif" style="opacity:.7"><div class="h"><span>RECUPERO</span><span>12:05</span></div><b>🍽️ Hunger is at 15%</b><p>Lunch usually fills this. Log it?</p>
+<div class="acts"><div>🍱 Lunch</div><div>🍌 Banana</div><div>Not yet</div></div></div>
+<div style="margin-top:auto;font-size:10.5px;color:#9aa4b0;line-height:1.5;padding:0 4px">"Not yet" sets the need to the craving line (30%) and slows its decay a little. Quiet hours (sleep) push nudges to the morning.</div>
+</div>
+</div>
+
+<!-- Cravings tab -->
+<div>
+<h2>…and in the Cravings tab</h2>
+<p class="desc">A <b>Needs</b> strip at the top of Cravings shows only needs past their craving line. Since refills are desirable behaviours, they use the existing green <b>Act on it</b> tone. Tap one for the same refill list. Undesirable refills (noodles) stay possible but aren't suggested first, and the existing <i>Instead, try…</i> alternatives still apply.</p>
+<div class="phone">
+<div class="title">Cravings</div>
+<div class="lbl">NEEDS <span>2 below the line</span></div>
+<div class="row tone"><div class="e">💧</div><div class="t"><b>Thirst · 15%</b><i class="cg">Act on it · Water, Tea</i></div><div class="xp">›</div></div>
+<div class="row tone"><div class="e">🍽️</div><div class="t"><b>Hunger · 27%</b><i class="cg">Act on it · Lunch, Banana</i></div><div class="xp">›</div></div>
+<div class="lbl">CRAVING NOW?</div>
+<div class="card" style="color:#777;font-size:11.5px">🔍 Search a behaviour…</div>
+<div class="lbl">THIS WEEK</div>
+<div class="tiles"><div class="tile"><b style="font-size:18px">6</b><i>rode out</i></div><div class="tile"><b style="font-size:18px">2</b><i>gave in</i></div></div>
+<div class="lbl">RECENT</div>
+<div class="row" style="border-left:3px solid #f87171"><div class="e">🎮</div><div class="t"><b>Ranked match</b><i>Rode it out · 11:20</i></div></div>
+<div class="nav"><div><span>👁</span>Cues</div><div class="a"><span>🔥</span>Cravings</div><div><span>⇄</span>Routines</div><div><span>📅</span>Day</div><div><span>✓</span>Tasks</div></div>
+</div>
+</div>
+
+</div>
+<div class="notes">
+<div class="note"><h3>Where needs come from</h3><ul>
+<li>Four built-in needs: <b>Hunger, Thirst, Hygiene, Energy</b>, 0-100%</li>
+<li>Each behaviour can <b>refill</b> one or more needs by a set amount (Lunch +60% Hunger, Shower sets Hygiene to 100%)</li>
+<li>With nutrition metadata, the amount can scale: kcal for Hunger, ml for Thirst</li>
+<li>Sleep refills Energy; later Health Connect / HealthKit sleep can feed it directly</li></ul></div>
+<div class="note"><h3>Overlap with Body sensations</h3><ul>
+<li>Today <b>Hungry, Thirsty, Tired, Sleepy</b> are one-off body cues</li>
+<li>Proposal: logging one of them counts as a <b>check-in</b> (Hungry = at the craving line) and still tags logs as a cue like now</li>
+<li>Pee and Aches stay plain body cues</li>
+<li>So no data is lost and the cue XP keeps working</li></ul></div>
+<div class="note p"><h3>My pick: A + quick sheet + both lines</h3><ul>
+<li>A shows all four at a glance where cues already live, with no new tab</li>
+<li>The quick sheet makes check-ins one drag, which is what makes the rate learn</li>
+<li>Scheduled local pushes reuse the reminder engine, so no new build permission is needed</li>
+<li>Cravings tab only shows needs past the line, so it stays focused</li></ul></div>
+</div>
+</div>
+
+<!-- ================= BOARD 14 : model / detail ================= -->
+<div class="board" id="b14">
+<div class="cols" style="grid-template-columns:repeat(4,1fr)">
+
+<div>
+<h2>Need details: decay that learns</h2>
+<p class="desc">Opened from <b>Details</b> on the quick sheet. Shows the current rate as "empties in", where it came from, and the last 3 days as a sawtooth: <b>solid</b> = predicted level, <b>dots</b> = your check-ins. When check-ins land below the line, the rate speeds up; above it, it slows down.</p>
+<div class="phone">
+<div class="title">‹ 🍽️ Hunger</div>
+<div class="card" style="padding:12px">
+ <div style="font-size:26px;font-weight:700" class="cy">38%</div>
+ <div style="font-size:11px;color:#999;margin-bottom:8px">Empties in <b style="color:#fff">~8h 40m</b> from full · learned</div>
+ <svg width="100%" height="110" viewBox="0 0 300 110">
+  <line x1="0" y1="77" x2="300" y2="77" stroke="#fbbf2455" stroke-dasharray="4 4"/>
+  <text x="2" y="72" fill="#fbbf24" font-size="9">craving 30%</text>
+  <polyline fill="none" stroke="#e8e8e8" stroke-width="1.8" points="0,60 30,85 30,30 75,70 75,25 110,62 110,40 140,70 175,92 175,20 210,60 210,25 250,72 250,30 300,72"/>
+  <circle cx="72" cy="80" r="4" fill="#60a5fa"/><circle cx="170" cy="97" r="4" fill="#60a5fa"/><circle cx="246" cy="79" r="4" fill="#60a5fa"/>
+  <text x="0" y="108" fill="#666" font-size="9">Thu</text><text x="140" y="108" fill="#666" font-size="9">Fri</text><text x="270" y="108" fill="#666" font-size="9">Today</text>
+ </svg>
+</div>
+<div class="lbl">HOW THE RATE WAS LEARNED</div>
+<div class="card">
+ <div class="kv"><span>Started at</span>8h 00m (default)</div>
+ <div class="kv"><span>Check-ins used</span>9 · last 2 weeks</div>
+ <div class="kv"><span>Typical refill gap</span>4h 50m</div>
+ <div class="kv"><span>Adjusts by</span>at most 15% per check-in</div>
+ <div class="kv"><span>Asleep</span>decays at 40%</div>
+</div>
+<div style="display:flex;gap:8px;margin-top:10px"><div class="btn2" style="flex:1">Reset learning</div><div class="btn2" style="flex:1">Lock rate</div></div>
+</div>
+</div>
+
+<div>
+<h2>Need settings</h2>
+<p class="desc">Further down the same page. <b>Refilled by</b> is the behaviour mapping (also editable from each behaviour's form). The two lines are per need. Hygiene ships with a lower nudge since it's slow and less urgent. Each need can be turned off.</p>
+<div class="phone">
+<div class="title">‹ 🍽️ Hunger</div>
+<div class="lbl">REFILLED BY <span>+ Add behaviour</span></div>
+<div class="row"><div class="e">🍱</div><div class="t"><b>Lunch</b><i>by kcal · ~600 kcal = +60%</i></div><div class="xp">+60%</div></div>
+<div class="row"><div class="e">🍳</div><div class="t"><b>Breakfast</b><i>by kcal</i></div><div class="xp">+55%</div></div>
+<div class="row"><div class="e">🍌</div><div class="t"><b>Banana</b><i>fixed</i></div><div class="xp">+15%</div></div>
+<div class="row"><div class="e">🏃</div><div class="t"><b>Run</b><i>drains</i></div><div class="xp cr">−10%</div></div>
+<div class="lbl">LINES</div>
+<div class="card">
+ <div class="kv"><span>🔥 Craving (shows in Cravings)</span>30%</div>
+ <div class="kv"><span>🔔 Nudge (push notification)</span>15%</div>
+ <div class="kv"><span>Quiet hours</span>23:00 – 07:00</div>
+ <div class="kv"><span>Track this need</span><span class="cg">On</span></div>
+</div>
+</div>
+</div>
+
+<div>
+<h2>Behaviour form: "Fills a need"</h2>
+<p class="desc">On any behaviour's edit form, a small <b>Needs</b> field. Pick a need and an amount, or "from metadata" when the behaviour has kcal / ml. On first launch Recupero <b>suggests</b> mappings from names and categories (Food → Hunger, Drinks → Thirst, Shower → Hygiene, Sleep → Energy) for you to confirm.</p>
+<div class="phone">
+<div class="title">‹ Edit Lunch</div>
+<div class="lbl">NAME</div><div class="card">🍱 Lunch</div>
+<div class="lbl">CATEGORY</div><div class="card">🍎 Food</div>
+<div class="lbl">FILLS A NEED</div>
+<div class="card">
+ <div style="margin-bottom:6px"><span class="chip on">🍽️ Hunger</span><span class="chip">💧 Thirst</span><span class="chip">🧼 Hygiene</span><span class="chip">⚡ Energy</span></div>
+ <div class="kv"><span>Hunger</span>From kcal (100 kcal = 10%)</div>
+ <div class="kv"><span>Fallback without kcal</span>+60%</div>
+</div>
+<div class="lbl">SUGGESTED <span>from category</span></div>
+<div class="row"><div class="e">🥤</div><div class="t"><b>Water</b><i>Thirst · from ml (250 ml = 25%)</i></div><div class="xp cg">Add</div></div>
+<div class="row"><div class="e">🚿</div><div class="t"><b>Shower</b><i>Hygiene · set to 100%</i></div><div class="xp cg">Add</div></div>
+<div class="row"><div class="e">😴</div><div class="t"><b>Sleep</b><i>Energy · by duration</i></div><div class="xp cg">Add</div></div>
+</div>
+</div>
+
+<div>
+<h2>Starting rates and lines</h2>
+<p class="desc">Defaults before any learning. "Empties in" is full to 0% while awake. Energy refills from sleep by duration (8h = 100%), so it decays only while awake.</p>
+<div class="phone" style="height:auto">
+<div class="card">
+ <div class="kv"><span>🍽️ Hunger</span>8h · craving 30% · nudge 15%</div>
+ <div class="kv"><span>💧 Thirst</span>5h · craving 30% · nudge 15%</div>
+ <div class="kv"><span>🧼 Hygiene</span>36h · craving 30% · nudge 10%</div>
+ <div class="kv"><span>⚡ Energy</span>16h awake · craving 25% · nudge 10%</div>
+</div>
+<div class="lbl">THE LEARNING RULE</div>
+<div class="card" style="font-size:11.5px;line-height:1.6;color:#ccc">
+ Each check-in gives a real level <b style="color:#fff">L</b> at time <b style="color:#fff">t</b> since the last refill. That implies a rate <b style="color:#fff">(start − L) / t</b>. The stored rate moves <b style="color:#fff">25%</b> toward it (capped at ±15%), so one odd day can't swing it.<br><br>
+ Check-ins: the slider, logging Hungry / Thirsty / Tired, or "Not yet" on a nudge (= at the craving line).<br><br>
+ Rate is stored per need; level is computed from the last refill, so nothing runs in the background.
+</div>
+</div>
+</div>
+
+</div>
+<div class="notes">
+<div class="note"><h3>Not in this first version</h3><ul>
+<li>Health Connect / HealthKit sleep feeding Energy (needs a native build)</li>
+<li>Custom needs beyond the four (e.g. Social, Fun): easy later, same model</li>
+<li>Time-of-day shaped decay (hungrier before meals)</li></ul></div>
+<div class="note"><h3>Open questions for you</h3><ul>
+<li>Should <b>undesirable</b> refills (noodles, soda) fill a need fully, or less?</li>
+<li>Hygiene: one shower sets 100%, or adds an amount?</li>
+<li>Quiet hours: reuse sleep logs, or a fixed window?</li></ul></div>
+<div class="note p"><h3>Recommended defaults</h3><ul>
+<li>Undesirable refills count the same (the need is real), the craving tone still nudges you elsewhere</li>
+<li>Shower sets 100%; Energy refills by sleep duration</li>
+<li>Fixed quiet window to start, switch to sleep logs once those are reliable</li></ul></div>
+</div>
+</div>
+
+</body></html>

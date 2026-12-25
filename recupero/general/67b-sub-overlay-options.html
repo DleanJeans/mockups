@@ -1,0 +1,102 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="mockup-date" content="2026-12-06T15:43:20+07:00"><title>Sub overlay</title><style>*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0a0a;color:#ddd;font-family:Roboto,"Noto Sans",system-ui,sans-serif;padding:28px 32px;width:1960px}
+h1{font-size:26px;color:#fff;margin-bottom:6px}.lead{color:#999;font-size:15px;margin-bottom:22px;max-width:1800px}
+.row{display:flex;gap:44px}.col{width:412px}.lab{height:132px;font-size:15px;color:#bbb;line-height:1.45}.lab b{color:#fff;font-size:18px}
+.rec{background:#fbbf24;color:#000;font-size:11px;font-weight:800;border-radius:5px;padding:2px 6px;margin-left:6px;vertical-align:3px}
+.phone{width:412px;height:915px;background:#262624;border-radius:28px;overflow:hidden;position:relative;border:1px solid #333}
+.sb{height:28px;display:flex;justify-content:space-between;padding:6px 22px;font-size:12px;color:#ccc}
+/* fake chat app */
+.ch{height:52px;display:flex;align-items:center;padding:0 16px;color:#ddd;font-size:16px;gap:12px;border-bottom:1px solid #333}
+.msg{margin:14px 16px;color:#cfcfcb;font-size:14px;line-height:1.5}.um{margin-left:70px;background:#3a3936;border-radius:16px;padding:10px 14px}
+.ln{height:10px;background:#3b3a37;border-radius:5px;margin:8px 0}
+.inp{position:absolute;left:12px;right:12px;bottom:40px;height:54px;border-radius:22px;background:#30302e;border:1px solid #444}
+/* overlay card */
+.card{position:absolute;left:50%;transform:translateX(-50%);background:#171a17;border:2.5px solid #4ade80;border-radius:18px;padding:10px 14px;box-shadow:0 6px 22px rgba(0,0,0,.6)}
+.r1{display:flex;align-items:center;gap:10px;white-space:nowrap}.ai{width:24px;height:24px;border-radius:6px;background:#d97757;color:#fff;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center}
+.nm{color:#eee;font-size:16px;flex:1}.tm{color:#4ade80;font-weight:800;font-size:19px;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:6px;margin-top:9px}.c{height:30px;border-radius:15px;padding:0 10px;display:flex;align-items:center;gap:5px;font-size:13px;font-weight:700;white-space:nowrap;border:1px solid #333;color:#999;background:#202320}
+.c.g{border-color:#4ade80;background:rgba(74,222,128,.16);color:#4ade80}.c.p{border-color:#c084fc;background:rgba(192,132,252,.16);color:#c084fc}
+.c small{font-weight:600;opacity:.8;font-size:11px}
+.seg{display:flex;height:6px;border-radius:3px;overflow:hidden;margin-top:9px;gap:2px}
+.lvl{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:#aaa;white-space:nowrap}.bar{flex:1;height:5px;background:#333;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%}
+.tap{position:absolute;width:34px;height:34px;border-radius:17px;border:2px solid #fff;background:rgba(255,255,255,.18)}
+.ann{position:absolute;color:#fbbf24;font-size:12px;font-weight:700;white-space:nowrap}
+.tab{position:absolute;right:0;background:#171a17;border:2.5px solid #4ade80;border-right:none;border-radius:16px 0 0 16px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:7px}
+.ring{width:34px;height:34px;border-radius:17px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.toast{position:absolute;left:16px;right:16px;background:#171a17;border:2px solid #4ade80;border-radius:16px;padding:12px 14px}
+.tt{color:#fff;font-weight:700;font-size:14px}.ts{color:#aaa;font-size:12px;margin-top:2px}
+.sys{position:absolute;left:0;right:0;bottom:0;height:24px;background:#000}
+.side{width:380px}.box{background:#151515;border:1px solid #2a2a2a;border-radius:14px;padding:18px;font-size:14px;line-height:1.55;color:#bbb}.box p{margin-bottom:12px}.box b{color:#fff}
+.notes{margin-top:26px;max-width:1800px;font-size:16px;line-height:1.55;color:#bbb}.notes p{margin-bottom:10px}.notes b{color:#fff}
+.lbl{position:absolute;left:16px;color:#888;font-size:11px;font-weight:700;letter-spacing:1.3px}
+</style></head><body>
+<h1>67b · Pick and split Claude subs from the floating overlay</h1>
+<div class="lead">The overlay shows by itself while Claude is open (same as apps that fill a need today). <b>Switching sub while Claude is open is the split:</b> time before the tap goes to the old sub, time after it to the new one. So you never drag a split slider after the fact; you just tap when you change project. Phones show the Claude app behind the overlay.</div>
+<div class="row">
+
+<!-- A integrate -->
+<div class="col"><div class="lab"><b>A · Sub chips inside the timer card</b><span class="rec">RECOMMENDED</span><br>The card you already have gets one row of sub chips. The active one is lit and shows its time this session. Tap another chip to switch (and split there).</div>
+<div class="phone"><div class="sb"><span>15:41</span><span>▾ ◉ 82%</span></div>
+<div class="ch">☰ <span style="flex:1">Recupero sub-behaviors</span> ✎</div>
+<div class="msg um">Design sub behaviors for my Claude time…</div>
+<div class="msg"><div class="ln" style="width:90%"></div><div class="ln" style="width:75%"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:40%"></div></div>
+<div class="msg"><div class="ln" style="width:80%"></div><div class="ln" style="width:92%"></div><div class="ln" style="width:60%"></div></div>
+<div class="inp"></div>
+<div class="lbl" style="top:92px">BEFORE</div>
+<div class="card" style="top:110px;width:300px"><div class="r1"><div class="ai">✳</div><span class="nm">Claude</span><span class="tm">42:10</span></div>
+<div class="chips"><div class="c g">🌱 Recupero <small>42m</small></div><div class="c">🎵</div><div class="c">💬</div></div>
+<div class="lvl">🌱 Lv 11<div class="bar"><i style="width:44%;background:#4ade80"></i></div>44%</div></div>
+<div class="tap" style="top:205px;left:255px"></div><div class="ann" style="top:246px;left:205px">tap 🎵 = split here</div>
+<div class="lbl" style="top:290px">AFTER, 10 MIN LATER</div>
+<div class="card" style="top:308px;width:300px"><div class="r1"><div class="ai">✳</div><span class="nm">Claude</span><span class="tm">52:34</span></div>
+<div class="chips"><div class="c">🌱 <small>42m</small></div><div class="c p">🎵 Lyricsionary <small>10m</small></div><div class="c">💬</div></div>
+<div class="seg"><i style="width:80%;background:#4ade80"></i><i style="width:20%;background:#c084fc"></i></div>
+<div class="lvl">🎵 Lv 6<div class="bar"><i style="width:71%;background:#c084fc"></i></div>71%</div></div>
+<div class="lbl" style="top:478px">DOCKED TAB (SIDE)</div>
+<div class="tab" style="top:500px"><div class="ai" style="width:30px;height:30px">✳</div><div class="ring" style="border:3px solid #c084fc;border-right-color:#333">🎵</div></div>
+<div class="ann" style="top:518px;left:150px;color:#999;font-weight:400">ring = active sub's level · tap ring<br>to cycle subs, tap icon to peek card</div>
+<div class="sys"></div></div></div>
+
+<!-- B ask on open -->
+<div class="col"><div class="lab"><b>B · Ask when Claude opens</b><br>Each time Claude comes to the front (after the 2 min resume grace), the card opens with "What for?" chips. No tap in 8 s = keep last sub, and the card shrinks to the normal timer.</div>
+<div class="phone"><div class="sb"><span>15:41</span><span>▾ ◉ 82%</span></div>
+<div class="ch">☰ <span style="flex:1">New chat</span> ✎</div>
+<div class="msg"><div class="ln" style="width:60%"></div><div class="ln" style="width:40%"></div></div>
+<div class="inp"></div>
+<div class="lbl" style="top:150px">JUST OPENED CLAUDE</div>
+<div class="card" style="top:170px;width:330px;padding:12px 14px"><div class="r1"><div class="ai">✳</div><span class="nm">Claude · what for?</span><span class="tm" style="font-size:15px">0:04</span></div>
+<div class="chips" style="margin-top:11px"><div class="c g" style="height:38px;font-size:14px">🌱 Recupero</div><div class="c" style="height:38px;font-size:14px">🎵 Lyricsionary</div><div class="c" style="height:38px;font-size:14px">💬</div></div>
+<div class="seg" style="height:3px;margin-top:10px"><i style="width:55%;background:#888"></i><i style="width:45%;background:#333"></i></div>
+<div class="ts" style="margin-top:4px">Keeps 🌱 Recupero (last used) in 4 s</div></div>
+<div class="lbl" style="top:345px">AFTER PICKING / TIMEOUT</div>
+<div class="card" style="top:365px;width:260px"><div class="r1"><div class="ai">✳</div><span class="nm">Claude</span><span class="tm">0:12</span></div>
+<div class="lvl" style="margin-top:6px">🌱 Recupero<div class="bar"><i style="width:44%;background:#4ade80"></i></div></div></div>
+<div class="ann" style="top:450px;left:16px;color:#999;font-weight:400;white-space:normal;width:380px">Switch mid-session the same way as A: tap the sub line to bring the chips back. Good if you often hop between projects; nagging if you mostly stay on one.</div>
+<div class="sys"></div></div></div>
+
+<!-- C leaving toast -->
+<div class="col"><div class="lab"><b>C · Confirm when you leave</b><br>Timer card stays as today plus the sub line. When you switch away from Claude, a toast shows the session's split, with Change for 6 s.</div>
+<div class="phone" style="background:#111"><div class="sb"><span>15:58</span><span>▾ ◉ 82%</span></div>
+<div style="padding:16px;color:#666;font-size:13px">(home screen / next app)</div>
+<div class="toast" style="top:120px"><div class="r1"><div class="ai">✳</div><div style="flex:1"><div class="tt">Claude · 52m saved</div><div class="ts">🌱 Recupero 42m · 🎵 Lyricsionary 10m</div></div><span style="color:#4ade80;font-weight:800;font-size:13px">CHANGE</span></div>
+<div class="seg"><i style="width:80%;background:#4ade80"></i><i style="width:20%;background:#c084fc"></i></div>
+<div class="seg" style="height:3px;margin-top:8px"><i style="width:65%;background:#888"></i><i style="width:35%;background:#333"></i></div></div>
+<div class="lbl" style="top:270px">CHANGE → SPLIT EDITOR IN THE OVERLAY</div>
+<div class="toast" style="top:292px;padding:14px"><div class="tt">15:06 – 15:58 · 52m</div>
+<div style="position:relative;height:40px;border-radius:10px;overflow:hidden;display:flex;margin-top:10px"><div style="width:80%;background:rgba(74,222,128,.25);color:#4ade80;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center">🌱 42m</div><div style="width:20%;background:rgba(192,132,252,.25);color:#c084fc;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center">🎵 10m</div><span style="position:absolute;top:0;bottom:0;left:calc(80% - 3px);width:6px;background:#fff;border-radius:3px"></span></div>
+<div class="chips" style="margin-top:10px"><div class="c g">🌱</div><div class="c p">🎵</div><div class="c">💬</div><div class="c" style="margin-left:auto">+ split</div><div class="c" style="background:#4ade80;color:#000;border-color:#4ade80">Save</div></div></div>
+<div class="ann" style="top:470px;left:16px;color:#999;font-weight:400;white-space:normal;width:380px">Drag the white handle to move the split; tap a segment, then a sub chip, to retag it. Works with A or B as the "fix it" step. Needs a focusable overlay (typing not needed, only taps and drags).</div>
+<div class="sys"></div></div></div>
+
+<div class="side"><div class="lab"><b>How it works</b><br>&nbsp;</div><div class="box">
+<p><b>Split marks:</b> a tap on a sub chip saves "switched to 🎵 at 15:48" in the native side (like Firefox site marks today), so it works with Recupero closed. On sync, Claude's session is cut at those marks and each piece gets its sub.</p>
+<p><b>Default sub:</b> the last one used, so if you stay on Recupero all day you never tap. "Others" counts time but has no level line.</p>
+<p><b>Tab:</b> the side tab shows the active sub's ring; tapping the ring cycles subs (quick switch without opening the card).</p>
+<p><b>In app:</b> the Claude screen from 67 stays for fixing older logs (tag chips + ✂ split).</p>
+<p><b>Build:</b> native overlay change, so one APK (build-apk). After that, sub names, icons and colours come from JS and update by OTA.</p>
+<p><b>Only for behaviours with subs</b> that track an app: Claude gets the overlay even though it fills no need.</p>
+</div></div>
+
+</div>
+<div class="notes"><p><b>My pick: A, plus C's toast when you leave.</b> A costs zero taps when you stay on one project and one tap when you switch, and that tap is the split. C's toast catches a forgotten switch right away, while you still remember. B asks every time you open Claude, which gets old fast.</p></div>
+</body></html>

@@ -1,0 +1,221 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="mockup-date" content="2026-11-15T12:18:30+07:00"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0b;color:#eee;font-family:-apple-system,"Inter","Segoe UI",Roboto,sans-serif;width:1680px;padding:24px}
+h1{font-size:20px;margin-bottom:4px}
+.sub{font-size:12px;color:#999;margin-bottom:18px;line-height:1.5}
+.row{display:grid;grid-template-columns:360px 360px 360px 1fr;gap:20px;align-items:start}
+h2{font-size:17px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.pick{background:#F9A825;color:#000;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px}
+.desc{font-size:11.5px;line-height:1.55;color:#bbb;min-height:118px;margin-bottom:10px}
+.desc b{color:#fff}.bad{color:#f87171}.good{color:#4ade80}
+.phone{background:#121212;border:1px solid #2a2a2a;border-radius:22px;padding:14px 12px 18px;font-size:12px}
+.y{color:#F9A825}.mut{color:#999}.faint{color:#666}
+.hdr{display:flex;gap:9px;align-items:center;margin-bottom:10px}
+.hdr .sun{font-size:24px}.hdr .t{font-size:16px;font-weight:700}.hdr .s{font-size:10.5px;color:#999;margin-top:2px}
+.hdr .gear{margin-left:auto;font-size:16px;color:#aaa}
+.card{background:#1d1d1d;border-radius:12px;padding:10px 11px;margin-bottom:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:11.5px;color:#60a5fa}
+.pill i{width:8px;height:8px;border-radius:50%;background:#60a5fa;display:inline-block}
+.bar{height:7px;border-radius:4px;background:#333;overflow:hidden;margin:4px 0 2px}.bar b{display:block;height:100%;background:#F9A825;border-radius:4px}
+.kv{display:flex;justify-content:space-between;font-size:11px;margin-top:7px}.kv b{font-size:13px}
+.acts{display:flex;gap:6px;margin-bottom:6px}
+.act{flex:1;border-radius:12px;background:#262626;padding:9px 4px;text-align:center;font-size:11px;font-weight:600;color:#ddd;line-height:1.3}
+.act .e{font-size:16px;display:block}
+.act.on{background:#F9A825;color:#000}
+.act small{display:block;font-weight:500;font-size:9.5px;opacity:.75}
+.cap{font-size:9.5px;letter-spacing:.08em;color:#888;text-transform:uppercase;margin:12px 2px 6px;font-weight:700}
+.map{border-radius:12px;overflow:hidden;margin-bottom:6px;position:relative}
+.sess{display:flex;align-items:center;gap:8px;background:#1d1d1d;border-radius:10px;padding:8px 10px;margin-bottom:5px}
+.sess .tm{font-weight:600;color:#ddd;font-size:11.5px}
+.sess .sl{font-size:10px;color:#777;margin-top:1px}
+.sess .r{margin-left:auto;text-align:right}
+.sess .r b{color:#F9A825;font-size:12px;display:block}.sess .r span{font-size:10px;color:#F9A825;opacity:.8}
+.sess.live{border:1px solid #F9A825}
+.week{display:flex;align-items:flex-end;gap:7px;height:62px;padding:0 4px;border-bottom:1px dashed #444;margin:4px 0 3px}
+.week div{flex:1;background:#333;border-radius:3px 3px 0 0}
+.wl{display:flex;gap:7px;padding:0 4px;font-size:8.5px;color:#666}.wl span{flex:1;text-align:center}
+.set{background:#1d1d1d;border-radius:12px;overflow:hidden}
+.set .it{display:flex;align-items:center;justify-content:space-between;padding:9px 11px;border-bottom:1px solid #262626;font-size:11.5px;color:#ccc}
+.set .it:last-child{border:none}
+.set .it span{color:#999;font-size:11px}
+.set .it span.y{color:#F9A825}
+.sw{width:26px;height:14px;border-radius:7px;background:#F9A825;position:relative;display:inline-block;vertical-align:middle}.sw:after{content:"";position:absolute;right:2px;top:2px;width:10px;height:10px;border-radius:50%;background:#fff}
+.seg{display:flex;background:#1d1d1d;border-radius:10px;padding:3px;margin:4px 0 8px}
+.seg div{flex:1;text-align:center;padding:6px 0;border-radius:8px;font-size:11.5px;color:#999;font-weight:600}
+.seg div.on{background:#333;color:#fff}
+.tl{position:relative;padding-left:16px;margin-left:6px;border-left:2px solid #333}
+.tl .ev{position:relative;margin-bottom:6px}
+.tl .ev:before{content:"";position:absolute;left:-22px;top:9px;width:10px;height:10px;border-radius:50%;background:#60a5fa}
+.tl .ev.o:before{background:#F9A825}
+.tl .ev.place{font-size:10.5px;color:#888;padding:3px 0}
+.notes{background:#151515;border:1px solid #2a2a2a;border-radius:14px;padding:16px 16px;font-size:12px;line-height:1.6;color:#ccc}
+.notes h3{font-size:13.5px;color:#fff;margin:14px 0 4px}.notes h3:first-child{margin-top:0}
+.notes b{color:#fff}.notes code{background:#222;padding:0 4px;border-radius:3px;font-size:11px}
+.notes ul{padding-left:16px}.notes li{margin-bottom:3px}
+.ans{background:#13261a;border:1px solid #1f5131;border-radius:10px;padding:10px 12px;margin:6px 0}
+.small{font-size:10px;color:#777;line-height:1.45;margin-top:4px}
+.expand{background:#191919;border-radius:10px;padding:8px;margin:-2px 0 8px;font-size:10.5px;color:#aaa}
+.chipsr{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}.chipsr span{border:1px solid #333;border-radius:12px;padding:3px 9px;color:#ccc}
+</style></head><body>
+<h1>24 · Sunlight sheet: sectioned redesign</h1>
+<div class="sub">The sheet today stacks 14 blocks in one scroll (status, live switch, pause card, manual card, precise switch, dose, eye share, calibration, today, week, goal, radius, map, chips, log). All three options group them into <b>Now · Today · Week · Settings</b>, turn Precise tracking into an <b>Outside Mode</b> button, draw <b>today's path on the map</b>, and show <b>lux·min on every session</b>. Everything here is JS only (no new APK).</div>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="map" viewBox="0 0 336 190">
+  <rect width="336" height="190" fill="#1b2330"/>
+  <g stroke="#2c3646" stroke-width="7" fill="none" stroke-linecap="round">
+    <path d="M-10 52 L346 30"/><path d="M-10 128 L346 112"/><path d="M60 -10 L88 200"/><path d="M196 -10 L230 200"/><path d="M290 -10 L300 200"/>
+  </g>
+  <g stroke="#253041" stroke-width="3" fill="none"><path d="M-10 168 L346 158"/><path d="M140 -10 L150 200"/></g>
+  <!-- places -->
+  <circle cx="74" cy="150" r="13" fill="#60a5fa30" stroke="#60a5fa" stroke-width="1.5"/>
+  <circle cx="214" cy="60" r="13" fill="#60a5fa30" stroke="#60a5fa" stroke-width="1.5"/>
+  <circle cx="296" cy="140" r="13" fill="#60a5fa30" stroke="#60a5fa" stroke-width="1.5"/>
+  <!-- path: blue dotted = inside/indoors hops, yellow = counted outside -->
+  <path d="M74 150 C 100 140, 110 128, 140 122 S 200 98, 214 60" stroke="#F9A825" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <path d="M214 60 C 240 80, 262 100, 296 140" stroke="#F9A825" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".55"/>
+  <path d="M296 140 L 250 150" stroke="#60a5fa" stroke-width="2" stroke-dasharray="3 4" fill="none"/>
+  <g font-size="13"><text x="66" y="155">🏠</text><text x="206" y="65">🎮</text><text x="288" y="145">🛒</text></g>
+  <circle cx="214" cy="60" r="5" fill="#fff" stroke="#60a5fa" stroke-width="3"/>
+  <g font-size="9" fill="#ddd" font-family="sans-serif">
+    <rect x="98" y="134" width="44" height="14" rx="7" fill="#000a"/><text x="103" y="144">8:00 AM</text>
+    <rect x="232" y="88" width="44" height="14" rx="7" fill="#000a"/><text x="237" y="98">9:03 AM</text>
+  </g>
+</symbol></defs></svg>
+
+<div class="row">
+
+<!-- ===== A ===== -->
+<div>
+<h2>A · Sectioned cards <span class="pick">PICK</span></h2>
+<div class="desc">One scroll, four titled sections. <b>Now</b> is one card with status, minutes and light dose. Below it a row of three buttons: <b>Outside Mode</b>, <b>Pause</b>, <b>I'm outside</b> (manual). Pause and manual open their choices inline only when tapped. <b>Today</b> = map with your path + sessions. <b>Settings</b> become one-line rows that expand in place. <span class="good">Same flow you know, about half the height.</span></div>
+<div class="phone">
+  <div class="hdr"><span class="sun">☀️</span><div><div class="t">Sunlight <span class="y">· 18 / 30 min</span></div><div class="s">Sun up 5:50 AM – 5:13 PM · ~35k lux now</div></div></div>
+
+  <div class="cap">Now</div>
+  <div class="card">
+    <div class="pill"><i></i>Paused · at Gaming Cafe</div>
+    <div class="kv"><span class="mut">Minutes outside</span><b>18 <span class="faint" style="font-size:11px">/ 30 min</span></b></div>
+    <div class="bar"><b style="width:60%"></b></div>
+    <div class="kv"><span class="mut">Light dose</span><b class="y">257k <span class="faint" style="font-size:11px">/ 300k lux·min</span></b></div>
+    <div class="bar"><b style="width:86%"></b></div>
+  </div>
+  <div class="acts">
+    <div class="act"><span class="e">🚶</span>Outside Mode<small>off</small></div>
+    <div class="act"><span class="e">⏸</span>Pause<small>30m · 1h · 2h · day</small></div>
+    <div class="act"><span class="e">✋</span>I'm outside<small>balcony etc.</small></div>
+  </div>
+  <div class="small" style="margin:-2px 2px 4px">On: <span class="act on" style="display:inline-block;padding:2px 8px;border-radius:8px;font-size:10px">🚶 Outside Mode · 24 min · Stop</span> &nbsp;tracks every second</div>
+
+  <div class="cap">Today</div>
+  <div class="map"><svg width="336" height="170"><use href="#map"/></svg></div>
+  <div class="sess"><div><div class="tm">11:10 – 11:13 AM</div><div class="sl">~14k lux at eyes · bright</div></div><div class="r"><b>3 min</b><span>42k lux·min</span></div></div>
+  <div class="sess"><div><div class="tm">9:03 – 9:13 AM ✎</div><div class="sl">~15k lux at eyes · bright</div></div><div class="r"><b>10 min</b><span>150k lux·min</span></div></div>
+  <div class="sess"><div><div class="tm">8:54 – 8:56 AM</div><div class="sl">~15k lux at eyes · bright</div></div><div class="r"><b>2 min</b><span>30k lux·min</span></div></div>
+  <div class="small">✕ moves into the session editor (tap a row), so rows stay clean.</div>
+
+  <div class="cap">Past week</div>
+  <div class="week"><div style="height:2px"></div><div style="height:2px"></div><div style="height:2px"></div><div style="height:2px"></div><div style="height:58px;background:#4ade80"></div><div style="height:33px;background:#F9A825"></div><div style="height:21px;background:#F9A825"></div></div>
+  <div class="wl"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span style="color:#fff">Today</span></div>
+
+  <div class="cap">Settings</div>
+  <div class="set">
+    <div class="it">Daily goal<span class="y">− 30 min +</span></div>
+    <div class="it">Live notification<span class="sw"></span></div>
+    <div class="it">Light reaching your eyes<span>50% ›</span></div>
+    <div class="it">Lux estimate<span>×0.38 · Calibrate ›</span></div>
+    <div class="it">Pause within<span>20 m of a place's centre ›</span></div>
+    <div class="it">Places that count as outside<span>none ›</span></div>
+    <div class="it">Tracking log<span>›</span></div>
+  </div>
+</div>
+</div>
+
+<!-- ===== B ===== -->
+<div>
+<h2>B · Tabs</h2>
+<div class="desc">Same Now card and three buttons stay pinned on top; under them a <b>Today · Week · Setup</b> switch. Today shows map + sessions, Week shows the chart plus a per-day list (minutes and lux·min), Setup holds every setting at full size. <span class="good">Shortest screen.</span> <span class="bad">Settings and week are one extra tap away, and two-level navigation in a full-screen sheet.</span></div>
+<div class="phone">
+  <div class="hdr"><span class="sun">☀️</span><div><div class="t">Sunlight <span class="y">· 18 / 30 min</span></div><div class="s">Sun up 5:50 AM – 5:13 PM · ~35k lux now</div></div></div>
+  <div class="card">
+    <div class="pill"><i></i>Paused · at Gaming Cafe</div>
+    <div class="kv"><span class="mut">Minutes</span><b>18 / 30</b></div><div class="bar"><b style="width:60%"></b></div>
+    <div class="kv"><span class="mut">Light dose</span><b class="y">257k / 300k</b></div><div class="bar"><b style="width:86%"></b></div>
+  </div>
+  <div class="acts">
+    <div class="act on"><span class="e">🚶</span>Outside Mode<small>on · 24 min</small></div>
+    <div class="act"><span class="e">⏸</span>Pause</div>
+    <div class="act"><span class="e">✋</span>I'm outside</div>
+  </div>
+  <div class="seg"><div class="on">Today</div><div>Week</div><div>Setup</div></div>
+  <div class="map"><svg width="336" height="170"><use href="#map"/></svg></div>
+  <div class="sess live"><div><div class="tm">11:40 AM – now</div><div class="sl">~16k lux at eyes · bright</div></div><div class="r"><b>6 min</b><span>96k lux·min</span></div></div>
+  <div class="sess"><div><div class="tm">11:10 – 11:13 AM</div><div class="sl">~14k lux at eyes · bright</div></div><div class="r"><b>3 min</b><span>42k lux·min</span></div></div>
+  <div class="sess"><div><div class="tm">9:03 – 9:13 AM ✎</div><div class="sl">~15k lux at eyes · bright</div></div><div class="r"><b>10 min</b><span>150k lux·min</span></div></div>
+  <div class="cap">Setup tab (not shown)</div>
+  <div class="small">Goal · live notification · eye share · calibration · pause within · outside places · tracking log, each in its own card, same controls as now.</div>
+</div>
+</div>
+
+<!-- ===== C ===== -->
+<div>
+<h2>C · Map-first timeline</h2>
+<div class="desc">The map is the hero, with status and the Outside Mode button floating on it. Below, one <b>timeline</b> of the day mixing your stays at places and your outdoor sessions (with lux·min). Settings move behind the ⚙ in the header. <span class="good">Reads like a day story, matches the path on the map.</span> <span class="bad">Biggest change; Pause and manual hide in a ⋯ menu; more map = more scrolling past it.</span></div>
+<div class="phone">
+  <div class="hdr"><span class="sun">☀️</span><div><div class="t">Sunlight <span class="y">· 18 / 30 min</span></div><div class="s">257k / 300k lux·min · ~35k lux now</div></div><span class="gear">⚙</span></div>
+  <div class="map" style="position:relative"><svg width="336" height="230" viewBox="0 0 336 190" preserveAspectRatio="xMidYMid slice"><use href="#map"/></svg>
+    <div style="position:absolute;left:8px;top:8px;background:#000c;border-radius:12px;padding:4px 9px" class="pill"><i></i>Paused · Gaming Cafe</div>
+    <div style="position:absolute;right:8px;bottom:8px;background:#F9A825;color:#000;border-radius:16px;padding:6px 11px;font-weight:700;font-size:11px">🚶 Outside Mode</div>
+    <div style="position:absolute;left:8px;bottom:8px;background:#262626;color:#ddd;border-radius:16px;padding:6px 11px;font-weight:700;font-size:11px">⏸ ⋯</div>
+  </div>
+  <div class="cap">Today's timeline</div>
+  <div class="tl">
+    <div class="ev place">🎮 Gaming Cafe · 11:13 AM – now</div>
+    <div class="ev o"><div class="sess" style="margin:0"><div><div class="tm">11:10 – 11:13 AM</div><div class="sl">~14k lux at eyes</div></div><div class="r"><b>3 min</b><span>42k lux·min</span></div></div></div>
+    <div class="ev place">🛒 Corner Mart · 9:13 – 11:10 AM</div>
+    <div class="ev o"><div class="sess" style="margin:0"><div><div class="tm">9:03 – 9:13 AM ✎</div><div class="sl">~15k lux at eyes</div></div><div class="r"><b>10 min</b><span>150k lux·min</span></div></div></div>
+    <div class="ev place">🏠 Home · 8:56 – 9:03 AM</div>
+    <div class="ev o"><div class="sess" style="margin:0"><div><div class="tm">8:54 – 8:56 AM</div><div class="sl">~15k lux at eyes</div></div><div class="r"><b>2 min</b><span>30k lux·min</span></div></div></div>
+  </div>
+  <div class="cap">Past week</div>
+  <div class="week"><div style="height:2px"></div><div style="height:2px"></div><div style="height:2px"></div><div style="height:2px"></div><div style="height:58px;background:#4ade80"></div><div style="height:33px;background:#F9A825"></div><div style="height:21px;background:#F9A825"></div></div>
+  <div class="wl"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span style="color:#fff">Today</span></div>
+</div>
+</div>
+
+<!-- ===== notes ===== -->
+<div class="notes">
+<h3>Your question: is "Pause within" from the centre?</h3>
+<div class="ans"><b>Yes, already from the centre, nothing adds up.</b> Sunlight never uses a place's own radius (the one on the place screen, used for reminders). Every check replaces it with the single "Pause within" value: the geofences, the position checks and the every-second tracking all measure distance from the place's centre point against 20 m. Only fix: the label will say "20 m of a place's centre" so it's clear.</div>
+<div class="small">One exception by design: right after you save a new place, the one "are you standing here?" check allows the phone's GPS accuracy as slack (up to 150 m). Outdoor places on the map draw their own radius, but that's only the circle; they never pause anything.</div>
+
+<h3>Outside Mode (was Precise tracking)</h3>
+<ul>
+<li>A button, not a switch. Off: "🚶 Outside Mode". On: filled yellow "Outside Mode · 24 min · Stop", same every-second tracking as today.</li>
+<li>Its notification says "Outside Mode: following you closely".</li>
+<li>Optional (say if you want it): turns itself off after you've been at Home for 10 min, so a forgotten Outside Mode doesn't drain the battery overnight.</li>
+</ul>
+
+<h3>Path lines on the map</h3>
+<ul>
+<li>Today the app keeps a position only every 5 min, rounded to ~100 m, which is too coarse to draw a route.</li>
+<li>New: while Outside Mode is on, it keeps a fine trail (a point every ~15 m moved, full precision; kept 7 days).</li>
+<li>Line colours: <span class="y">yellow</span> where time counted outside, <span style="color:#60a5fa">blue dashed</span> for hops while paused / indoors. Time labels at each start.</li>
+<li>With Outside Mode off, the line joins your places and position checks with straight hops, so it's rougher.</li>
+</ul>
+
+<h3>lux·min per session</h3>
+<ul><li>Already computed for the daily total (light at eyes × minutes); each row now shows it under the minutes, live for the ongoing one.</li></ul>
+
+<h3>Why A</h3>
+<ul>
+<li>Keeps one scroll and every control one tap away, but the screen is about half as tall.</li>
+<li>The three things you <i>do</i> (Outside Mode, Pause, manual) sit together right under the numbers.</li>
+<li>The setup stuff you rarely touch collapses to one line each.</li>
+<li>B and C are fine too; C's mixed timeline could also be added to A later.</li>
+</ul>
+<div class="small">All JS-only: no new APK needed.</div>
+</div>
+
+</div>
+</body></html>

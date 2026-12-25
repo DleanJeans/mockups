@@ -1,0 +1,82 @@
+<meta charset="utf-8"><meta name="mockup-date" content="2026-12-03T09:19:44+07:00"><html><body style="margin:0;background:#0b0c0f;font-family:system-ui,sans-serif;color:#e5e7eb">
+<style>
+:root{--bg:#14161a;--card:#1d2026;--bd:#2a2e36;--mut:#8b919c}
+.wrap{display:flex;gap:40px;padding:40px;width:1440px}
+.col h2{margin:0 0 4px;font-size:22px}.col p{margin:0 0 14px;color:var(--mut);font-size:14px;width:412px}
+.ph{width:412px;height:915px;background:var(--bg);border-radius:28px;border:2px solid #333;padding:16px;box-sizing:border-box;overflow:hidden}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;margin-bottom:12px}
+.lbl{font-size:11px;letter-spacing:.4px;text-transform:uppercase;font-weight:700}
+.t{font-size:12px;color:var(--mut);margin:4px 0 8px}
+.track{height:8px;border-radius:4px;background:#2c3038;overflow:hidden;flex:1}.fill{height:100%;border-radius:4px}
+.row{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.val{font-size:12px;color:var(--mut)}
+.gold{background:linear-gradient(110deg,#fde047,#f59e0b,#fff7c2,#f59e0b,#fde047);background-size:200% 100%;animation:s 3s linear infinite}
+@keyframes s{to{background-position:-200% 0}}
+.glow{box-shadow:0 0 14px #f59e0b99}
+.txtgold{background:linear-gradient(110deg,#fde047,#f59e0b,#fff7c2,#f59e0b,#fde047);background-size:200% 100%;-webkit-background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 6px #f59e0bcc)}
+/* A: letter replaces Lv */
+.A .rk{font-weight:800;font-size:15px;width:34px}
+/* B: badge */
+.badge{border-radius:8px;min-width:30px;height:26px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#1a1a1a;padding:0 6px}
+.badgeL{border-radius:12px;width:56px;height:56px;font-size:26px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#1a1a1a}
+/* C: ring */
+.ring{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+.ring i{width:46px;height:46px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-style:normal}
+.cells{display:flex;gap:10px}.cell{flex:1}
+.h{font-size:13px;color:var(--mut);margin:14px 4px 6px}
+.sub{font-size:11px;color:var(--mut)}
+</style>
+<div class="wrap">
+
+<div class="col A"><h2>A. Rank letter in place of "Lv"</h2><p>Smallest change. Letter takes the rank color, bar keeps the behavior-type color. Level number optional in details.</p>
+<div class="ph">
+ <div class="h">Behavior header chip</div>
+ <div class="card"><div class="row"><b>Meditate</b><span style="flex:1"></span>
+  <span class="rk" style="color:#BFFF7F;font-weight:800">D</span><div class="track" style="flex:none;width:60px"><div class="fill" style="width:62%;background:#4ADE80"></div></div><span class="val">40/65</span></div></div>
+ <div class="h">Type XP panel (home)</div>
+ <div class="card cells">
+  <div class="cell"><div class="lbl" style="color:#4ADE80">Body</div><div style="font-weight:800;font-size:20px;color:#FFFF7F">C</div><div class="track"><div class="fill" style="width:35%;background:#4ADE80"></div></div><div class="val">35/100</div></div>
+  <div class="cell"><div class="lbl" style="color:#60A5FA">Mind</div><div style="font-weight:800;font-size:20px;color:#FF7F7F">S</div><div class="track"><div class="fill" style="width:80%;background:#60A5FA"></div></div><div class="val">212/265</div></div>
+  <div class="cell"><div class="lbl" style="color:#F472B6">Social</div><div class="txtgold" style="font-weight:800;font-size:20px">SSS+</div><div class="track"><div class="fill" style="width:20%;background:#F472B6"></div></div><div class="val">104/520</div></div>
+ </div>
+ <div class="h">XP bar (behavior screen)</div>
+ <div class="card"><div class="row"><span class="rk" style="color:#7FFFFF;font-weight:800;font-size:18px;width:auto">F</span><div class="track"><div class="fill" style="width:40%;background:#4ADE80"></div></div><span class="val">10/25</span></div></div>
+ <div class="h">Level-up toast</div>
+ <div class="card" style="text-align:center"><div style="font-size:14px;color:var(--mut)">Rank up</div><div style="font-size:30px;font-weight:800"><span style="color:#7FFFFF">F</span> → <span style="color:#7FFF7F">E</span></div></div>
+</div></div>
+
+<div class="col"><h2>B. Rank badge + small level number</h2><p>Colored tile with the letter, "Lv n" stays as small text so players still see the exact level. Bar fills with rank color.</p>
+<div class="ph">
+ <div class="h">Behavior header chip</div>
+ <div class="card"><div class="row"><b>Meditate</b><span style="flex:1"></span>
+  <div class="badge" style="background:#BFFF7F">D</div><div class="track" style="flex:none;width:60px"><div class="fill" style="width:62%;background:#BFFF7F"></div></div><span class="val">40/65</span></div></div>
+ <div class="h">Type XP panel (home)</div>
+ <div class="card cells">
+  <div class="cell"><div class="lbl" style="color:#4ADE80">Body</div><div class="row" style="margin:4px 0"><div class="badge" style="background:#FFFF7F">C</div><span class="sub">Lv3</span></div><div class="track"><div class="fill" style="width:35%;background:#FFFF7F"></div></div><div class="val">35/100</div></div>
+  <div class="cell"><div class="lbl" style="color:#60A5FA">Mind</div><div class="row" style="margin:4px 0"><div class="badge" style="background:#FF7F7F">S</div><span class="sub">Lv6</span></div><div class="track"><div class="fill" style="width:80%;background:#FF7F7F"></div></div><div class="val">212/265</div></div>
+  <div class="cell"><div class="lbl" style="color:#F472B6">Social</div><div class="row" style="margin:4px 0"><div class="badge gold glow" style="color:#4a2f00">SSS+</div><span class="sub">Lv9</span></div><div class="track"><div class="fill gold" style="width:20%"></div></div><div class="val">104/520</div></div>
+ </div>
+ <div class="h">XP bar (behavior screen)</div>
+ <div class="card"><div class="row"><div class="badge" style="background:#7FFFFF">F</div><span class="sub">Lv0</span><div class="track"><div class="fill" style="width:40%;background:#7FFFFF"></div></div><span class="val">10/25</span></div></div>
+ <div class="h">Level-up toast</div>
+ <div class="card" style="text-align:center"><div style="font-size:14px;color:var(--mut)">Rank up</div><div class="row" style="justify-content:center;gap:14px;font-size:30px"><div class="badge" style="background:#7FFFFF;font-size:26px;height:44px;min-width:44px">F</div>→<div class="badge" style="background:#7FFF7F;font-size:26px;height:44px;min-width:44px">E</div></div></div>
+</div></div>
+
+<div class="col"><h2>C. Big rank ring, bar underneath</h2><p>Hero look for the behavior screen: ring shows rank and level progress, SSS+ ring spins gold.</p>
+<div class="ph">
+ <div class="h">Behavior header chip</div>
+ <div class="card"><div class="row"><b>Meditate</b><span style="flex:1"></span>
+  <div class="ring" style="width:30px;height:30px;font-size:13px;background:conic-gradient(#BFFF7F 62%,#2c3038 0)"><i style="width:24px;height:24px;color:#BFFF7F">D</i></div><span class="val">40/65</span></div></div>
+ <div class="h">Type XP panel (home)</div>
+ <div class="card cells">
+  <div class="cell"><div class="lbl" style="color:#4ADE80">Body</div><div class="ring" style="width:52px;height:52px;font-size:18px;margin:6px 0;background:conic-gradient(#FFFF7F 35%,#2c3038 0)"><i style="width:42px;height:42px;color:#FFFF7F">C</i></div><div class="val">35/100</div></div>
+  <div class="cell"><div class="lbl" style="color:#60A5FA">Mind</div><div class="ring" style="width:52px;height:52px;font-size:18px;margin:6px 0;background:conic-gradient(#FF7F7F 80%,#2c3038 0)"><i style="width:42px;height:42px;color:#FF7F7F">S</i></div><div class="val">212/265</div></div>
+  <div class="cell"><div class="lbl" style="color:#F472B6">Social</div><div class="ring gold glow" style="width:52px;height:52px;font-size:13px;margin:6px 0"><i style="width:42px;height:42px"><span class="txtgold">SSS+</span></i></div><div class="val">104/520</div></div>
+ </div>
+ <div class="h">Behavior screen hero</div>
+ <div class="card"><div class="row" style="gap:14px"><div class="ring" style="background:conic-gradient(#7FFFFF 40%,#2c3038 0)"><i style="color:#7FFFFF">F</i></div><div style="flex:1"><b>Rank F · Lv0</b><div class="track" style="margin:8px 0 4px"><div class="fill" style="width:40%;background:#7FFFFF"></div></div><div class="val">10/25 XP to E</div></div></div></div>
+ <div class="h">Level-up toast</div>
+ <div class="card" style="text-align:center"><div style="font-size:14px;color:var(--mut)">Rank up</div><div style="font-size:34px;font-weight:800"><span style="color:#7FFF7F">E</span></div><div class="val">Lv1 · next rank D at 65 XP</div></div>
+</div></div>
+
+</div></body></html>

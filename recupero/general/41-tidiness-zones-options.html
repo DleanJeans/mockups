@@ -1,0 +1,283 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="mockup-date" content="2026-11-21T19:54:27+07:00"><title>Tidiness zones options</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0b;color:#eee;font-family:Roboto,"Segoe UI",Inter,sans-serif;width:1700px;padding:24px 28px}
+h1{font-size:22px;margin-bottom:4px}.sub{font-size:12.5px;color:#999;margin-bottom:6px;line-height:1.55;max-width:1620px}.sub b{color:#ddd}
+.opt{display:grid;grid-template-columns:330px 412px 412px 412px;gap:22px;margin-top:22px;border-top:1px solid #222;padding-top:18px}
+.opt h2{font-size:17px;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.pick{background:#F9A825;color:#000;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px}
+.desc{font-size:12px;line-height:1.6;color:#bbb}.desc b{color:#fff}.desc p{margin-bottom:8px}
+.lbl{font-size:11px;color:#888;margin-bottom:5px}
+.phone{width:412px;height:915px;border:2px solid #2a2a2a;border-radius:30px;position:relative;overflow:hidden;background:#121212;font-size:15px}
+.sbar{height:28px;font-size:12px;color:#ddd;padding:6px 20px;display:flex;justify-content:space-between}
+.top{display:flex;align-items:center;gap:12px;padding:8px 16px 10px;font-size:20px;font-weight:700;white-space:nowrap}.top .bk{color:#aaa;font-weight:400}.top .r{margin-left:auto;color:#aaa;font-size:18px;font-weight:400;display:flex;gap:16px}
+.pad{padding:0 16px}
+.card{background:#1e1e1e;border-radius:14px;padding:12px;margin-bottom:10px}
+.nw{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g{color:#4ade80}.y{color:#fbbf24}.rd{color:#f87171}.m{color:#888}.b{color:#38bdf8}
+.trk{height:8px;border-radius:4px;background:#2c2c2c;position:relative;flex:1;min-width:40px;overflow:hidden}.trk i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.trk .tk{position:absolute;top:-2px;bottom:-2px;width:2px;background:#555;left:30%}
+.fg{background:#4ade80}.fy{background:#fbbf24}.fr{background:#f87171}
+/* hero */
+.hero{display:flex;gap:14px;align-items:center}
+.ring{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;flex:none;position:relative}
+.ring b{font-size:24px}.ring span{font-size:10px;color:#aaa;display:block;text-align:center;margin-top:-2px}
+.hero .t{font-size:13px;color:#aaa;line-height:1.5}.hero .t b{color:#eee;font-weight:600}
+/* room rows */
+.room{background:#1e1e1e;border-radius:14px;margin-bottom:8px;overflow:hidden}
+.rh{display:flex;align-items:center;gap:10px;padding:12px;white-space:nowrap}
+.rh .e{font-size:20px;width:26px;text-align:center;flex:none}.rh .n{font-size:15px;font-weight:600;width:92px;flex:none;overflow:hidden;text-overflow:ellipsis}
+.rh .p{font-size:14px;font-weight:600;min-width:40px;text-align:right;flex:none}.rh .ch{color:#666;flex:none}
+.spot{display:flex;align-items:center;gap:10px;padding:9px 12px 9px 48px;border-top:1px solid #2a2a2a;white-space:nowrap;font-size:14px}
+.spot .n{width:84px;flex:none;overflow:hidden;text-overflow:ellipsis}.spot .w{font-size:12px;color:#888;width:54px;text-align:right;flex:none}
+.spot .p{min-width:36px;text-align:right;font-size:13px;flex:none}
+.spot .chk{width:26px;height:26px;border-radius:13px;border:2px solid #4ade80;display:grid;place-items:center;color:#4ade80;font-size:13px;flex:none}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#2a2a2a;border-radius:16px;padding:6px 11px;font-size:13px;white-space:nowrap;margin:0 6px 6px 0;color:#ddd}
+.chip.on{background:#14532d;color:#86efac}.chip.blue{background:#0c3550;color:#7dd3fc}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;height:44px;font-size:14px;font-weight:600;white-space:nowrap}
+.btn.pri{background:#4ade80;color:#04130a}.btn.alt{background:#2a2a2a;color:#eee}
+.split{display:flex;gap:8px}.split .btn{flex:1}
+.fab{position:absolute;right:16px;bottom:84px;background:#4ade80;color:#04130a;border-radius:16px;height:52px;padding:0 18px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;box-shadow:0 6px 20px #000}
+.nav{position:absolute;left:0;right:0;bottom:0;height:64px;background:#181818;border-top:1px solid #262626;display:flex;justify-content:space-around;align-items:center;font-size:11px;color:#888}.nav .on{color:#4ade80}
+.scrim{position:absolute;inset:0;background:#000000b0}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#1b1b1b;border-radius:22px 22px 0 0;padding:10px 16px 28px}
+.grab{width:40px;height:4px;border-radius:2px;background:#444;margin:0 auto 12px}
+.sec{font-size:12px;color:#888;text-transform:uppercase;letter-spacing:.06em;margin:14px 0 8px}
+.kv{display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-bottom:1px solid #262626;white-space:nowrap}.kv span{color:#999}
+.lrow{display:flex;align-items:center;gap:10px;background:#252525;border-radius:12px;padding:8px 10px;margin-bottom:6px;white-space:nowrap}
+.lrow .ic{width:30px;height:30px;border-radius:8px;background:#333;display:grid;place-items:center;font-size:16px;flex:none}
+.lrow .n{flex:1;overflow:hidden;text-overflow:ellipsis;font-size:14px}.lrow .s{font-size:12px;color:#888}
+.mini{display:flex;gap:6px}.mini span{background:#333;border-radius:8px;padding:6px 10px;font-size:13px}.mini span.g2{background:#14532d;color:#86efac}
+.dlg{position:absolute;left:16px;right:16px;background:#1e1e1e;border-radius:20px;padding:16px;box-shadow:0 10px 40px #000}
+.in{background:#2a2a2a;border-radius:10px;height:46px;display:flex;align-items:center;padding:0 12px;font-size:15px;white-space:nowrap;overflow:hidden;gap:10px}
+.in.focus{outline:2px solid #4ADE80}.caret{display:inline-block;width:2px;height:18px;background:#4ADE80;margin-left:-8px}
+.kb{position:absolute;left:0;right:0;bottom:0;height:300px;background:#1a1a1a;border-top:1px solid #2a2a2a;padding:10px 6px}
+.kb div{display:flex;gap:5px;justify-content:center;margin-bottom:9px}.kb span{width:34px;height:50px;background:#2e2e2e;border-radius:6px;display:grid;place-items:center;font-size:16px;color:#ccc}
+.sl{height:6px;background:#2c2c2c;border-radius:3px;position:relative;margin:14px 4px 6px}.sl i{position:absolute;left:0;top:0;bottom:0;width:38%;background:#4ade80;border-radius:3px}.sl b{position:absolute;left:38%;top:-7px;width:20px;height:20px;border-radius:10px;background:#4ade80;margin-left:-10px}
+.slv{display:flex;justify-content:space-between;font-size:11px;color:#777;white-space:nowrap}
+/* floor plan */
+.plan{position:relative;height:330px;background:#181818;border-radius:14px;border:1px solid #2a2a2a}
+.rm{position:absolute;border-radius:10px;padding:8px;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden}
+.rm small{display:block;font-size:12px;font-weight:500;opacity:.85}
+.dot{position:absolute;width:14px;height:14px;border-radius:7px;border:2px solid #121212}
+.hs{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #262626;white-space:nowrap;font-size:14px}
+/* mess queue */
+.next{background:linear-gradient(135deg,#3b1212,#1e1e1e);border:1px solid #5b1d1d;border-radius:16px;padding:14px}
+.rv{height:10px;border-radius:5px;background:#2c2c2c;position:relative;flex:1;min-width:40px;overflow:hidden}.rv i{position:absolute;right:0;top:0;bottom:0;border-radius:5px}
+.qrow{display:flex;align-items:center;gap:10px;padding:11px 12px;background:#1e1e1e;border-radius:12px;margin-bottom:7px;white-space:nowrap}
+.qrow .e{font-size:18px;width:24px;text-align:center;flex:none}.qrow .n{width:112px;flex:none;overflow:hidden;text-overflow:ellipsis;font-size:14px}.qrow .n small{display:block;color:#888;font-size:11.5px}
+.qrow .p{min-width:44px;text-align:right;font-size:13px;font-weight:600;flex:none}
+.swc{background:#1e1e1e;border-radius:20px;padding:20px;text-align:center}
+.lv{display:flex;gap:6px;justify-content:center;margin-top:14px}.lv span{flex:1;background:#2a2a2a;border-radius:10px;padding:10px 0;font-size:12px;white-space:nowrap}.lv span.on{background:#14532d;color:#86efac;outline:2px solid #4ade80}
+.lv span em{display:block;font-style:normal;font-size:20px;margin-bottom:3px}
+/* shared */
+.shared{display:grid;grid-template-columns:330px 412px 412px 412px;gap:22px;margin-top:22px;border-top:1px solid #222;padding-top:18px}
+.box2{background:#151515;border:1px solid #262626;border-radius:14px;padding:14px;font-size:12.5px;line-height:1.6;color:#bbb}.box2 b{color:#fff}.box2 h3{font-size:14px;color:#fff;margin-bottom:6px}
+.notif{background:#202020;border-radius:16px;padding:12px 14px;font-size:13px;margin-bottom:10px}.notif .h{font-size:11px;color:#888;margin-bottom:4px}.notif b{display:block;font-size:14px;margin-bottom:2px}
+.nb{display:flex;gap:18px;margin-top:8px;color:#7dd3fc;font-size:13px;font-weight:600}
+.seg{display:flex;gap:2px;flex:1;height:8px;min-width:40px}.seg i{border-radius:2px;display:block;height:8px}
+</style></head><body>
+<h1>41 · Custom Tidiness screen: rooms and spots instead of "cleaning hours = % refill"</h1>
+<div class="sub">Today Tidiness is one bar that empties in ~96 h and any cleaning log adds +30%. All options below replace that with <b>zones</b>: rooms (Kitchen, Bedroom...) holding <b>spots</b> (Sink, Desk, Bed sheets...). Each spot is its own small need that gets messy at its own speed (learned the same way as other needs), cleaning a spot sets only that spot back to 100%, and the Tidiness bar on Cues becomes the <b>weighted average of all spots</b>. Tapping Tidiness on Cues opens this screen, the same way Sunlight opens its own screen. Options differ in how the screen is laid out: <b>A</b> room list, <b>B</b> floor plan, <b>C</b> "clean next" queue. Phones are S20 FE size (412×915 dp).</div>
+
+<!-- ===================== OPTION A ===================== -->
+<div class="opt">
+<div class="desc"><h2>A · Room list with spots <span class="pick">RECOMMENDED</span></h2>
+<p><b>Screen:</b> overall ring on top, then one card per room with its own bar. Tap a room to unfold its spots. Each spot shows how long since it was cleaned and a ✓ to mark it clean right now (logs its linked behaviour, or a plain "Cleaned" if none).</p>
+<p><b>Spot sheet:</b> level, learned speed ("messy in ~2 days"), last cleaned, the cleaning behaviours linked to it with Log and Timer, and a 5-step "How is it now?" check-in that teaches the speed (same rule as other needs).</p>
+<p><b>Add spot:</b> a dialog with name, room, emoji, "Gets messy in" slider and linked behaviours. It docks to the top only while the keyboard is open (rule 9).</p>
+<p><b>Why:</b> closest to the existing Cues/need UI, scales to 20+ spots, and the ✓ makes "I just wiped the counter" a one-tap action.</p></div>
+<div><div class="lbl">A1 · Tidiness screen (Kitchen unfolded)</div>
+<div class="phone"><div class="sbar"><span>12:51</span><span>▾ ▮ 82%</span></div>
+<div class="top"><span class="bk">←</span>🏠 Tidiness<span class="r"><span>＋</span><span>⋮</span></span></div>
+<div class="pad">
+<div class="card hero"><div class="ring" style="background:conic-gradient(#fbbf24 0 58%,#2c2c2c 58% 100%)"><div style="position:absolute;inset:9px;border-radius:50%;background:#1e1e1e;display:grid;place-items:center"><div><b class="y">58%</b><span>overall</span></div></div></div>
+<div class="t nw"><b>Messiest:</b> <span class="rd">Kitchen sink 12%</span><br><b>Next to go low:</b> Desk, in ~9 h<br><b>Cleaned today:</b> Bed, Floor</div></div>
+<div class="room"><div class="rh"><span class="e">🍳</span><span class="n">Kitchen</span><div class="trk"><i class="fy" style="width:41%"></i><span class="tk"></span></div><span class="p y">41%</span><span class="ch">⌃</span></div>
+<div class="spot"><span class="n">Sink</span><div class="trk"><i class="fr" style="width:12%"></i></div><span class="p rd">12%</span><span class="w">2 d ago</span><span class="chk">✓</span></div>
+<div class="spot"><span class="n">Counter</span><div class="trk"><i class="fy" style="width:38%"></i></div><span class="p y">38%</span><span class="w">3 d ago</span><span class="chk">✓</span></div>
+<div class="spot"><span class="n">Stove</span><div class="trk"><i class="fg" style="width:64%"></i></div><span class="p g">64%</span><span class="w">5 d ago</span><span class="chk">✓</span></div>
+<div class="spot"><span class="n">Fridge</span><div class="trk"><i class="fg" style="width:81%"></i></div><span class="p g">81%</span><span class="w">9 d ago</span><span class="chk">✓</span></div>
+</div>
+<div class="room"><div class="rh"><span class="e">🛏️</span><span class="n">Bedroom</span><div class="trk"><i class="fg" style="width:78%"></i><span class="tk"></span></div><span class="p g">78%</span><span class="ch">⌄</span></div></div>
+<div class="room"><div class="rh"><span class="e">💻</span><span class="n">Desk corner</span><div class="trk"><i class="fy" style="width:46%"></i><span class="tk"></span></div><span class="p y">46%</span><span class="ch">⌄</span></div></div>
+<div class="room"><div class="rh"><span class="e">🛁</span><span class="n">Bathroom</span><div class="trk"><i class="fg" style="width:62%"></i><span class="tk"></span></div><span class="p g">62%</span><span class="ch">⌄</span></div></div>
+<div class="room"><div class="rh"><span class="e">🧺</span><span class="n">Laundry</span><div class="trk"><i class="fr" style="width:22%"></i><span class="tk"></span></div><span class="p rd">22%</span><span class="ch">⌄</span></div></div>
+<div class="room"><div class="rh"><span class="e">🛋️</span><span class="n">Living room</span><div class="trk"><i class="fg" style="width:70%"></i><span class="tk"></span></div><span class="p g">70%</span><span class="ch">⌄</span></div></div>
+</div>
+<div class="nav"><span>Home</span><span class="on">Cues</span><span>Tasks</span><span>Day</span></div></div></div>
+
+<div><div class="lbl">A2 · Spot sheet (tap "Sink")</div>
+<div class="phone"><div class="sbar"><span>12:51</span><span>▾ ▮ 82%</span></div>
+<div class="top"><span class="bk">←</span>🏠 Tidiness</div>
+<div class="scrim"></div>
+<div class="sheet" style="height:740px"><div class="grab"></div>
+<div style="display:flex;align-items:center;gap:10px;white-space:nowrap"><span style="font-size:24px">🚰</span><div style="flex:1;min-width:0"><div style="font-size:18px;font-weight:700" class="nw">Kitchen · Sink</div><div class="m nw" style="font-size:12px">Messy in ~2 days (learned from 6 check-ins)</div></div><span class="rd" style="font-size:22px;font-weight:700">12%</span></div>
+<div class="trk" style="height:10px;margin-top:12px"><i class="fr" style="width:12%"></i><span class="tk"></span></div>
+<div class="sec">Clean it</div>
+<div class="lrow"><span class="ic">🍽️</span><span class="n">Wash dishes</span><span class="s">~15 min</span></div>
+<div class="split" style="margin-bottom:8px"><div class="btn pri">✓ Log now</div><div class="btn alt">⏱ Timer</div></div>
+<div class="lrow"><span class="ic">🧽</span><span class="n">Scrub sink</span><span class="s">~5 min</span></div>
+<div class="split"><div class="btn alt">✓ Log now</div><div class="btn alt">⏱ Timer</div></div>
+<div class="sec">How is it now?</div>
+<div class="mini"><span>😖 Gross</span><span>Messy</span><span>Okay</span><span class="g2">Tidy</span><span>✨</span></div>
+<div class="sec">Recent</div>
+<div class="kv"><span>Last cleaned</span><b>Thu 21:10 · Wash dishes</b></div>
+<div class="kv"><span>Before that</span><b>Tue 20:30 · Wash dishes</b></div>
+<div class="kv"><span>Weight in overall</span><b>High (used daily)</b></div>
+<div class="kv"><span>Reminder below</span><b>15%</b></div>
+</div></div></div>
+
+<div><div class="lbl">A3 · Add spot (keyboard open → dialog docked top)</div>
+<div class="phone"><div class="sbar"><span>12:51</span><span>▾ ▮ 82%</span></div>
+<div class="scrim"></div>
+<div class="dlg" style="top:40px"><div style="font-size:17px;font-weight:600;margin-bottom:12px;display:flex;justify-content:space-between">New spot<span class="m">✕</span></div>
+<div class="in focus"><span>🪟</span><span>Window sill</span><span class="caret"></span></div>
+<div class="sec" style="margin-top:12px">Room</div>
+<div><span class="chip">🍳 Kitchen</span><span class="chip on">🛏️ Bedroom</span><span class="chip">💻 Desk</span><span class="chip">＋ Room</span></div>
+<div class="sec" style="margin-top:6px">Gets messy in</div>
+<div style="font-size:14px;font-weight:600">~10 days</div>
+<div class="sl"><i></i><b></b></div><div class="slv"><span>1 day</span><span>1 week</span><span>1 month</span></div>
+<div class="sec">Cleaned by</div>
+<div><span class="chip on">🧹 Dust</span><span class="chip">🧽 Wipe surfaces</span><span class="chip">＋ Behaviour</span></div>
+<div class="split" style="margin-top:8px"><div class="btn alt">Cancel</div><div class="btn pri">Save</div></div>
+</div>
+<div class="kb"><div><span>q</span><span>w</span><span>e</span><span>r</span><span>t</span><span>y</span><span>u</span><span>i</span><span>o</span><span>p</span></div><div><span>a</span><span>s</span><span>d</span><span>f</span><span>g</span><span>h</span><span>j</span><span>k</span><span>l</span></div><div><span>⇧</span><span>z</span><span>x</span><span>c</span><span>v</span><span>b</span><span>n</span><span>m</span><span>⌫</span></div><div><span style="width:70px">?123</span><span style="width:200px"> </span><span style="width:70px">↵</span></div></div>
+</div></div>
+</div>
+
+<!-- ===================== OPTION B ===================== -->
+<div class="opt">
+<div class="desc"><h2>B · Floor plan heat map</h2>
+<p><b>Screen:</b> a rough plan of the apartment made of room tiles you drag and resize on a grid. Each tile is coloured by its room's level, and spots are dots placed where they really are (the sink dot sits in the kitchen corner). Under the plan, a "Hot spots" list shows the 3 worst spots.</p>
+<p><b>Edit plan:</b> drag tiles on a snap grid, drop spot pins. Done once, so it can be a bit fiddly.</p>
+<p><b>Cues row:</b> the Tidiness bar is split into room segments so you see which room drags it down without opening the screen.</p>
+<p><b>Why / why not:</b> the most Sims-like and glanceable, but setup takes effort, small spots get cramped at 412 dp, and it is the most work to build (custom layout editor).</p></div>
+<div><div class="lbl">B1 · Plan view</div>
+<div class="phone"><div class="sbar"><span>12:51</span><span>▾ ▮ 82%</span></div>
+<div class="top"><span class="bk">←</span>🏠 Tidiness <span class="y" style="font-size:16px">58%</span><span class="r"><span>✎</span><span>⋮</span></span></div>
+<div class="pad">
+<div class="plan">
+<div class="rm" style="left:8px;top:8px;width:170px;height:150px;background:#3a2a0a;color:#fde68a">🍳 Kitchen<small>41%</small></div>
+<div class="rm" style="left:184px;top:8px;width:196px;height:150px;background:#123b22;color:#bbf7d0">🛏️ Bedroom<small>78%</small></div>
+<div class="rm" style="left:8px;top:164px;width:110px;height:158px;background:#123b22;color:#bbf7d0">🛁 Bath<small>62%</small></div>
+<div class="rm" style="left:124px;top:164px;width:174px;height:158px;background:#123b22;color:#bbf7d0">🛋️ Living<small>70%</small></div>
+<div class="rm" style="left:304px;top:164px;width:76px;height:76px;background:#3a2a0a;color:#fde68a">💻 Desk<small>46%</small></div>
+<div class="rm" style="left:304px;top:246px;width:76px;height:76px;background:#3b1212;color:#fecaca">🧺<small>22%</small></div>
+<span class="dot" style="left:30px;top:118px;background:#f87171"></span><span class="dot" style="left:70px;top:130px;background:#fbbf24"></span><span class="dot" style="left:140px;top:60px;background:#4ade80"></span>
+<span class="dot" style="left:300px;top:110px;background:#4ade80"></span><span class="dot" style="left:350px;top:200px;background:#fbbf24"></span><span class="dot" style="left:60px;top:280px;background:#4ade80"></span>
+</div>
+<div class="sec">Hot spots</div>
+<div class="hs"><span>🚰</span><span style="width:120px" class="nw">Kitchen sink</span><div class="trk"><i class="fr" style="width:12%"></i></div><span class="rd" style="min-width:38px;text-align:right">12%</span><span class="chk" style="width:26px;height:26px;border-radius:13px;border:2px solid #4ade80;display:grid;place-items:center;color:#4ade80;font-size:13px">✓</span></div>
+<div class="hs"><span>🧺</span><span style="width:120px" class="nw">Laundry pile</span><div class="trk"><i class="fr" style="width:22%"></i></div><span class="rd" style="min-width:38px;text-align:right">22%</span><span class="chk" style="width:26px;height:26px;border-radius:13px;border:2px solid #4ade80;display:grid;place-items:center;color:#4ade80;font-size:13px">✓</span></div>
+<div class="hs"><span>🍳</span><span style="width:120px" class="nw">Counter</span><div class="trk"><i class="fy" style="width:38%"></i></div><span class="y" style="min-width:38px;text-align:right">38%</span><span class="chk" style="width:26px;height:26px;border-radius:13px;border:2px solid #4ade80;display:grid;place-items:center;color:#4ade80;font-size:13px">✓</span></div>
+<div class="m" style="font-size:12px;margin-top:10px">Tap a room to see its spots. Tap a dot for its sheet (same as A2).</div>
+</div>
+<div class="nav"><span>Home</span><span class="on">Cues</span><span>Tasks</span><span>Day</span></div></div></div>
+
+<div><div class="lbl">B2 · Edit plan</div>
+<div class="phone"><div class="sbar"><span>12:51</span><span>▾ ▮ 82%</span></div>
+<div class="top"><span class="bk">✕</span>Edit plan<span class="r"><span class="g" style="font-size:15px;font-weight:600">Done</span></span></div>
+<div class="pad">
+<div class="plan" style="height:420px;background-image:linear-gradient(#232323 1px,transparent 1px),linear-gradient(90deg,#232323 1px,transparent 1px);background-size:24px 24px">
+<div class="rm" style="left:8px;top:8px;width:170px;height:150px;background:#262626;color:#ddd;outline:2px solid #4ade80">🍳 Kitchen<span style="position:absolute;right:-1px;bottom:-1px;width:16px;height:16px;background:#4ade80;border-radius:4px"></span></div>
+<div class="rm" style="left:184px;top:8px;width:196px;height:150px;background:#262626;color:#ddd">🛏️ Bedroom</div>
+<div class="rm" style="left:8px;top:164px;width:110px;height:158px;background:#262626;color:#ddd">🛁 Bath</div>
+<div class="rm" style="left:124px;top:164px;width:174px;height:158px;background:#262626;color:#ddd">🛋️ Living</div>
+<div class="rm" style="left:304px;top:164px;width:76px;height:76px;background:#262626;color:#ddd">💻</div>
+<div class="rm" style="left:304px;top:246px;width:76px;height:76px;background:#262626;color:#ddd">🧺</div>
+<span class="dot" style="left:30px;top:118px;background:#38bdf8"></span><span class="dot" style="left:70px;top:130px;background:#38bdf8"></span><span class="dot" style="left:140px;top:60px;background:#38bdf8"></span>
+</div>
+<div class="sec">Drag to move · corner to resize</div>
+<div><span class="chip">＋ Room tile</span><span class="chip blue">📍 Drop spot pin</span><span class="chip">🗑 Remove</span></div>
+<div class="card" style="margin-top:8px;font-size:13px;color:#aaa">Selected: <b style="color:#eee">Kitchen</b> · 4 spots · <span class="g">Edit spots ›</span></div>
+</div></div></div>
+
+<div><div class="lbl">B3 · Cues panel row split by room</div>
+<div class="phone"><div class="sbar"><span>12:51</span><span>▾ ▮ 82%</span></div>
+<div class="top">Cues<span class="r"><span>⚙</span></span></div>
+<div class="pad"><div class="card">
+<div style="font-size:12px;color:#888;margin-bottom:8px">NEEDS</div>
+<div style="display:flex;align-items:center;gap:10px;white-space:nowrap;padding:6px 0"><span>🍔</span><span style="width:84px">Hunger</span><div class="trk"><i class="fg" style="width:72%"></i></div><span class="g" style="min-width:40px;text-align:right">72%</span></div>
+<div style="display:flex;align-items:center;gap:10px;white-space:nowrap;padding:6px 0"><span>💧</span><span style="width:84px">Thirst</span><div class="trk"><i class="fy" style="width:44%"></i></div><span class="y" style="min-width:40px;text-align:right">44%</span></div>
+<div style="display:flex;align-items:center;gap:10px;white-space:nowrap;padding:6px 0"><span>🏠</span><span style="width:84px">Tidiness</span><div class="seg"><i class="fy" style="flex:4"></i><i class="fg" style="flex:2"></i><i class="fy" style="flex:1"></i><i class="fg" style="flex:2"></i><i class="fr" style="flex:1"></i><i class="fg" style="flex:2"></i></div><span class="y" style="min-width:40px;text-align:right">58%</span></div>
+<div class="m" style="font-size:12px;padding-left:34px">Kitchen sink 12% · Laundry 22%</div>
+<div style="display:flex;align-items:center;gap:10px;white-space:nowrap;padding:6px 0"><span>🚶</span><span style="width:84px">Movement</span><div class="trk"><i class="fg" style="width:66%"></i></div><span class="g" style="min-width:40px;text-align:right">66%</span></div>
+</div>
+<div class="m" style="font-size:12px;line-height:1.6">Segment width = room weight, colour = room level. Same idea works for A and C; in A the detail line names the messiest spot.</div>
+</div></div></div>
+</div>
+
+<!-- ===================== OPTION C ===================== -->
+<div class="opt">
+<div class="desc"><h2>C · "Clean next" queue (reverse bars)</h2>
+<p><b>Screen:</b> your backlog idea "reverse need bars for cleaning". Bars show <b>mess building up</b> (red grows from the right) and spots are sorted by urgency, not by room. A big "Clean next" card on top picks the worst spot weighted by how quick it is, with Start timer.</p>
+<p><b>After logging:</b> logging a cleaning behaviour linked to several spots (e.g. "Tidy up") asks "Which spots?" with chips, the linked ones pre-ticked.</p>
+<p><b>Walk-through:</b> one card per spot, rate it in one tap, next card. Fast way to set the starting levels on day one, or to re-calibrate after a week away.</p>
+<p><b>Why / why not:</b> most action-driven, but loses the "how is each room" overview. C1's card, C2 and C3 all fit on top of A.</p></div>
+<div><div class="lbl">C1 · Queue</div>
+<div class="phone"><div class="sbar"><span>12:51</span><span>▾ ▮ 82%</span></div>
+<div class="top"><span class="bk">←</span>🏠 Tidiness<span class="r"><span>＋</span><span>⋮</span></span></div>
+<div class="pad">
+<div class="next"><div class="m" style="font-size:11px;letter-spacing:.06em">CLEAN NEXT</div>
+<div style="display:flex;align-items:center;gap:10px;margin:6px 0 10px;white-space:nowrap"><span style="font-size:26px">🚰</span><div style="flex:1;min-width:0"><div style="font-size:18px;font-weight:700" class="nw">Kitchen sink</div><div class="m nw" style="font-size:12px">88% messy · Wash dishes ~15 min</div></div></div>
+<div class="split"><div class="btn pri">⏱ Start timer</div><div class="btn alt">✓ Done</div><div class="btn alt" style="flex:.5">Skip</div></div></div>
+<div class="sec">Mess building up</div>
+<div class="qrow"><span class="e">🧺</span><span class="n">Laundry pile<small>Laundry · 4 d</small></span><div class="rv"><i class="fr" style="width:78%"></i></div><span class="p rd">78%</span></div>
+<div class="qrow"><span class="e">🍳</span><span class="n">Counter<small>Kitchen · 3 d</small></span><div class="rv"><i class="fy" style="width:62%"></i></div><span class="p y">62%</span></div>
+<div class="qrow"><span class="e">💻</span><span class="n">Desk<small>Desk corner · 2 d</small></span><div class="rv"><i class="fy" style="width:54%"></i></div><span class="p y">54%</span></div>
+<div class="qrow"><span class="e">🚽</span><span class="n">Toilet<small>Bathroom · 6 d</small></span><div class="rv"><i class="fy" style="width:41%"></i></div><span class="p y">41%</span></div>
+<div class="qrow"><span class="e">🔥</span><span class="n">Stove<small>Kitchen · 5 d</small></span><div class="rv"><i class="fg" style="width:36%"></i></div><span class="p g">36%</span></div>
+<div class="qrow"><span class="e">🛏️</span><span class="n">Bed sheets<small>Bedroom · 8 d</small></span><div class="rv"><i class="fg" style="width:28%"></i></div><span class="p g">28%</span></div>
+<div class="qrow"><span class="e">🧹</span><span class="n">Floor<small>Whole flat · today</small></span><div class="rv"><i class="fg" style="width:6%"></i></div><span class="p g">6%</span></div>
+</div>
+<div class="nav"><span>Home</span><span class="on">Cues</span><span>Tasks</span><span>Day</span></div></div></div>
+
+<div><div class="lbl">C2 · After logging "Tidy up"</div>
+<div class="phone"><div class="sbar"><span>12:51</span><span>▾ ▮ 82%</span></div>
+<div class="top"><span class="bk">←</span>Tidy up</div>
+<div class="pad"><div class="card" style="height:300px;opacity:.35"></div></div>
+<div class="scrim"></div>
+<div class="sheet"><div class="grab"></div>
+<div style="font-size:17px;font-weight:700;margin-bottom:4px">Which spots did you clean?</div>
+<div class="m" style="font-size:12.5px;margin-bottom:12px">Logged Tidy up · 25 min. Ticked spots go back to 100%.</div>
+<div class="sec" style="margin-top:4px">Living room</div>
+<div><span class="chip on">✓ Couch</span><span class="chip on">✓ Coffee table</span><span class="chip">Shelf</span></div>
+<div class="sec" style="margin-top:6px">Desk corner</div>
+<div><span class="chip on">✓ Desk</span><span class="chip">Cables</span></div>
+<div class="sec" style="margin-top:6px">Bedroom</div>
+<div><span class="chip">Bed</span><span class="chip">Nightstand</span><span class="chip">Window sill</span></div>
+<div style="display:flex;align-items:center;gap:10px;margin:10px 0 14px;font-size:13px;color:#aaa;white-space:nowrap"><span class="chk" style="width:22px;height:22px;border-radius:5px;background:#4ade80;color:#000;display:grid;place-items:center;font-weight:800;font-size:13px">✓</span>Remember these for Tidy up</div>
+<div class="split"><div class="btn alt">Skip</div><div class="btn pri">Save 3 spots</div></div>
+</div></div></div>
+
+<div><div class="lbl">C3 · Walk-through check-in</div>
+<div class="phone"><div class="sbar"><span>12:51</span><span>▾ ▮ 82%</span></div>
+<div class="top"><span class="bk">✕</span>Walk-through<span class="r"><span style="font-size:14px">4 / 18</span></span></div>
+<div class="pad">
+<div class="trk" style="height:4px;margin-bottom:24px"><i class="fg" style="width:22%"></i></div>
+<div class="swc"><div style="font-size:54px">🚰</div><div style="font-size:22px;font-weight:700;margin-top:6px">Kitchen sink</div><div class="m" style="font-size:13px;margin-top:4px">Last cleaned Thu · app guesses 12%</div>
+<div style="margin-top:22px;font-size:15px">How does it look right now?</div>
+<div class="lv"><span><em>😖</em>Gross</span><span class="on"><em>😕</em>Messy</span><span><em>😐</em>Okay</span><span><em>🙂</em>Tidy</span><span><em>✨</em>Clean</span></div>
+</div>
+<div class="split" style="margin-top:14px"><div class="btn alt">← Back</div><div class="btn alt">Skip</div><div class="btn pri">Next →</div></div>
+<div class="card" style="margin-top:18px;font-size:13px;color:#aaa;line-height:1.6">Up next: <b style="color:#eee">Counter, Stove, Fridge</b><br>Each answer nudges that spot's speed toward what you saw (max ±15% per check-in), so the guesses get better.</div>
+</div></div></div>
+</div>
+
+<!-- ===================== SHARED MODEL ===================== -->
+<div class="shared">
+<div class="desc"><h2>How it works (all options)</h2>
+<p>Built on the existing need model, so no background task: each spot's level comes from its last clean and its speed.</p></div>
+<div class="box2"><h3>Data</h3>
+<b>Room</b>: name, emoji, order.<br><b>Spot</b>: name, emoji, room, messy-in time (learned), weight (Low/Normal/High), linked behaviours, reminder line.<br>
+<b>Cleaning</b>: a log of a linked behaviour sets that spot to 100% (partial with a timer shorter than usual, e.g. 5 of 15 min = +33%). A behaviour linked to several spots asks which ones (C2) unless you ticked "remember".<br>
+<b>Overall Tidiness</b> = weighted average of spots, so a dirty sink (High) pulls harder than a dusty shelf (Low). It stays a normal need: craving line, nudge, history chart all keep working.<br>
+<b>Migration</b>: current Tidiness behaviours become one "Whole flat" spot until you add rooms, so nothing breaks.</div>
+<div class="box2"><h3>Starter rooms (editable)</h3>
+🍳 Kitchen: Sink 2 d, Counter 3 d, Stove 7 d, Fridge 14 d<br>🛏️ Bedroom: Bed sheets 7 d, Nightstand 10 d<br>💻 Desk corner: Desk 3 d, Cables 30 d<br>🛁 Bathroom: Toilet 5 d, Shower 7 d, Mirror 10 d<br>🧺 Laundry: Laundry pile 4 d, Blankets 21 d<br>🛋️ Living room: Couch 5 d, Floor 4 d<br><span class="m">Picked during setup; the walk-through (C3) sets today's levels. Spots can be whole rooms too (one spot per room) if you want it simpler.</span></div>
+<div><div class="notif"><div class="h">Recupero · now</div><b>🚰 Kitchen sink is getting messy</b>Usually Wash dishes, ~15 min. Overall Tidiness 58%.<div class="nb"><span>START TIMER</span><span>DONE</span><span>LATER</span></div></div>
+<div class="box2"><h3>Ties into what exists</h3>Spot reminders reuse need nudges (one push for the worst spot, not one per spot). Housework "last time washed blankets" from the dashboards idea is just a spot's "last cleaned". Timer on a spot uses the normal timer + floating pill.</div></div>
+</div>
+
+<div class="sub" style="margin-top:20px"><b style="color:#fff">Recommendation:</b> build <b>A</b> (room list + spot sheet + ✓ to mark clean), add C1's <b>"Clean next" card</b> on top of it, C2's <b>"Which spots?"</b> sheet for multi-spot behaviours, and C3's <b>walk-through</b> for setup. Leave the floor plan (B) for later; B3's room-split Cues bar is cheap and can come with A.</div>
+</body></html>

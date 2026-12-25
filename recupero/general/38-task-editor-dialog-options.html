@@ -1,0 +1,257 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="mockup-date" content="2026-11-21T03:08:10+07:00"><title>Task editor dialog options</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0b;color:#eee;font-family:Roboto,"Segoe UI",Inter,sans-serif;width:1700px;padding:24px 28px}
+h1{font-size:22px;margin-bottom:4px}.sub{font-size:12.5px;color:#999;margin-bottom:14px;line-height:1.55;max-width:1600px}.sub b{color:#ddd}
+.opt{display:grid;grid-template-columns:330px 412px 412px 412px;gap:22px;margin-top:22px;border-top:1px solid #222;padding-top:18px}
+.opt h2{font-size:17px;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.pick{background:#F9A825;color:#000;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px}
+.desc{font-size:12px;line-height:1.6;color:#bbb}.desc b{color:#fff}.desc p{margin-bottom:8px}
+.lbl{font-size:11px;color:#888;margin-bottom:5px}
+.phone{width:412px;height:915px;border:2px solid #2a2a2a;border-radius:30px;position:relative;overflow:hidden;background:#121212;font-size:15px}
+.sbar{height:28px;font-size:12px;color:#ddd;padding:6px 20px;display:flex;justify-content:space-between}
+/* background tasks screen */
+.bg{padding:6px 16px}.bg .hd{font-size:22px;font-weight:700;margin:6px 0 12px}
+.bg .tabs{display:flex;gap:8px;margin-bottom:12px}.bg .tabs span{background:#1e1e1e;border-radius:16px;padding:6px 12px;font-size:13px;color:#aaa}.bg .tabs span.on{background:#14532d;color:#86efac}
+.tc{background:#1e1e1e;border-radius:12px;height:62px;margin-bottom:8px;display:flex;align-items:center;gap:12px;padding:0 12px;font-size:14px;color:#ddd}
+.tc .cb{width:22px;height:22px;border:2px solid #666;border-radius:5px;flex:none}.tc .rw{margin-left:auto;background:#3b2f0a;color:#F9A825;border-radius:12px;padding:3px 9px;font-size:12px}
+.nav{position:absolute;left:0;right:0;bottom:0;height:64px;background:#181818;border-top:1px solid #262626;display:flex;justify-content:space-around;align-items:center;font-size:11px;color:#888}
+.scrim{position:absolute;inset:0;background:#000000b8}
+/* dialog */
+.dlg{position:absolute;left:16px;right:16px;background:#1e1e1e;border-radius:20px;padding:16px;box-shadow:0 10px 40px #000}
+.dlg .t{font-size:17px;font-weight:600;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}.dlg .t .x{color:#888;font-size:20px;font-weight:400}
+.in{background:#2a2a2a;border-radius:10px;height:46px;display:flex;align-items:center;padding:0 12px;font-size:15px;white-space:nowrap;overflow:hidden}
+.in.focus{outline:2px solid #4ADE80}.caret{display:inline-block;width:2px;height:18px;background:#4ADE80;margin-left:1px;vertical-align:middle}
+.ph{color:#777}
+.rows{margin-top:10px;background:#252525;border-radius:12px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;height:52px;padding:0 12px;border-bottom:1px solid #2f2f2f;white-space:nowrap}.row:last-child{border-bottom:none}
+.row .ic{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;font-size:16px;flex:none;background:#333}
+.row .k{color:#aaa;font-size:13px;width:66px;flex:none}.row .v{flex:1;overflow:hidden;text-overflow:ellipsis}.row .v.none{color:#777}
+.row .ch{color:#666;font-size:18px}.row .clr{color:#888;font-size:16px}
+.chk{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:0 2px}
+.box{width:22px;height:22px;border-radius:5px;flex:none;display:grid;place-items:center;font-size:14px;font-weight:800;margin-top:1px}
+.box.on{background:#4ADE80;color:#000}.box.off{border:2px solid #666}
+.chk .l{font-size:15px;white-space:nowrap}.chk .h{font-size:12px;color:#888;line-height:1.45;margin-top:2px}
+.foot{display:flex;align-items:center;gap:10px;margin-top:16px}
+.stars{background:#2a2a2a;border-radius:10px;padding:7px 10px;font-size:20px;letter-spacing:4px;color:#555;white-space:nowrap}.stars b{color:#F9A825;font-weight:400}
+.btn{border-radius:10px;height:42px;display:grid;place-items:center;font-size:15px;white-space:nowrap;padding:0 14px}
+.ghost{color:#bbb;margin-left:auto}.pri{background:#fff;color:#000;font-weight:600;min-width:96px}
+.kb{position:absolute;left:0;right:0;bottom:0;height:300px;background:#2b2b2b;border-top:1px solid #333;display:grid;grid-template-rows:repeat(4,1fr);padding:8px 4px 40px;gap:8px}
+.kb div{display:flex;gap:5px;justify-content:center}.kb span{background:#3d3d3d;border-radius:6px;width:34px;display:grid;place-items:center;font-size:15px;color:#ddd}
+.appi{width:28px;height:28px;border-radius:7px;flex:none;display:grid;place-items:center;font-weight:800;font-size:12px;color:#fff}
+.shopee{background:#ee4d2d}.yt{background:#ff0033}.gm{background:#0b8043}.sp{background:#1db954}.tk{background:#000;border:1px solid #444}.zl{background:#0068ff}
+.badge{font-size:11px;border-radius:8px;padding:2px 7px;white-space:nowrap;flex:none}
+.reuse{background:#14532d;color:#86efac}.new{background:#333;color:#bbb}
+.toast{position:absolute;left:24px;right:24px;background:#14532d;color:#d1fae5;border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.45}
+/* B chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cp{border-radius:18px;height:36px;padding:0 12px;display:flex;align-items:center;gap:7px;font-size:14px;white-space:nowrap;border:1px dashed #555;color:#bbb}
+.cp.set{border:1px solid #4ADE8066;background:#14532d55;color:#e5ffe9}.cp .xx{color:#9fd8b0;margin-left:2px}
+.cp.open{outline:2px solid #4ADE80}
+.panel{margin-top:10px;background:#252525;border-radius:12px;padding:10px}
+.agrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px;margin-top:8px}
+.ag{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:#ccc;white-space:nowrap}
+.ag .appi{width:44px;height:44px;border-radius:12px;font-size:15px}.ag.sel .appi{outline:3px solid #4ADE80;outline-offset:2px}
+.ag small{font-size:9.5px;color:#86efac;height:12px}
+/* C */
+.sec{font-size:12px;color:#999;margin:12px 0 6px;white-space:nowrap}
+.hs{display:flex;gap:8px;overflow:hidden;white-space:nowrap}
+.pc{border-radius:18px;background:#2a2a2a;height:36px;padding:0 12px 0 6px;display:flex;align-items:center;gap:7px;font-size:14px;flex:none}
+.pc .appi{width:24px;height:24px;border-radius:6px;font-size:10px}.pc.sel{outline:2px solid #4ADE80;background:#14532d66}
+.dw{display:flex;gap:6px;margin-top:8px;padding-left:34px}.dw span{background:#2a2a2a;border-radius:14px;padding:5px 10px;font-size:12px;white-space:nowrap}.dw span.on{background:#14532d;color:#86efac}
+/* full-screen picker */
+.fs{position:absolute;inset:28px 0 0 0;background:#121212}
+.fs .top{display:flex;align-items:center;gap:14px;padding:12px 16px;font-size:18px;font-weight:600}
+.fs .search{margin:4px 16px 10px}
+.fs .item{display:flex;align-items:center;gap:12px;height:58px;padding:0 16px;border-bottom:1px solid #1f1f1f;white-space:nowrap}
+.fs .item .appi{width:36px;height:36px;border-radius:9px;font-size:13px}.fs .item .nm{flex:1}.fs .item .sub2{font-size:12px;color:#888}
+.fs h4{font-size:12px;color:#888;font-weight:500;padding:12px 16px 4px}
+.result{margin-top:14px}.result .tc{background:#1e1e1e;border:1px solid #2a2a2a}
+.play{width:38px;height:38px;border-radius:19px;background:#2a2a2a;display:grid;place-items:center;font-size:14px;flex:none}
+.note{margin-top:26px;background:#161616;border:1px solid #262626;border-radius:10px;padding:14px 18px;font-size:12.5px;line-height:1.65;color:#bbb}.note b{color:#fff}
+</style></head><body>
+<h1>Task editor as a dialog, with App + "Time it" (Galaxy S20 FE, 412 × 915 dp)</h1>
+<div class="sub">The editor now opens <b>over</b> the Tasks screen on a dimmed backdrop instead of pushing the list down. It sits in the middle of the screen, and <b>docks to the top only while the keyboard is up</b>. New fields: <b>App</b> (opened when you start the task, and the task's behavior) and a <b>Time it</b> checkbox (the card gets a ▶ timer button and the log keeps how long it took). Picking an app the first time makes an app behavior for it; if Needs (e.g. Fun) already tracks that app, the task reuses that behavior, and Needs reuses ones made here. Content in the mocks: your "Order ticket home for Lee's wedding" task.</div>
+
+<!-- ================= A ================= -->
+<div class="opt">
+ <div class="desc"><h2>A · Compact rows <span class="pick">PICK</span></h2>
+  <p>Title on top, then <b>three tappable rows</b>: Behavior, App, Place. Each shows what's set (or "None") and opens its own full-screen picker with search. Then the <b>Time it</b> checkbox, then stars + Cancel / Save.</p>
+  <p><b>Why I'd pick it:</b> the dialog stays short (about 430 dp), so it fits above the keyboard when docked to the top. Each picker gets a whole screen to search 50+ behaviors or apps instead of a cramped inline list. Adding more task fields later is one more row.</p>
+  <p><b>Cost:</b> one extra tap to see the choices.</p>
+  <p>The app picker lists your most-used apps first (from screen time). A green <b>Fun</b> badge means a behavior already tracks that app and will be reused; <b>New</b> means one gets made on Save.</p>
+  <div class="result"><div class="lbl">On the list after Save</div>
+   <div class="tc"><div class="cb"></div><div style="flex:1;overflow:hidden"><div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Order ticket home for Lee's wedding</div><div style="font-size:12px;color:#888;white-space:nowrap">Traveloka · ⏱ Timed</div></div><div class="rw">+1 ★</div><div class="play">▶</div></div>
+  </div>
+ </div>
+ <div><div class="lbl">Keyboard hidden: centred</div><div class="phone">
+  <div class="sbar"><span>3:02</span><span>▮▮ 82%</span></div>
+  <div class="bg"><div class="hd">Tasks</div><div class="tabs"><span class="on">Today 4</span><span>Shopping 9</span><span>Later 3</span></div>
+   <div class="tc"><div class="cb"></div>Visit Ben T.<div class="rw">+3 ★</div></div><div class="tc"><div class="cb"></div>Buy rice cooker<div class="rw">+1 ★</div></div><div class="tc"><div class="cb"></div>Call Mom<div class="rw">+2 ★</div></div><div class="tc"><div class="cb"></div>Renew bike papers<div class="rw">+2 ★</div></div></div>
+  <div class="nav"><span>Home</span><span>Cues</span><span style="color:#4ade80">Tasks</span><span>Day</span></div>
+  <div class="scrim"></div>
+  <div class="dlg" style="top:230px">
+   <div class="t">Edit task <span class="x">✕</span></div>
+   <div class="in">Order ticket home for Lee's wedding</div>
+   <div class="rows">
+    <div class="row"><div class="ic">🧩</div><span class="k">Behavior</span><span class="v none">None</span><span class="ch">›</span></div>
+    <div class="row"><div class="appi" style="background:#0194f3">T</div><span class="k">App</span><span class="v">Traveloka</span><span class="badge new">New</span><span class="clr">✕</span></div>
+    <div class="row"><div class="ic">📍</div><span class="k">Place</span><span class="v none">None</span><span class="ch">›</span></div>
+   </div>
+   <div class="chk"><div class="box on">✓</div><div><div class="l">Time it</div><div class="h">Adds a ▶ button. Tapping it opens Traveloka with a timer, and ticking the task logs how long it took.</div></div></div>
+   <div class="foot"><div class="stars"><b>★</b>☆☆</div><div class="btn ghost">Cancel</div><div class="btn pri">Save</div></div>
+  </div>
+ </div></div>
+ <div><div class="lbl">Keyboard up: docks to the top</div><div class="phone">
+  <div class="sbar"><span>3:02</span><span>▮▮ 82%</span></div>
+  <div class="bg"><div class="hd">Tasks</div><div class="tabs"><span class="on">Today 4</span><span>Shopping 9</span><span>Later 3</span></div>
+   <div class="tc"><div class="cb"></div>Visit Ben T.<div class="rw">+3 ★</div></div><div class="tc"><div class="cb"></div>Buy rice cooker<div class="rw">+1 ★</div></div></div>
+  <div class="scrim"></div>
+  <div class="dlg" style="top:40px">
+   <div class="t">New task <span class="x">✕</span></div>
+   <div class="in focus">Order ticket home for Lee's wed<span class="caret"></span></div>
+   <div class="rows">
+    <div class="row"><div class="ic">🧩</div><span class="k">Behavior</span><span class="v none">None</span><span class="ch">›</span></div>
+    <div class="row"><div class="ic">📱</div><span class="k">App</span><span class="v none">None</span><span class="ch">›</span></div>
+    <div class="row"><div class="ic">📍</div><span class="k">Place</span><span class="v none">None</span><span class="ch">›</span></div>
+   </div>
+   <div class="chk"><div class="box off"></div><div><div class="l">Time it</div><div class="h">Adds a ▶ timer button to the task.</div></div></div>
+   <div class="foot"><div class="stars"><b>★</b>☆☆</div><div class="btn ghost">Cancel</div><div class="btn pri">Add</div></div>
+  </div>
+  <div class="kb"><div><span>q</span><span>w</span><span>e</span><span>r</span><span>t</span><span>y</span><span>u</span><span>i</span><span>o</span><span>p</span></div><div><span>a</span><span>s</span><span>d</span><span>f</span><span>g</span><span>h</span><span>j</span><span>k</span><span>l</span></div><div><span>⇧</span><span>z</span><span>x</span><span>c</span><span>v</span><span>b</span><span>n</span><span>m</span><span>⌫</span></div><div><span style="width:60px">?123</span><span style="width:200px"></span><span style="width:60px">Done</span></div></div>
+ </div></div>
+ <div><div class="lbl">Tap App: full-screen picker</div><div class="phone">
+  <div class="fs">
+   <div class="top"><span>←</span>Choose an app</div>
+   <div class="in search"><span class="ph">🔍&nbsp; Search apps</span></div>
+   <h4>Most used this week</h4>
+   <div class="item"><div class="appi yt">▶</div><div class="nm">YouTube<div class="sub2">3h 40m this week</div></div><span class="badge reuse">Fun · tracked</span></div>
+   <div class="item"><div class="appi shopee">S</div><div class="nm">Shopee<div class="sub2">1h 12m this week</div></div><span class="badge reuse">Shopee-ng</span></div>
+   <div class="item"><div class="appi zl">Z</div><div class="nm">Zalo<div class="sub2">58m this week</div></div><span class="badge new">New</span></div>
+   <div class="item"><div class="appi sp">♫</div><div class="nm">Spotify<div class="sub2">41m this week</div></div><span class="badge reuse">Fun · tracked</span></div>
+   <h4>All apps</h4>
+   <div class="item"><div class="appi gm">M</div><div class="nm">Google Maps</div><span class="badge new">New</span></div>
+   <div class="item"><div class="appi tk">♪</div><div class="nm">TikTok</div><span class="badge new">New</span></div>
+   <div class="item"><div class="appi" style="background:#0194f3">T</div><div class="nm">Traveloka</div><span class="badge new">New</span></div>
+  </div>
+  <div class="toast" style="bottom:40px">Badge shows the behavior that already tracks the app. Picking it reuses that behavior, so Fun and this task share the same time.</div>
+ </div></div>
+</div>
+
+<!-- ================= B ================= -->
+<div class="opt">
+ <div class="desc"><h2>B · Add-chips that expand</h2>
+  <p>Title, then a row of <b>dashed "+ Behavior / + App / + Place / ⏱ Time it" chips</b>. A set chip turns solid green with its value and an ✕. Tapping a chip opens its picker <b>inside the dialog</b> (apps as a 4-across icon grid, most used first).</p>
+  <p><b>Good:</b> the emptiest look for a quick task, and everything set is visible as chips. Fewest taps for a common app.</p>
+  <p><b>Cost:</b> the inline picker makes the dialog tall, so with the keyboard up (searching apps) only about 5 rows fit. Behavior search with 50+ behaviors gets cramped. "Time it" as a chip is less clear than a checkbox.</p>
+ </div>
+ <div><div class="lbl">Keyboard hidden: centred</div><div class="phone">
+  <div class="sbar"><span>3:02</span><span>▮▮ 82%</span></div>
+  <div class="bg"><div class="hd">Tasks</div><div class="tabs"><span class="on">Today 4</span><span>Shopping 9</span><span>Later 3</span></div>
+   <div class="tc"><div class="cb"></div>Visit Ben T.<div class="rw">+3 ★</div></div><div class="tc"><div class="cb"></div>Buy rice cooker<div class="rw">+1 ★</div></div><div class="tc"><div class="cb"></div>Call Mom<div class="rw">+2 ★</div></div></div>
+  <div class="nav"><span>Home</span><span>Cues</span><span style="color:#4ade80">Tasks</span><span>Day</span></div>
+  <div class="scrim"></div>
+  <div class="dlg" style="top:280px">
+   <div class="t">Edit task <span class="x">✕</span></div>
+   <div class="in">Order ticket home for Lee's wedding</div>
+   <div class="chips">
+    <div class="cp">＋ Behavior</div>
+    <div class="cp set"><div class="appi" style="background:#0194f3;width:22px;height:22px;border-radius:6px;font-size:10px">T</div>Traveloka<span class="xx">✕</span></div>
+    <div class="cp">＋ Place</div>
+    <div class="cp set">⏱ Timed<span class="xx">✕</span></div>
+   </div>
+   <div class="foot"><div class="stars"><b>★</b>☆☆</div><div class="btn ghost">Cancel</div><div class="btn pri">Save</div></div>
+  </div>
+ </div></div>
+ <div><div class="lbl">Tap "+ App": grid opens inside the dialog</div><div class="phone">
+  <div class="sbar"><span>3:02</span><span>▮▮ 82%</span></div>
+  <div class="bg"><div class="hd">Tasks</div></div>
+  <div class="scrim"></div>
+  <div class="dlg" style="top:150px">
+   <div class="t">New task <span class="x">✕</span></div>
+   <div class="in">Buy a gift for Lee</div>
+   <div class="chips"><div class="cp">＋ Behavior</div><div class="cp open">＋ App</div><div class="cp">＋ Place</div><div class="cp">⏱ Time it</div></div>
+   <div class="panel">
+    <div class="in" style="height:40px;background:#1e1e1e"><span class="ph">🔍&nbsp; Search apps</span></div>
+    <div class="agrid">
+     <div class="ag"><div class="appi yt">▶</div>YouTube<small>Fun</small></div>
+     <div class="ag sel"><div class="appi shopee">S</div>Shopee<small>Shopee-ng</small></div>
+     <div class="ag"><div class="appi zl">Z</div>Zalo<small></small></div>
+     <div class="ag"><div class="appi sp">♫</div>Spotify<small>Fun</small></div>
+     <div class="ag"><div class="appi gm">M</div>Maps<small></small></div>
+     <div class="ag"><div class="appi tk">♪</div>TikTok<small></small></div>
+     <div class="ag"><div class="appi" style="background:#0194f3">T</div>Traveloka<small></small></div>
+     <div class="ag"><div class="appi" style="background:#555">⋯</div>More<small></small></div>
+    </div>
+   </div>
+   <div class="foot"><div class="stars"><b>★</b>☆☆</div><div class="btn ghost">Cancel</div><div class="btn pri">Add</div></div>
+  </div>
+ </div></div>
+ <div><div class="lbl">Keyboard up: docks to the top</div><div class="phone">
+  <div class="sbar"><span>3:02</span><span>▮▮ 82%</span></div>
+  <div class="scrim"></div>
+  <div class="dlg" style="top:40px">
+   <div class="t">New task <span class="x">✕</span></div>
+   <div class="in focus">Buy a gift for Lee<span class="caret"></span></div>
+   <div class="chips"><div class="cp">＋ Behavior</div><div class="cp">＋ App</div><div class="cp">＋ Place</div><div class="cp">⏱ Time it</div></div>
+   <div class="foot"><div class="stars"><b>★</b>☆☆</div><div class="btn ghost">Cancel</div><div class="btn pri">Add</div></div>
+  </div>
+  <div class="kb"><div><span>q</span><span>w</span><span>e</span><span>r</span><span>t</span><span>y</span><span>u</span><span>i</span><span>o</span><span>p</span></div><div><span>a</span><span>s</span><span>d</span><span>f</span><span>g</span><span>h</span><span>j</span><span>k</span><span>l</span></div><div><span>⇧</span><span>z</span><span>x</span><span>c</span><span>v</span><span>b</span><span>n</span><span>m</span><span>⌫</span></div><div><span style="width:60px">?123</span><span style="width:200px"></span><span style="width:60px">Done</span></div></div>
+ </div></div>
+</div>
+
+<!-- ================= C ================= -->
+<div class="opt">
+ <div class="desc"><h2>C · Today's editor, in a dialog</h2>
+  <p>Keeps the current layout (title, behavior search, place chips) and adds an <b>app chip row</b> (scrolls sideways like places) and the <b>Time it</b> checkbox. Everything is visible at once.</p>
+  <p><b>Good:</b> nothing new to learn; one tap to pick an app you use a lot.</p>
+  <p><b>Cost:</b> the tallest dialog (about 600 dp). With the keyboard up the bottom half hides behind it, so Save scrolls out of view. Side-scrolling rows hide most apps and places (your screenshot already cuts "Living" off).</p>
+ </div>
+ <div><div class="lbl">Keyboard hidden: centred</div><div class="phone">
+  <div class="sbar"><span>3:02</span><span>▮▮ 82%</span></div>
+  <div class="bg"><div class="hd">Tasks</div><div class="tabs"><span class="on">Today 4</span><span>Shopping 9</span><span>Later 3</span></div>
+   <div class="tc"><div class="cb"></div>Visit Ben T.<div class="rw">+3 ★</div></div><div class="tc"><div class="cb"></div>Buy rice cooker<div class="rw">+1 ★</div></div></div>
+  <div class="nav"><span>Home</span><span>Cues</span><span style="color:#4ade80">Tasks</span><span>Day</span></div>
+  <div class="scrim"></div>
+  <div class="dlg" style="top:150px">
+   <div class="t">Edit task <span class="x">✕</span></div>
+   <div class="in">Order ticket home for Lee's wedding</div>
+   <div class="in" style="margin-top:10px"><span class="ph">🔍&nbsp; Search behaviors</span></div>
+   <div class="sec">📱 App: opened when you start it</div>
+   <div class="hs"><div class="pc"><div class="appi yt">▶</div>YouTube</div><div class="pc sel"><div class="appi" style="background:#0194f3">T</div>Traveloka</div><div class="pc"><div class="appi shopee">S</div>Shopee</div><div class="pc"><div class="appi zl">Z</div>Zalo</div></div>
+   <div class="sec">📍 Place: tick it off when you get there</div>
+   <div class="hs"><div class="pc">🏠 Home</div><div class="pc">🎮 Gaming Cafe</div><div class="pc">🛋 Living</div></div>
+   <div class="chk"><div class="box on">✓</div><div><div class="l">Time it</div><div class="h">Adds a ▶ timer button to the task.</div></div></div>
+   <div class="foot"><div class="stars"><b>★</b>☆☆</div><div class="btn ghost">Cancel</div><div class="btn pri">Save</div></div>
+  </div>
+ </div></div>
+ <div><div class="lbl">Keyboard up: docks to the top, bottom is hidden</div><div class="phone">
+  <div class="sbar"><span>3:02</span><span>▮▮ 82%</span></div>
+  <div class="scrim"></div>
+  <div class="dlg" style="top:40px;height:575px;overflow:hidden">
+   <div class="t">New task <span class="x">✕</span></div>
+   <div class="in">Buy a gift for Lee</div>
+   <div class="in focus" style="margin-top:10px">sho<span class="caret"></span></div>
+   <div class="rows"><div class="row"><div class="ic">🛒</div><span class="v">Shopee-ng</span></div><div class="row"><div class="ic">🛍</div><span class="v">Shopping trip</span></div></div>
+   <div class="sec">📱 App: opened when you start it</div>
+   <div class="hs"><div class="pc"><div class="appi yt">▶</div>YouTube</div><div class="pc"><div class="appi shopee">S</div>Shopee</div><div class="pc"><div class="appi zl">Z</div>Zalo</div></div>
+   <div class="sec">📍 Place: tick it off when you get there</div>
+  </div>
+  <div class="kb"><div><span>q</span><span>w</span><span>e</span><span>r</span><span>t</span><span>y</span><span>u</span><span>i</span><span>o</span><span>p</span></div><div><span>a</span><span>s</span><span>d</span><span>f</span><span>g</span><span>h</span><span>j</span><span>k</span><span>l</span></div><div><span>⇧</span><span>z</span><span>x</span><span>c</span><span>v</span><span>b</span><span>n</span><span>m</span><span>⌫</span></div><div><span style="width:60px">?123</span><span style="width:200px"></span><span style="width:60px">Done</span></div></div>
+ </div></div>
+ <div><div class="lbl">App set the first time</div><div class="phone">
+  <div class="sbar"><span>3:02</span><span>▮▮ 82%</span></div>
+  <div class="bg"><div class="hd">Tasks</div><div class="tabs"><span class="on">Today 5</span><span>Shopping 9</span><span>Later 3</span></div>
+   <div class="tc"><div class="cb"></div><div style="flex:1;overflow:hidden"><div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Order ticket home for Lee's wedding</div><div style="font-size:12px;color:#888">Traveloka · ⏱ Timed</div></div><div class="play">▶</div></div>
+   <div class="tc"><div class="cb"></div>Visit Ben T.<div class="rw">+3 ★</div></div><div class="tc"><div class="cb"></div>Buy rice cooker<div class="rw">+1 ★</div></div></div>
+  <div class="toast" style="bottom:90px">Made a "Traveloka" behavior. Time in Traveloka now logs to it, and Needs can use it too. <u>Edit</u></div>
+  <div class="nav"><span>Home</span><span>Cues</span><span style="color:#4ade80">Tasks</span><span>Day</span></div>
+ </div></div>
+</div>
+
+<div class="note"><b>Same in all three:</b>
+• <b>App → behavior:</b> on Save, if no behavior tracks the picked app yet, Recupero makes one (app name + app icon, auto-tracks screen time, like Needs → "Fill from usage" does). If one exists (made by Needs for Fun, by a task, or by hand in the behavior form) it is reused, never duplicated. Needs → "Fill from usage" already looks up existing app behaviors the same way, so it reuses ones made from tasks.
+• If you pick both a Behavior and an App, the behavior stays the task's log target and the app is only what ▶ opens. With just an App, the app's behavior becomes the task's behavior.
+• <b>Time it</b>: ▶ starts the timer (and opens the app if set); ticking the task stops it and logs the minutes onto the behavior. Today ▶ only shows for behaviors with duration XP; this makes it a per-task choice. A timed task with no behavior or app keeps the minutes on the task itself (shown as "took 25m").
+• Shopping tab: Settings → Shopping timer app stays the default for shopping tasks with no app of their own.
+• Delete moves from the editor to the task's long-press menu (already there). Labels stay on one line at 412 dp.</div>
+</body></html>

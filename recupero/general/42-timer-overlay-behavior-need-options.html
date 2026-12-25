@@ -1,0 +1,198 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="mockup-date" content="2026-11-22T15:30:28+07:00"><title>Timer overlay with need</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0b;color:#eee;font-family:Roboto,"Segoe UI",Inter,sans-serif,"Noto Color Emoji";width:1800px;padding:24px 28px}
+h1{font-size:22px;margin-bottom:4px}.sub{font-size:12.5px;color:#999;margin-bottom:18px;line-height:1.55;max-width:1650px}.sub b{color:#ddd}
+.grid{display:grid;grid-template-columns:repeat(4,412px);gap:28px}
+.col h2{font-size:15px;margin:0 0 4px;display:flex;gap:8px;align-items:center}
+.pick{background:#F9A825;color:#000;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px}
+.desc{font-size:11.5px;line-height:1.55;color:#bbb;margin-bottom:10px;min-height:106px}.desc b{color:#fff}
+/* phone crop: S20 FE width 412dp, real size */
+.phone{width:412px;height:560px;border:2px solid #2a2a2a;border-radius:30px 30px 0 0;position:relative;overflow:hidden;
+ background:linear-gradient(170deg,#1d2433,#141a24 60%,#10141b)}
+.phone .app{position:absolute;inset:28px 0 0;opacity:.5;background:repeating-linear-gradient(0deg,transparent 0 46px,#ffffff12 46px 48px)}
+.phone .sbar{height:28px;font-size:12px;color:#ddd;padding:6px 18px;display:flex;justify-content:space-between;position:relative}
+.lbl{position:absolute;left:16px;font-size:10.5px;color:#8a8a8a;letter-spacing:.3px;text-transform:uppercase}
+.ov{position:absolute;left:16px;max-width:380px}
+.g{color:#4ADE80}.mono{font-variant-numeric:tabular-nums}
+.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* shared bits */
+.pill{background:#151515ee;border:1.5px solid #4ADE80;display:flex;align-items:center}
+.appic{flex:none;border-radius:22%;display:grid;place-items:center;color:#fff;font-weight:700}
+.lyr{background:linear-gradient(135deg,#8b5cf6,#db2777)}
+.mrv{background:linear-gradient(135deg,#facc15,#dc2626)}
+.duo{background:#58cc02}
+.emo{background:#2a2a2a}
+.ring{flex:none;border-radius:50%;display:grid;place-items:center;position:relative}
+.ring::after{content:"";position:absolute;background:#151515;border-radius:50%;z-index:0}
+.ring>span{position:relative;z-index:1;line-height:1}
+.time{font-weight:700;color:#4ADE80;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nm{color:#cfe9d7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.need{color:#cfe9d7;white-space:nowrap}
+
+/* A twin: behavior | need ring */
+.a .pill{border-radius:30px;padding:5px 6px 5px 6px;gap:9px}
+.a .appic{width:34px;height:34px;font-size:17px}
+.a .txt{display:flex;flex-direction:column;min-width:0;max-width:150px}
+.a .time{font-size:19px;line-height:21px}.a .nm{font-size:12.5px;line-height:15px}
+.a .div{width:1px;align-self:stretch;background:#4ADE8040;margin:2px 2px}
+.a .ring{width:40px;height:40px;font-size:18px}.a .ring::after{inset:4px}
+.a .nd{display:flex;flex-direction:column;padding-right:8px}
+.a .nd b{font-size:12.5px;line-height:15px;color:#cfe9d7;font-weight:500;white-space:nowrap}
+.a .nd i{font-style:normal;font-size:15px;line-height:19px;font-weight:700;color:#4ADE80;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* B two rows: behavior row + need bar row */
+.b .pill{border-radius:18px;padding:8px 12px 9px;flex-direction:column;align-items:stretch;gap:6px;min-width:230px}
+.b .r1{display:flex;align-items:center;gap:8px}
+.b .appic{width:24px;height:24px;font-size:12px}
+.b .nm{font-size:14px;flex:1;min-width:0;color:#e8f5ec}
+.b .time{font-size:16px;margin-left:8px}
+.b .r2{display:flex;align-items:center;gap:7px;font-size:12px}
+.b .r2 .e{width:24px;text-align:center;font-size:15px}
+.b .track{flex:1;height:7px;background:#ffffff1f;border-radius:4px;overflow:hidden;min-width:70px}.b .fill{height:100%;background:#4ADE80;border-radius:4px}
+.b .pct{font-weight:700;color:#4ADE80;font-variant-numeric:tabular-nums;min-width:30px;text-align:right}
+
+/* C ring bubble, need line underneath */
+.c .pill{border-radius:32px;padding:5px 14px 5px 5px;gap:10px}
+.c .ring{width:50px;height:50px}.c .ring::after{inset:4px}
+.c .ring .appic{width:32px;height:32px;font-size:16px}
+.c .ring .badge{position:absolute;right:-4px;bottom:-3px;z-index:2;width:22px;height:22px;border-radius:50%;background:#151515;border:1.5px solid #4ADE80;display:grid;place-items:center;font-size:12px}
+.c .txt{display:flex;flex-direction:column;min-width:0;max-width:220px}
+.c .time{font-size:18px;line-height:20px}.c .nm{font-size:12.5px;line-height:15px}
+.c .need{font-size:12px;line-height:16px;margin-top:1px}.c .need b{color:#4ADE80;font-variant-numeric:tabular-nums}
+
+/* D flip: compact bubble that alternates / expands */
+.d .pill{border-radius:30px;padding:5px 14px 5px 5px;gap:10px}
+.d .ring{width:44px;height:44px}.d .ring::after{inset:4px}
+.d .ring .appic{width:30px;height:30px;font-size:15px}
+.d .ring .emo2{font-size:20px}
+.d .txt{display:flex;flex-direction:column;min-width:0;max-width:200px}
+.d .time{font-size:18px;line-height:20px}.d .nm{font-size:12.5px;line-height:15px}
+.d .dots{display:flex;gap:3px;margin-top:3px}.d .dots i{width:5px;height:5px;border-radius:3px;background:#ffffff40}.d .dots i.on{background:#4ADE80}
+.arrow{position:absolute;left:24px;font-size:11px;color:#777}
+
+.note{margin-top:22px;background:#161616;border:1px solid #262626;border-radius:10px;padding:12px 16px;font-size:12.5px;line-height:1.65;color:#bbb;max-width:1730px}.note b{color:#fff}
+</style></head><body>
+<h1>42 · Floating timer: behavior + need</h1>
+<div class="sub">Drawn at real size on a <b>412 dp (Galaxy S20 FE)</b> wide crop. Each column shows: the Lyricsionary case from your screenshot, the <b>longest labels</b> case (shrinks first, then ends in … , never wraps a letter), a behavior with <b>no need</b> (ring falls back to level XP like today), and <b>two timers</b>. The behavior icon is the real <b>app launcher icon</b> when the timer tracks an app (Kotlin reads it from the package, no JS needed), otherwise the behavior's emoji.</div>
+
+<div class="grid">
+
+<!-- A -->
+<div class="col a"><h2>A · Twin halves <span class="pick">RECOMMENDED</span></h2>
+<div class="desc"><b>Left half = behavior</b> (app icon, time, name). <b>Right half = need</b>: the ring moves onto the need icon, with the need's name and live %. The ring now clearly belongs to the need, which today's bubble leaves you to guess. Still one short pill, about 280 dp wide.</div>
+<div class="phone"><div class="app"></div><div class="sbar"><span>15:28</span><span>▾ ◉ 82%</span></div>
+ <div class="lbl" style="top:44px">Lyricsionary, fills Fun</div>
+ <div class="ov" style="top:62px"><div class="pill">
+  <div class="appic lyr">♫</div>
+  <div class="txt"><span class="time">01:28</span><span class="nm">Lyricsionary</span></div>
+  <div class="div"></div>
+  <div class="ring" style="background:conic-gradient(#4ADE80 0 64%,#ffffff26 64% 100%)"><span>🎮</span></div>
+  <div class="nd"><b>Fun</b><i>64%</i></div>
+ </div></div>
+ <div class="lbl" style="top:140px">Longest labels</div>
+ <div class="ov" style="top:158px"><div class="pill">
+  <div class="appic mrv">M</div>
+  <div class="txt"><span class="time">1:42:07</span><span class="nm" style="font-size:11px">Star Arena Competiti…</span></div>
+  <div class="div"></div>
+  <div class="ring" style="background:conic-gradient(#4ADE80 0 12%,#ffffff26 12% 100%)"><span>🫂</span></div>
+  <div class="nd"><b style="font-size:11px">Connection</b><i>12%</i></div>
+ </div></div>
+ <div class="lbl" style="top:236px">No need: ring shows level XP</div>
+ <div class="ov" style="top:254px"><div class="pill">
+  <div class="appic emo" style="font-size:19px">📚</div>
+  <div class="txt"><span class="time">24:10</span><span class="nm">Reading</span></div>
+  <div class="div"></div>
+  <div class="ring" style="background:conic-gradient(#facc15 0 70%,#ffffff26 70% 100%)"><span>⭐</span></div>
+  <div class="nd"><b>Level 4</b><i style="color:#facc15">70%</i></div>
+ </div></div>
+ <div class="lbl" style="top:332px">Two timers</div>
+ <div class="ov" style="top:350px;display:flex;flex-direction:column;gap:6px;align-items:flex-start">
+  <div class="pill"><div class="appic lyr">♫</div><div class="txt"><span class="time">01:28</span><span class="nm">Lyricsionary</span></div><div class="div"></div><div class="ring" style="background:conic-gradient(#4ADE80 0 64%,#ffffff26 64% 100%)"><span>🎮</span></div><div class="nd"><b>Fun</b><i>64%</i></div></div>
+  <div class="pill"><div class="appic emo" style="font-size:19px">🧺</div><div class="txt"><span class="time">12:03</span><span class="nm">Laundry</span></div><div class="div"></div><div class="ring" style="background:conic-gradient(#4ADE80 0 38%,#ffffff26 38% 100%)"><span>🧹</span></div><div class="nd"><b>Tidy</b><i>38%</i></div></div>
+ </div>
+</div></div>
+
+<!-- B -->
+<div class="col b"><h2>B · Name row + need bar</h2>
+<div class="desc"><b>Row 1</b>: app icon, name, time. <b>Row 2</b>: need icon, need name, a filling bar and %. Easiest to read at a glance and the bar shows how close to full you are, but it is the tallest and widest, and drops the ring look you picked in 36.</div>
+<div class="phone"><div class="app"></div><div class="sbar"><span>15:28</span><span>▾ ◉ 82%</span></div>
+ <div class="lbl" style="top:44px">Lyricsionary, fills Fun</div>
+ <div class="ov" style="top:62px;width:260px"><div class="pill">
+  <div class="r1"><div class="appic lyr">♫</div><span class="nm">Lyricsionary</span><span class="time">01:28</span></div>
+  <div class="r2"><span class="e">🎮</span><span class="need">Fun</span><div class="track"><div class="fill" style="width:64%"></div></div><span class="pct">64%</span></div>
+ </div></div>
+ <div class="lbl" style="top:150px">Longest labels</div>
+ <div class="ov" style="top:168px;width:300px"><div class="pill">
+  <div class="r1"><div class="appic mrv">M</div><span class="nm" style="font-size:12.5px">Star Arena Competiti…</span><span class="time">1:42:07</span></div>
+  <div class="r2"><span class="e">🫂</span><span class="need">Connection</span><div class="track"><div class="fill" style="width:12%"></div></div><span class="pct">12%</span></div>
+ </div></div>
+ <div class="lbl" style="top:256px">No need: bar shows level XP</div>
+ <div class="ov" style="top:274px;width:260px"><div class="pill">
+  <div class="r1"><div class="appic emo">📚</div><span class="nm">Reading</span><span class="time">24:10</span></div>
+  <div class="r2"><span class="e">⭐</span><span class="need">Lv 4</span><div class="track"><div class="fill" style="width:70%;background:#facc15"></div></div><span class="pct" style="color:#facc15">70%</span></div>
+ </div></div>
+ <div class="lbl" style="top:362px">Two timers</div>
+ <div class="ov" style="top:380px;width:260px;display:flex;flex-direction:column;gap:6px">
+  <div class="pill"><div class="r1"><div class="appic lyr">♫</div><span class="nm">Lyricsionary</span><span class="time">01:28</span></div><div class="r2"><span class="e">🎮</span><span class="need">Fun</span><div class="track"><div class="fill" style="width:64%"></div></div><span class="pct">64%</span></div></div>
+  <div class="pill"><div class="r1"><div class="appic emo">🧺</div><span class="nm">Laundry</span><span class="time">12:03</span></div><div class="r2"><span class="e">🧹</span><span class="need">Tidy</span><div class="track"><div class="fill" style="width:38%"></div></div><span class="pct">38%</span></div></div>
+ </div>
+</div></div>
+
+<!-- C -->
+<div class="col c"><h2>C · Today's bubble + need line</h2>
+<div class="desc">Closest to what you have now. The ring (need fill) goes around the <b>app icon</b>, with a small <b>need badge</b> on the ring. Under the name, a third line: <b>🎮 Fun 64%</b>. Smallest change, but three lines of text and the ring still sits on the behavior, not the need.</div>
+<div class="phone"><div class="app"></div><div class="sbar"><span>15:28</span><span>▾ ◉ 82%</span></div>
+ <div class="lbl" style="top:44px">Lyricsionary, fills Fun</div>
+ <div class="ov" style="top:62px"><div class="pill">
+  <div class="ring" style="background:conic-gradient(#4ADE80 0 64%,#ffffff26 64% 100%)"><span class="appic lyr">♫</span><span class="badge">🎮</span></div>
+  <div class="txt"><span class="time">01:28</span><span class="nm">Lyricsionary</span><span class="need">🎮 Fun <b>64%</b></span></div>
+ </div></div>
+ <div class="lbl" style="top:150px">Longest labels</div>
+ <div class="ov" style="top:168px"><div class="pill">
+  <div class="ring" style="background:conic-gradient(#4ADE80 0 12%,#ffffff26 12% 100%)"><span class="appic mrv">M</span><span class="badge">🫂</span></div>
+  <div class="txt"><span class="time">1:42:07</span><span class="nm">Star Arena Competitive</span><span class="need">🫂 Connection <b>12%</b></span></div>
+ </div></div>
+ <div class="lbl" style="top:256px">No need: ring shows level XP</div>
+ <div class="ov" style="top:274px"><div class="pill">
+  <div class="ring" style="background:conic-gradient(#facc15 0 70%,#ffffff26 70% 100%)"><span class="appic emo" style="font-size:20px">📚</span></div>
+  <div class="txt"><span class="time">24:10</span><span class="nm">Reading</span><span class="need">⭐ Level 4 <b style="color:#facc15">70%</b></span></div>
+ </div></div>
+ <div class="lbl" style="top:362px">Two timers</div>
+ <div class="ov" style="top:380px;display:flex;flex-direction:column;gap:6px;align-items:flex-start">
+  <div class="pill"><div class="ring" style="background:conic-gradient(#4ADE80 0 64%,#ffffff26 64% 100%)"><span class="appic lyr">♫</span><span class="badge">🎮</span></div><div class="txt"><span class="time">01:28</span><span class="nm">Lyricsionary</span><span class="need">🎮 Fun <b>64%</b></span></div></div>
+  <div class="pill"><div class="ring" style="background:conic-gradient(#4ADE80 0 38%,#ffffff26 38% 100%)"><span class="appic emo" style="font-size:20px">🧺</span><span class="badge">🧹</span></div><div class="txt"><span class="time">12:03</span><span class="nm">Laundry</span><span class="need">🧹 Tidy <b>38%</b></span></div></div>
+ </div>
+</div></div>
+
+<!-- D -->
+<div class="col d"><h2>D · Flip between the two</h2>
+<div class="desc">Keeps today's small size. The bubble <b>flips every 4 s</b> (quick fade): behavior face (app icon, time, name), then need face (need icon in the ring, need name, %). Two dots show which face is up. Tidiest on screen, but you may have to wait a moment to see the one you want.</div>
+<div class="phone"><div class="app"></div><div class="sbar"><span>15:28</span><span>▾ ◉ 82%</span></div>
+ <div class="lbl" style="top:44px">Lyricsionary, face 1 (behavior)</div>
+ <div class="ov" style="top:62px"><div class="pill">
+  <div class="ring" style="background:#4ADE8030"><span class="appic lyr">♫</span></div>
+  <div class="txt"><span class="time">01:28</span><span class="nm">Lyricsionary</span><div class="dots"><i class="on"></i><i></i></div></div>
+ </div></div>
+ <div class="arrow" style="top:124px">↓ 4 s later</div>
+ <div class="lbl" style="top:146px">Face 2 (need)</div>
+ <div class="ov" style="top:164px"><div class="pill">
+  <div class="ring" style="background:conic-gradient(#4ADE80 0 64%,#ffffff26 64% 100%)"><span class="emo2">🎮</span></div>
+  <div class="txt"><span class="time">Fun 64%</span><span class="nm">full in 18 min</span><div class="dots"><i></i><i class="on"></i></div></div>
+ </div></div>
+ <div class="lbl" style="top:250px">Longest labels (face 1 / face 2)</div>
+ <div class="ov" style="top:268px;display:flex;gap:6px;flex-direction:column;align-items:flex-start">
+  <div class="pill"><div class="ring" style="background:#4ADE8030"><span class="appic mrv">M</span></div><div class="txt"><span class="time">1:42:07</span><span class="nm">Star Arena Competitive</span><div class="dots"><i class="on"></i><i></i></div></div></div>
+  <div class="pill"><div class="ring" style="background:conic-gradient(#4ADE80 0 12%,#ffffff26 12% 100%)"><span class="emo2">🫂</span></div><div class="txt"><span class="time">Connection 12%</span><span class="nm">full in 1 h 10 min</span><div class="dots"><i></i><i class="on"></i></div></div></div>
+ </div>
+ <div class="lbl" style="top:410px">No need: no flip, ring = level XP</div>
+ <div class="ov" style="top:428px"><div class="pill">
+  <div class="ring" style="background:conic-gradient(#facc15 0 70%,#ffffff26 70% 100%)"><span class="appic emo" style="font-size:18px;background:none">📚</span></div>
+  <div class="txt"><span class="time">24:10</span><span class="nm">Reading · Lv 4</span></div>
+ </div></div>
+</div></div>
+
+</div>
+
+<div class="note"><b>Same in every option:</b> drag to move, tap opens the Timer screen, the notification toggle still shows/hides it. Every label is one line: names shrink to about 85% and then end in "…", the time and % never shrink or wrap. Colors: green ring = need fill, yellow ring = level XP (no need).<br>
+<b>Build note:</b> the overlay is Kotlin, so whichever you pick needs one APK (build-apk). JS already sends the need's emoji, label and level; the only new native bit is reading the tracked app's launcher icon from its package.</div>
+</body></html>

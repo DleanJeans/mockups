@@ -1,0 +1,159 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="mockup-date" content="2026-11-11T17:55:57+07:00"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0b;color:#eee;font-family:-apple-system,"Inter","Segoe UI",Roboto,sans-serif;width:1600px;padding:24px}
+h1{font-size:20px;margin-bottom:4px}
+.sub{font-size:12px;color:#999;margin-bottom:18px}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+h2{font-size:17px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.pick{background:#F9A825;color:#000;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px}
+.desc{font-size:11.5px;line-height:1.55;color:#bbb;min-height:104px;margin-bottom:12px}
+.desc b{color:#fff}
+.phone{background:#121212;border:1px solid #2a2a2a;border-radius:22px;height:760px;padding:14px 12px 10px;overflow:hidden}
+.hdr{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.hdr .ic{width:40px;height:40px;border-radius:10px;background:#1e1e1e;display:flex;align-items:center;justify-content:center;font-size:22px}
+.hdr b{font-size:19px;display:block}.hdr small{font-size:11px;color:#aaa}
+.lv{background:#1a1a1a;border-radius:14px;padding:7px 9px;display:flex;gap:8px;align-items:center;font-size:11px;margin-bottom:10px;color:#bbb}
+.lv i{display:inline-block;width:46px;height:5px;border-radius:3px;background:#4ade80;margin:0 5px;vertical-align:2px}
+.grp{font-size:9.5px;letter-spacing:.08em;color:#777;text-transform:uppercase;margin:8px 2px 6px}
+.card{background:#1e1e1e;border-radius:14px;padding:10px 11px;margin-bottom:8px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+.t{font-size:12.5px;font-weight:600}.t span{font-weight:400;color:#ccc;font-size:11px}
+.ago{font-size:10.5px;color:#888;margin-top:2px}
+.side{text-align:right;flex-shrink:0}
+.xp{color:#4ade80;font-weight:700;font-size:12px}
+.en{color:#fbbf24;font-weight:800;font-size:14px;margin-top:2px}
+.en small{font-size:9.5px;color:#a8892f;font-weight:600}
+.muted{font-size:10px;color:#999;margin-top:2px}
+.bar{height:8px;border-radius:4px;display:flex;overflow:hidden;gap:1px;margin-top:8px}
+.bar i{display:block;height:100%}
+.d{background:#5b6cff}.r{background:#b06cff}.l{background:#5ab0ff}.w{background:#f2795a}
+.leg{display:flex;gap:9px;font-size:9.5px;color:#999;margin-top:5px;flex-wrap:wrap}
+.leg span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:3px;background:var(--c)}
+.leg b{color:#ddd;font-weight:600}
+.math{font-size:10.5px;color:#aaa;margin-top:7px;line-height:1.5}
+.math b{color:#eee}.math .q{color:#fbbf24}
+.chip{display:inline-flex;align-items:center;gap:4px;background:#2a2412;border:1px solid #4a3d16;color:#fbbf24;font-size:11px;font-weight:700;border-radius:20px;padding:3px 8px;margin-top:3px}
+.exp{background:#181818;border:1px solid #2c2c2c;border-radius:10px;margin-top:8px;padding:8px 9px;font-size:10.5px}
+.exp div{display:flex;justify-content:space-between;padding:2.5px 0;color:#aaa}
+.exp div b{color:#eee;font-weight:600}
+.exp .tot{border-top:1px solid #333;margin-top:3px;padding-top:5px;color:#fbbf24;font-weight:700}
+.exp .tot b{color:#fbbf24;font-size:12px}
+.qbadge{display:inline-block;font-size:9.5px;font-weight:700;border-radius:4px;padding:1px 5px;margin-left:4px}
+.good{background:#15301f;color:#4ade80}.ok{background:#2a2a2a;color:#ccc}.low{background:#3a1d1d;color:#f87171}
+.note{font-size:10.5px;line-height:1.5;color:#bbb;background:#181818;border:1px solid #2c2c2c;border-radius:12px;padding:9px 10px;margin-bottom:8px}
+.note b{color:#fbbf24}
+.gauge{height:6px;border-radius:3px;background:#2a2a2a;position:relative;margin-top:6px}
+.gauge i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:#fbbf24}
+.gauge em{position:absolute;top:-2px;width:2px;height:10px;background:#fff;opacity:.5}
+</style></head><body>
+<h1>21 · Show how each sleep scores for Energy (Sleep behaviour log list)</h1>
+<div class="sub">Shown only on the behaviour(s) set to refill Energy by duration in Settings › Needs. Numbers are examples: refill = time asleep ÷ 8h (Full after) × quality, quality = 0.8 → 1.1 from the deep + REM share (40% = ×1.0). Naps/manual logs without stages show ×1.0.</div>
+<div class="row">
+
+<!-- A -->
+<div><h2>A · Stage bar</h2>
+<div class="desc">Reuses the log list's existing <b>Bar</b> look: a Deep / REM / Light / Awake bar under each sleep, with the stage minutes in the legend. The Energy refill sits under the XP in amber. <b>Pros:</b> fits current cards, glanceable. <b>Cons:</b> you have to know the rule to see why one night scored lower.</div>
+<div class="phone">
+<div class="hdr"><div class="ic">😴</div><div><b>Sleep</b><small>❤️ Health</small></div></div>
+<div class="lv"><b style="color:#fff">Lv12</b><i></i>742/865 · 🕒 25m ago</div>
+<div class="grp">Today</div>
+<div class="card"><div class="top"><div><div class="t">11:55 AM – 5:27 PM <span>(5h 32m)</span></div><div class="ago">25m ago</div></div>
+<div class="side"><div class="xp">+332 XP</div><div class="en">⚡ +61% <small>Energy</small></div></div></div>
+<div class="bar"><i class="d" style="flex:52"></i><i class="r" style="flex:61"></i><i class="l" style="flex:185"></i><i class="w" style="flex:34"></i></div>
+<div class="leg"><span style="--c:#5b6cff">Deep <b>52m</b></span><span style="--c:#b06cff">REM <b>1h 1m</b></span><span style="--c:#5ab0ff">Light <b>3h 5m</b></span><span style="--c:#f2795a">Awake <b>34m</b></span></div></div>
+<div class="grp">Yesterday</div>
+<div class="card"><div class="top"><div><div class="t">9:03 AM – 7:16 PM <span>(10h 13m)</span></div><div class="ago">22h 36m ago</div></div>
+<div class="side"><div class="xp">+613 XP</div><div class="en">⚡ +108% <small>Energy</small></div></div></div>
+<div class="bar"><i class="d" style="flex:70"></i><i class="r" style="flex:95"></i><i class="l" style="flex:380"></i><i class="w" style="flex:68"></i></div>
+<div class="leg"><span style="--c:#5b6cff">Deep <b>1h 10m</b></span><span style="--c:#b06cff">REM <b>1h 35m</b></span><span style="--c:#5ab0ff">Light <b>6h 20m</b></span><span style="--c:#f2795a">Awake <b>1h 8m</b></span></div></div>
+<div class="grp">This week</div>
+<div class="card"><div class="top"><div><div class="t">3:27 PM – 5:32 PM <span>(2h 5m)</span></div><div class="ago">2d ago</div></div>
+<div class="side"><div class="xp">+125 XP</div><div class="en">⚡ +23% <small>Energy</small></div></div></div>
+<div class="muted" style="margin-top:6px">1h 52m asleep · no stage data</div></div>
+<div class="card"><div class="top"><div><div class="t">9:01 PM – 11:21 PM <span>(2h 20m)</span></div><div class="ago">2d 18h ago</div></div>
+<div class="side"><div class="xp">+140 XP</div><div class="en">⚡ +24% <small>Energy</small></div></div></div>
+<div class="bar"><i class="d" style="flex:10"></i><i class="r" style="flex:14"></i><i class="l" style="flex:104"></i><i class="w" style="flex:12"></i></div>
+<div class="leg"><span style="--c:#5b6cff">Deep <b>10m</b></span><span style="--c:#b06cff">REM <b>14m</b></span><span style="--c:#5ab0ff">Light <b>1h 44m</b></span><span style="--c:#f2795a">Awake <b>12m</b></span></div></div>
+</div></div>
+
+<!-- B -->
+<div><h2>B · Math line</h2>
+<div class="desc">One muted line under each sleep spells out the sum: <b>time asleep ÷ Full after × quality = refill</b>. A small Good / OK / Low badge rates the quality. <b>Pros:</b> the whole rule is visible on every card, takes one line. <b>Cons:</b> no stage breakdown; a bit dense.</div>
+<div class="phone">
+<div class="hdr"><div class="ic">😴</div><div><b>Sleep</b><small>❤️ Health</small></div></div>
+<div class="lv"><b style="color:#fff">Lv12</b><i></i>742/865 · 🕒 25m ago</div>
+<div class="grp">Today</div>
+<div class="card"><div class="top"><div><div class="t">11:55 AM – 5:27 PM <span>(5h 32m)</span></div><div class="ago">25m ago</div></div>
+<div class="side"><div class="xp">+332 XP</div><div class="en">⚡ +61%</div></div></div>
+<div class="math"><b>4h 58m</b> asleep ÷ 8h × <span class="q">0.99</span> quality<span class="qbadge ok">OK · 38% deep+REM</span></div></div>
+<div class="grp">Yesterday</div>
+<div class="card"><div class="top"><div><div class="t">9:03 AM – 7:16 PM <span>(10h 13m)</span></div><div class="ago">22h 36m ago</div></div>
+<div class="side"><div class="xp">+613 XP</div><div class="en">⚡ +108%</div></div></div>
+<div class="math"><b>9h 5m</b> asleep ÷ 8h × <span class="q">0.95</span> quality<span class="qbadge ok">OK · 30% deep+REM</span></div></div>
+<div class="grp">This week</div>
+<div class="card"><div class="top"><div><div class="t">3:27 PM – 5:32 PM <span>(2h 5m)</span></div><div class="ago">2d ago</div></div>
+<div class="side"><div class="xp">+125 XP</div><div class="en">⚡ +23%</div></div></div>
+<div class="math"><b>1h 52m</b> asleep ÷ 8h × <span class="q">1.00</span><span class="qbadge ok">No stage data</span></div></div>
+<div class="card"><div class="top"><div><div class="t">9:01 PM – 11:21 PM <span>(2h 20m)</span></div><div class="ago">2d 18h ago</div></div>
+<div class="side"><div class="xp">+140 XP</div><div class="en">⚡ +24%</div></div></div>
+<div class="math"><b>2h 8m</b> asleep ÷ 8h × <span class="q">0.89</span> quality<span class="qbadge low">Low · 19% deep+REM</span></div></div>
+<div class="card"><div class="top"><div><div class="t">6:54 AM – 3:47 PM <span>(8h 53m)</span></div><div class="ago">3d ago</div></div>
+<div class="side"><div class="xp">+533 XP</div><div class="en">⚡ +100%</div></div></div>
+<div class="math"><b>8h 2m</b> asleep ÷ 8h × <span class="q">1.07</span> quality<span class="qbadge good">Good · 53% deep+REM</span></div></div>
+</div></div>
+
+<!-- C -->
+<div><h2>C · Energy chip, tap to expand</h2>
+<div class="desc">Cards stay clean with just an amber <b>⚡ +61%</b> chip. Tapping the chip (not the card, which still edits) opens the full breakdown: time in bed, asleep, Full after, deep + REM share, quality, refill. <b>Pros:</b> least clutter, most detail. <b>Cons:</b> hidden until tapped.</div>
+<div class="phone">
+<div class="hdr"><div class="ic">😴</div><div><b>Sleep</b><small>❤️ Health</small></div></div>
+<div class="lv"><b style="color:#fff">Lv12</b><i></i>742/865 · 🕒 25m ago</div>
+<div class="grp">Today</div>
+<div class="card"><div class="top"><div><div class="t">11:55 AM – 5:27 PM <span>(5h 32m)</span></div><div class="ago">25m ago</div></div>
+<div class="side"><div class="xp">+332 XP</div><div class="chip">⚡ +61% ▴</div></div></div>
+<div class="exp">
+<div>In bed<b>5h 32m</b></div>
+<div>Asleep (34m awake)<b>4h 58m</b></div>
+<div>÷ Full after<b>8h → 62%</b></div>
+<div>Deep + REM<b>1h 53m · 38%</b></div>
+<div>Quality (40% = ×1.0)<b>×0.99</b></div>
+<div class="tot">Energy refill<b>+61%</b></div>
+</div></div>
+<div class="grp">Yesterday</div>
+<div class="card"><div class="top"><div><div class="t">9:03 AM – 7:16 PM <span>(10h 13m)</span></div><div class="ago">22h 36m ago</div></div>
+<div class="side"><div class="xp">+613 XP</div><div class="chip">⚡ +108% ▾</div></div></div></div>
+<div class="grp">This week</div>
+<div class="card"><div class="top"><div><div class="t">3:27 PM – 5:32 PM <span>(2h 5m)</span></div><div class="ago">2d ago</div></div>
+<div class="side"><div class="xp">+125 XP</div><div class="chip">⚡ +23% ▾</div></div></div></div>
+<div class="card"><div class="top"><div><div class="t">9:01 PM – 11:21 PM <span>(2h 20m)</span></div><div class="ago">2d 18h ago</div></div>
+<div class="side"><div class="xp">+140 XP</div><div class="chip">⚡ +24% ▾</div></div></div></div>
+<div class="card"><div class="top"><div><div class="t">6:54 AM – 3:47 PM <span>(8h 53m)</span></div><div class="ago">3d ago</div></div>
+<div class="side"><div class="xp">+533 XP</div><div class="chip">⚡ +100% ▾</div></div></div></div>
+</div></div>
+
+<!-- D -->
+<div><h2>D · Bar + quality + rule <span class="pick">RECOMMENDED</span></h2>
+<div class="desc">A's stage bar plus one short line: <b>4h 58m asleep · quality ×0.99</b>. A dismissible card at the top of the list explains the rule once, so the cards don't have to. <b>Pros:</b> glanceable and explains itself. <b>Cons:</b> cards are a little taller.</div>
+<div class="phone">
+<div class="hdr"><div class="ic">😴</div><div><b>Sleep</b><small>❤️ Health</small></div></div>
+<div class="lv"><b style="color:#fff">Lv12</b><i></i>742/865 · 🕒 25m ago</div>
+<div class="note">⚡ This behaviour refills <b>Energy</b>: time asleep ÷ 8h, × a quality of 0.8–1.1 from how much was deep + REM (40% = ×1.0). <span style="color:#777">✕</span></div>
+<div class="grp">Today</div>
+<div class="card"><div class="top"><div><div class="t">11:55 AM – 5:27 PM <span>(5h 32m)</span></div><div class="ago">25m ago</div></div>
+<div class="side"><div class="xp">+332 XP</div><div class="en">⚡ +61%</div></div></div>
+<div class="bar"><i class="d" style="flex:52"></i><i class="r" style="flex:61"></i><i class="l" style="flex:185"></i><i class="w" style="flex:34"></i></div>
+<div class="leg"><span style="--c:#5b6cff">Deep <b>52m</b></span><span style="--c:#b06cff">REM <b>1h 1m</b></span><span style="--c:#5ab0ff">Light <b>3h 5m</b></span><span style="--c:#f2795a">Awake <b>34m</b></span></div>
+<div class="math"><b>4h 58m</b> asleep · deep + REM <b>38%</b> · quality <span class="q">×0.99</span></div></div>
+<div class="grp">Yesterday</div>
+<div class="card"><div class="top"><div><div class="t">9:03 AM – 7:16 PM <span>(10h 13m)</span></div><div class="ago">22h 36m ago</div></div>
+<div class="side"><div class="xp">+613 XP</div><div class="en">⚡ +108%</div></div></div>
+<div class="bar"><i class="d" style="flex:70"></i><i class="r" style="flex:95"></i><i class="l" style="flex:380"></i><i class="w" style="flex:68"></i></div>
+<div class="leg"><span style="--c:#5b6cff">Deep <b>1h 10m</b></span><span style="--c:#b06cff">REM <b>1h 35m</b></span><span style="--c:#5ab0ff">Light <b>6h 20m</b></span><span style="--c:#f2795a">Awake <b>1h 8m</b></span></div>
+<div class="math"><b>9h 5m</b> asleep · deep + REM <b>30%</b> · quality <span class="q">×0.95</span></div></div>
+<div class="grp">This week</div>
+<div class="card"><div class="top"><div><div class="t">3:27 PM – 5:32 PM <span>(2h 5m)</span></div><div class="ago">2d ago</div></div>
+<div class="side"><div class="xp">+125 XP</div><div class="en">⚡ +23%</div></div></div>
+<div class="math"><b>1h 52m</b> asleep · no stage data · quality <span class="q">×1.00</span></div></div>
+</div></div>
+
+</div></body></html>

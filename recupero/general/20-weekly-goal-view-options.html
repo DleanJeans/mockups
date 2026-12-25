@@ -1,0 +1,143 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="mockup-date" content="2026-11-10T07:35:07+07:00"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0b;color:#eee;font-family:-apple-system,"Inter","Segoe UI",Roboto,sans-serif;width:1600px;padding:24px}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:20px}
+h2{font-size:17px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.pick{background:#F9A825;color:#000;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px}
+.desc{font-size:11.5px;line-height:1.55;color:#bbb;min-height:112px;margin-bottom:12px}
+.desc b{color:#fff}
+.phone{background:#121212;border:1px solid #2a2a2a;border-radius:22px;height:720px;padding:14px 12px 10px;overflow:hidden;display:flex;flex-direction:column}
+.title{font-size:20px;font-weight:700;margin-bottom:6px;display:flex;align-items:center}
+.title .r{margin-left:auto;font-size:12px;color:#888;font-weight:500}
+.date{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:#ddd;padding:4px 6px;margin-bottom:6px}
+.date i{font-style:normal;color:#777}
+.tabs{display:flex;gap:6px;margin-bottom:8px}
+.tabs div{flex:1;text-align:center;font-size:11.5px;padding:6px;border-radius:9px;background:#1a1a1a;color:#888}
+.tabs .on{background:#2b2b2b;color:#fff;font-weight:600}
+.seg{display:flex;background:#1a1a1a;border-radius:9px;padding:3px;margin-bottom:8px}
+.seg div{flex:1;text-align:center;font-size:11px;padding:5px;border-radius:7px;color:#888}
+.seg .on{background:#333;color:#fff;font-weight:600}
+.grp{font-size:9.5px;letter-spacing:.08em;color:#777;text-transform:uppercase;margin:4px 2px 6px}
+.card{background:#1e1e1e;border:1px solid #333;border-radius:14px;padding:10px 11px;margin-bottom:8px}
+.ch{display:flex;align-items:baseline;gap:6px;font-size:12px;color:#aaa;font-weight:600}
+.ch .big{margin-left:auto;font-size:15px;color:#fff;font-weight:800}
+.ch .big small{font-size:10px;color:#666;font-weight:600}
+.foot{font-size:10px;color:#888;margin-top:5px;display:flex;justify-content:space-between}
+.foot b{color:#ddd}
+.g{color:#4ade80}.a{color:#fbbf24}.b{color:#5ab0ff}.r{color:#f87171}
+svg{display:block;width:100%}
+.legend{display:flex;gap:10px;font-size:9px;color:#888;margin:2px 2px 6px}
+.legend span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:-1px;background:var(--c)}
+.legend .ln:before{height:0;border-top:2px dashed var(--c);background:none;border-radius:0;width:10px;vertical-align:2px}
+.legend .ln2:before{height:2px;width:10px;vertical-align:2px}
+.bar{height:9px;border-radius:4px;background:#2a2a2a;display:flex;overflow:hidden;gap:1px;position:relative}
+.bar i{display:block;height:100%}
+.days{display:flex;justify-content:space-between;margin-top:6px}
+.days div{flex:1;text-align:center;font-size:9px;color:#777}
+.days div b{display:block;color:#ccc;font-size:10px;font-weight:600;margin-top:1px}
+.note{background:#15251b;border:1px solid #1f3b29;border-radius:10px;padding:8px 10px;font-size:10.5px;color:#9be3b0;margin-top:2px}
+.heat{display:grid;grid-template-columns:62px repeat(7,1fr) 38px;gap:3px;align-items:center}
+.heat .hd{font-size:8.5px;color:#777;text-align:center}
+.heat .lb{font-size:10px;color:#ccc;white-space:nowrap}
+.heat .lb small{display:block;color:#666;font-size:8.5px}
+.cell{height:26px;border-radius:5px;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;color:#0b0b0b}
+.avg{height:26px;border-radius:5px;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;border:1.5px solid}
+.k1{background:#2c4a6b;color:#9cc8f5}.k2{background:#4f86b8;color:#08121c}.k3{background:#4ade80}.k4{background:#fbbf24}.k5{background:#f08a4b}
+.key{display:flex;gap:6px;flex-wrap:wrap;font-size:9px;color:#888;margin:8px 2px}
+.key span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px;background:var(--c)}
+.q{background:#1a1a1a;border:1px solid #2c2c2c;border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.6;color:#bbb}
+.q b{color:#fff}
+</style></head><body>
+<div style="font-size:22px;font-weight:800;margin-bottom:4px">Daily &rarr; Metadata: last 7 days vs daily goal</div>
+<div style="font-size:12.5px;color:#999;margin-bottom:18px">Sample week Tue 3 &ndash; Mon 9 Nov (viewing Mon 9). Calories goal 2,200 &middot; Protein goal 120 g &middot; Water goal 2,000 ml. Over/under days net out: a 2,600 day followed by a 1,750 day both count toward the same 7-day average.</div>
+
+<div class="row">
+  <div><h2>A. Bars + goal line + average <span class="pick">RECOMMENDED</span></h2>
+    <div class="desc">One card per goal with 7 day bars (green at or under goal, amber over), a <b>dashed goal line</b> and a <b>solid blue 7-day average line</b>. Headline is the average and its %. Footer shows the <b>net</b> (week total vs goal &times; 7) so over and under days visibly cancel. Tap a bar to jump to that day. Closest to the existing tiles; reads fast for 1&ndash;6 goals.</div>
+    <div class="phone" id="pA"></div></div>
+  <div><h2>B. Weekly budget (goal &times; 7)</h2>
+    <div class="desc">Treats the week as one budget. A stacked bar of the 7 days fills toward <b>goal &times; 7</b>; text says how far under or over you are and, for the selected day, <b>what you need to eat today to land the average on goal</b>. Best for "can I still balance this out?" Weaker at showing which days were off.</div>
+    <div class="phone" id="pB"></div></div>
+  <div><h2>C. Hit / miss heatmap</h2>
+    <div class="desc">One row per goal, one cell per day, coloured by % of goal (blue under, green within &plusmn;10%, amber/orange over), plus an <b>Avg</b> column. Most compact: all 10+ goals fit on one screen. Loses actual numbers unless you tap a cell (opens the day's contributions).</div>
+    <div class="phone" id="pC"></div></div>
+  <div><h2>D. Difference from goal + running net</h2>
+    <div class="desc">Bars diverge from the goal line (+250, &minus;300&hellip;) and a <b>running net</b> line below shows the cumulative surplus/deficit. Makes netting explicit and shows drift. Most analytical; needs the most explaining and is less intuitive for goals where only one direction matters.</div>
+    <div class="phone" id="pD"></div></div>
+</div>
+
+<div class="q"><b>Open choices that apply to any option:</b> (1) <b>Window</b>: 7 days ending on the day selected in the date row; when that is today, today is partial, so either exclude it from the average (&ldquo;6 full days + today so far&rdquo;) or include it. I'd exclude it from the average and show it hatched. (2) <b>Empty days</b>: count as 0 (honest for food) or skip (better for goals like gym). I'd count as 0 only if the goal has logs on at least 4 of the 7 days. (3) <b>Direction</b>: calories are a ceiling, protein a floor. A per-goal "at least / at most / around" setting would colour over/under correctly (e.g. over-protein is green, over-calories is amber). Without it all goals use the neutral rule above. (4) <b>Entry point</b>: a Day | 7 days switch under the tabs, shown above, so it reuses the Metadata tab.</div>
+
+<script>
+const days=['T','W','T','F','S','S','M'], dnum=[3,4,5,6,7,8,9];
+const G=[
+ {n:'Calories',u:'kcal',goal:2200,v:[2450,1900,2150,2600,1750,2300,2000],k:'🍽'},
+ {n:'Protein',u:'g',goal:120,v:[130,95,118,140,80,125,122]},
+ {n:'Water',u:'ml',goal:2000,v:[1800,2200,1500,2400,1200,2600,2000]},
+];
+const sum=a=>a.reduce((x,y)=>x+y,0), f=n=>Math.round(n).toLocaleString('en-US');
+const sg=n=>(n>0?'+':n<0?'−':'')+f(Math.abs(n));
+G.forEach(g=>{g.sum=sum(g.v);g.avg=g.sum/7;g.pct=Math.round(g.avg/g.goal*100);g.net=g.sum-g.goal*7});
+const shell=(inner,seg='7 days')=>`<div class="title">Daily<span class="r">$ 1,240</span></div>
+<div class="date"><i>‹</i><span>Mon, 9 Nov</span><i>›</i></div>
+<div class="tabs"><div class="on">Metadata 3</div><div>Logs 11</div></div>
+<div class="seg"><div ${seg=='Day'?'class="on"':''}>Day</div><div ${seg=='7 days'?'class="on"':''}>7 days</div></div>${inner}`;
+
+// A
+function barsSVG(g,H=92){
+  const W=300,top=12,bot=14,plot=H-top-bot,max=Math.max(...g.v,g.goal)*1.1,y=v=>top+plot-(v/max)*plot;
+  const bw=28,gap=(W-7*bw)/7;let s=`<svg viewBox="0 0 ${W} ${H}">`;
+  g.v.forEach((v,i)=>{const x=gap/2+i*(bw+gap),c=v>g.goal*1.0?'#fbbf24':'#4ade80',last=i==6;
+    s+=`<rect x="${x}" y="${y(v)}" width="${bw}" height="${top+plot-y(v)}" rx="3" fill="${c}" opacity="${last?1:.85}"/>
+    <text x="${x+bw/2}" y="${y(v)-3}" font-size="8" fill="#aaa" text-anchor="middle">${f(v)}</text>
+    <text x="${x+bw/2}" y="${H-3}" font-size="8.5" fill="${last?'#fff':'#666'}" text-anchor="middle">${days[i]}${dnum[i]}</text>`});
+  s+=`<line x1="0" x2="${W}" y1="${y(g.goal)}" y2="${y(g.goal)}" stroke="#bbb" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="0" x2="${W}" y1="${y(g.avg)}" y2="${y(g.avg)}" stroke="#5ab0ff" stroke-width="2"/></svg>`;return s}
+document.getElementById('pA').innerHTML=shell(`<div class="grp">Food</div>`+
+ `<div class="legend"><span class="ln" style="--c:#bbb">Daily goal</span><span class="ln2" style="--c:#5ab0ff">7-day average</span><span style="--c:#fbbf24">Over goal</span></div>`+
+ G.map(g=>`<div class="card"><div class="ch">${g.n}<span class="big"><span class="b">${f(g.avg)}</span> <small>avg /${f(g.goal)} ${g.u}</small></span></div>${barsSVG(g)}
+ <div class="foot"><span>Avg is <b class="${g.pct>=95?'g':'a'}">${g.pct}%</b> of goal</span><span>Net <b>${sg(g.net)}</b> vs ${f(g.goal*7)} week</span></div></div>`).join(''));
+
+// B
+const need=g=>g.goal*7-sum(g.v.slice(0,6));
+document.getElementById('pB').innerHTML=shell(`<div class="grp">Food &middot; week budget</div>`+
+ G.map((g,gi)=>{const tot=g.goal*7,mx=Math.max(tot,g.sum)*1.0;
+ const cols=['#4ade80','#6fe39a','#4ade80','#6fe39a','#4ade80','#6fe39a','#4ade80'];
+ const segs=g.v.map((v,i)=>`<i style="width:${v/mx*100}%;background:${cols[i]}"></i>`).join('');
+ const mark=g.sum>tot?`<div style="position:absolute;left:${tot/mx*100}%;top:-3px;bottom:-3px;width:2px;background:#fff"></div>`:'';
+ return `<div class="card"><div class="ch">${g.n}<span class="big">${f(g.sum)} <small>/ ${f(tot)} ${g.u}</small></span></div>
+ <div style="margin-top:8px;position:relative"><div class="bar">${segs}</div>${mark}</div>
+ <div class="days">${g.v.map((v,i)=>`<div>${days[i]}<b>${gi==0?(v/1000).toFixed(1)+'k':gi==2?(v/1000).toFixed(1)+'k':v}</b></div>`).join('')}</div>
+ <div class="foot" style="margin-top:7px"><span><b class="${g.net<=0?'g':'a'}">${f(Math.abs(g.net))} ${g.u} ${g.net<=0?'under':'over'}</b> the week budget</span><span>${g.pct}% avg</span></div>
+ ${gi<2?`<div class="note">Day 7 target: <b>${f(need(g))} ${g.u}</b> keeps the average on goal</div>`:''}</div>`}).join(''));
+
+// C
+const R=[['Calories','kcal 2,200',[111,86,98,118,80,105,91]],['Protein','g 120',[108,79,98,117,67,104,102]],['Carbs','g 250',[96,88,104,121,72,99,95]],['Fat','g 70',[119,85,92,128,70,110,96]],['Water','ml 2,000',[90,110,75,120,60,130,100]],['Fibre','g 30',[70,95,60,88,50,102,84]],['Sodium','mg 2,300',[104,92,138,118,85,96,101]]];
+const kc=p=>p<75?'k1':p<90?'k2':p<=110?'k3':p<=130?'k4':'k5';
+let h=`<div class="grp">Food</div><div class="heat"><div></div>${days.map((d,i)=>`<div class="hd">${d}${dnum[i]}</div>`).join('')}<div class="hd">Avg</div>`;
+R.forEach(r=>{const a=Math.round(sum(r[2])/7);h+=`<div class="lb">${r[0]}<small>${r[1]}</small></div>`+r[2].map(p=>`<div class="cell ${kc(p)}">${p}</div>`).join('')+`<div class="avg" style="border-color:${a>=90&&a<=110?'#4ade80':'#fbbf24'};color:${a>=90&&a<=110?'#4ade80':'#fbbf24'}">${a}%</div>`});
+h+=`</div><div class="key"><span style="--c:#2c4a6b">&lt;75%</span><span style="--c:#4f86b8">75&ndash;90</span><span style="--c:#4ade80">90&ndash;110 hit</span><span style="--c:#fbbf24">110&ndash;130</span><span style="--c:#f08a4b">&gt;130</span></div>
+<div class="card" style="margin-top:6px"><div class="ch">Calories &middot; Wed 4 Nov</div><div class="foot" style="margin-top:6px"><span>1,900 / 2,200 kcal</span><span class="b">86% &middot; tap for logs</span></div></div>`;
+document.getElementById('pC').innerHTML=shell(h);
+
+// D
+function divSVG(g){
+  const W=300,H=70,mid=35,m=Math.max(...g.v.map(v=>Math.abs(v-g.goal)))*1.15,s=v=>(v/m)*(mid-12);
+  const bw=28,gap=(W-7*bw)/7;let o=`<svg viewBox="0 0 ${W} ${H}"><line x1="0" x2="${W}" y1="${mid}" y2="${mid}" stroke="#bbb" stroke-dasharray="4 3"/>`;
+  g.v.forEach((v,i)=>{const d=v-g.goal,x=gap/2+i*(bw+gap),hh=Math.abs(s(d)),y=d>=0?mid-hh:mid;
+   o+=`<rect x="${x}" y="${y}" width="${bw}" height="${hh}" rx="3" fill="${d>0?'#fbbf24':'#5ab0ff'}" opacity=".9"/>
+   <text x="${x+bw/2}" y="${d>=0?y-3:y+hh+9}" font-size="8" fill="#aaa" text-anchor="middle">${sg(d)}</text>`});
+  return o+'</svg>'}
+function netSVG(g){
+  const W=300,H=64,mid=32;let c=0;const pts=g.v.map(v=>c+=v-g.goal);const m=Math.max(...pts.map(Math.abs),1)*1.2,bw=28,gap=(W-7*bw)/7;
+  const xy=pts.map((p,i)=>[gap/2+i*(bw+gap)+bw/2,mid-(p/m)*(mid-8)]);
+  let o=`<svg viewBox="0 0 ${W} ${H}"><line x1="0" x2="${W}" y1="${mid}" y2="${mid}" stroke="#333"/><polyline fill="none" stroke="#5ab0ff" stroke-width="2" points="${xy.map(p=>p.join(',')).join(' ')}"/>`;
+  xy.forEach((p,i)=>o+=`<circle cx="${p[0]}" cy="${p[1]}" r="2.5" fill="#5ab0ff"/>`);
+  o+=`<text x="${xy[6][0]-4}" y="${xy[6][1]+-7}" font-size="9" font-weight="700" fill="#fff" text-anchor="end">${sg(pts[6])}</text>`;
+  o+=days.map((d,i)=>`<text x="${xy[i][0]}" y="${H-1}" font-size="8" fill="#666" text-anchor="middle">${d}${dnum[i]}</text>`).join('');return o+'</svg>'}
+document.getElementById('pD').innerHTML=shell(`<div class="grp">Food &middot; vs goal</div>`+
+ `<div class="legend"><span style="--c:#fbbf24">Over</span><span style="--c:#5ab0ff">Under</span><span class="ln2" style="--c:#5ab0ff">Running net</span></div>`+
+ G.slice(0,2).map(g=>`<div class="card"><div class="ch">${g.n}<span class="big"><span class="${Math.abs(g.net)<=g.goal*0.35?'g':'a'}">${sg(g.net)}</span> <small>${g.u} net / 7 d</small></span></div>${divSVG(g)}
+ <div class="foot" style="margin:0 0 -2px"><span>Running net (cumulative over / under)</span></div>${netSVG(g)}
+ <div class="foot"><span>Avg <b>${f(g.avg)}</b> vs goal ${f(g.goal)}</span><span><b>${g.pct}%</b></span></div></div>`).join(''));
+</script></body></html>

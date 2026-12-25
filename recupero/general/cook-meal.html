@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="mockup-date" content="2026-12-05T13:59:00+07:00"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cook a meal mockup</title>
+<style>
+/* VOICE: shipped Android app screen, dark, calm
+   IDEA: the real Recupero Edit batch screen, clickable
+   PICTURE: the phone itself, full height
+   COLOUR and TYPE: app greys, green #4ade80 accent, Roboto
+   LAYOUT: option switch above, phone below, full-bleed on phones */
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#1b1b1f;color:#eee;font:15px/1.4 Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.top{max-width:412px;margin:0 auto;padding:14px 12px 10px;display:flex;flex-direction:column;gap:8px}
+.seg{display:flex;background:#2a2a2e;border-radius:10px;padding:3px}
+.seg button{flex:1;padding:10px 0;border-radius:8px;font-weight:600;color:#9a9a9a;min-height:40px}
+.seg button.on{background:#f5f5f5;color:#111}
+.note{color:#9a9a9a;font-size:13px}
+.phone{width:412px;max-width:100%;margin:0 auto 30px;background:#121212;border:2px solid #444;border-radius:28px;position:relative;overflow:hidden;height:860px;display:flex;flex-direction:column}
+@media(max-width:440px){.phone{border:0;border-radius:0;height:calc(100vh - 150px)}}
+.scr{flex:1;overflow-y:auto;padding-bottom:110px}
+.hdr{display:flex;align-items:center;gap:14px;padding:16px 16px 10px;font-size:24px;font-weight:700}
+.name{display:flex;gap:10px;padding:0 16px}
+.emoji{width:52px;height:46px;background:#262628;border-radius:10px;display:grid;place-items:center;font-size:24px}
+.ninput{flex:1;background:#262628;border-radius:10px;height:46px;display:flex;align-items:center;padding:0 12px;font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden}
+.ninput span{color:#5f5f63;font-weight:500}
+.sec{padding:0 16px;margin-top:16px}
+.lbl{display:flex;align-items:center;justify-content:space-between;color:#8a8a8a;font-size:12px;font-weight:700;letter-spacing:.8px;margin-bottom:8px;min-height:22px}
+.acts{display:flex;gap:14px;letter-spacing:0;font-size:13px;color:#4ade80;font-weight:600}
+.acts button{min-height:30px}.acts button.on{color:#111;background:#4ade80;border-radius:6px;padding:0 8px}
+.card{background:#1d1d1f;border:1px solid #2c2c2e;border-radius:12px;overflow:hidden}
+.row{display:flex;align-items:center;gap:10px;padding:7px 10px;border-bottom:1px solid #262628;min-height:48px}
+.row:last-child{border-bottom:0}
+.ico{font-size:22px;width:28px;text-align:center;flex-shrink:0}
+.nm{flex:1;min-width:0}.nm b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nm small{color:#8a8a8a;font-size:11px}
+.amt{background:#262628;border-radius:8px;padding:6px 8px;font-size:14px;font-weight:700;min-width:72px;text-align:right;white-space:nowrap;flex-shrink:0}
+.amt i{font-style:normal;color:#8a8a8a;font-weight:400;font-size:11px;margin-left:3px}
+.sw{width:32px;height:32px;display:grid;place-items:center;flex-shrink:0;color:#4ade80;border-radius:16px}
+.sw.run{background:#4ade80;color:#111}
+.sw svg{width:21px;height:21px}
+.ib{width:28px;height:30px;display:grid;place-items:center;color:#9a9a9a;font-size:16px;flex-shrink:0}
+.ib.on{color:#4ade80}
+.tiny{font-size:11px;color:#8a8a8a}.green{color:#4ade80}
+.cook{padding:10px 12px}
+.bar{height:6px;background:#262628;border-radius:3px;overflow:hidden;margin-top:8px}.bar div{height:6px;background:#4ade80;width:52%}
+.step{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-bottom:1px solid #262628}
+.step:last-child{border-bottom:0}
+.cb{width:22px;height:22px;border:2px solid #777;border-radius:4px;flex-shrink:0;display:grid;place-items:center;font-size:14px;font-weight:900;color:#111}
+.cb.on{background:#22c55e;border-color:#22c55e}
+.num{color:#8a8a8a;font-size:12px;width:12px;margin-top:3px;flex-shrink:0}
+.st{flex:1;font-size:14px;line-height:19px;margin-top:1px}.st.done{text-decoration:line-through;color:#777}
+.tag{font-size:10px;color:#4ade80;border:1px solid #2f6b45;border-radius:8px;padding:0 6px;margin-right:5px;white-space:nowrap}
+.mw{margin-left:22px;border-left:3px solid #4ade80}
+.tail{display:flex;gap:4px;align-items:center;flex-shrink:0}
+.log{background:#f5f5f5;color:#111;border-radius:8px;padding:0 16px;height:34px;font-size:13px;font-weight:700;display:grid;place-items:center;flex-shrink:0}
+.logged{color:#4ade80;font-size:12px;font-weight:700;width:58px;text-align:center;flex-shrink:0}
+.x .nm b,.x .amt{text-decoration:line-through;color:#777}
+.pm{padding:0 10px 9px 42px;font-size:12px;color:#9a9a9a;border-bottom:1px solid #262628;margin-top:-4px}
+.pm b{color:#ddd;font-weight:600}
+.total{display:flex;justify-content:space-between;align-items:center;padding:12px;border-top:1px solid #2c2c2e;background:#19191b}
+.macro{display:flex;justify-content:space-between;padding:12px 14px}
+.macro div{text-align:center}.macro b{display:block;font-size:17px}.macro span{font-size:11px;color:#8a8a8a}
+table.mt{width:100%;border-collapse:collapse;font-size:12px;margin:0 0 8px}
+.mt td,.mt th{padding:4px 12px;text-align:right;white-space:nowrap}.mt td:first-child,.mt th:first-child{text-align:left;color:#bbb}
+.mt th{color:#8a8a8a;font-weight:500}
+.tabs{display:flex;margin:16px 16px 0;background:#1d1d1f;border-radius:10px;padding:3px;position:sticky;top:0;z-index:2;box-shadow:0 6px 10px #121212}
+.tabs button{flex:1;text-align:center;padding:9px 0;font-size:13px;font-weight:600;color:#8a8a8a;border-radius:8px;min-height:40px}
+.tabs button.on{background:#2f2f33;color:#fff}
+.acc{display:flex;align-items:center;gap:10px;padding:0 12px;min-height:50px;width:100%;text-align:left}
+.acc b{font-size:15px}.acc .s{flex:1;color:#8a8a8a;font-size:12px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chev{color:#8a8a8a;width:12px;transition:transform .15s}.open .chev{transform:rotate(90deg)}
+.accb{border-top:1px solid #262628}
+.vt{display:flex;background:#262628;border-radius:7px;padding:2px}
+.vt button{padding:3px 9px;font-size:12px;color:#9a9a9a;border-radius:5px;min-height:26px}.vt button.on{background:#3a3a3f;color:#fff}
+.tbl{display:grid;font-size:12px}
+.tbl .ing{padding:6px 8px;border-bottom:1px solid #2c2c2e;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden}
+.tbl .cell{border-left:1px solid #2c2c2e;border-bottom:1px solid #2c2c2e}
+.tbl .use{background:#1f4d33;color:#c9f7da;display:grid;place-items:center;font-weight:700;border-left:1px solid #2c2c2e;border-bottom:1px solid #2c2c2e}
+.tbl .use.done{background:#2a2a2c;color:#666;text-decoration:line-through}
+.tbl .use.sel,.tbl .hd.sel{outline:2px solid #4ade80;outline-offset:-2px}
+.tbl .hd{display:grid;place-items:center;color:#8a8a8a;font-weight:700;border-left:1px solid #2c2c2e;border-bottom:1px solid #2c2c2e;min-height:28px}
+.tbl .free{grid-column:1/-1;padding:7px 8px;border-bottom:1px solid #2c2c2e;text-align:center;color:#ddd}
+.sel-step{display:flex;gap:10px;align-items:flex-start;padding:10px;background:#19191b}
+.fab{position:absolute;right:16px;bottom:16px;width:56px;height:56px;border-radius:28px;background:#f5f5f5;color:#111;display:grid;place-items:center;font-size:24px;box-shadow:0 4px 12px #000a}
+.itm{font-size:13px;font-weight:700;color:#9a9a9a;font-variant-numeric:tabular-nums;flex-shrink:0;min-width:40px;text-align:right}.itm.run{color:#4ade80}
+.mchip{font-size:12px;color:#9a9a9a;background:#262628;border-radius:14px;padding:5px 10px;margin:0 0 8px;min-height:28px}
+.ipill{background:#1f3d2b;color:#c9f7da;border-radius:6px;padding:0 5px;white-space:nowrap}
+.ssw{display:flex;align-items:center;gap:5px;color:#4ade80;min-height:32px;padding:0 4px;border-radius:16px;flex-shrink:0}
+.ssw svg{width:20px;height:20px}.ssw.run{background:#163322}.ssw.over,.ssw.over .sswt{color:#f87171}
+.sswt{font-size:12px;font-weight:700;color:#9a9a9a;font-variant-numeric:tabular-nums}.ssw.run .sswt{color:#4ade80}
+.hseg{display:flex;background:#262628;border-radius:8px;padding:2px;margin-left:auto;font-size:12px}
+.hseg button{padding:0 10px;min-height:30px;border-radius:6px;color:#9a9a9a;font-weight:700}.hseg button.on{background:#f5f5f5;color:#111}
+.pills{position:absolute;left:12px;bottom:22px;display:flex;flex-direction:column;gap:6px;max-width:calc(100% - 100px)}
+.pill{display:flex;align-items:center;gap:8px;background:#1f3d2b;border:1px solid #2f6b45;border-radius:20px;padding:6px 10px 6px 12px;font-size:13px;white-space:nowrap}
+.pill b{color:#4ade80;font-variant-numeric:tabular-nums}
+.empty{padding:14px;color:#777;font-size:13px}
+:focus-visible{outline:2px solid #4ade80;outline-offset:2px}
+</style></head><body>
+<div class="top">
+  <div class="note">Mockup v3: Tabs/Fold switch is in the header. Step stopwatches only count (tap to start/pause), showing the time found in the step, e.g. 0:25/6:00. Ingredients named in a step show as pills. Tap "Showing Calorie" to cycle macros. Tap boxes, Log, tabs/sections, Reorder/Edit and List/Table. Nothing is saved.</div>
+</div>
+<div class="phone"><div class="scr" id="scr"></div><div class="pills" id="pills"></div><div class="fab">✓</div></div>
+<script>
+{
+const SWSVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M10 2.8h4M18.2 6.6l1.4-1.4"/></svg>';
+const ING=[{id:'cb',i:'🍗',n:'Chicken Breast',m:[705,127,0,15],a:'410',u:'g'},{id:'sh',i:'🍄',n:'Raw Shiitake',m:[48,3.2,9.7,0.7],a:'142',u:'g'},{id:'co',i:'🌽',n:'Frozen Corn',m:[365,13,72,5],a:'500',u:'g'},{id:'eg',i:'🥚',n:'Chicken Egg',m:[355,31,1.8,24],a:'248.5',u:'g'},{id:'wa',i:'💧',n:'Water',a:'1500',u:'ml',warn:1},{id:'sa',i:'🧂',n:'Pink Salt',m:[0,0,0,0],a:'6',u:'g'},{id:'fl',i:'🌾',n:'Flour',m:[73,2,15,0.2],a:'20',u:'g'}];
+const MAC=[['kcal',''],['g','protein'],['g','carb'],['g','fat']];
+const STEPS=[{t:"Poach chicken (don't wash) at 1200-1600W, drop to 80°C when the water boils, keep 10-12 min or cover off heat 15-18 min",ing:['cb','wa'],done:1},
+{t:'Cut the shiitake',ing:['sh'],mw:1,done:1},{t:'Take the chicken out after 10-12 or 15-18 minutes and shred',ing:['cb']},
+{t:'Simmer shiitake for 5-6 minutes',ing:['sh']},{t:'Simmer corn for 2-3 minutes',ing:['co'],mw:1},
+{t:'Return the shredded chicken',ing:['cb']},{t:'Beat the egg and drizzle',ing:['eg','fl']},{t:'Add green onions',ing:[]}];
+const PER100={kcal:67.42,P:5.94,C:3.81,F:3.03};
+const PORT=[{a:600,logged:1},{a:600},{a:600},{a:494}];
+const S={sw:{},mac:0,itm:{},opt:'B',tab:'rec',open:{rec:1},ingEdit:0,stepEdit:0,view:'list',sel:2,allMacros:0,timers:[]};
+const $=id=>document.getElementById(id);
+const sw=(key,label)=>{const run=S.timers.some(t=>t.key===key);return `<button class="sw${run?' run':''}" data-tm="${key}" data-lb="${label}" aria-label="Start timer for ${label}">${SWSVG}</button>`};
+const ingById=id=>ING.find(x=>x.id===id);
+function head(){return `<div class="hdr">‹ <span>Edit batch</span><div class="hseg"><button class="${S.opt==='B'?'on':''}" data-o="B">Tabs</button><button class="${S.opt==='C'?'on':''}" data-o="C">Fold</button></div></div>
+<div class="name"><div class="emoji">🍲</div><div class="ninput">Chicken Soup<span>&nbsp;• Dec 5</span></div></div>
+<div class="sec"><div class="lbl">COOKED AS</div><div class="card cook"><div style="display:flex;align-items:center;gap:10px"><span class="ico">🍲</span><div class="nm"><b>Chicken Soup</b></div><b class="green" style="font-size:16px">1:09:00</b>${sw('base','Chicken Soup')}<button class="tiny green" style="font-weight:600;min-height:32px">Change</button></div><div class="bar"><div></div></div><div style="display:flex;justify-content:space-between;margin-top:5px"><span class="tiny green" style="font-weight:700">1:01:25 faster than last time</span><span class="tiny">Last 2:10:25</span></div></div></div>`}
+function ingSub(x){if(x.warn)return 'No rates, adds nothing';const [u,l]=MAC[S.mac];return `${x.m[S.mac]} ${u}${l?' '+l:''}`}
+function itime(x){const t=S.itm[x.id];if(!t)return '';const ms=(t.stop??Date.now())-t.at;return `<span class="itm${t.stop?'':' run'}" data-it="${x.id}">${fmt(ms)}</span>`}
+const MACNAMES=['Calorie','Protein','Carb','Fat'];
+function macChip(){return `<button class="mchip" data-mac>Showing ${MACNAMES[S.mac]} ▾</button>`}
+function ingRows(){return ING.map((x,i)=>`<div class="row"><span class="ico">${x.i}</span><div class="nm"><b>${x.n}</b><small${x.warn?' style="color:#facc15"':''}>${ingSub(x)}</small></div><div class="amt">${x.a}<i>${x.u}</i></div>${S.ingEdit?`<button class="ib" data-mv="${i}" data-d="-1" aria-label="Move up">↑</button><button class="ib" data-mv="${i}" data-d="1" aria-label="Move down">↓</button><button class="ib" aria-label="Remove">✕</button>`:''}</div>`).join('')}
+function macros(){const r=k=>(PER100[k]*2294/100).toFixed(0);return `<div class="macro"><div><b>67</b><span>kcal</span></div><div><b>5.9</b><span>protein g</span></div><div><b>3.8</b><span>carb g</span></div><div><b>3.0</b><span>fat g</span></div></div>
+<div class="tiny" style="padding:0 14px 10px;display:flex;justify-content:space-between"><span>per 100 g · whole batch ${r('kcal')} kcal</span><button class="green" data-all style="font-size:11px">${S.allMacros?'Fewer ▴':'All macros ▾'}</button></div>
+${S.allMacros?`<table class="mt"><tr><th></th><th>Whole batch</th><th>per 100 g</th></tr>${[['Calorie (kcal)',1546.64,67.42],['Protein (g)',136.35,5.94],['Carb (g)',87.51,3.81],['Fat (g)',69.54,3.03],['Fiber (g)',15.59,.68],['Sodium (mg)',11872,517.52],['Potassium (mg)',923.77,40.27]].map(m=>`<tr><td>${m[0]}</td><td>${m[1]}</td><td class="green">${m[2]}</td></tr>`).join('')}</table>`:''}`}
+function dur(t){const m=t.match(/(\d+(?:\.\d+)?)(?:\s*(?:-|–|to)\s*(\d+(?:\.\d+)?))?\s*(hours?|hrs?|h|minutes?|mins?|m|seconds?|secs?|s)\b/i);if(!m)return null;return Math.round(Number(m[2]||m[1])*({h:3600,m:60,s:1})[m[3][0].toLowerCase()]*1000)}
+function pillText(s){let t=s.t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);const extra=[];
+s.ing.forEach(id=>{const x=ingById(id);const words=x.n.toLowerCase().split(/\s+/).filter(w=>w.length>1&&!['raw','fresh','frozen','pink'].includes(w));let hit=false;
+for(const w of words){const re=new RegExp('\\b('+w+'(?:e?s)?)\\b','i');if(re.test(t)&&!hit){t=t.replace(re,`<span class="ipill">${x.i} $1</span>`);hit=true}}if(!hit)extra.push(x)});
+return t+extra.map(x=>` <span class="ipill">${x.i} ${x.n}</span>`).join('')}
+function stepWatch(i){const s=STEPS[i];const w=S.sw[s.t]||{el:0};const run=w.at!=null;const el=w.el+(run?Date.now()-w.at:0);const tg=dur(s.t);const over=tg!=null&&el>tg;
+const shown=S.sw[s.t]||tg!=null;return `<button class="ssw${run?' run':''}${over?' over':''}" data-ssw="${i}" aria-label="Stopwatch">${shown?`<span class="sswt" data-sswt="${i}">${fmt(el)}${tg!=null?'/'+fmt(tg):''}</span>`:''}${SWSVG}</button>`}
+function stepRow(s,i){
+const inner=`<button class="cb${s.done?' on':''}" data-ck="${i}" aria-label="Step ${i+1} done">${s.done?'✓':''}</button><span class="num">${i+1}</span><div class="st${s.done?' done':''}">${s.mw?'<span class="tag">meanwhile</span>':''}${pillText(s)}</div><div class="tail">${S.stepEdit?`<button class="ib${s.mw?' on':''}" data-mw="${i}" aria-label="Meanwhile">⇉</button><button class="ib" data-smv="${i}" data-d="-1" aria-label="Move up">↑</button><button class="ib" data-smv="${i}" data-d="1" aria-label="Move down">↓</button>`:stepWatch(i)}</div>`;
+return s.mw?`<div class="mw"><div class="step" style="padding-left:7px">${inner}</div></div>`:`<div class="step">${inner}</div>`}
+function table(){const used=[];STEPS.forEach(s=>s.ing.forEach(id=>{if(!used.includes(id))used.push(id)}));ING.forEach(x=>{if(!used.includes(x.id))used.push(x.id)});
+const cols=STEPS.map((s,i)=>i).filter(i=>STEPS[i].ing.length);const n=cols.length;
+let g=`<div class="tbl" style="grid-template-columns:minmax(0,1fr) repeat(${n},30px);grid-template-rows:28px repeat(${used.length},34px)"><div class="ing" style="grid-row:1;grid-column:1;color:#8a8a8a;font-weight:700">Ingredient</div>`;
+cols.forEach((si,c)=>{g+=`<button class="hd${S.sel===si?' sel':''}" style="grid-row:1;grid-column:${c+2}" data-sel="${si}">${si+1}</button>`});
+used.forEach((id,r)=>{const x=ingById(id);g+=`<div class="ing" style="grid-row:${r+2};grid-column:1"><span>${x.i}</span>${x.n}</div>`;cols.forEach((si,c)=>{if(!STEPS[si].ing.includes(id))g+=`<div class="cell" style="grid-row:${r+2};grid-column:${c+2}"></div>`})});
+cols.forEach((si,c)=>{const rows=STEPS[si].ing.map(id=>used.indexOf(id)).sort((a,b)=>a-b);let start=rows[0],prev=rows[0];const runs=[];rows.slice(1).forEach(r=>{if(r===prev+1)prev=r;else{runs.push([start,prev]);start=prev=r}});runs.push([start,prev]);
+runs.forEach(([a,b])=>{g+=`<button class="use${STEPS[si].done?' done':''}${S.sel===si?' sel':''}" style="grid-row:${a+2}/${b+3};grid-column:${c+2}" data-sel="${si}">${si+1}</button>`});
+for(let r=0;r<used.length;r++){if(!rows.includes(r))continue}});
+g+='</div>';STEPS.forEach((s,i)=>{if(!s.ing.length)g+=`<button class="free" data-sel="${i}" style="width:100%;${S.sel===i?'outline:2px solid #4ade80;outline-offset:-2px':''}">${i+1} · ${s.t}</button>`});
+const s=STEPS[S.sel];g+=`<div class="tiny" style="padding:8px 10px 2px">Step ${S.sel+1} of ${STEPS.length}. Tap a number to see it. Ingredients are ordered by first use.</div>${stepRow(s,S.sel)}`;return g}
+function recipe(){return S.view==='list'?STEPS.map(stepRow).join(''):table()}
+function recActs(){return `<span class="acts"><span class="vt"><button class="${S.view==='list'?'on':''}" data-view="list">List</button><button class="${S.view==='table'?'on':''}" data-view="table">Table</button></span><button class="${S.stepEdit?'on':''}" data-sedit>Edit</button><button>+ Step</button></span>`}
+function portions(){let h='';PORT.forEach((p,i)=>{const x=p.logged||p.done;h+=`<div class="row${x?' x':''}" style="min-height:48px"><button class="cb${x?' on':''}" data-pt="${i}" aria-label="Portion ${i+1} eaten">${x?'✓':''}</button><div class="nm"><b>Portion ${i+1}</b></div><div class="amt">${p.a}<i>g</i></div>${p.logged?'<span class="logged">Logged</span>':p.done?'<span class="logged" style="color:#777">Ticked</span>':`<button class="log" data-lg="${i}">Log</button>`}</div>`;
+const next=PORT[i+1];if(!next||next.a!==p.a){const same=PORT.filter((q,j)=>j<=i&&q.a===p.a).length;const m=k=>(PER100[k]*p.a/100).toFixed(k==='kcal'?0:1);h+=`<div class="pm"><b>${m('kcal')} kcal</b> · ${m('P')} P · ${m('C')} C · ${m('F')} F</div>`}});
+const tot=PORT.reduce((s,p)=>s+p.a,0);return h+`<div class="total"><div><b style="font-size:15px">Cooked weight ${tot} g</b><div class="tiny">2826.5 g raw → ${Math.round((1-tot/2826.5)*100)}% water lost</div></div><button class="tiny green" style="font-weight:600;min-height:32px">Edit</button></div>`}
+const doneSteps=()=>STEPS.filter(s=>s.done).length,eaten=()=>PORT.filter(p=>p.logged||p.done).length;
+function bodyB(){const tabs=[['ing',`Ingredients ${ING.length}`],['rec',`Recipe ${doneSteps()}/${STEPS.length}`],['por',`Portions ${eaten()}/${PORT.length}`]];
+let h=`<div class="tabs">${tabs.map(t=>`<button class="${S.tab===t[0]?'on':''}" data-tab="${t[0]}">${t[1]}</button>`).join('')}</div>`;
+if(S.tab==='ing')h+=`<div class="sec"><div class="lbl">INGREDIENTS · RAW<span class="acts"><button class="${S.ingEdit?'on':''}" data-iedit>Reorder</button><button>+ Add</button></span></div>${macChip()}<div class="card">${ingRows()}</div></div><div class="sec"><div class="lbl">MACROS</div><div class="card">${macros()}</div></div>`;
+if(S.tab==='rec')h+=`<div class="sec"><div class="lbl">STEPS${recActs()}</div><div class="card">${recipe()}</div></div>`;
+if(S.tab==='por')h+=`<div class="sec"><div class="lbl">PORTIONS<span class="acts"><button>+ Portion</button></span></div><div class="card">${portions()}</div></div>`;return h}
+function acc(key,title,sum,body,acts=''){const o=S.open[key];return `<div class="sec" style="margin-top:8px"><div class="card${o?' open':''}"><button class="acc" data-acc="${key}" aria-expanded="${o?'true':'false'}"><span class="chev">▶</span><b>${title}</b><span class="s">${sum}</span></button>${o?`${acts?`<div style="display:flex;justify-content:flex-end;padding:0 10px 8px">${acts}</div>`:''}<div class="accb">${body}</div>`:''}</div></div>`}
+function bodyC(){const tot=PORT.reduce((s,p)=>s+p.a,0);return '<div style="height:8px"></div>'+
+acc('ing','Ingredients',`${ING.length} · 2826.5 g raw`,`<div style="padding:8px 10px 0">${macChip()}</div>`+ingRows(),`<span class="acts"><button class="${S.ingEdit?'on':''}" data-iedit>Reorder</button><button>+ Add</button></span>`)+
+acc('mac','Macros','67 kcal · 5.9 P per 100 g',macros())+
+acc('rec','Recipe',`${doneSteps()} of ${STEPS.length} done`,recipe(),recActs())+
+acc('por','Portions',`${eaten()} of ${PORT.length} eaten · ${tot} g`,portions(),'<span class="acts"><button>+ Portion</button></span>')}
+function fmt(ms){const s=Math.floor(ms/1000);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}
+function pills(){$('pills').innerHTML=S.timers.map(t=>`<div class="pill">⏱ ${t.label} <b>${fmt(Date.now()-t.at)}</b><button data-stop="${t.key}" aria-label="Stop" style="color:#9a9a9a;padding:0 2px">✕</button></div>`).join('')}
+function render(){const y=$('scr').scrollTop;$('scr').innerHTML=head()+(S.opt==='B'?bodyB():bodyC());$('scr').scrollTop=y;pills();}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.o){S.opt=d.o}else if(d.tab){S.tab=d.tab}else if(d.acc){S.open[d.acc]=!S.open[d.acc]}
+else if('iedit' in d){S.ingEdit=!S.ingEdit}else if('sedit' in d){S.stepEdit=!S.stepEdit}else if(d.view){S.view=d.view}else if('all' in d){S.allMacros=!S.allMacros}
+else if(d.ck){STEPS[+d.ck].done=!STEPS[+d.ck].done}else if(d.sel){S.sel=+d.sel}
+else if(d.mw){const s=STEPS[+d.mw];if(+d.mw>0)s.mw=!s.mw}
+else if(d.mv){const i=+d.mv,j=i+ +d.d;if(j>=0&&j<ING.length)[ING[i],ING[j]]=[ING[j],ING[i]]}
+else if(d.smv){const i=+d.smv,j=i+ +d.d;if(j>=0&&j<STEPS.length)[STEPS[i],STEPS[j]]=[STEPS[j],STEPS[i]]}
+else if(d.pt){const p=PORT[+d.pt];if(!p.logged)p.done=!p.done}else if(d.lg){PORT[+d.lg].logged=1}
+else if(d.tm){const k=d.tm;S.timers=S.timers.some(t=>t.key===k)?S.timers.filter(t=>t.key!==k):[...S.timers,{key:k,label:d.lb,at:Date.now()}]}
+else if(d.ssw){const k=STEPS[+d.ssw].t;const w=S.sw[k]||{el:0};S.sw[k]=w.at!=null?{el:w.el+Date.now()-w.at}:{el:w.el,at:Date.now()}}
+else if('mac' in d){S.mac=(S.mac+1)%4}
+else if(d.ist){const t=S.itm[d.ist];S.itm[d.ist]=!t||t.stop!=null&&false?{at:Date.now()}:(t.stop==null?{...t,stop:Date.now()}:{at:Date.now()-(t.stop-t.at)})}
+else if(d.stop){S.timers=S.timers.filter(t=>t.key!==d.stop)}else return;render()});
+const tick=setInterval(()=>{if(S.timers.length)pills();document.querySelectorAll('.ssw.run').forEach(el=>{const i=+el.dataset.ssw;const s=STEPS[i];const w=S.sw[s.t];const tg=dur(s.t);const v=w.el+Date.now()-w.at;el.querySelector('.sswt').textContent=fmt(v)+(tg!=null?'/'+fmt(tg):'');el.classList.toggle('over',tg!=null&&v>tg)});document.querySelectorAll('.itm.run').forEach(el=>{const t=S.itm[el.dataset.it];if(t)el.textContent=fmt(Date.now()-t.at)})},1000);
+render();
+}
+</script></body></html>

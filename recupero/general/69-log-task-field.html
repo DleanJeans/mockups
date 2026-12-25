@@ -1,0 +1,104 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="mockup-date" content="2026-12-06T16:28:26+07:00"><title>Claude screen with subs</title><style>*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0a0a;color:#ddd;font-family:Roboto,"Noto Sans",system-ui,sans-serif;padding:28px 32px;width:1960px}
+h1{font-size:26px;color:#fff;margin-bottom:6px}.lead{color:#999;font-size:15px;margin-bottom:22px;max-width:1800px}
+.row{display:flex;gap:44px}.col{width:412px}.lab{height:92px;font-size:15px;color:#bbb;line-height:1.45}.lab b{color:#fff;font-size:18px}
+.rec{background:#fbbf24;color:#000;font-size:11px;font-weight:800;border-radius:5px;padding:2px 6px;margin-left:6px;vertical-align:3px}
+.phone{width:412px;height:915px;background:#121212;border-radius:28px;overflow:hidden;position:relative;border:1px solid #333}
+.sb{height:28px;display:flex;justify-content:space-between;padding:6px 22px;font-size:12px;color:#ccc}
+.top{height:54px;display:flex;align-items:center;padding:0 14px 0 22px;gap:14px}.back{font-size:24px;color:#ddd}
+.ai{width:44px;height:44px;border-radius:12px;background:#d97757;color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center}
+.ttl{flex:1;font-size:24px;font-weight:800;color:#fff}
+.sum{margin:6px 18px 10px;background:#1e1e1e;border-radius:18px;padding:10px 12px}
+.pr{display:flex;gap:8px;align-items:center;flex-wrap:nowrap}
+.pill{height:32px;border-radius:12px;background:#2a2a2a;display:flex;align-items:center;gap:8px;padding:0 10px;color:#bbb;font-size:14px;white-space:nowrap}
+.rk{font-weight:800;font-size:13px;border-radius:7px;padding:3px 6px;white-space:nowrap}
+.sss{background:#4a1d1d;color:#f87171}.ra{background:#3b2f1a;color:#fbbf24}.rc{background:#14361f;color:#4ade80}.rt{background:#262626;color:#888}
+.mb{width:46px;height:5px;border-radius:3px;background:#3a3a3a;overflow:hidden}.mb i{display:block;height:100%}
+.dec{background:#3b3416;color:#facc15;font-weight:700}
+.chev{margin-left:auto;color:#aaa;font-size:16px}
+.k{color:#888;font-size:11px;letter-spacing:1.2px;margin:10px 0 4px;font-weight:600}
+.xr{display:flex;align-items:center;gap:8px;white-space:nowrap}.xr .bar{flex:1;height:5px;background:#333;border-radius:3px;overflow:hidden}.xr .bar i{display:block;height:100%}.xr span{color:#999;font-size:12px;min-width:56px;text-align:right}.xr .rk{min-width:0;text-align:center}
+.sec{display:flex;align-items:center;padding:0 22px;height:30px;color:#888;font-size:12px;letter-spacing:1.4px;font-weight:600}
+.subs{display:flex;gap:6px;margin:0 18px 8px}.st{flex:1;min-width:0;background:#1e1e1e;border-radius:14px;padding:9px 8px;border:1.5px solid transparent}
+.st .n{color:#eee;font-weight:700;font-size:12px;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.st .l{display:flex;align-items:center;gap:6px;margin-top:6px}.st .t{color:#888;font-size:11px;margin-top:5px;white-space:nowrap}
+.st .bar{flex:1;height:4px;background:#333;border-radius:2px;overflow:hidden}.st .bar i{display:block;height:100%}
+.st.sel{border-color:#4ade80;background:#17241b}
+.log{margin:0 18px;background:#1e1e1e;border-radius:16px;padding:12px 16px;display:flex;align-items:flex-start;gap:10px}
+.lm{flex:1;min-width:0}.lt{color:#fff;font-size:17px;white-space:nowrap}.lt small{font-size:14px;color:#ddd}.la{color:#888;font-size:14px;margin-top:4px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.xp{color:#4ade80;font-weight:800;font-size:15px;white-space:nowrap}.xp.no{color:#666;font-weight:600}
+.tag{font-size:12px;font-weight:700;border-radius:9px;padding:2px 8px;white-space:nowrap}.g{background:rgba(74,222,128,.14);color:#4ade80}.p{background:rgba(192,132,252,.16);color:#c084fc}.o{background:#2a2a2a;color:#999}.u{border:1px dashed #a3893b;color:#fbbf24}
+.gap{height:34px;display:flex;align-items:center;justify-content:center;color:#666;font-size:12px;position:relative}.gap::before{content:"";position:absolute;left:50%;top:3px;bottom:3px;width:1px;background:#333}.gap span{background:#121212;padding:0 4px;position:relative}
+.bot{position:absolute;left:18px;right:18px;bottom:40px;height:54px;display:flex;gap:8px}.more{width:54px;border-radius:16px;background:#2a2a2a;color:#ccc;display:flex;align-items:center;justify-content:center;font-size:20px}
+.split{flex:1;display:flex;border-radius:18px;overflow:hidden}.stt{flex:1;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;white-space:nowrap}.stt small{font-size:12px;color:#555}.lg{width:76px;background:#e4e4e4;color:#222;display:flex;align-items:center;justify-content:center;font-size:17px}
+.sys{position:absolute;left:0;right:0;bottom:0;height:24px;background:#000}
+.tabs{display:flex;gap:6px;padding:2px 18px 8px;white-space:nowrap;overflow:hidden}.tb{height:34px;border-radius:17px;border:1px solid #333;background:#1a1a1a;color:#999;display:flex;align-items:center;gap:6px;padding:0 11px;font-weight:700;font-size:13px;flex-shrink:0}.tb.on{background:#fff;color:#000;border-color:#fff}
+.tb .rk{font-size:11px;padding:1px 5px}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.6)}.sheet{position:absolute;left:0;right:0;bottom:0;background:#1a1a1a;border-radius:22px 22px 0 0;padding:10px 18px 44px}
+.grab{width:40px;height:4px;background:#444;border-radius:2px;margin:0 auto 14px}.sh{color:#fff;font-weight:800;font-size:18px}.ss{color:#888;font-size:13px;margin:3px 0 12px}
+.opt{height:52px;border-radius:14px;background:#222;border:1px solid #2e2e2e;margin-bottom:7px;display:flex;align-items:center;padding:0 14px;gap:12px}.opt .nm{flex:1;color:#eee;font-weight:700;font-size:15px}.opt .xx{color:#888;font-size:12px;white-space:nowrap}.opt.sel{border-color:#4ade80;background:rgba(74,222,128,.08)}
+.sbar{height:42px;border-radius:12px;display:flex;overflow:hidden;position:relative;margin-top:4px}.sbar div{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;white-space:nowrap}
+.knob{position:absolute;top:0;bottom:0;width:6px;background:#fff;border-radius:3px}
+.axis{display:flex;justify-content:space-between;color:#666;font-size:11px;margin-top:5px}
+.btn{height:46px;border-radius:23px;background:#4ade80;color:#000;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;margin-top:12px}
+.notes{margin-top:26px;max-width:1800px;font-size:16px;line-height:1.55;color:#bbb}.notes p{margin-bottom:10px}.notes b{color:#fff}
+.now img{width:412px;display:block;margin-top:44px}
+
+.logc{margin:0 18px 6px;background:#1e1e1e;border-radius:14px;padding:9px 14px;display:flex;align-items:center;gap:8px;min-height:52px}
+.logc .tr{flex:1;color:#eee;font-size:16px;font-weight:600;white-space:nowrap}
+.rc2{display:flex;flex-direction:column;align-items:flex-end;min-width:58px;flex-shrink:0}.rc2 b{color:#fff;font-size:16px;white-space:nowrap}.rc2 i{font-style:normal;color:#4ade80;font-size:12px;font-weight:700;white-space:nowrap}.rc2 i.no{color:#666;font-weight:500}
+.man{color:#888;font-size:11px;border:1px solid #3a3a3a;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.sech{display:flex;align-items:center;padding:0 22px;height:34px;color:#888;font-size:12px;letter-spacing:1.4px;font-weight:600}.sech .sp{flex:1}
+.gt{display:flex;align-items:center;gap:6px;letter-spacing:0;color:#999;font-weight:500;font-size:12px}
+.tog{width:32px;height:18px;border-radius:9px;background:#3a3a3a;position:relative}.tog::after{content:"";position:absolute;left:3px;top:3px;width:12px;height:12px;border-radius:6px;background:#888}
+.tog.on{background:#4ade80}.tog.on::after{left:auto;right:3px;background:#000}
+.gap2{height:22px;display:flex;align-items:center;justify-content:center;color:#666;font-size:11px;margin:-2px 0 4px}
+.zoom{width:412px}.zb{background:#151515;border:1px solid #2a2a2a;border-radius:14px;padding:16px;font-size:14px;line-height:1.55;color:#bbb;margin-bottom:14px}.zb b{color:#fff}
+
+.wc{margin:6px 18px 0;background:#1e1e1e;border-radius:16px;padding:12px 14px}
+.wr{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.dt{height:36px;border-radius:12px;background:#2a2a2a;display:flex;align-items:center;gap:8px;padding:0 12px;color:#eee;font-size:15px;font-weight:600}
+.dt small{color:#888;font-weight:500;font-size:13px}
+.tbx{flex:1;height:52px;border-radius:12px;background:#2a2a2a;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tbx b{color:#fff;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.5px}.tbx small{color:#888;font-size:10px;letter-spacing:1.2px;font-weight:700}
+.dur{display:flex;flex-direction:column;align-items:center;min-width:56px}.dur b{color:#4ade80;font-size:15px;font-weight:800}.dur i{width:44px;height:2px;background:#4ade80;margin:3px 0;opacity:.6}.dur small{color:#777;font-size:10px}
+.one{height:44px;border-radius:12px;background:#2a2a2a;display:flex;align-items:center;padding:0 12px;color:#fff;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.lbl{color:#888;font-size:12px;letter-spacing:1.4px;font-weight:600;margin:16px 22px 8px}
+.crow{display:flex;align-items:center;gap:8px;margin:0 18px 8px;white-space:nowrap;overflow:hidden}
+.ck{width:46px;color:#888;font-size:12px;font-weight:600;flex-shrink:0}
+.cp{height:36px;border-radius:18px;border:1px solid #333;background:#1a1a1a;color:#ccc;display:flex;align-items:center;gap:6px;padding:0 12px;font-size:14px;flex-shrink:0}
+.cp.on{border-color:#2d6a40;background:#173322;color:#4ade80;font-weight:700}.cp.more{border-color:#2d6a40;color:#4ade80;font-weight:700}
+.cwrap{display:flex;flex-wrap:wrap;gap:8px;margin:0 18px 8px 72px}
+.ph{width:22px;height:22px;border-radius:5px;background:#555;display:inline-block}
+.notes2{margin:0 18px;height:70px;border-radius:14px;background:#1e1e1e;color:#666;font-size:14px;padding:12px 14px}
+.save{position:absolute;left:18px;right:18px;bottom:40px;height:56px;display:flex;gap:8px}.trash{width:56px;border-radius:16px;background:#2a2a2a;color:#f87171;display:flex;align-items:center;justify-content:center;font-size:20px}
+.sv{flex:1;border-radius:18px;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;gap:12px;font-size:18px}.sv span{background:#d1fae5;color:#15803d;font-weight:800;border-radius:9px;padding:3px 9px;font-size:16px}
+.subr{display:flex;gap:6px;margin:0 18px}.subr .cp{flex:1 1 auto;justify-content:center;padding:0 9px;font-size:13px;white-space:nowrap}
+.hint2{color:#666;font-size:11px;text-align:center;margin:-2px 0 6px}
+.now2 img{width:412px;display:block}
+
+.trow{margin:0 18px;display:flex;align-items:center;gap:8px}.tsel{flex:1;height:46px;border-radius:14px;background:#1e1e1e;border:1px solid #2d6a40;display:flex;align-items:center;gap:10px;padding:0 12px;color:#eee;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden}
+.tsel small{color:#888;font-weight:500;font-size:12px;margin-left:auto}.tsel.empty{border:1px dashed #444;color:#888;font-weight:500}
+.x{color:#888;font-size:16px}
+.srch{height:44px;border-radius:12px;background:#262626;color:#888;display:flex;align-items:center;padding:0 12px;font-size:15px;margin-bottom:12px;gap:8px}
+.tl{color:#777;font-size:11px;font-weight:700;letter-spacing:1.3px;margin:10px 2px 6px}
+.ti{height:50px;border-radius:12px;background:#222;margin-bottom:6px;display:flex;align-items:center;gap:10px;padding:0 12px;white-space:nowrap}.ti .nm{flex:1;color:#eee;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis}.ti small{color:#888;font-size:12px}
+.ti.sel{border:1px solid #4ade80;background:rgba(74,222,128,.08)}.ti.done .nm{color:#999;text-decoration:line-through}
+.mh{display:flex;align-items:center;gap:8px;margin:14px 22px 8px;color:#888;font-size:12px;font-weight:700;letter-spacing:1.3px}.mh b{letter-spacing:0;font-size:12px;border-radius:8px;padding:1px 7px}
+.mr{margin:0 18px 6px;background:#1e1e1e;border-radius:12px;padding:9px 12px;display:flex;align-items:center;gap:10px}
+.cb{width:20px;height:20px;border-radius:5px;background:#4ade80;color:#000;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}.cb.off{background:none;border:2px solid #555}
+.mm{flex:1;min-width:0}.mn{color:#bbb;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mt{color:#fff;font-size:14px;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.md{color:#666;font-size:11px;white-space:nowrap}
+.chg{color:#4ade80;font-size:12px;font-weight:700;white-space:nowrap}
+.tgl{display:flex;align-items:center;gap:10px;margin:10px 22px;color:#bbb;font-size:13px}
+</style></head><body>
+<h1>69 · Task field on logs + match old notes to tasks</h1>
+<div class="lead">Uses the existing Task link field (saved as the task's id on the log). On the new log screen (68 B) it gets its own row under the time. Old logs that only have the task name typed in Notes get linked in one go from a review screen. Example: a Shopee behaviour.</div>
+<div class="row">
+<div class="col"><div class="lab"><b>Task row on the log</b><br>Shows the linked task and when it was done. ✕ unlinks. If Notes just repeat the task name, a one-tap "Clear notes" shows.</div><div class="phone"><div class="sb"><span>16:28</span><span>▾ ◉ 82%</span></div><div class="top"><span class="back">‹</span><div class="ai" style="background:#ee4d2d">🛍</div><div class="ttl">Edit log: Shopee</div></div><div class="wc" style="padding:10px"><div class="wr"><div class="one" style="font-size:15px;font-weight:600;padding:0 10px">📅 Dec 4</div><div class="one" style="flex:1;justify-content:center">20:10</div><div class="dur" style="min-width:44px"><b>18m</b><i style="width:30px"></i></div><div class="one" style="flex:1;justify-content:center">20:28</div></div></div><div class="lbl">TASK</div><div class="trow"><div class="tsel">📱 Buy phone case <small>done Dec 4</small><span class="x">✕</span></div></div><div class="lbl">CUES</div><div class="crow"><span class="ck">Place</span><div class="cp on">🏠 Home</div><div class="cp">🛋 Living Room</div><div class="cp more">+9 ▾</div></div><div class="crow"><span class="ck">Mood</span><div class="cp">😄 Great</div><div class="cp">🙂 Good</div><div class="cp more">+4 ▾</div></div><div class="crow"><span class="ck">Body</span><div class="cp">💧 Thirsty</div><div class="cp">🥱 Tired</div><div class="cp more">+4 ▾</div></div><div class="lbl">NOTES</div><div class="notes2" style="color:#ccc">Buy phone case</div><div class="hint2" style="margin:6px 22px;text-align:left">Same as the task name. <span style="color:#4ade80;font-weight:700">Clear notes</span></div><div class="save"><div class="trash">🗑</div><div class="sv">Save <span>+18 XP</span></div></div><div class="sys"></div></div></div>
+<div class="col"><div class="lab"><b>Task picker</b><br>Search. A task whose name matches the notes is suggested on top, then this behaviour's tasks, then the rest. Done tasks are included (for past logs).</div><div class="phone"><div class="sb"><span>16:28</span><span>▾ ◉ 82%</span></div><div class="top"><span class="back">‹</span><div class="ai" style="background:#ee4d2d">🛍</div><div class="ttl">Edit log: Shopee</div></div><div class="wc" style="padding:10px"><div class="wr"><div class="one" style="font-size:15px;font-weight:600;padding:0 10px">📅 Dec 4</div><div class="one" style="flex:1;justify-content:center">20:10</div><div class="dur" style="min-width:44px"><b>18m</b><i style="width:30px"></i></div><div class="one" style="flex:1;justify-content:center">20:28</div></div></div><div class="lbl">TASK</div><div class="trow"><div class="tsel empty">＋ Pick a task</div></div><div class="lbl">CUES</div><div class="crow"><span class="ck">Place</span><div class="cp on">🏠 Home</div><div class="cp">🛋 Living Room</div><div class="cp more">+9 ▾</div></div><div class="crow"><span class="ck">Mood</span><div class="cp">😄 Great</div><div class="cp">🙂 Good</div><div class="cp more">+4 ▾</div></div><div class="crow"><span class="ck">Body</span><div class="cp">💧 Thirsty</div><div class="cp">🥱 Tired</div><div class="cp more">+4 ▾</div></div><div class="dim"></div><div class="sheet" style="padding-bottom:40px"><div class="grab"></div><div class="sh">Pick a task</div><div class="ss">Shopee tasks first, then the rest.</div><div class="srch">🔍 Search tasks</div><div class="tl">SUGGESTED · MATCHES NOTES</div><div class="ti sel"><span>📱</span><span class="nm">Buy phone case</span><small>done Dec 4</small></div><div class="tl">SHOPEE TASKS</div><div class="ti"><span>🧴</span><span class="nm">Order shampoo refill</span><small>today</small></div><div class="ti"><span>🔌</span><span class="nm">USB-C cable 2m</span><small>Dec 8</small></div><div class="ti done"><span>👟</span><span class="nm">Return running shoes</span><small>done Nov 30</small></div><div class="tl">OTHER TASKS</div><div class="ti"><span>🛒</span><span class="nm">Groceries at Green Mart</span><small>today</small></div></div></div></div>
+<div class="col"><div class="lab"><b>Match notes to tasks (one-time)</b><br>From the behaviour's ⋮ menu. Groups logs by match quality; exact and close are pre-ticked, close ones flagged to check. "Change" opens the picker.</div><div class="phone"><div class="sb"><span>16:28</span><span>▾ ◉ 82%</span></div><div class="top"><span class="back">‹</span><div class="ai" style="background:#ee4d2d">🛍</div><div class="ttl">Match notes to tasks</div></div><div class="hint" style="padding:4px 22px 0;color:#999;font-size:13px">Shopee logs with notes and no task. Ticked ones get the task set when you apply.</div><div class="mh">EXACT<b class="g" style="background:rgba(74,222,128,.14);color:#4ade80">18</b></div><div class="mr"><div class="cb">✓</div><div class="mm"><div class="mn">“Buy phone case” · Dec 4</div><div class="mt">→ 📱 Buy phone case</div></div><span class="chg">Change</span></div><div class="mr"><div class="cb">✓</div><div class="mm"><div class="mn">“Order shampoo refill” · Dec 2</div><div class="mt">→ 🧴 Order shampoo refill</div></div><span class="chg">Change</span></div><div class="hint2" style="margin:0 0 4px">+ 16 more</div><div class="mh">CLOSE MATCH, CHECK THESE<b style="background:#3b2f1a;color:#fbbf24">3</b></div><div class="mr"><div class="cb">✓</div><div class="mm"><div class="mn">“return shoes” · Nov 29</div><div class="mt">→ 👟 Return running shoes</div></div><span class="chg">Change</span></div><div class="mr"><div class="cb">✓</div><div class="mm"><div class="mn">“usb c cable” · Nov 27</div><div class="mt">→ 🔌 USB-C cable 2m</div></div><span class="chg">Change</span></div><div class="hint2" style="margin:0 0 4px">+ 1 more</div><div class="mh">NO MATCH<b style="background:#2a2a2a;color:#999">2</b></div><div class="mr"><div class="cb off"></div><div class="mm"><div class="mn">“cable + case?” · Nov 20</div><div class="mt" style="color:#777;font-weight:500">→ —  no match</div></div><span class="chg">Pick</span></div><div class="tgl"><div class="tog on"></div>Clear notes that only repeat the task name</div><div class="tgl"><div class="tog"></div>All behaviours, not just Shopee</div><div class="save"><div class="sv" style="background:#4ade80;font-weight:800">Link 21 logs</div></div><div class="sys"></div></div></div>
+<div class="col"><div class="lab"><b>Rules</b><br>&nbsp;</div><div class="box" style="background:#151515;border:1px solid #2a2a2a;border-radius:14px;padding:18px;font-size:14px;line-height:1.55;color:#bbb">
+<p style="margin-bottom:12px"><b style="color:#fff">Where it shows:</b> the Task row shows on every log form whose category has a Task field (as now). The match screen offers to add the field to the category if it's missing, so you don't have to do it in settings first.</p>
+<p style="margin-bottom:12px"><b style="color:#fff">Matching:</b> exact = notes equal a task title (ignoring case, accents and spaces, so "phở" = "pho"). Close = most words shared, or one contains the other. Ties go to the task done nearest the log's date.</p>
+<p style="margin-bottom:12px"><b style="color:#fff">Going forward:</b> when you type notes that match a task, the picker's suggestion appears on its own as a "Link to 📱 Buy phone case?" chip under Notes.</p>
+<p><b style="color:#fff">Safe:</b> notes are only cleared when they equal the task name exactly; anything else is kept.</p></div></div>
+</div></body></html>

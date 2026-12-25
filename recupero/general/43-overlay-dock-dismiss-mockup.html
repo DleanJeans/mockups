@@ -1,0 +1,98 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="mockup-date" content="2026-11-23T14:30:37+07:00"><title>Overlay dock and dismiss</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0b;color:#eee;font-family:Roboto,"Segoe UI",Inter,sans-serif,"Noto Color Emoji";width:2200px;padding:24px 28px}
+h1{font-size:22px;margin-bottom:4px}.sub{font-size:12.5px;color:#999;margin-bottom:18px;line-height:1.55;max-width:2000px}.sub b{color:#ddd}
+.grid{display:grid;grid-template-columns:repeat(5,412px);gap:26px}
+.col h2{font-size:15px;margin:0 0 4px}
+.desc{font-size:11.5px;line-height:1.55;color:#bbb;margin-bottom:10px;min-height:92px}.desc b{color:#fff}
+/* S20 FE: 412 x 915 dp */
+.phone{width:412px;height:915px;border:2px solid #2a2a2a;border-radius:30px;position:relative;overflow:hidden;background:#121212}
+.sbar{height:28px;font-size:12px;color:#ddd;padding:6px 18px;display:flex;justify-content:space-between}
+.hd{padding:14px 18px 6px;font-size:20px;font-weight:600}
+.row{margin:10px 16px;height:74px;border-radius:14px;background:#1c1c1c;border:1px solid #262626;padding:12px 14px;font-size:13px;color:#aaa;line-height:1.5}
+.row b{color:#ddd;font-weight:500}
+.ov{position:absolute}
+.g{color:#4ADE80}
+.card{background:#151515ee;border:2px solid #4ADE80;border-radius:18px;padding:8px 12px 9px;display:flex;flex-direction:column;gap:6px;box-shadow:0 4px 16px #0008}
+.r1{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.appic{flex:none;width:24px;height:24px;border-radius:22%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:12px}
+.lyr{background:linear-gradient(135deg,#8b5cf6,#db2777)}
+.nm{color:#e8f5ec;font-size:14px}.tm{color:#4ADE80;font-weight:700;font-size:16px;margin-left:14px;font-variant-numeric:tabular-nums}
+.r2{display:flex;align-items:center;gap:7px;font-size:12px;color:#cfe9d7;white-space:nowrap}
+.r2 .e{width:24px;text-align:center;font-size:15px}
+.track{height:7px;background:#ffffff1f;border-radius:4px;overflow:hidden}.fill{height:100%;background:#4ADE80;border-radius:4px}
+.pct{font-weight:700;color:#4ADE80;min-width:32px;text-align:right}
+/* dismiss pill, like the YouTube "Remove" */
+.dis{position:absolute;left:50%;transform:translateX(-50%);bottom:84px;display:flex;align-items:center;gap:10px;padding:14px 26px;border-radius:30px;background:#444;color:#fff;font-size:20px;box-shadow:0 4px 14px #0008}
+.dis.hot{background:#e0335a;transform:translateX(-50%) scale(1.12)}
+.dim{position:absolute;inset:0;background:linear-gradient(0deg,#000a,#0000 40%)}
+/* docked tab */
+.tab{position:absolute;width:46px;background:#151515f2;border:2px solid #4ADE80;display:flex;flex-direction:column;align-items:center;gap:6px;padding:9px 0 8px;box-shadow:0 4px 14px #0008}
+.tab.r{right:0;border-right:none;border-radius:16px 0 0 16px}
+.tab.l{left:0;border-left:none;border-radius:0 16px 16px 0}
+.tab .appic{width:28px;height:28px;font-size:14px}
+.ring{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;position:relative;font-size:15px}
+.ring::after{content:"";position:absolute;inset:3px;background:#151515;border-radius:50%}
+.ring span{position:relative;z-index:1;line-height:1}
+.arrow{position:absolute;color:#777;font-size:12px}
+.lbl{position:absolute;font-size:11px;color:#8a8a8a}
+.note{margin-top:22px;background:#161616;border:1px solid #262626;border-radius:10px;padding:12px 16px;font-size:12.5px;line-height:1.65;color:#bbb;max-width:2000px}.note b{color:#fff}
+.ghost{opacity:.35;border-style:dashed}
+</style></head><body>
+<h1>43 · Overlay: drag to Dismiss, dock to the side</h1>
+<div class="sub">What I understood from your screenshots: (1) like the YouTube picture-in-picture, <b>while you drag</b> the overlay a <b>Dismiss</b> pill appears at the bottom centre, turns red when you hover it, and <b>dropping it there is the only way to dismiss</b>. (2) You can <b>drag it to a left or right edge</b> and it <b>docks as a thin tab</b> that still shows the <b>app icon and the need icon</b> but covers almost no content. Drawn at 412 x 915 dp (Galaxy S20 FE), one flow left to right.</div>
+<div class="grid">
+
+<div class="col"><h2>1 · Resting (as built)</h2>
+<div class="desc">Card sits top centre. Same as the current APK: app icon, name, time, need bar. Nothing changes until you drag it.</div>
+<div class="phone"><div class="sbar"><span>15:28</span><span>▾ ◉ 82%</span></div>
+ <div class="hd">Routines</div>
+ <div class="row"><b>Morning stretch</b><br>3 of 5 done</div><div class="row"><b>Lyricsionary</b><br>Fun need, last 2 h ago</div><div class="row"><b>Laundry</b><br>Tidy need</div><div class="row"><b>Reading</b><br>Level 4</div><div class="row"><b>Dishes</b><br>Tidy need</div><div class="row"><b>Walk</b><br>Sunlight</div>
+ <div class="ov" style="left:50%;top:48px;transform:translateX(-50%)"><div class="card" style="width:262px"><div class="r1"><div class="appic lyr">♫</div><span class="nm">Lyricsionary</span><span class="tm" style="margin-left:auto">01:28</span></div><div class="r2"><span class="e">🎮</span><span>Fun</span><div class="track" style="flex:1"><div class="fill" style="width:64%"></div></div><span class="pct">64%</span></div></div></div>
+</div></div>
+
+<div class="col"><h2>2 · Dragging</h2>
+<div class="desc">As soon as you move it, a grey <b>✕ Dismiss</b> pill fades in at the bottom centre. Nothing else happens; letting go anywhere else just leaves it there.</div>
+<div class="phone"><div class="sbar"><span>15:28</span><span>▾ ◉ 82%</span></div>
+ <div class="hd">Routines</div>
+ <div class="row"><b>Morning stretch</b><br>3 of 5 done</div><div class="row"><b>Lyricsionary</b><br>Fun need, last 2 h ago</div><div class="row"><b>Laundry</b><br>Tidy need</div><div class="row"><b>Reading</b><br>Level 4</div><div class="row"><b>Dishes</b><br>Tidy need</div><div class="row"><b>Walk</b><br>Sunlight</div>
+ <div class="dim"></div>
+ <div class="ov" style="left:70px;top:420px"><div class="card" style="width:262px"><div class="r1"><div class="appic lyr">♫</div><span class="nm">Lyricsionary</span><span class="tm" style="margin-left:auto">01:28</span></div><div class="r2"><span class="e">🎮</span><span>Fun</span><div class="track" style="flex:1"><div class="fill" style="width:64%"></div></div><span class="pct">64%</span></div></div></div>
+ <div class="dis">✕ Dismiss</div>
+</div></div>
+
+<div class="col"><h2>3 · Over Dismiss</h2>
+<div class="desc">Hover the pill: it turns <b>red and grows</b>, the card snaps onto it (and shrinks a bit). <b>Let go to dismiss.</b> It stays hidden until Recupero opens or "Show overlay" is tapped, as before.</div>
+<div class="phone"><div class="sbar"><span>15:28</span><span>▾ ◉ 82%</span></div>
+ <div class="hd">Routines</div>
+ <div class="row"><b>Morning stretch</b><br>3 of 5 done</div><div class="row"><b>Lyricsionary</b><br>Fun need, last 2 h ago</div><div class="row"><b>Laundry</b><br>Tidy need</div><div class="row"><b>Reading</b><br>Level 4</div><div class="row"><b>Dishes</b><br>Tidy need</div><div class="row"><b>Walk</b><br>Sunlight</div>
+ <div class="dim"></div>
+ <div class="dis hot">✕ Dismiss</div>
+ <div class="ov" style="left:50%;bottom:150px;transform:translateX(-50%) scale(.62);opacity:.95"><div class="card" style="width:262px"><div class="r1"><div class="appic lyr">♫</div><span class="nm">Lyricsionary</span><span class="tm" style="margin-left:auto">01:28</span></div><div class="r2"><span class="e">🎮</span><span>Fun</span><div class="track" style="flex:1"><div class="fill" style="width:64%"></div></div><span class="pct">64%</span></div></div></div>
+</div></div>
+
+<div class="col"><h2>4 · Docked to the side</h2>
+<div class="desc">Drag to the left or right edge (within ~48 dp) and it <b>snaps into a slim tab</b>, 46 dp wide, flush with the edge: <b>app icon on top, need icon in its fill ring below</b>. You keep seeing both icons and the need level; almost no content is covered. You can slide it up or down along the edge.</div>
+<div class="phone"><div class="sbar"><span>15:28</span><span>▾ ◉ 82%</span></div>
+ <div class="hd">Routines</div>
+ <div class="row"><b>Morning stretch</b><br>3 of 5 done</div><div class="row"><b>Lyricsionary</b><br>Fun need, last 2 h ago</div><div class="row"><b>Laundry</b><br>Tidy need</div><div class="row"><b>Reading</b><br>Level 4</div><div class="row"><b>Dishes</b><br>Tidy need</div><div class="row"><b>Walk</b><br>Sunlight</div>
+ <div class="tab r" style="top:300px"><div class="appic lyr">♫</div><div class="ring" style="background:conic-gradient(#4ADE80 0 64%,#ffffff26 64% 100%)"><span>🎮</span></div></div>
+ <div class="tab l" style="top:560px"><div class="appic" style="background:#2a2a2a;font-size:15px">🧺</div><div class="ring" style="background:conic-gradient(#4ADE80 0 38%,#ffffff26 38% 100%)"><span>🧹</span></div></div>
+ <div class="lbl" style="right:56px;top:318px">docked right</div>
+ <div class="lbl" style="left:56px;top:578px">docked left (a 2nd timer)</div>
+</div></div>
+
+<div class="col"><h2>5 · Tap the tab</h2>
+<div class="desc">Tap it and the <b>full card slides out</b> from the edge (time, name, need bar and %). It slides back after 4 s, or tap the card to open Recupero. So the details are one tap away without leaving the tab in the way.</div>
+<div class="phone"><div class="sbar"><span>15:28</span><span>▾ ◉ 82%</span></div>
+ <div class="hd">Routines</div>
+ <div class="row"><b>Morning stretch</b><br>3 of 5 done</div><div class="row"><b>Lyricsionary</b><br>Fun need, last 2 h ago</div><div class="row"><b>Laundry</b><br>Tidy need</div><div class="row"><b>Reading</b><br>Level 4</div><div class="row"><b>Dishes</b><br>Tidy need</div><div class="row"><b>Walk</b><br>Sunlight</div>
+ <div class="ov" style="right:0;top:300px"><div class="card" style="width:262px;border-right:none;border-radius:18px 0 0 18px"><div class="r1"><div class="appic lyr">♫</div><span class="nm">Lyricsionary</span><span class="tm" style="margin-left:auto">01:28</span></div><div class="r2"><span class="e">🎮</span><span>Fun</span><div class="track" style="flex:1"><div class="fill" style="width:64%"></div></div><span class="pct">64%</span></div></div></div>
+ <div class="lbl" style="right:20px;top:372px">slides back after 4 s</div>
+</div></div>
+
+</div>
+<div class="note"><b>Also true everywhere:</b> swiping up no longer dismisses. The tab remembers which edge and height you left it at. Labels stay on one line (names shrink then end in "…").<br>
+<b>About "I don't see it":</b> two APKs went out within a minute, the 12:49 one and the 12:51 one. Only the <b>12:51 one</b> has the narrow card and the X, so you may have installed the earlier one. If you did install 12:51, tell me, because then the X is failing to show on your phone.<br>
+<b>Questions:</b> (a) happy with the tab showing only icons plus the ring, no time? (b) Tap to peek out and tap again to open Recupero, OK?</div>
+</body></html>

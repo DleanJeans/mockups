@@ -1,0 +1,139 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="mockup-date" content="2026-11-12T20:59:41+07:00"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0b;color:#eee;font-family:-apple-system,"Inter","Segoe UI",Roboto,sans-serif;width:1640px;padding:24px}
+h1{font-size:20px;margin-bottom:4px}
+.sub{font-size:12px;color:#999;margin-bottom:18px;line-height:1.5}
+.row{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;align-items:start}
+h2{font-size:17px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.pick{background:#F9A825;color:#000;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px}
+.desc{font-size:11.5px;line-height:1.55;color:#bbb;min-height:150px;margin-bottom:10px}
+.desc b{color:#fff}.desc .bad{color:#f87171}
+.cap{font-size:9.5px;letter-spacing:.08em;color:#777;text-transform:uppercase;margin:12px 2px 5px}
+.cap em{font-style:normal;color:#aaa;text-transform:none;letter-spacing:0}
+.frame{background:#121212;border:1px solid #2a2a2a;border-radius:0 0 22px 22px;border-top:none;height:178px;position:relative;overflow:hidden;padding:10px 12px}
+.ghost{background:#1e1e1e;border-radius:12px;height:44px;margin-bottom:8px;opacity:.55;display:flex;align-items:center;padding:0 10px;font-size:11px;color:#888;justify-content:space-between}
+.ghost b{color:#4ade80;font-size:11px}
+.dock{position:absolute;left:12px;right:12px;bottom:26px;display:flex;gap:8px;align-items:flex-end}
+.fade{position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(transparent,#121212 45%)}
+.nav{position:absolute;left:0;right:0;bottom:0;height:14px;display:flex;justify-content:center;align-items:center}
+.nav i{width:70px;height:3px;border-radius:2px;background:#444}
+.b{height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;flex-shrink:0}
+.ic{width:48px;background:#2a2a2a;color:#aaa;font-size:19px}
+.del{width:48px;background:#943030;font-size:18px}
+.pri{flex:1;background:#fff;color:#000}
+.sec{flex:1;background:#2a2a2a;color:#ddd}
+.col .b,.dock[style*=column] .b{flex:0 0 48px;width:auto}
+.reward{color:#4ade80;font-weight:700;font-size:12px;text-align:center;margin-bottom:6px}
+.col{flex:1;display:flex;flex-direction:column}
+.tile{width:54px;height:52px;background:#2a2a2a;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:17px;flex-shrink:0;color:#aaa}
+.tile small{font-size:9.5px;color:#aaa;font-weight:600}
+.tile.red{background:#2a1616;border:1px solid #5a2626}.tile.red small{color:#f87171}
+.xpin{font-size:12px;font-weight:700;color:#15803d;margin-left:8px;background:#dcfce7;border-radius:6px;padding:2px 6px}
+.xpin.neg{color:#b91c1c;background:#fee2e2}
+.split{flex:1;display:flex;height:48px;border-radius:12px;overflow:hidden}
+.split .l{flex:1;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px}
+.split .r{width:52px;background:#e4e4e4;border-left:1px solid #bbb;display:flex;align-items:center;justify-content:center;font-size:18px}
+.dots{width:48px;background:#2a2a2a;color:#ccc;font-size:20px;letter-spacing:1px}
+.chips{display:flex;gap:6px;margin-bottom:8px}
+.chip{flex:1;height:34px;border-radius:17px;background:#2a2a2a;color:#ccc;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:5px}
+.chip.red{background:#2a1616;color:#f87171;border:1px solid #5a2626}
+.textbtn{color:#f87171;font-size:13px;font-weight:600;padding:0 6px;height:48px;display:flex;align-items:center}
+.ride{flex:1;background:#7f1d1d;color:#fecaca}
+.hdrnote{position:absolute;top:8px;right:10px;font-size:18px;color:#ccc;background:#1e1e1e;border-radius:10px;width:34px;height:34px;display:flex;align-items:center;justify-content:center}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#1e1e1e;border-radius:16px 16px 0 0;padding:10px 12px 20px;border-top:1px solid #333}
+.sheet div{font-size:12.5px;padding:7px 4px;color:#ddd;display:flex;gap:10px}
+.sheet .r{color:#f87171;border-top:1px solid #2c2c2c;margin-top:2px}
+.problems{font-size:11px;line-height:1.5;color:#bbb;background:#181818;border:1px solid #2c2c2c;border-radius:12px;padding:9px 10px;margin-top:12px}
+.problems b{color:#f87171}
+</style></head><body>
+<h1>23 · Behavior Log button rows (backlog #8)</h1>
+<div class="sub">The pinned button row at the bottom of a behaviour's screen in its three states: <b>Details</b> (log list), <b>New log</b> (log form) and <b>Editing a log</b>. Bottom slice of the screen only; above it the log list or form scrolls as today. All options keep the row above the Android nav bar (safe-area inset).</div>
+<div class="row">
+
+<!-- NOW -->
+<div><h2>Now</h2>
+<div class="desc">Five same-size buttons in Details, two in the form. Icons have no labels, and the reward floats above the Log button.</div>
+<div class="cap">Details</div>
+<div class="frame"><div class="ghost">8:12 AM · 30 min <b>+12 XP</b></div><div class="ghost">Yesterday 9:40 PM</div><div class="fade"></div>
+<div class="dock"><div class="b del">🗑</div><div class="b ic">✏️</div><div class="b pri">Log</div><div class="b ic">🔥</div><div class="b ic">⏱️</div></div><div class="nav"><i></i></div></div>
+<div class="cap">New log</div>
+<div class="frame"><div class="ghost">Notes</div><div class="fade"></div>
+<div class="dock"><div class="b ic">⏱️</div><div class="col"><div class="reward">+12 XP</div><div class="b pri">Log</div></div></div><div class="nav"><i></i></div></div>
+<div class="cap">Editing a log</div>
+<div class="frame"><div class="ghost">Notes</div><div class="fade"></div>
+<div class="dock"><div class="b del">🗑</div><div class="b pri">Save</div></div><div class="nav"><i></i></div></div>
+<div class="problems"><b>Issues:</b> Delete behaviour (red) is one tap away, next to Edit. 🔥 and ⏱️ need guessing. Ride out shows on good habits too. Timer is equal weight with Edit even for timed habits (reading, French). Log is squeezed to about a third of the row.</div>
+</div>
+
+<!-- A -->
+<div><h2>A · Labelled tiles</h2>
+<div class="desc">Same layout, but each icon gets a <b>small label</b> under it. <b>Delete behaviour moves</b> to the bottom of the Edit behaviour form, so Details has only safe actions. Ride out only shows on undesirable behaviours. The reward goes <b>inside the Log button</b>. <b>Pros:</b> smallest change, everything still one tap. <b>Cons:</b> still a row of equal tiles.</div>
+<div class="cap">Details</div>
+<div class="frame"><div class="ghost">8:12 AM · 30 min <b>+12 XP</b></div><div class="ghost">Yesterday 9:40 PM</div><div class="fade"></div>
+<div class="dock"><div class="tile">✏️<small>Edit</small></div><div class="tile">⏱️<small>Timer</small></div><div class="b pri" style="height:52px">Log</div></div><div class="nav"><i></i></div></div>
+<div class="cap">Details <em>· undesirable behaviour</em></div>
+<div class="frame"><div class="ghost">11:02 PM <b style="color:#f87171">−8 XP</b></div><div class="fade"></div>
+<div class="dock"><div class="tile">✏️<small>Edit</small></div><div class="tile">🔥<small>Ride out</small></div><div class="b pri" style="height:52px">Log</div></div><div class="nav"><i></i></div></div>
+<div class="cap">New log</div>
+<div class="frame"><div class="ghost">Notes</div><div class="fade"></div>
+<div class="dock"><div class="tile">⏱️<small>Timer</small></div><div class="b pri" style="height:52px">Log<span class="xpin">+12 XP</span></div></div><div class="nav"><i></i></div></div>
+<div class="cap">Editing a log</div>
+<div class="frame"><div class="ghost">Notes</div><div class="fade"></div>
+<div class="dock"><div class="tile red">🗑<small>Delete</small></div><div class="b pri" style="height:52px">Save</div></div><div class="nav"><i></i></div></div>
+</div>
+
+<!-- B -->
+<div><h2>B · Split Log button</h2>
+<div class="desc">Log and Timer become <b>one wide split button</b>: tap "Log" to log now, tap the ⏱️ end to start a timer. Edit and Delete move to a <b>⋯ menu in the header</b> (top-right). Ride out sits left of Log on undesirable behaviours only. <b>Pros:</b> one obvious button, the two ways to log stay together. <b>Cons:</b> Edit is two taps.</div>
+<div class="cap">Details <em>· ⋯ in header opens Edit / Delete</em></div>
+<div class="frame"><div class="hdrnote">⋯</div><div class="ghost" style="margin-top:38px">8:12 AM · 30 min <b>+12 XP</b></div><div class="fade"></div>
+<div class="dock"><div class="split"><div class="l">Log</div><div class="r">⏱️</div></div></div><div class="nav"><i></i></div></div>
+<div class="cap">Details <em>· undesirable behaviour</em></div>
+<div class="frame"><div class="ghost">11:02 PM <b style="color:#f87171">−8 XP</b></div><div class="fade"></div>
+<div class="dock"><div class="b sec" style="flex:0 0 112px;color:#fca5a5">🔥 Ride out</div><div class="split"><div class="l">Log</div><div class="r">⏱️</div></div></div><div class="nav"><i></i></div></div>
+<div class="cap">New log</div>
+<div class="frame"><div class="ghost">Notes</div><div class="fade"></div>
+<div class="dock"><div class="split"><div class="l">Log<span class="xpin">+12 XP</span></div><div class="r">⏱️</div></div></div><div class="nav"><i></i></div></div>
+<div class="cap">Editing a log</div>
+<div class="frame"><div class="ghost">Notes</div><div class="fade"></div>
+<div class="dock"><div class="textbtn">Delete</div><div class="b pri">Save</div></div><div class="nav"><i></i></div></div>
+</div>
+
+<!-- C -->
+<div><h2>C · Smart main button <span class="pick">PICK</span></h2>
+<div class="desc">The big button is <b>the action you most likely want for this behaviour</b>: <b>Start timer</b> if its logs usually have a duration (reading, French), <b>Ride it out</b> for undesirable ones, otherwise <b>Log</b>. The other way to log sits beside it as a labelled grey button. Everything else (Edit, Delete, rarely used actions) goes in a <b>⋯ sheet</b>. <b>Pros:</b> one tap for the common case, nudges toward the good action. <b>Cons:</b> the button changes between behaviours.</div>
+<div class="cap">Details <em>· timed habit (Reading)</em></div>
+<div class="frame"><div class="ghost">8:12 AM · 30 min <b>+12 XP</b></div><div class="ghost">Yesterday 9:40 PM · 45 min</div><div class="fade"></div>
+<div class="dock"><div class="b dots">⋯</div><div class="b sec" style="flex:0 0 76px">Log</div><div class="b pri">⏱️ Start timer</div></div><div class="nav"><i></i></div></div>
+<div class="cap">Details <em>· undesirable (Smoking)</em></div>
+<div class="frame"><div class="ghost">11:02 PM <b style="color:#f87171">−8 XP</b></div><div class="fade"></div>
+<div class="dock"><div class="b dots">⋯</div><div class="b sec" style="flex:0 0 96px;font-size:14px">Log slip</div><div class="b ride">🔥 Ride it out</div></div><div class="nav"><i></i></div></div>
+<div class="cap">Details <em>· everything else · ⋯ sheet open</em></div>
+<div class="frame"><div class="ghost">Today 7:30 AM <b>+3 XP</b></div><div class="fade"></div>
+<div class="sheet"><div>⏱️ Start timer</div><div>✏️ Edit behaviour</div><div>🔥 Ride out a craving</div><div class="r">🗑 Delete behaviour</div></div></div>
+<div class="cap">New log</div>
+<div class="frame"><div class="ghost">Notes</div><div class="fade"></div>
+<div class="dock"><div class="b sec" style="flex:0 0 96px;font-size:13px">⏱️ Timer</div><div class="b pri">Log<span class="xpin">+12 XP</span></div></div><div class="nav"><i></i></div></div>
+<div class="cap">Editing a log</div>
+<div class="frame"><div class="ghost">Notes</div><div class="fade"></div>
+<div class="dock"><div class="b dots" style="color:#f87171">🗑</div><div class="b pri">Save</div></div><div class="nav"><i></i></div></div>
+</div>
+
+<!-- D -->
+<div><h2>D · Chips + full-width Log</h2>
+<div class="desc">Two tiers: a row of <b>labelled chips</b> (Timer, Ride out, Edit) above a <b>full-width Log</b> button with the reward inside. Delete behaviour moves to the Edit form; Delete log is a red chip. <b>Pros:</b> every action labelled and visible, Log is the biggest target. <b>Cons:</b> about 40 px taller, covering more of the log list.</div>
+<div class="cap">Details</div>
+<div class="frame"><div class="ghost">8:12 AM · 30 min <b>+12 XP</b></div><div class="fade"></div>
+<div class="dock" style="flex-direction:column;align-items:stretch;gap:0"><div class="chips"><div class="chip">⏱️ Timer</div><div class="chip">✏️ Edit</div></div><div class="b pri">Log</div></div><div class="nav"><i></i></div></div>
+<div class="cap">Details <em>· undesirable behaviour</em></div>
+<div class="frame"><div class="ghost">11:02 PM <b style="color:#f87171">−8 XP</b></div><div class="fade"></div>
+<div class="dock" style="flex-direction:column;align-items:stretch;gap:0"><div class="chips"><div class="chip" style="color:#fca5a5">🔥 Ride out</div><div class="chip">⏱️ Timer</div><div class="chip">✏️ Edit</div></div><div class="b pri">Log</div></div><div class="nav"><i></i></div></div>
+<div class="cap">New log</div>
+<div class="frame"><div class="ghost">Notes</div><div class="fade"></div>
+<div class="dock" style="flex-direction:column;align-items:stretch;gap:0"><div class="chips"><div class="chip">⏱️ Use a timer instead</div></div><div class="b pri">Log<span class="xpin">+12 XP</span></div></div><div class="nav"><i></i></div></div>
+<div class="cap">Editing a log</div>
+<div class="frame"><div class="ghost">Notes</div><div class="fade"></div>
+<div class="dock" style="flex-direction:column;align-items:stretch;gap:0"><div class="chips"><div class="chip red">🗑 Delete log</div></div><div class="b pri">Save</div></div><div class="nav"><i></i></div></div>
+</div>
+
+</div></body></html>

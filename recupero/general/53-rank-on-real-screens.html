@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="mockup-date" content="2026-12-03T09:45:15+07:00">
+<title>Rank on real screens</title>
+<style>
+  :root {
+    --bg: #121212; --card: #1e1e1e; --input: #2a2a2a; --border: #333;
+    --t1: #fff; --t-light: #aaa; --t-muted: #888; --t-faint: #666;
+    --des: #4ade80; --neu: #fbbf24; --und: #f87171;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0a0a0a; color: var(--t1); font-family: Roboto, "Inter", system-ui, sans-serif; padding: 40px; width: 1260px; }
+  h1 { font-size: 30px; margin-bottom: 6px; }
+  .lead { color: #aaa; font-size: 16px; margin-bottom: 18px; max-width: 1100px; line-height: 1.45; }
+  .legend { display: flex; gap: 10px; margin-bottom: 40px; flex-wrap: wrap; }
+  .legend .it { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #888; }
+
+  .opt { display: flex; gap: 32px; margin-bottom: 56px; align-items: flex-start; }
+  .about { width: 300px; flex-shrink: 0; padding-top: 10px; }
+  .about h2 { font-size: 26px; margin-bottom: 10px; }
+  .about p { color: #bbb; font-size: 15px; line-height: 1.5; margin-bottom: 10px; }
+  .about ul { color: #9a9a9a; font-size: 14px; line-height: 1.5; padding-left: 18px; }
+  .about .pick { display: inline-block; margin-top: 12px; background: #14532d; color: #86efac; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 8px; }
+
+  .phone { width: 412px; height: 915px; background: var(--bg); border-radius: 34px; border: 3px solid #2c2c2c; overflow: hidden; position: relative; flex-shrink: 0; }
+  .cap { color: #777; font-size: 12px; text-align: center; margin-top: 8px; }
+  .status { height: 28px; display: flex; justify-content: space-between; align-items: center; padding: 0 22px; font-size: 12px; color: #ddd; }
+
+  .hhead { display: flex; justify-content: space-between; align-items: center; padding: 6px 16px 8px; }
+  .hhead .t { font-size: 28px; font-weight: 800; }
+  .hhead .icons { display: flex; gap: 10px; }
+  .hhead .icons span { width: 36px; height: 36px; border-radius: 12px; background: var(--card); display: inline-block; }
+  .tabs { display: flex; gap: 6px; margin: 0 16px 10px; background: var(--card); border-radius: 12px; padding: 3px; }
+  .tabs div { flex: 1; text-align: center; font-size: 13px; font-weight: 600; color: #888; padding: 7px 0; border-radius: 10px; }
+  .tabs .on { background: var(--input); color: #fff; }
+
+  .tpanel { margin: 0 16px 8px; padding: 14px; background: var(--card); border: 1px solid var(--border); border-radius: 18px; display: flex; gap: 10px; }
+  .tcell { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .tcell .lab { font-size: 11px; letter-spacing: .4px; text-transform: uppercase; font-weight: 700; }
+  .tcell .lvl { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 6px; white-space: nowrap; height: 20px; }
+  .tcell .tr { width: 100%; height: 5px; border-radius: 4px; background: rgba(255,255,255,.08); overflow: hidden; }
+  .tcell .val { color: var(--t-faint); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  .cats { display: flex; gap: 6px; margin: 0 16px 10px; }
+  .cats div { font-size: 12px; font-weight: 600; color: #aaa; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 5px 11px; white-space: nowrap; }
+  .cats .on { background: #3a2433; border-color: #f472b6; color: #fff; }
+
+  .bcard { position: relative; display: flex; background: var(--card); border: 1px solid var(--border); border-radius: 18px; margin: 0 16px 11px; }
+  .bcard .acc { position: absolute; left: 8px; top: 12px; bottom: 12px; width: 4px; border-radius: 4px; }
+  .bcard .content { flex: 1; min-width: 0; padding: 14px 14px 14px 20px; display: flex; gap: 13px; align-items: center; }
+  .itile { width: 46px; height: 46px; border-radius: 13px; background: var(--input); display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; position: relative; }
+  .info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .nrow { display: flex; align-items: center; gap: 6px; }
+  .nrow .n { font-size: 17px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nrow .el { margin-left: auto; font-size: 10px; color: var(--t-muted); white-space: nowrap; }
+  .xrow { display: flex; align-items: center; margin-top: 4px; }
+  .xlab { width: 40px; flex-shrink: 0; font-size: 11px; font-weight: 600; color: var(--t-muted); display: flex; align-items: center; white-space: nowrap; }
+  .track { flex: 1; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .fill { height: 100%; border-radius: 2px; }
+  .xval { min-width: 42px; text-align: right; font-size: 10px; color: var(--t-faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .star { margin-top: 2px; }
+  .star .marks { display: flex; padding-left: 40px; padding-right: 42px; gap: 3px; }
+  .star .marks span { font-size: 9px; color: var(--t-faint); text-align: right; line-height: 11px; }
+  .star .marks span.hit { color: #fbbf24; font-weight: 700; }
+  .star .segs { display: flex; gap: 3px; flex: 1; }
+  .star .segs div { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .star .segs i { display: block; height: 100%; background: #fbbf24; }
+  .pills { display: flex; gap: 8px; margin-top: 4px; }
+  .pill { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 9px; white-space: nowrap; }
+
+  .rtile { display: inline-flex; align-items: center; justify-content: center; height: 16px; min-width: 18px; padding: 0 4px; border-radius: 5px; color: #121212; font-weight: 900; font-size: 11px; letter-spacing: -.2px; line-height: 1; white-space: nowrap; }
+  .rtile.lg { height: 20px; min-width: 22px; font-size: 13px; border-radius: 6px; padding: 0 5px; }
+  .rtext { font-weight: 900; letter-spacing: -.2px; white-space: nowrap; }
+  .gold { background: linear-gradient(100deg, #F59E0B 0%, #FDE047 30%, #FFF7C2 45%, #FDE047 60%, #F59E0B 100%); background-size: 220% 100%; animation: shimmer 3s linear infinite; box-shadow: 0 0 8px rgba(253, 224, 71, .55); }
+  .goldtext { background: linear-gradient(100deg, #F59E0B 0%, #FDE047 30%, #FFF7C2 45%, #FDE047 60%, #F59E0B 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 3s linear infinite; filter: drop-shadow(0 0 4px rgba(253,224,71,.5)); }
+  @keyframes shimmer { from { background-position: 100% 0; } to { background-position: -120% 0; } }
+  .badge { position: absolute; right: -6px; bottom: -6px; outline: 2px solid var(--card); }
+
+  .nav { display: flex; align-items: center; gap: 8px; padding: 6px 8px 0 8px; }
+  .back { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 26px; color: #ddd; }
+  .htile { width: 44px; height: 44px; border-radius: 13px; background: var(--card); display: flex; align-items: center; justify-content: center; font-size: 26px; position: relative; flex-shrink: 0; }
+  .htitle { flex: 1; min-width: 0; padding-left: 4px; }
+  .htitle .t { font-size: 22px; font-weight: 700; }
+  .htitle .s { font-size: 12px; color: var(--t-muted); margin-top: 1px; }
+  .det { width: 40px; height: 40px; border-radius: 12px; background: var(--card); }
+  .hcard { margin: 10px 16px 0; background: var(--card); border-radius: 16px; padding: 10px 8px 10px 12px; display: flex; gap: 6px; }
+  .chips { flex: 1; display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { display: flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 9px; background: var(--input); font-size: 12px; font-weight: 600; color: var(--t-light); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .chip b { color: #fff; font-weight: 700; }
+  .mini { width: 40px; height: 4px; border-radius: 2px; background: var(--border); overflow: hidden; }
+  .caret { color: #888; font-size: 12px; padding-top: 4px; }
+  .exp { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+  .slab { font-size: 10px; font-weight: 600; text-transform: uppercase; color: var(--t-faint); margin-bottom: 2px; }
+  .sub { font-size: 11px; color: var(--t-muted); margin-top: 4px; white-space: nowrap; }
+  .sect { color: #666; font-size: 11px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; margin: 16px 20px 0; }
+  .divider { height: 1px; background: #222; margin: 14px 0 0; }
+
+  .timer { display: flex; flex-direction: column; align-items: center; padding-top: 10px; }
+  .ring { position: relative; width: 250px; height: 250px; }
+  .ring svg { position: absolute; inset: 0; }
+  .rc { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+  .rc .lv { font-size: 14px; font-weight: 700; color: var(--t-muted); display: flex; align-items: center; gap: 6px; }
+  .rc .time { font-size: 48px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .rc .eta { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .rc .st { font-size: 12px; color: #888; margin-top: 2px; }
+  .tbtns { display: flex; gap: 14px; margin-top: 16px; }
+  .tbtns div { width: 120px; height: 44px; border-radius: 22px; background: var(--input); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; }
+  .tbtns .stop { background: #7f1d1d; color: #fca5a5; }
+  .tpill { margin: 16px auto 0; width: 300px; border-radius: 18px; padding: 7px 14px 7px 8px; background: #14532d; }
+  .tpill .r1 { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: #d1fae5; }
+  .tpill .ic { width: 24px; height: 24px; border-radius: 12px; background: rgba(0,0,0,.28); display: flex; align-items: center; justify-content: center; font-size: 14px; }
+  .tpill .r2 { display: flex; align-items: center; gap: 6px; padding-left: 3px; margin-top: 4px; font-size: 11px; color: #d1fae5; }
+  .tpill .ttr { flex: 1; height: 5px; border-radius: 3px; background: rgba(255,255,255,.15); overflow: hidden; }
+  .hint { color: #555; font-size: 11px; text-align: center; margin-top: 6px; }
+</style>
+</head>
+<body>
+<h1>Rank on the real screens</h1>
+<p class="lead">Each row is one option, drawn on the Routines cards, the type XP panel, the behavior header (folded chips and unfolded bars), the Timer ring and the floating timer pill. Sizes, paddings and colors come from the current components. One rank per level: F at Lv0 up to SSS at Lv8, then SSS+ in animated gold from Lv9 on.</p>
+<div class="legend" id="legend"></div>
+<div id="opts"></div>
+
+<script>
+const RANKS = [
+  ['F', '#7FFFFF'], ['E', '#7FFF7F'], ['D', '#BFFF7F'], ['C', '#FFFF7F'], ['B', '#FFDF7F'],
+  ['A', '#FFBF7F'], ['S', '#FF7F7F'], ['SS', '#FF7FBF'], ['SSS', '#C084FC'], ['SSS+', 'gold'],
+];
+const rank = lv => RANKS[Math.min(lv, 9)];
+const cost = n => 25 + 10 * n + 5 * n * n;
+const TYPE = { des: '#4ade80', neu: '#fbbf24', und: '#f87171' };
+
+function tile(lv, size = '', extra = '') {
+  const [l, c] = rank(lv);
+  return c === 'gold'
+    ? `<span class="rtile ${size} ${extra} gold">${l}</span>`
+    : `<span class="rtile ${size} ${extra}" style="background:${c}">${l}</span>`;
+}
+function rtext(lv, px = 13) {
+  const [l, c] = rank(lv);
+  return c === 'gold'
+    ? `<span class="rtext goldtext" style="font-size:${px}px">${l}</span>`
+    : `<span class="rtext" style="color:${c};font-size:${px}px">${l}</span>`;
+}
+const rankColor = lv => { const c = rank(lv)[1]; return c === 'gold' ? '#FDE047' : c; };
+function rankFill(lv) {
+  if (lv >= 9) return 'linear-gradient(90deg,#F59E0B,#FDE047,#FFF7C2,#FDE047)';
+  return `linear-gradient(90deg, ${rankColor(lv)}, ${rankColor(lv + 1)})`;
+}
+
+legend.innerHTML = RANKS.map((r, i) => `<div class="it">${tile(i, 'lg')}<span>Lv${i}${i === 9 ? '+' : ''}</span></div>`).join('');
+
+const OPT = {
+  A: {
+    title: 'A. Rank tile replaces "Lv"',
+    text: 'The smallest change. Everywhere the app says "Lv3" today, a small tile in the rank color says "C" instead. Bars keep the behavior-type color, so green still means desirable.',
+    bullets: ['Level number shows on the unfolded header and the Timer only.', 'SSS+ fits the existing 40 dp label column.', 'Timer says what is next: "B in 1h 05m".'],
+    xlab: lv => tile(lv),
+    fill: (lv, typeColor) => typeColor,
+    icon: emoji => emoji,
+    panelLvl: lv => tile(lv, 'lg'),
+    chip: lv => tile(lv),
+  },
+  B: {
+    title: 'B. Rank color owns the bar',
+    text: 'The letter is bold colored text, and the bar fills from this rank\'s color toward the next one, so you can see what you are heading for. The type color stays on the card\'s left stripe.',
+    bullets: ['The most game-like of the three.', 'Bars no longer show desirable or undesirable by color.', 'Timer ring ticks blend into the next rank\'s color.'],
+    xlab: lv => rtext(lv),
+    fill: lv => rankFill(lv),
+    icon: emoji => emoji,
+    panelLvl: lv => rtext(lv, 17),
+    chip: lv => rtext(lv, 12),
+  },
+  C: {
+    title: 'C. Rank badge on the icon',
+    text: 'The rank sits on the behavior\'s icon like a rarity badge, and "Lv3" stays by the bar. You get both: the rank at a glance on the icon, and the exact level next to the progress.',
+    bullets: ['Bar rows do not change at all.', 'Badge overlaps the icon tile corner by 6 dp.', 'Timer ring ticks take the rank color.'],
+    xlab: lv => `Lv${lv}`,
+    fill: (lv, typeColor) => typeColor,
+    icon: (emoji, lv) => `${emoji}${tile(lv, '', 'badge')}`,
+    panelLvl: lv => `${tile(lv)}<span>Lv${lv}</span>`,
+    chip: lv => `<b>Lv${lv}</b>`,
+  },
+};
+
+const CARDS = [
+  { e: '🧘', n: 'Meditate', t: 'des', lv: 0, x: 10, el: '3h', stars: [3, 2], logs: 1, decay: '2d' },
+  { e: '📖', n: 'Read a book', t: 'des', lv: 3, x: 35, el: '45m', stars: [1, 1], logs: 1, decay: '18h' },
+  { e: '🚶', n: 'Walk outside', t: 'des', lv: 6, x: 212, el: '1h', stars: [1, 1, 1], logs: 2 },
+  { e: '🎸', n: 'Guitar practice', t: 'des', lv: 12, x: 410, el: '1d', decay: '5d' },
+  { e: '📱', n: 'Doomscroll', t: 'und', lv: 2, x: 30, el: '20m' },
+];
+
+function card(o, c) {
+  const typeColor = TYPE[c.t];
+  const levelXp = cost(c.lv);
+  let star = '';
+  if (c.stars) {
+    const th = []; c.stars.reduce((a, s) => { th.push(a + s); return a + s; }, 0);
+    const next = th.find(t => t > c.logs) ?? th[th.length - 1];
+    star = `<div class="star">
+      <div class="marks">${c.stars.map((s, i) => `<span style="flex:${s}" class="${c.logs >= th[i] ? 'hit' : ''}">${th[i]}</span>`).join('')}</div>
+      <div class="xrow" style="margin-top:0"><div class="xlab">Today</div><div class="segs">${c.stars.map((s, i) => {
+        const prev = i ? th[i - 1] : 0; const f = Math.max(0, Math.min(1, (c.logs - prev) / s));
+        return `<div style="flex:${s}"><i style="width:${f * 100}%"></i></div>`; }).join('')}</div><div class="xval">${c.logs}/${next}</div></div>
+    </div>`;
+  }
+  const pills = c.decay ? `<div class="pills"><span class="pill" style="background:#4ade8024;color:#4ade80">⏳ ${c.decay}</span></div>` : '';
+  return `<div class="bcard"><div class="acc" style="background:${typeColor}"></div>
+    <div class="content">
+      <div class="itile">${o.icon(c.e, c.lv)}</div>
+      <div class="info">
+        <div class="nrow"><span class="n">${c.n}</span><span class="el">${c.el}</span></div>
+        <div class="xrow"><div class="xlab">${o.xlab(c.lv)}</div><div class="track"><div class="fill" style="width:${(c.x / levelXp) * 100}%;background:${o.fill(c.lv, typeColor)}"></div></div><div class="xval">${c.x}/${levelXp}</div></div>
+        ${star}${pills}
+      </div>
+    </div></div>`;
+}
+
+function panel(o) {
+  const cells = [['Desirable', 'des', 15, 640], ['Neutral', 'neu', 5, 120], ['Undesirable', 'und', 2, 30]];
+  return `<div class="tpanel">${cells.map(([lab, t, lv, x]) => `<div class="tcell"><div class="lab" style="color:${TYPE[t]}">${lab}</div>
+      <div class="lvl">${o.panelLvl(lv)}</div>
+      <div class="tr"><div class="fill" style="width:${(x / cost(lv)) * 100}%;background:${o.fill(lv, TYPE[t])}"></div></div>
+      <div class="val">${x}/${cost(lv)}</div></div>`).join('')}</div>`;
+}
+
+function home(o) {
+  return `<div class="phone"><div class="status"><span>9:41</span><span>87%</span></div>
+    <div class="hhead"><span class="t">Routines</span><div class="icons"><span></span><span></span></div></div>
+    <div class="tabs"><div class="on">Behaviors</div><div>Timeline</div></div>
+    ${panel(o)}
+    <div class="cats"><div class="on">All</div><div>🌿 Health</div><div>🧠 Mind</div><div>🏠 Home</div></div>
+    ${CARDS.map(c => card(o, c)).join('')}
+  </div>`;
+}
+
+const hex = h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16));
+const mix = (h1, h2, t, a = 1) => { const A = hex(h1), B = hex(h2); return `rgba(${A.map((v, j) => Math.round(v + (B[j] - v) * t)).join(',')},${a})`; };
+
+function ticks(lv, before, now, key) {
+  const N = 60, R = 125; let s = '';
+  for (let i = 0; i < N; i++) {
+    const p = (i + 0.5) / N; let col = '#2a2a2a';
+    if (key === 'B') {
+      const a = rankColor(lv), b = rankColor(lv + 1);
+      if (p <= before) col = mix(a, b, p, 0.4); else if (p <= now) col = mix(a, b, p);
+    } else if (key === 'C') {
+      if (p <= before) col = rankColor(lv) + '66'; else if (p <= now) col = rankColor(lv);
+    } else {
+      if (p <= before) col = '#2f6f45'; else if (p <= now) col = '#4ade80';
+    }
+    s += `<rect x="${R - 2.5}" y="0" width="5" height="16" rx="3" fill="${col}" transform="rotate(${(i / N) * 360} ${R} ${R})"/>`;
+  }
+  return `<svg width="250" height="250" viewBox="0 0 250 250">${s}</svg>`;
+}
+
+function behaviorScreen(key, o) {
+  const lv = 3, x = 35, lx = cost(3);
+  const fill = o.fill(lv, TYPE.des);
+  const next = rank(lv + 1)[0];
+  const lvRow = key === 'A' ? `<div class="lv">${tile(lv, 'lg')}<span>Lv${lv}</span></div>`
+    : key === 'B' ? `<div class="lv">${rtext(lv, 20)}<span>Lv${lv}</span></div>`
+    : `<div class="lv"><span>Lv${lv}</span></div>`;
+  const eta = key === 'C'
+    ? `<div class="eta" style="color:${rankColor(lv)}">Lv${lv + 1} in 1h 05m</div>`
+    : `<div class="eta" style="color:${rankColor(lv + 1)}">${key === 'A' ? tile(lv + 1) : rtext(lv + 1, 15)}<span>in 1h 05m</span></div>`;
+  const pillLabel = key === 'C' ? `Lv${lv}` : key === 'A' ? tile(lv) : rtext(lv, 12);
+  const pillFill = key === 'B' ? rankFill(lv) : key === 'C' ? rankColor(lv) : '#4ade80';
+  const pillIcon = key === 'C' ? `<span class="ic" style="box-shadow:0 0 0 2px ${rankColor(lv)}">📖</span>` : `<span class="ic">📖</span>`;
+  return `<div class="phone"><div class="status"><span>9:41</span><span>87%</span></div>
+    <div class="nav"><div class="back">‹</div><div class="htile">${key === 'C' ? `📖${tile(lv, '', 'badge')}` : '📖'}</div>
+      <div class="htitle"><div class="t">Read a book</div><div class="s">🧠 Mind</div></div><div class="det"></div></div>
+    <div class="hcard"><div class="chips">
+      <div class="chip">${o.chip(lv)}<div class="mini"><div class="fill" style="width:${(x / lx) * 100}%;background:${fill}"></div></div><span>${x}/${lx}</span></div>
+      <div class="chip"><span style="color:#fbbf24">★★☆</span><span style="color:#fbbf24">1/2</span></div>
+      <div class="chip">🕑 <span>45m</span></div>
+      <div class="chip" style="background:#4ade8024;color:#4ade80">⏳ 18h</div>
+    </div><div class="caret">▾</div></div>
+    <div class="hint">Header folded (default)</div>
+    <div class="hcard" style="margin-top:8px"><div class="exp">
+      <div><div class="slab">Habit XP</div>
+        <div class="xrow" style="margin-top:0"><div class="xlab">${o.xlab(lv)}</div><div class="track"><div class="fill" style="width:${(x / lx) * 100}%;background:${fill}"></div></div><div class="xval">${x}/${lx}</div></div>
+        ${key === 'C' ? `<div class="sub">${lx - x} XP to Lv${lv + 1}</div>` : `<div class="sub">Lv${lv} · ${lx - x} XP to ${next}</div>`}
+      </div>
+      <div><div class="slab">Last logged</div><div class="sub" style="margin-top:0;color:#aaa">45m ago</div></div>
+    </div><div class="caret">▴</div></div>
+    <div class="hint">Header unfolded</div>
+    <div class="divider"></div>
+    <div class="sect">Timer screen</div>
+    <div class="timer">
+      <div class="ring">${ticks(lv, 0.12, 0.35, key)}
+        <div class="rc">${lvRow}<div class="time">23:41</div>${eta}<div class="st">Started 9:17</div></div>
+      </div>
+      <div class="tbtns"><div>Pause</div><div class="stop">Stop</div></div>
+    </div>
+    <div class="tpill"><div class="r1">${pillIcon}<span style="flex:1">Read a book</span><span>23:41</span></div>
+      <div class="r2"><span>${pillLabel}</span><div class="ttr"><div class="fill" style="width:35%;background:${pillFill}"></div></div><span style="min-width:34px;text-align:right">35/100</span></div></div>
+    <div class="hint">Floating timer pill</div>
+  </div>`;
+}
+
+opts.innerHTML = Object.entries(OPT).map(([k, o]) => `
+  <section class="opt">
+    <div class="about"><h2>${o.title}</h2><p>${o.text}</p><ul>${o.bullets.map(b => `<li>${b}</li>`).join('')}</ul>${k === 'C' ? '<span class="pick">My pick</span>' : ''}</div>
+    <div>${home(o)}<div class="cap">Routines (home)</div></div>
+    <div>${behaviorScreen(k, o)}<div class="cap">Behavior screen + Timer</div></div>
+  </section>`).join('');
+</script>
+</body>
+</html>

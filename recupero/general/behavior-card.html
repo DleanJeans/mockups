@@ -1,0 +1,262 @@
+<!doctype html><html><head><meta charset=utf8><meta name="mockup-date" content="2026-11-04T02:10:00+07:00"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Behavior Card Redesigns</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one column of option sections, each a real-size card mockup plus a short note. Single dark look to match Recupero. */
+:root {
+  color-scheme: dark;
+  --bg: #121212;
+  --card: #1e1e1e;
+  --card-line: #3a3a3a;
+  --tile: #2a2a2a;
+  --track: #3a3a3a;
+  --fg: #ffffff;
+  --muted: #9a9a9a;
+  --green: #4ade80;
+  --green-text: #5fbf5f;
+  --green-bg: #1f3a24;
+  --red: #e0443e;
+  --red-bg: #3a1f1f;
+  --gold: #fbbf24;
+  --tick: #121212;
+  --sans: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); }
+.wrap { max-width: 640px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 36px; }
+h1 { font-size: 26px; font-weight: 700; margin: 0; text-wrap: balance; }
+.lede { color: var(--muted); margin: 8px 0 0; line-height: 1.5; font-size: 14px; }
+.controls { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 10px; border-bottom: 1px solid var(--card-line); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 14px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.controls label { color: var(--muted); }
+.controls input[type=range] { flex: 1; min-width: 140px; accent-color: var(--green); }
+.controls output { font-variant-numeric: tabular-nums; min-width: 70px; font-weight: 600; }
+.controls input:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+section { display: flex; flex-direction: column; gap: 12px; }
+.tag { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--green-text); font-weight: 600; }
+h2 { font-size: 19px; margin: 0; font-weight: 600; }
+.note { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 0; max-width: 60ch; }
+.note b { color: var(--fg); font-weight: 500; }
+
+/* ---------- card base, copied from the screenshot ---------- */
+.card { background: var(--card); border: 1px solid var(--card-line); border-radius: 22px; padding: 16px 18px 16px 12px; display: flex; gap: 14px; align-items: stretch; }
+.rail { width: 4px; border-radius: 4px; background: var(--green); flex: none; }
+.left { display: flex; flex-direction: column; align-items: center; gap: 8px; flex: none; width: 76px; }
+.icon { width: 68px; height: 68px; border-radius: 16px; background: var(--tile); display: grid; place-items: center; font-size: 36px; flex: none; }
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.name { font-size: 21px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ago { color: var(--green-text); font-size: 13px; flex: none; }
+.lvrow { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.lvbar { flex: 1; height: 5px; border-radius: 5px; background: var(--track); position: relative; overflow: hidden; }
+.lvbar i { position: absolute; inset: 0 auto 0 0; width: 20%; background: var(--green); border-radius: 5px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { border-radius: 10px; padding: 6px 10px; font-size: 15px; font-weight: 600; display: flex; gap: 6px; align-items: center; }
+.chip.g { background: var(--green-bg); color: var(--green-text); }
+.chip.r { background: var(--red-bg); color: var(--red); }
+.today { color: var(--muted); font-size: 12px; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* ---------- shared threshold bar ---------- */
+.tbar { position: relative; height: 8px; border-radius: 8px; background: var(--track); }
+.tbar .fill { position: absolute; inset: 0 auto 0 0; background: var(--gold); border-radius: 8px; transition: width .25s; }
+.tbar .line { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--muted); border-radius: 1px; }
+.tbar .line.hit { background: var(--fg); }
+.tlabels { position: relative; height: 14px; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tlabels span { position: absolute; transform: translateX(-50%); }
+.tlabels span.hit { color: var(--gold); font-weight: 600; }
+
+/* A: bar under the icon */
+.a-left { width: 76px; display: flex; flex-direction: column; gap: 3px; }
+
+/* B: today row in main column */
+.b-row { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.b-row .tbar { flex: 1; height: 5px; }
+.b-row .tbar .line { top: -4px; bottom: -4px; }
+/* B/F: label and count columns match the Lv row so both bars share one width */
+.b-row .lbl, .lvrow .lbl { width: 40px; flex: none; }
+.b-row .cnt, .lvrow .cnt { width: 40px; flex: none; text-align: right; }
+
+/* F: segmented today row */
+.b-row .seg { flex: 1; height: 5px; }
+.b-row .seg div { border-radius: 5px; }
+.f-row { margin-top: 10px; }
+.segwrap { flex: 1; min-width: 0; position: relative; }
+.segwrap .seg { height: 5px; }
+.segwrap .tlabels { position: absolute; left: 0; right: 0; bottom: calc(100% + 1px); }
+
+/* C: rail is the bar */
+.c-rail { width: 6px; flex: none; position: relative; border-radius: 6px; background: var(--track); }
+.c-rail .fill { position: absolute; inset: auto 0 0 0; background: var(--gold); border-radius: 6px; transition: height .25s; }
+.c-rail .line { position: absolute; left: -4px; right: -4px; height: 2px; margin-top: -1px; background: var(--muted); border-radius: 1px; }
+.c-rail .line.hit { background: var(--fg); }
+
+/* D: segmented */
+.seg { display: flex; gap: 3px; height: 8px; }
+.seg div { background: var(--track); border-radius: 3px; position: relative; overflow: hidden; }
+.seg div i { position: absolute; inset: 0 auto 0 0; background: var(--gold); transition: width .25s; }
+
+/* E: ring */
+.ring { position: relative; width: 76px; height: 76px; flex: none; }
+.ring svg { position: absolute; inset: 0; }
+.ring .icon { position: absolute; inset: 9px; width: 58px; height: 58px; border-radius: 50%; font-size: 30px; }
+
+@media (max-width: 440px) {
+  .name { font-size: 18px; }
+  .chip { font-size: 13px; }
+  .left, .a-left { width: 64px; }
+  .icon { width: 58px; height: 58px; font-size: 30px; }
+  .ring { transform: scale(.84); transform-origin: top center; margin-bottom: -12px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Behavior Card redesigns</h1>
+    <p class="lede">Ideas for replacing the 1 2 3 stars and "Today: 1/2" on Recupero's Behavior Card. I guessed the star thresholds are 1, 2 and 4 reps a day. Drag the slider to see each version fill up. Past 4 reps the bars grow to fit today's count, so the threshold marks slide left.</p>
+  </header>
+
+  <div class="controls">
+    <label for="today">Done today</label>
+    <input id="today" type="range" min="0" max="10" step="1" value="1">
+    <output id="todayOut" for="today">1</output>
+  </div>
+
+  <section>
+    <span class="tag">Today</span>
+    <h2>Current card</h2>
+    <div class="card" id="cur"></div>
+  </section>
+
+  <section>
+    <span class="tag">Idea 1 · your pick</span>
+    <h2>A. Threshold bar under the icon</h2>
+    <p class="note">Same spot as the stars, so the layout barely moves. The bar fills with today's count, and a <b>vertical line marks each star threshold</b>. The number on a line turns gold once you pass it. Spacing is to scale, so a far third star looks far.</p>
+    <div class="card" id="a"></div>
+  </section>
+
+  <section>
+    <span class="tag">Idea 1 · variant</span>
+    <h2>B. Today bar beside the level bar</h2>
+    <p class="note">Moves the threshold bar into the main column as a second row that lines up with the Lv bar. Two bars with the same shape read as "today" and "overall". The left side keeps only the icon, which gives the name more room.</p>
+    <div class="card" id="b"></div>
+  </section>
+
+  <section>
+    <span class="tag">B + D</span>
+    <h2>F. Segmented today bar beside the level bar</h2>
+    <p class="note">B's layout with D's bar. The today row sits under the Lv bar, but it is split into one segment per star, each as wide as the reps it needs. The gaps mark the thresholds, with D's numbers above each segment's end.</p>
+    <div class="card" id="f"></div>
+  </section>
+
+  <section>
+    <span class="tag">Idea 1 · variant</span>
+    <h2>C. The green rail is the bar</h2>
+    <p class="note">The card already has a vertical green rail on its left edge. Turn it into a vertical progress bar that fills from the bottom, with a short notch at each threshold. It adds no new elements at all, but it is the quietest option, so it suits a list you glance at.</p>
+    <div class="card" id="c"></div>
+  </section>
+
+  <section>
+    <span class="tag">New idea</span>
+    <h2>D. One segment per star</h2>
+    <p class="note">Three segments, each as wide as the reps it needs, with the gaps doing the job of the threshold lines. Each segment fills on its own, so "one more for the next star" is very clear.</p>
+    <div class="card" id="d"></div>
+  </section>
+
+  <section>
+    <span class="tag">New idea</span>
+    <h2>E. Ring around the icon</h2>
+    <p class="note">A progress ring wraps the icon, with tick marks at the thresholds. It takes no extra space and looks like the activity rings people know from fitness apps.</p>
+    <div class="card" id="e"></div>
+  </section>
+</div>
+
+<script>
+const T = [1, 2, 4];          // guessed star thresholds (reps per day)
+const MAX = T[T.length - 1];
+const exercises = { name: "Dragon Squats", emoji: "🦵" };
+
+function nextTarget(n) { return T.find(t => t > n) ?? MAX; }
+let scale = MAX;               // grows past the top threshold when today's count is higher
+function pct(v) { return Math.min(v / scale, 1) * 100; }
+
+function mainCol(extra = "") {
+  return `<div class="main">
+    <div class="top"><span class="name">${exercises.name}</span><span class="ago">4m ago</span></div>
+    <div class="lvrow"><span class="lbl">Lv0</span><div class="lvbar"><i></i></div><span class="cnt">5/25</span></div>
+    ${extra}
+    <div class="chips"><span class="chip g">🔋 56m left</span><span class="chip r">↘ 23h 55m</span></div>
+  </div>`;
+}
+function icon() { return `<div class="icon" aria-hidden="true">${exercises.emoji}</div>`; }
+
+function tbar(n, withLabels) {
+  const lines = T.map(t => `<span class="line${n >= t ? " hit" : ""}" style="left:${pct(t)}%"></span>`).join("");
+  const labels = withLabels ? `<div class="tlabels">${T.map(t => `<span class="${n >= t ? "hit" : ""}" style="left:${pct(t)}%">${t}</span>`).join("")}</div>` : "";
+  return `${labels}<div class="tbar" role="progressbar" aria-valuemin="0" aria-valuemax="${MAX}" aria-valuenow="${Math.min(n, MAX)}"><span class="fill" style="width:${pct(n)}%"></span>${lines}</div>`;
+}
+
+function render(n) {
+  scale = Math.max(MAX, n);
+  const stars = T.filter(t => n >= t).length;
+  const todayTxt = `${n}/${nextTarget(n)}`;
+
+  document.getElementById("cur").innerHTML = `<div class="rail"></div>
+    <div class="left">${icon()}
+      <div class="today" style="color:var(--muted)">${[1,2,3].map((s,i)=>`<span style="color:${i<stars?"var(--gold)":"var(--muted)"}">${s}</span>`).join("&nbsp;&nbsp;")}<br><span style="font-size:18px;color:${stars?"var(--gold)":"var(--muted)"}">${[0,1,2].map(i=>i<stars?"★":"☆").join("")}</span></div>
+      <div class="today">Today:<br>${todayTxt}</div>
+    </div>${mainCol()}`;
+
+  document.getElementById("a").innerHTML = `<div class="rail"></div>
+    <div class="left">${icon()}
+      <div class="a-left">${tbar(n, true)}</div>
+      <div class="today">Today ${todayTxt}</div>
+    </div>${mainCol()}`;
+
+  document.getElementById("b").innerHTML = `<div class="rail"></div>
+    <div class="left">${icon()}</div>
+    ${mainCol(`<div class="b-row"><span class="lbl">Today</span>${tbar(n, false)}<span class="cnt">${todayTxt}</span></div>`)}`;
+
+  const cLines = T.map(t => `<span class="line${n >= t ? " hit" : ""}" style="top:${100 - pct(t)}%"></span>`).join("");
+  document.getElementById("c").innerHTML = `<div class="c-rail" role="progressbar" aria-valuemin="0" aria-valuemax="${MAX}" aria-valuenow="${Math.min(n, MAX)}"><span class="fill" style="height:${pct(n)}%"></span>${cLines}</div>
+    <div class="left">${icon()}<div class="today">Today<br>${todayTxt}</div></div>${mainCol()}`;
+
+  let prev = 0;
+  const segs = T.map(t => {
+    const w = t - prev, f = Math.max(0, Math.min(n - prev, w)) / w * 100; prev = t;
+    return `<div style="flex:${w}"><i style="width:${f}%"></i></div>`;
+  }).join("") + (n > MAX ? `<div style="flex:${n - MAX}"><i style="width:100%"></i></div>` : "");
+  const segLabels = `<div class="tlabels">${T.map(t=>`<span class="${n>=t?"hit":""}" style="left:${pct(t)}%;transform:translateX(-100%)">${t}</span>`).join("")}${n > MAX ? `<span class="hit" style="left:100%;transform:translateX(-100%)">${n}</span>` : ""}</div>`;
+  document.getElementById("d").innerHTML = `<div class="rail"></div>
+    <div class="left">${icon()}<div class="a-left">${segLabels}<div class="seg">${segs}</div></div>
+    <div class="today">Today ${todayTxt}</div></div>${mainCol()}`;
+
+  document.getElementById("f").innerHTML = `<div class="rail"></div>
+    <div class="left">${icon()}</div>
+    ${mainCol(`<div class="b-row f-row"><span class="lbl">Today</span><div class="segwrap">${segLabels}<div class="seg" role="progressbar" aria-valuemin="0" aria-valuemax="${MAX}" aria-valuenow="${Math.min(n, MAX)}">${segs}</div></div><span class="cnt">${todayTxt}</span></div>`)}`;
+
+  const r = 34, C = 2 * Math.PI * r;
+  const ticks = T.map(t => {
+    const a = (pct(t) / 100) * 2 * Math.PI - Math.PI / 2;
+    const x1 = 38 + (r - 6) * Math.cos(a), y1 = 38 + (r - 6) * Math.sin(a);
+    const x2 = 38 + (r + 6) * Math.cos(a), y2 = 38 + (r + 6) * Math.sin(a);
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${n >= t ? "var(--fg)" : "var(--muted)"}" stroke-width="2" stroke-linecap="round"/>`;
+  }).join("");
+  document.getElementById("e").innerHTML = `<div class="rail"></div>
+    <div class="left"><div class="ring" role="progressbar" aria-valuemin="0" aria-valuemax="${MAX}" aria-valuenow="${Math.min(n, MAX)}">
+      <svg viewBox="0 0 76 76" width="76" height="76" aria-hidden="true">
+        <circle cx="38" cy="38" r="${r}" fill="none" stroke="var(--track)" stroke-width="5"/>
+        <circle cx="38" cy="38" r="${r}" fill="none" stroke="var(--gold)" stroke-width="5" stroke-linecap="round"
+          stroke-dasharray="${C * pct(n) / 100} ${C}" transform="rotate(-90 38 38)"/>
+        ${ticks}
+      </svg>${icon()}</div>
+      <div class="today">Today ${todayTxt}</div></div>${mainCol()}`;
+}
+
+const slider = document.getElementById("today"), out = document.getElementById("todayOut");
+function update() { const n = +slider.value; out.textContent = n === 1 ? "1 rep" : `${n} reps`; render(n); }
+slider.addEventListener("input", update);
+update();
+</script>
+
+</body></html>

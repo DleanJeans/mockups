@@ -1,0 +1,141 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="mockup-date" content="2026-11-09T09:29:04+07:00"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0b;color:#eee;font-family:-apple-system,"Inter","Segoe UI",Roboto,sans-serif;width:1600px;padding:24px}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:26px}
+h2{font-size:17px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.pick{background:#F9A825;color:#000;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px}
+.desc{font-size:11.5px;line-height:1.55;color:#bbb;min-height:118px;margin-bottom:12px}
+.desc b{color:#fff}
+.phone{background:#121212;border:1px solid #2a2a2a;border-radius:22px;height:400px;padding:16px 12px 10px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.title{font-size:18px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.title .r{margin-left:auto;font-size:13px;color:#888;font-weight:500}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{font-size:10.5px;padding:4px 9px;border-radius:12px;border:1px solid #333;background:#1a1a1a;color:#ccc;white-space:nowrap}
+.chip.on{border-color:#F9A825;color:#fff;background:#2a2410}
+.chip.dash{border-style:dashed}
+.card{background:#1e1e1e;border-radius:10px;padding:9px 10px;display:flex;align-items:center;gap:10px;margin-bottom:6px;font-size:12.5px}
+.card .em{width:28px;height:28px;border-radius:8px;background:#2a2a2a;display:flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+.card .sub{font-size:10px;color:#888;margin-top:2px}
+.card .r{margin-left:auto;font-size:10px;color:#888;text-align:right}
+.green{color:#4ade80}.amber{color:#fbbf24}.red{color:#f87171}
+.nav{margin-top:auto;display:flex;justify-content:space-around;border-top:1px solid #222;padding-top:8px;font-size:9.5px;color:#888}
+.nav div{text-align:center;padding:4px 8px;border-radius:8px}
+.nav .on{background:#222;color:#fff}
+.nav i{display:block;font-style:normal;font-size:13px;margin-bottom:2px}
+.strip{display:flex;gap:8px;margin-bottom:10px;overflow:hidden}
+.sc{flex:none;width:118px;background:#1b1b1b;border:1px solid #2c2c2c;border-radius:12px;padding:9px}
+.sc .n{font-size:12px;font-weight:600;margin:4px 0 6px}
+.bar{height:5px;border-radius:3px;background:#2e2e2e;overflow:hidden}
+.bar i{display:block;height:100%;background:#4ade80;border-radius:3px}
+.sc .m{font-size:9.5px;color:#888;margin-top:5px}
+.sc.add{width:70px;border-style:dashed;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#888;font-size:10px}
+.lbl{font-size:9.5px;letter-spacing:.08em;color:#777;text-transform:uppercase;margin:8px 2px 6px}
+.seg{display:flex;background:#1a1a1a;border-radius:10px;padding:3px;margin-bottom:10px}
+.seg div{flex:1;text-align:center;font-size:11.5px;padding:6px;border-radius:8px;color:#888}
+.seg .on{background:#333;color:#fff;font-weight:600}
+.big{background:#1e1e1e;border-radius:12px;padding:11px;margin-bottom:8px}
+.big .h{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600}
+.big .h .r{margin-left:auto;font-size:10px;color:#888;font-weight:400}
+.pills{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}
+.pills span{font-size:10px;background:#2a2a2a;border-radius:8px;padding:3px 7px;color:#ccc}
+.pills span.done{color:#4ade80;background:#15291b}
+.btn{background:#fff;color:#000;font-weight:700;font-size:12.5px;border-radius:10px;padding:10px;text-align:center}
+.btn.sm{font-size:10.5px;padding:5px 10px;border-radius:8px;display:inline-block}
+.btn.ghost{background:#2a2a2a;color:#eee}
+.chk{width:20px;height:20px;border-radius:6px;border:2px solid #555;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900}
+.chk.on{background:#4ade80;border-color:#4ade80;color:#000}
+.chk.skip{border-color:#444;color:#666;font-size:10px}
+.card.sel{outline:1.5px solid #F9A825;background:#262113}
+.dim{opacity:.4}
+.bottombar{position:absolute;left:0;right:0;bottom:0;background:#1b1b1b;border-top:1px solid #333;padding:12px;display:flex;gap:8px;align-items:center}
+.input{background:#2a2a2a;border-radius:9px;padding:9px 10px;font-size:12.5px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.input .ph{color:#777}
+.drag{color:#555;font-size:14px;letter-spacing:-2px}
+.x{color:#666;font-size:12px}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#1b1b1b;border-radius:18px 18px 0 0;border-top:1px solid #333;padding:10px 12px 12px}
+.grab{width:36px;height:4px;background:#444;border-radius:2px;margin:0 auto 10px}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.prog{display:flex;align-items:center;gap:8px;font-size:11px;color:#aaa;margin-bottom:10px}
+.prog .bar{flex:1;height:7px}
+.toast{position:absolute;left:12px;right:12px;bottom:58px;background:#eee;color:#111;border-radius:9px;padding:9px 11px;font-size:11px;display:flex;justify-content:space-between;font-weight:600}
+.meta{font-size:10px;color:#6aa9e8;margin-top:2px}
+.focus{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.focus .e{font-size:54px;width:96px;height:96px;background:#1e1e1e;border-radius:26px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.dots{display:flex;gap:5px;justify-content:center;margin-bottom:12px}
+.dots i{width:22px;height:5px;border-radius:3px;background:#333}
+.dots i.d{background:#4ade80}.dots i.c{background:#fff}
+.notes{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px}
+.note{background:#161616;border:1px solid #2a2a2a;border-radius:12px;padding:14px 16px;font-size:11.5px;line-height:1.6;color:#ccc}
+.note h3{font-size:13.5px;color:#fff;margin-bottom:8px}
+.note.mine{background:#1f1a0c;border-color:#5c4a12}
+.note table{border-collapse:collapse;width:100%}
+.note td{padding:3px 6px 3px 0;vertical-align:top;border-bottom:1px solid #242424}
+.note td:first-child{color:#fff;font-weight:600;white-space:nowrap}
+.note ul{padding-left:16px}
+.note b{color:#fff}
+
+.row{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.pill{display:flex;align-items:center;gap:6px;flex:none;padding:7px 11px;border-radius:18px;border:1px solid #2c2c2c;background:#1b1b1b;font-size:12px;font-weight:600;position:relative;overflow:hidden;white-space:nowrap}
+.pill .f{position:absolute;left:0;top:0;bottom:0;background:#1d3a26;z-index:0}
+.pill>*:not(.f){position:relative;z-index:1}
+.pill .m{font-size:10px;color:#888;font-weight:500}
+.pill.done{border-color:#2f5a3c}.pill.done .m{color:#4ade80}
+.pill.add{border-style:dashed;color:#888;padding:7px 12px}
+.prow{display:flex;gap:6px;margin:0 0 10px;overflow:hidden}
+.hdr{white-space:nowrap;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;padding:8px 10px;background:#1b1b1b;border:1px solid #2c2c2c;border-radius:12px;margin-bottom:10px}
+.hdr .r{margin-left:auto;color:#888;font-weight:500;font-size:11px}
+.dotrow{display:flex;gap:3px}.dotrow i{width:14px;height:5px;border-radius:3px;background:#333}.dotrow i.d{background:#4ade80}.dotrow i.h{background:#5a8f6a}
+.up{white-space:nowrap;overflow:hidden;background:#1b1b1b;border:1px solid #3a5a3a;border-radius:12px;padding:8px 10px;margin-bottom:10px;display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600}
+.up .bar{flex:none;width:34px}
+.ghost{opacity:.35}
+.hl{box-shadow:0 0 0 1.5px #F9A825;border-radius:8px}
+.cards3{display:flex;gap:6px;margin-bottom:10px}
+.big3{flex:none;width:92px;height:70px;background:#1e1e1e;border:1px solid #333;border-radius:12px;padding:7px;font-size:11px;font-weight:700}
+.sizebar{position:absolute;right:6px;top:70px;font-size:9px;color:#F9A825;writing-mode:vertical-rl}
+.notes{grid-template-columns:1fr 1fr!important}
+</style></head><body>
+<div class="row">
+<div><h2>Now</h2><div class="desc">Reference: three cards, each 112 tall, so the strip alone takes about a fifth of the screen before the chips and the first behaviour.</div>
+<div class="phone"><div class="title">Routines <span class="r">🔍 &nbsp;⚙</span></div><div class="cards3"><div class="big3">🌅<br>Morning<div class="bar" style="margin-top:6px"><i style="width:0"></i></div></div><div class="big3" style="border-color:#3a5a3a">😴<br>Bedtime<div class="bar" style="margin-top:6px"><i style="width:100%"></i></div></div><div class="big3">🎒<br>Go out<div class="bar" style="margin-top:6px"><i style="width:0"></i></div></div></div><div class="chips"><span class="chip on">All 186</span><span class="chip">⏳ Cooldown</span><span class="chip">🍎 Food</span><span class="chip">💪 Fitness</span></div><div class="card"><div class="em">🪥</div><div>Brush teeth<div class="sub">Today 07:12</div></div><div class="r green">ready</div></div>
+<div class="card"><div class="em">🧴</div><div>Wash face<div class="sub">Today 07:14</div></div></div>
+<div class="card"><div class="em">🍳</div><div>Breakfast<div class="sub">Yesterday</div></div></div></div></div>
+
+<div><h2>A · One row of chips <span class="pick">PICK</span></h2><div class="desc">Each checklist becomes a slim pill about 36 tall: emoji, name and a count. The pill fills green as you go, and a finished one turns into a ✓. Scrolls sideways, <b>+</b> at the end. Saves roughly 76 px and one tap still runs it, long-press edits.</div>
+<div class="phone"><div class="title">Routines <span class="r">🔍 &nbsp;⚙</span></div>
+<div class="prow"><span class="pill"><span class="f" style="width:50%"></span><span>🌅</span><span>Morning</span><span class="m">2/4</span></span><span class="pill done"><span class="f" style="width:100%"></span><span>😴</span><span>Bedtime</span><span class="m">✓</span></span><span class="pill"><span>🎒</span><span>Go out</span><span class="m">1</span></span><span class="pill add">＋</span></div>
+<div class="chips"><span class="chip on">All 186</span><span class="chip">⏳ Cooldown</span><span class="chip">🍎 Food</span><span class="chip">💪 Fitness</span></div><div class="card"><div class="em">🪥</div><div>Brush teeth<div class="sub">Today 07:12</div></div><div class="r green">ready</div></div>
+<div class="card"><div class="em">🧴</div><div>Wash face<div class="sub">Today 07:14</div></div></div>
+<div class="card"><div class="em">🍳</div><div>Breakfast<div class="sub">Yesterday</div></div></div></div></div>
+
+<div><h2>B · Collapsible header</h2><div class="desc">One row says <b>Checklists · 1 of 3 done today</b> with tiny progress ticks. Tap it to expand to the full cards (or the chips from A), tap again to fold. The choice is remembered. Costs about 40 px when collapsed, and a tap to start a checklist.</div>
+<div class="phone"><div class="title">Routines <span class="r">🔍 &nbsp;⚙</span></div>
+<div class="hdr">✅ Checklists <span class="dotrow"><i class="h"></i><i class="d"></i><i></i></span><span class="r">1/3 ⌄</span></div>
+<div class="chips"><span class="chip on">All 186</span><span class="chip">⏳ Cooldown</span><span class="chip">🍎 Food</span><span class="chip">💪 Fitness</span></div><div class="card"><div class="em">🪥</div><div>Brush teeth<div class="sub">Today 07:12</div></div><div class="r green">ready</div></div>
+<div class="card"><div class="em">🧴</div><div>Wash face<div class="sub">Today 07:14</div></div></div>
+<div class="card"><div class="em">🍳</div><div>Breakfast<div class="sub">Yesterday</div></div></div></div></div>
+
+<div><h2>C · Only what's next</h2><div class="desc">One slim row shows the checklist that matters now: the one you started, else the one whose reminder time is closest. Progress bar plus <b>Continue</b>. Others sit behind <b>+2 ›</b>. Smallest option (about 44 px), but you can't see all checklists at once.</div>
+<div class="phone"><div class="title">Routines <span class="r">🔍 &nbsp;⚙</span></div>
+<div class="up">🌅 Morning <div class="bar"><i style="width:50%"></i></div><span style="font-size:10px;color:#888;font-weight:500">2/4</span><span class="btn sm" style="margin-left:auto;font-size:10px;padding:4px 8px">Continue</span><span style="font-size:11px;color:#888;font-weight:600">+2 ›</span></div>
+<div class="chips"><span class="chip on">All 186</span><span class="chip">⏳ Cooldown</span><span class="chip">🍎 Food</span><span class="chip">💪 Fitness</span></div><div class="card"><div class="em">🪥</div><div>Brush teeth<div class="sub">Today 07:12</div></div><div class="r green">ready</div></div>
+<div class="card"><div class="em">🧴</div><div>Wash face<div class="sub">Today 07:14</div></div></div>
+<div class="card"><div class="em">🍳</div><div>Breakfast<div class="sub">Yesterday</div></div></div></div></div>
+
+<div><h2>D · Inside the chip row</h2><div class="desc">No extra row at all. Checklists sit as green-outlined chips at the start of the category chips: <b>🌅 Morning 2/4</b>. Zero added height, but they scroll away with the categories and the + New entry moves to the end of the chips or into the menu.</div>
+<div class="phone"><div class="title">Routines <span class="r">🔍 &nbsp;⚙</span></div>
+<div class="chips" style="flex-wrap:nowrap;overflow:hidden"><span class="chip" style="border-color:#3a5a3a">🌅 Morning 2/4</span><span class="chip" style="border-color:#3a5a3a">😴 ✓</span><span class="chip" style="border-color:#3a5a3a">🎒 Go out</span><span class="chip on">All 186</span><span class="chip">⏳ Cooldown</span></div>
+<div class="card"><div class="em">🪥</div><div>Brush teeth<div class="sub">Today 07:12</div></div><div class="r green">ready</div></div>
+<div class="card"><div class="em">🧴</div><div>Wash face<div class="sub">Today 07:14</div></div></div>
+<div class="card"><div class="em">🍳</div><div>Breakfast<div class="sub">Yesterday</div></div></div></div></div>
+</div>
+<div class="notes"><div class="note mine"><h3>My pick: A, plus fold finished ones</h3><ul>
+<li><b>A</b> keeps every checklist visible and one tap from running, which is the point of the feature, at a third of the height</li>
+<li>Once today's run is finished the pill shrinks to just its emoji and a ✓, so a full day of checklists leaves a thin row</li>
+<li>Hidden while searching or in select mode, as now</li>
+<li>If you want it even smaller later, B can wrap A: fold the whole row into the header</li></ul></div>
+<div class="note"><h3>Trade-offs</h3><table>
+<tr><td>A</td><td>Best balance. Names get cut off if you have many checklists, but it scrolls.</td></tr>
+<tr><td>B</td><td>Smallest when you ignore it, but hides progress until tapped.</td></tr>
+<tr><td>C</td><td>Great for one morning routine, weak once you have several.</td></tr>
+<tr><td>D</td><td>No extra height, but checklists get lost among category chips.</td></tr></table></div></div>
+</body></html>

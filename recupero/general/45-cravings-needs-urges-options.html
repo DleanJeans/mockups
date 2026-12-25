@@ -1,0 +1,252 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="mockup-date" content="2026-11-24T10:20:00+07:00"><title>Cravings redesign</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0b;color:#eee;font-family:Roboto,"Segoe UI",Inter,sans-serif,"Noto Color Emoji";width:2296px;padding:24px 28px}
+h1{font-size:24px;margin-bottom:4px}.sub{font-size:13px;color:#999;margin-bottom:18px;line-height:1.55;max-width:2200px}.sub b{color:#ddd}
+.grid{display:grid;grid-template-columns:repeat(5,412px);gap:32px}
+.col h2{font-size:16px;margin:0 0 4px;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.pick{background:#F9A825;color:#000;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px}
+.desc{font-size:12px;line-height:1.55;color:#bbb;margin-bottom:10px;min-height:118px}.desc b{color:#fff}
+.pros{font-size:11.5px;line-height:1.5;color:#999;margin-top:10px}.pros b{color:#4ade80}.pros i{color:#f87171;font-style:normal;font-weight:700}
+.phone{width:412px;height:915px;border:2px solid #2a2a2a;border-radius:30px;position:relative;overflow:hidden;background:#121212}
+.sbar{height:26px;font-size:12px;color:#ddd;padding:6px 20px;display:flex;justify-content:space-between}
+.hdr{display:flex;justify-content:space-between;align-items:center;padding:6px 16px 8px}
+.hdr .t{font-size:26px;font-weight:700;white-space:nowrap}.hdr .ic{color:#ccc;font-size:18px;display:flex;gap:16px;align-items:center}
+.body{padding:0 16px;height:776px;overflow:hidden}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:12px 2px 6px}
+.lab{font-size:11px;color:#888;letter-spacing:1.2px;text-transform:uppercase;font-weight:600;white-space:nowrap}
+.act{font-size:12px;color:#aaa;white-space:nowrap;display:flex;gap:12px}
+.card{background:#1e1e1e;border-radius:14px;padding:6px 12px}
+/* need row */
+.nr{padding:5px 0}.nm{display:flex;align-items:center;gap:8px}
+.em{width:22px;text-align:center;font-size:16px;flex:none}
+.nl{width:84px;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+.tr{flex:1;height:10px;border-radius:5px;background:#2a2a2a;position:relative;overflow:hidden}
+.tr .f{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.tr .k{position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.38)}
+.pc{min-width:40px;text-align:right;font-size:13px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dt{font-size:11.5px;color:#888;margin-left:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g{color:#4ade80}.r{color:#f87171}.a{color:#fbbf24}.bg-g{background:#4ade80}.bg-r{background:#f87171}.bg-a{background:#fbbf24}.bg-o{background:#fb923c}.o{color:#fb923c}
+/* urge row: rising bar with striped fill to read as "building up" */
+.ufill{background:repeating-linear-gradient(135deg,#f87171 0 6px,#e35d5d 6px 12px)}
+.ufill.a{background:repeating-linear-gradient(135deg,#fbbf24 0 6px,#e0a514 6px 12px)}
+.ufill.o{background:repeating-linear-gradient(135deg,#fb923c 0 6px,#e57b26 6px 12px)}
+.ico{width:30px;height:30px;border-radius:8px;flex:none;display:grid;place-items:center;font-size:18px;background:#2a2a2a}
+.ur{padding:7px 0;display:flex;gap:10px;align-items:center}
+.ur .mid{flex:1;min-width:0}
+.ur .top{display:flex;align-items:center;gap:8px}
+.ur .un{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:118px;flex:none}
+.ur .dt{margin-left:0}
+.btn{font-size:12px;font-weight:700;padding:6px 10px;border-radius:9px;white-space:nowrap;flex:none}
+.btn.r{background:#7f1d1d;color:#fecaca}.btn.g{background:#14532d;color:#bbf7d0}.btn.ghost{background:#2a2a2a;color:#ccc}
+.line{height:1px;background:#2a2a2a;margin:2px 0}
+.pill{display:inline-flex;gap:6px;align-items:center;font-size:12px;padding:5px 10px;border-radius:999px;background:#1e1e1e;color:#ccc;white-space:nowrap}
+.riding{border:1.5px solid #4ade80;border-radius:14px;padding:9px 12px;display:flex;gap:10px;align-items:center;background:#16241a}
+.riding .n{font-size:14px;font-weight:600;white-space:nowrap}.riding .d{font-size:12px;color:#a5d6a7;white-space:nowrap}
+.search{display:flex;gap:8px;align-items:center;background:#1e1e1e;border:1px solid #333;border-radius:12px;padding:10px 12px;color:#666;font-size:14px;white-space:nowrap}
+.seg{display:flex;background:#1e1e1e;border-radius:10px;padding:3px;margin:0 16px 4px}
+.seg div{flex:1;text-align:center;padding:7px 0;font-size:13px;font-weight:600;color:#888;border-radius:8px;white-space:nowrap}
+.seg .on{background:#333;color:#fff}
+.nav{position:absolute;left:12px;right:12px;bottom:10px;height:64px;border-radius:18px;background:#1a1a1a;border:1px solid #2a2a2a;display:flex;align-items:center;justify-content:space-around}
+.nav div{font-size:11px;color:#777;text-align:center;white-space:nowrap;padding:5px 8px;border-radius:12px}
+.nav div span{display:block;font-size:18px;margin-bottom:2px}
+.nav .on{background:#262626;color:#fff}
+.fab{position:absolute;right:18px;bottom:88px;height:48px;padding:0 18px;border-radius:24px;background:#7f1d1d;color:#fecaca;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;box-shadow:0 4px 14px #000a;white-space:nowrap}
+.fab.l{left:18px;right:auto;background:#2a2a2a;color:#ddd;width:48px;padding:0;justify-content:center}
+.stats{display:flex;gap:8px}
+.st{flex:1;background:#1e1e1e;border-radius:12px;padding:8px 12px}
+.st .l{font-size:10px;color:#888;letter-spacing:1px;text-transform:uppercase;white-space:nowrap}.st .v{font-size:20px;font-weight:700}
+.squares{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sq{background:#1e1e1e;border-radius:12px;height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;color:#aaa;white-space:nowrap}
+.sq b{font-size:24px;font-weight:400}
+.cr{display:flex;align-items:center;gap:10px;padding:8px 0}
+.cr .n{flex:1;font-size:14px;white-space:nowrap}.cr .x{font-size:12px;color:#fbbf24;font-weight:700;white-space:nowrap}
+.pair{background:#1e1e1e;border-radius:14px;padding:8px 12px 10px;margin-bottom:8px}
+.pair .sub2{font-size:10.5px;color:#777;letter-spacing:1px;text-transform:uppercase;margin:6px 0 0 30px;white-space:nowrap}
+.inst{margin:6px 0 0 30px;display:flex;gap:6px;align-items:center;font-size:12px;color:#a5d6a7;white-space:nowrap}
+.inst .chip{background:#14532d;color:#bbf7d0;padding:3px 8px;border-radius:8px;font-weight:600}
+.hero{background:linear-gradient(135deg,#2a1414,#1e1e1e);border:1px solid #3a2020;border-radius:16px;padding:12px 14px}
+.hero .big{font-size:22px;font-weight:700;white-space:nowrap}.hero .s{font-size:12px;color:#bbb;margin-top:2px;white-space:nowrap}
+.tl{position:relative;height:58px;margin-top:10px}
+.tl .ax{position:absolute;left:0;right:0;top:28px;height:2px;background:#333}
+.tl .now{position:absolute;left:0;top:14px;bottom:10px;width:2px;background:#fff}
+.tl .dot{position:absolute;top:21px;transform:translateX(-50%);font-size:14px}
+.tl .tk{position:absolute;top:40px;font-size:10px;color:#777;transform:translateX(-50%);white-space:nowrap}
+.q{display:flex;align-items:center;gap:10px;padding:8px 0}
+.q .when{width:58px;font-size:12px;font-weight:700;white-space:nowrap;flex:none}
+.q .n{flex:1;min-width:0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q .n small{display:block;font-size:11.5px;color:#888}
+.note{margin-top:24px;display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:20px}
+.box{background:#161616;border:1px solid #262626;border-radius:10px;padding:14px 18px;font-size:12.5px;line-height:1.65;color:#bbb}.box b{color:#fff}.box h3{font-size:14px;color:#fff;margin-bottom:6px}
+.edit{background:#1e1e1e;border-radius:12px;padding:10px 12px;margin-top:6px}
+.edit .row2{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;white-space:nowrap}.edit .row2 span:last-child{color:#fbbf24;font-weight:600}
+</style></head><body>
+<h1>45 · Cravings: Needs move in, coping urges get rising bars</h1>
+<div class="sub">Today Cravings shows low needs, week tiles, then a list of every undesirable behaviour with only "Last done 2w ago". Nothing on it changes during the day, so there is little reason to open it. The fix: put <b>both kinds of pull</b> here. <b>Needs</b> drain (green bars going down, act when low). <b>Urges</b> for coping behaviours fill up (striped red bars going up since you last did it, ride it out when high). Each urge has its own <b>rate</b> (learned from how often you do it), <b>resets to 0 when you log it</b>, drops when you ride one out, and maps to the 1-5 urge scale. Cues keeps what actually <i>triggers</i> you: check-in, places, moods, body, reminders. All phones are drawn at Galaxy S20 FE width (412 dp) with the longest real labels.</div>
+<div class="grid">
+
+<!-- ============ CUES AFTER ============ -->
+<div class="col"><h2>0 · Cues after the move (all options)</h2>
+<div class="desc">Needs panel (with Sunlight, Cardio, History, sort, settings) leaves Cues whole. Cues becomes purely <b>what sets you off</b>: the check-in squares at the top, then Places, Moods and Body with XP, and the Reminders tab. Shorter, and the check-in card is now the first thing you see. A Needs-settings shortcut stays in Settings › Needs.</div>
+<div class="phone"><div class="sbar"><span>10:14</span><span>▾ ◢ 82%</span></div>
+<div class="hdr"><div class="t">Cues</div><div class="ic">⚙</div></div>
+<div class="seg"><div class="on">Cues</div><div>Reminders</div></div>
+<div class="body">
+<div class="sec"><span class="lab">Right now · 🔥 6-day streak</span><span class="act">+5 XP</span></div>
+<div class="squares"><div class="sq"><b>😌</b>Calm</div><div class="sq"><b>😴</b>Tired</div><div class="sq"><b>😤</b>Stressed</div><div class="sq"><b>＋</b>Other</div></div>
+<div class="sec"><span class="lab">Places</span><span class="act">Add ›</span></div>
+<div class="card"><div class="cr"><span class="em">🏠</span><span class="n">Home</span><span class="x">1,240 XP</span></div><div class="line"></div><div class="cr"><span class="em">🎮</span><span class="n">Gaming café</span><span class="x">310 XP</span></div><div class="line"></div><div class="cr"><span class="em">🏢</span><span class="n">Office</span><span class="x">180 XP</span></div></div>
+<div class="sec"><span class="lab">Moods</span></div>
+<div class="card"><div class="cr"><span class="em">😴</span><span class="n">Tired</span><span class="x">420 XP</span></div><div class="line"></div><div class="cr"><span class="em">😤</span><span class="n">Stressed</span><span class="x">260 XP</span></div><div class="line"></div><div class="cr"><span class="em">🥱</span><span class="n">Bored</span><span class="x">190 XP</span></div></div>
+<div class="sec"><span class="lab">Body</span></div>
+<div class="card"><div class="cr"><span class="em">😪</span><span class="n">Sleepy</span><span class="x">150 XP</span></div><div class="line"></div><div class="cr"><span class="em">🤕</span><span class="n">Aches</span><span class="x">40 XP</span></div></div>
+</div>
+<div class="nav"><div class="on"><span>👁</span>Cues</div><div><span>🔥</span>Cravings</div><div><span>⇄</span>Routines</div><div><span>▦</span>Daily</div><div><span>✓</span>Tasks</div></div>
+</div>
+<div class="pros"><b>+</b> Cues and Cravings finally match the Atomic Habits loop: Cue = trigger, Craving = drive.<br><i>–</i> Mood/body check-ins and needs are now one tab apart (the check-in notification still covers it).</div>
+</div>
+
+<!-- ============ A ============ -->
+<div class="col"><h2>A · One board: Needs + Urges <span class="pick">RECOMMENDED</span></h2>
+<div class="desc">One scroll with two sections that look alike. <b>Needs</b> is the full Cues panel moved over (sorted by %, History, settings). <b>Urges</b> lists your coping behaviours as rising bars, highest first, with the time it will cross its line. Tap an urge to <b>Ride it out</b>, tap the % to log that you did it (resets it). Week tiles shrink into one line in the header. "Feeling the pull?" search becomes a FAB for anything not on the list.</div>
+<div class="phone"><div class="sbar"><span>10:14</span><span>▾ ◢ 82%</span></div>
+<div class="hdr"><div class="t">Cravings</div><div class="ic"><span class="pill">✊ 3 beaten · <span class="r">1 gave in</span></span>⚙</div></div>
+<div class="body">
+<div class="riding"><span class="ico">🦸</span><div style="flex:1"><div class="n">Riding out Star Arena</div><div class="d">7:42 left · urge 3/5</div></div><span class="btn g">Open</span></div>
+<div class="sec"><span class="lab">Urges · rising</span><span class="act"><span>＋ Add</span></div>
+<div class="card">
+<div class="ur"><span class="ico">🦸</span><div class="mid"><div class="top"><span class="un">Star Arena</span><div class="tr"><div class="f ufill" style="width:84%"></div><div class="k" style="left:70%"></div></div><span class="pc r">84%</span></div><div class="dt">Past your line · rises 5%/h · 16h ago</div></div></div>
+<div class="line"></div>
+<div class="ur"><span class="ico">📜</span><div class="mid"><div class="top"><span class="un">Doomscrolling</span><div class="tr"><div class="f ufill o" style="width:61%"></div><div class="k" style="left:70%"></div></div><span class="pc o">61%</span></div><div class="dt">Hits line ~2:30 PM · copes for Fun</div></div></div>
+<div class="line"></div>
+<div class="ur"><span class="ico">🍩</span><div class="mid"><div class="top"><span class="un">Snacking</span><div class="tr"><div class="f ufill a" style="width:38%"></div><div class="k" style="left:70%"></div></div><span class="pc a">38%</span></div><div class="dt">Hits line Thu ~11 PM · 9d ago</div></div></div>
+<div class="line"></div>
+<div class="ur"><span class="ico">🎮</span><div class="mid"><div class="top"><span class="un">Gaming café</span><div class="tr"><div class="f ufill a" style="width:22%"></div><div class="k" style="left:70%"></div></div><span class="pc a">22%</span></div><div class="dt">Hits line in 9d · 2w ago</div></div></div>
+</div>
+<div class="sec"><span class="lab">Needs · draining</span><span class="act"><span>↕ By %</span><span>History ›</span></span></div>
+<div class="card">
+<div class="nr"><div class="nm"><span class="em">🏠</span><span class="nl">Tidiness</span><div class="tr"><div class="f bg-r" style="width:2%"></div><div class="k" style="left:30%"></div></div><span class="pc r">0%</span></div><div class="dt r">Act on it · 3 spots</div></div>
+<div class="nr"><div class="nm"><span class="em">🛋️</span><span class="nl">Comfort</span><div class="tr"><div class="f bg-r" style="width:2%"></div><div class="k" style="left:30%"></div></div><span class="pc r">0%</span></div><div class="dt r">Act on it · Sleep, Lie in bed</div></div>
+<div class="nr"><div class="nm"><span class="em">🚶</span><span class="nl">Movement</span><div class="tr"><div class="f bg-r" style="width:2%"></div><div class="k" style="left:30%"></div></div><span class="pc r">0%</span></div><div class="dt r">Act on it · Pushups, Squats</div></div>
+<div class="nr"><div class="nm"><span class="em">⚡</span><span class="nl">Energy</span><div class="tr"><div class="f bg-r" style="width:5%"></div><div class="k" style="left:30%"></div></div><span class="pc r">5%</span></div><div class="dt r">Act on it · Sleep, Lie in bed</div></div>
+<div class="nr"><div class="nm"><span class="em">🧼</span><span class="nl">Hygiene</span><div class="tr"><div class="f bg-o" style="width:21%"></div><div class="k" style="left:30%"></div></div><span class="pc o">21%</span></div><div class="dt o">Act on it · Shower</div></div>
+<div class="nr"><div class="nm"><span class="em">🎮</span><span class="nl">Fun</span><div class="tr"><div class="f bg-a" style="width:34%"></div><div class="k" style="left:30%"></div></div><span class="pc a">34%</span></div><div class="dt">Low around 1 PM</div></div>
+<div class="nr"><div class="nm"><span class="em">☀️</span><span class="nl">Sunlight</span><div class="tr"><div class="f bg-g" style="width:40%"></div></div><span class="pc g">40%</span></div><div class="dt">12 of 30 min today</div></div>
+</div>
+</div>
+<div class="fab l">🔍</div>
+<div class="nav"><div><span>👁</span>Cues</div><div class="on"><span>🔥</span>Cravings</div><div><span>⇄</span>Routines</div><div><span>▦</span>Daily</div><div><span>✓</span>Tasks</div></div>
+</div>
+<div class="pros"><b>+</b> One glance shows everything pulling at you, and the bars move every time you open it.<br><b>+</b> Almost all parts exist already (NeedsPanel, Ride it out, urge 1-5).<br><i>–</i> Long once you add many needs and urges (both sections collapse to the top 4 + "Show all").</div>
+</div>
+
+<!-- ============ B ============ -->
+<div class="col"><h2>B · Two tabs: Urges | Needs</h2>
+<div class="desc">Same parts as A, split by a segmented control like Cues | Reminders. <b>Urges</b> (default) has Riding out, the rising bars with a <b>Ride it out</b> button on each, the week tiles and Recent. <b>Needs</b> is the Cues panel moved over unchanged. The tab label shows a count of what is past its line so you know when to switch.</div>
+<div class="phone"><div class="sbar"><span>10:14</span><span>▾ ◢ 82%</span></div>
+<div class="hdr"><div class="t">Cravings</div><div class="ic">⚙</div></div>
+<div class="seg"><div class="on">Urges · 1</div><div>Needs · 5</div></div>
+<div class="body">
+<div class="stats" style="margin-top:8px"><div class="st"><div class="l">Beaten this week</div><div class="v g">3</div></div><div class="st"><div class="l">Gave in this week</div><div class="v r">1</div></div></div>
+<div class="sec"><span class="lab">Riding out</span></div>
+<div class="riding"><span class="ico">🦸</span><div style="flex:1"><div class="n">Star Arena</div><div class="d">7:42 left · urge 3/5</div></div><span class="btn g">Open</span></div>
+<div class="sec"><span class="lab">Coping urges</span><span class="act">＋ Add</span></div>
+<div class="card">
+<div class="ur"><span class="ico">📜</span><div class="mid"><div class="top"><span class="un">Doomscrolling</span><div class="tr"><div class="f ufill o" style="width:61%"></div><div class="k" style="left:70%"></div></div><span class="pc o">61%</span></div><div class="dt">Urge 3/5 · line ~2:30 PM</div></div><span class="btn r">Ride</span></div>
+<div class="line"></div>
+<div class="ur"><span class="ico">🍩</span><div class="mid"><div class="top"><span class="un">Snacking</span><div class="tr"><div class="f ufill a" style="width:38%"></div><div class="k" style="left:70%"></div></div><span class="pc a">38%</span></div><div class="dt">Urge 2/5 · 9d ago</div></div><span class="btn r">Ride</span></div>
+<div class="line"></div>
+<div class="ur"><span class="ico">🎮</span><div class="mid"><div class="top"><span class="un">Gaming café</span><div class="tr"><div class="f ufill a" style="width:22%"></div><div class="k" style="left:70%"></div></div><span class="pc a">22%</span></div><div class="dt">Urge 2/5 · 2w ago</div></div><span class="btn r">Ride</span></div>
+<div class="line"></div>
+<div class="ur"><span class="ico">📵</span><div class="mid"><div class="top"><span class="un">Phone in Bed</span><div class="tr"><div class="f ufill a" style="width:9%"></div><div class="k" style="left:70%"></div></div><span class="pc a">9%</span></div><div class="dt">Urge 1/5 · 5mo ago</div></div><span class="btn r">Ride</span></div>
+</div>
+<div class="sec"><span class="lab">Something else?</span></div>
+<div class="search">🔍 What do you want to do?</div>
+<div class="sec"><span class="lab">Recent</span></div>
+<div class="card"><div class="cr"><span class="em">🎮</span><span class="n">Go to gaming café</span><span class="x r">Gave in</span></div><div class="line"></div><div class="cr"><span class="em">🦸</span><span class="n">Star Arena</span><span class="x g">Beaten</span></div></div>
+</div>
+<div class="nav"><div><span>👁</span>Cues</div><div class="on"><span>🔥</span>Cravings</div><div><span>⇄</span>Routines</div><div><span>▦</span>Daily</div><div><span>✓</span>Tasks</div></div>
+</div>
+<div class="pros"><b>+</b> Each tab stays short; Needs move with zero redesign.<br><i>–</i> Needs hide behind a tap, so you see them less than on Cues today. The link between a low need and an urge is invisible.</div>
+</div>
+
+<!-- ============ C ============ -->
+<div class="col"><h2>C · Root causes: need → coping urge</h2>
+<div class="desc">Each coping behaviour gets a <b>"Copes for"</b> need (Star Arena → Fun, Lie in bed → Energy). The screen groups by need: the draining need bar on top, the urges it feeds below it, and a <b>"Do instead"</b> chip with the best healthy behaviour that fills the same need. Urges rise <b>faster while their need is low</b>. Unlinked urges sit in "Other urges" at the bottom.</div>
+<div class="phone"><div class="sbar"><span>10:14</span><span>▾ ◢ 82%</span></div>
+<div class="hdr"><div class="t">Cravings</div><div class="ic"><span class="pill">✊ 3 · <span class="r">1</span></span>⚙</div></div>
+<div class="body" style="padding-top:4px">
+<div class="pair">
+<div class="nr"><div class="nm"><span class="em">🎮</span><span class="nl">Fun</span><div class="tr"><div class="f bg-a" style="width:34%"></div><div class="k" style="left:30%"></div></div><span class="pc a">34%</span></div></div>
+<div class="sub2">Feeds these urges</div>
+<div class="ur" style="padding:5px 0 2px"><span class="ico">🦸</span><div class="mid"><div class="top"><span class="un">Star Arena</span><div class="tr"><div class="f ufill" style="width:84%"></div><div class="k" style="left:70%"></div></div><span class="pc r">84%</span></div></div></div>
+<div class="ur" style="padding:2px 0"><span class="ico">📜</span><div class="mid"><div class="top"><span class="un">Doomscrolling</span><div class="tr"><div class="f ufill o" style="width:61%"></div><div class="k" style="left:70%"></div></div><span class="pc o">61%</span></div></div></div>
+<div class="inst">Do instead <span class="chip">🎸 Guitar +40% Fun</span><span class="chip">📖 Read</span></div>
+</div>
+<div class="pair">
+<div class="nr"><div class="nm"><span class="em">⚡</span><span class="nl">Energy</span><div class="tr"><div class="f bg-r" style="width:5%"></div><div class="k" style="left:30%"></div></div><span class="pc r">5%</span></div></div>
+<div class="sub2">Feeds these urges</div>
+<div class="ur" style="padding:5px 0 2px"><span class="ico">📵</span><div class="mid"><div class="top"><span class="un">Phone in Bed</span><div class="tr"><div class="f ufill o" style="width:55%"></div><div class="k" style="left:70%"></div></div><span class="pc o">55%</span></div></div></div>
+<div class="inst">Do instead <span class="chip">😴 Nap 20 min</span><span class="chip">☀️ Walk out</span></div>
+</div>
+<div class="pair">
+<div class="nr"><div class="nm"><span class="em">👥</span><span class="nl">Social</span><div class="tr"><div class="f bg-o" style="width:24%"></div><div class="k" style="left:30%"></div></div><span class="pc o">24%</span></div></div>
+<div class="sub2">Feeds these urges</div>
+<div class="ur" style="padding:5px 0 2px"><span class="ico">🎮</span><div class="mid"><div class="top"><span class="un">Gaming café</span><div class="tr"><div class="f ufill a" style="width:22%"></div><div class="k" style="left:70%"></div></div><span class="pc a">22%</span></div></div></div>
+<div class="inst">Do instead <span class="chip">📞 Call a friend</span></div>
+</div>
+<div class="sec"><span class="lab">Other needs</span><span class="act">History ›</span></div>
+<div class="card">
+<div class="nr"><div class="nm"><span class="em">🏠</span><span class="nl">Tidiness</span><div class="tr"><div class="f bg-r" style="width:2%"></div><div class="k" style="left:30%"></div></div><span class="pc r">0%</span></div></div>
+<div class="nr"><div class="nm"><span class="em">🚶</span><span class="nl">Movement</span><div class="tr"><div class="f bg-r" style="width:2%"></div><div class="k" style="left:30%"></div></div><span class="pc r">0%</span></div></div>
+<div class="nr"><div class="nm"><span class="em">🧼</span><span class="nl">Hygiene</span><div class="tr"><div class="f bg-o" style="width:21%"></div><div class="k" style="left:30%"></div></div><span class="pc o">21%</span></div></div>
+</div>
+<div class="sec"><span class="lab">Other urges</span></div>
+<div class="card"><div class="ur"><span class="ico">🍩</span><div class="mid"><div class="top"><span class="un">Snacking</span><div class="tr"><div class="f ufill a" style="width:38%"></div><div class="k" style="left:70%"></div></div><span class="pc a">38%</span></div></div></div></div>
+</div>
+<div class="fab l">🔍</div>
+<div class="nav"><div><span>👁</span>Cues</div><div class="on"><span>🔥</span>Cravings</div><div><span>⇄</span>Routines</div><div><span>▦</span>Daily</div><div><span>✓</span>Tasks</div></div>
+</div>
+<div class="pros"><b>+</b> Shows <i style="color:#4ade80">why</i> the urge is high and what would actually fix it. Most coaching value.<br><i>–</i> Needs a "Copes for" field on each coping behaviour, and the nesting gets busy with many links.</div>
+</div>
+
+<!-- ============ D ============ -->
+<div class="col"><h2>D · Up next: one queue of pulls</h2>
+<div class="desc">No sections. A top card says how strong the pull is right now, with a <b>timeline of today</b> marking when each bar crosses its line (needs going below, urges going above). Under it, one list sorted by <b>when it will pull at you</b>: "Now", "2:30 PM", "Tonight". Needs show "Do it", urges show "Ride". Full bars live behind "All bars ›".</div>
+<div class="phone"><div class="sbar"><span>10:14</span><span>▾ ◢ 82%</span></div>
+<div class="hdr"><div class="t">Cravings</div><div class="ic">⚙</div></div>
+<div class="body">
+<div class="hero"><div class="big">Pull is <span class="r">high</span> right now</div><div class="s">1 urge past its line, 5 needs low · 3 beaten this week</div>
+<div class="tl"><div class="ax"></div><div class="now"></div>
+<span class="dot" style="left:4%">🦸</span><span class="dot" style="left:30%">📜</span><span class="dot" style="left:52%">🍽️</span><span class="dot" style="left:78%">📵</span><span class="dot" style="left:94%">😴</span>
+<span class="tk" style="left:3%">Now</span><span class="tk" style="left:30%">2:30 PM</span><span class="tk" style="left:52%">6 PM</span><span class="tk" style="left:78%">11 PM</span></div></div>
+<div class="sec"><span class="lab">Up next</span><span class="act">All bars ›</span></div>
+<div class="card">
+<div class="q"><span class="when r">Now</span><span class="ico">🦸</span><div class="n">Star Arena<small>Urge 84% · rising 5%/h</small></div><span class="btn r">Ride</span></div><div class="line"></div>
+<div class="q"><span class="when r">Now</span><span class="ico">⚡</span><div class="n">Energy<small>Need 5% · Sleep, Lie in bed</small></div><span class="btn g">Do it</span></div><div class="line"></div>
+<div class="q"><span class="when r">Now</span><span class="ico">🚶</span><div class="n">Movement<small>Need 0% · Pushups, Squats</small></div><span class="btn g">Do it</span></div><div class="line"></div>
+<div class="q"><span class="when r">Now</span><span class="ico">🧼</span><div class="n">Hygiene<small>Need 21% · Shower</small></div><span class="btn g">Do it</span></div><div class="line"></div>
+<div class="q"><span class="when o">2:30 PM</span><span class="ico">📜</span><div class="n">Doomscrolling<small>Urge 61% · copes for Fun</small></div><span class="btn ghost">Ride</span></div><div class="line"></div>
+<div class="q"><span class="when a">6 PM</span><span class="ico">🍽️</span><div class="n">Hunger<small>Need 58% · Cook, Eat out</small></div><span class="btn ghost">Do it</span></div><div class="line"></div>
+<div class="q"><span class="when a">11 PM</span><span class="ico">📵</span><div class="n">Phone in Bed<small>Urge 55% · before sleep</small></div><span class="btn ghost">Ride</span></div>
+</div>
+</div>
+<div class="fab l">🔍</div>
+<div class="nav"><div><span>👁</span>Cues</div><div class="on"><span>🔥</span>Cravings</div><div><span>⇄</span>Routines</div><div><span>▦</span>Daily</div><div><span>✓</span>Tasks</div></div>
+</div>
+<div class="pros"><b>+</b> Answers "what should I deal with first?" in one line, and lets you plan around a pull before it hits.<br><i>–</i> Bars are one tap away, and the queue changes order a lot, which can feel jumpy.</div>
+</div>
+</div>
+
+<div class="note">
+<div class="box"><h3>How a coping urge bar works (all options)</h3>
+<b>Add:</b> "＋ Add" in Urges, or a new <b>"Coping mechanism"</b> switch on the behaviour form (any type: red undesirable, amber neutral, green desirable). Optional <b>"Copes for"</b> need.<br>
+<b>Rises:</b> from 0% at your last log to 100% after the behaviour's <b>full-in</b> time. Default = your median gap between logs (Star Arena ~20 h, Snacking ~2 w), editable like a need's rate. Line at 70% = "past your line" (and an optional push, same engine as need nudges).<br>
+<b>Resets:</b> logging the behaviour sets it to 0. <b>Ride it out</b> and beating it drops it by 40% (urge surfing works, but the pull comes back sooner than after giving in).<br>
+<b>Urge 1-5:</b> bar ÷ 20, shown on the row. When you rate the urge in Ride it out, the bar jumps to that level and the rate learns from it, like need check-ins do.</div>
+<div class="box"><h3>Edit sheet for one urge</h3>
+<div class="edit"><div class="row2"><span>🦸 Star Arena</span><span>84%</span></div><div class="row2"><span>Full in</span><span>20 h (learned)</span></div><div class="row2"><span>Line</span><span>70%</span></div><div class="row2"><span>Ride it out lowers by</span><span>40%</span></div><div class="row2"><span>Copes for</span><span>Fun</span></div><div class="row2"><span>Notify past line</span><span>On</span></div></div>
+</div>
+<div class="box"><h3>Recommendation: A, plus C's "Copes for" line</h3>
+<b>A</b> is the smallest step that fixes "I don't open it": Needs come over as they are, the bars change every hour, and the dead "Last done 5mo ago" list turns into urges that are actually rising. Add C's <b>"Copes for"</b> as an optional field and show it on the urge row ("copes for Fun"), with a "Do instead" chip in Ride it out. That gets most of C's insight without the nested layout. D's "hits line ~2:30 PM" text is already on each A row. The tab can keep the name Cravings: needs and urges are both cravings in the Atomic Habits sense. This is JS only (no APK), and nothing is built until you pick.</div>
+</div>
+</body></html>

@@ -1,0 +1,155 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="mockup-date" content="2026-12-07T10:18:31+07:00"><meta name="viewport" content="width=device-width,initial-scale=1"><title>75 · Overlay drag-out, Dismiss, per-app memory, transparency</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0b;color:#eee;font-family:Roboto,"Segoe UI",Inter,sans-serif,"Noto Color Emoji";padding:20px 22px 40px}
+h1{font-size:21px;margin-bottom:4px}.sub{font-size:13px;color:#aaa;margin-bottom:16px;line-height:1.55;max-width:1100px}.sub b{color:#eee}
+section{border-top:1px solid #222;padding:18px 0 22px}
+section h2{font-size:16px;margin-bottom:4px}
+.desc{font-size:12.5px;line-height:1.6;color:#bbb;max-width:1100px;margin-bottom:12px}.desc b{color:#fff}
+.row{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
+.live{display:flex;flex-direction:column;gap:6px}
+.lhead{display:flex;align-items:center;gap:8px;font-size:13px;color:#ddd}
+.play{background:#4ADE80;color:#0b0b0b;border:none;border-radius:16px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tag{font-size:11px;padding:2px 8px;border-radius:10px;background:#2a2a2a;color:#aaa}.tag.new{background:#14532d;color:#86efac}
+.frame{width:247px;height:549px;position:relative;overflow:hidden;border:2px solid #2a2a2a;border-radius:20px}
+/* S20 FE 412 x 915 dp, drawn at 60% */
+.phone{width:412px;height:915px;position:absolute;left:0;top:0;transform:scale(.6);transform-origin:0 0;background:#10121a;overflow:hidden}
+.sbar{height:28px;font-size:12px;color:#ddd;padding:6px 18px;display:flex;justify-content:space-between}
+.app{position:absolute;inset:28px 0 0 0;padding:16px 20px;font-size:17px;line-height:1.9;color:#5b6070}
+.app .t{font-size:22px;font-weight:700;color:#c9cde0;margin-bottom:8px}
+.card{position:absolute;background:#151a16;border:2px solid #4ADE80;border-radius:18px;padding:9px 12px 10px;display:flex;flex-direction:column;gap:7px;box-shadow:0 4px 16px #0008;width:250px;transform-origin:50% 50%}
+.r1{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.appic{flex:none;width:26px;height:26px;border-radius:22%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px;background:linear-gradient(135deg,#6d5ce8,#3b2a8f)}
+.nm{color:#e8f5ec;font-size:15px}.tm{color:#4ADE80;font-weight:700;font-size:17px;margin-left:auto;font-variant-numeric:tabular-nums}
+.r2{display:flex;align-items:center;gap:7px;font-size:13px;color:#cfe9d7;white-space:nowrap}
+.r2 .e{width:26px;text-align:center;font-size:16px}
+.track{flex:1;height:7px;background:#ffffff1f;border-radius:4px;overflow:hidden}.fill{height:100%;width:64%;background:#4ADE80}
+.pct{font-weight:700;color:#4ADE80;min-width:34px;text-align:right}
+.tab{position:absolute;width:56px;background:#151a16;border:2px solid #4ADE80;border-right:none;border-radius:20px 0 0 20px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 0 10px;box-shadow:0 4px 14px #0008}
+.tab .appic{width:34px;height:34px;font-size:16px}
+.ring{width:38px;height:38px;border-radius:50%;background:conic-gradient(#4ADE80 0 64%,#444 64% 100%);display:grid;place-items:center;position:relative;font-size:17px}
+.ring::after{content:"";position:absolute;inset:4px;background:#151a16;border-radius:50%}.ring span{position:relative;z-index:1}
+.dis{position:absolute;left:206px;top:807px;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;padding:14px 28px;border-radius:30px;background:#444;color:#fff;font-size:20px;white-space:nowrap;box-shadow:0 4px 14px #0008;opacity:0;transition:background .15s,transform .15s,opacity .15s}
+.dis.hot{background:#e0335a;transform:translate(-50%,-50%) scale(1.12)}
+.dis.chamfer{clip-path:polygon(4% 0,96% 0,100% 12%,100% 88%,96% 100%,4% 100%,0 88%,0 12%);border-radius:6px}
+.finger{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#ffffff40;border:2px solid #ffffffaa;opacity:0;z-index:20;pointer-events:none}
+.cap{position:absolute;left:12px;right:12px;bottom:14px;font-size:15px;color:#eee;background:#000b;border-radius:10px;padding:8px 10px;z-index:30;text-align:center}
+.note{background:#161616;border:1px solid #262626;border-radius:10px;padding:12px 16px;font-size:12.5px;line-height:1.65;color:#bbb;max-width:520px}.note b{color:#fff}
+.note code{background:#222;padding:1px 5px;border-radius:4px;color:#86efac;font-size:12px}
+table{border-collapse:collapse;font-size:12px;margin-top:6px}td,th{border:1px solid #2a2a2a;padding:4px 8px;text-align:left}th{color:#888;font-weight:500}tr.cur td{background:#14532d55;color:#fff}
+.seg{display:flex;gap:4px}.seg button{background:#222;color:#ccc;border:1px solid #333;border-radius:12px;padding:4px 10px;font-size:12px;cursor:pointer}.seg button.on{background:#4ADE80;color:#000;font-weight:700}
+.rec{color:#86efac;font-weight:700}
+</style></head><body>
+<h1>75 · Floating timer: drag-out, Dismiss, per-app memory, see-through</h1>
+<div class="sub">Your four asks, each with <b>Now</b> vs <b>New</b> where it moves. Press <b>▶ Play</b> above a phone to run that phone. Drawn at 412 x 915 dp (S20 FE), shown at 60%. Nothing is coded yet; say <b>go ahead</b> (or what to change) and I'll build it as one APK.</div>
+
+<!-- 1 -->
+<section><h2>1 · Dragging it out from the side</h2>
+<div class="desc"><b>Now:</b> the half-cut tab follows your finger in every direction (your first screenshot). <b>New:</b> once your finger moves past 6 dp, the tab <b>opens into the full card exactly like a tap does</b>, sliding out sideways at the <b>same height</b> (locked vertically, 180 ms). Only then does the card <b>glide to your finger</b>, now slower: pick <b>1.5x (225 ms)</b> or <b>2x (300 ms)</b> next to Play (1x is the first version's 150 ms) and follow it. The card <b>always stays inside the screen</b>: it stops at the edges even if your finger goes past. Let go near an edge to dock again, anywhere else to leave it free. The finger in the demo goes down, up and down again so the glide is easier to see.</div>
+<div class="row">
+ <div class="live"><div class="lhead"><button class="play" onclick="play('d1old')">▶ Play</button><span class="tag">Now</span></div><div class="frame"><div class="phone" id="d1old"></div></div></div>
+ <div class="live"><div class="lhead"><button class="play" onclick="play('d1new')">▶ Play</button><span class="tag new">New</span><div class="seg" id="gseg"><button onclick="gm(1)">1x</button><button class="on" onclick="gm(1.5)">1.5x</button><button onclick="gm(2)">2x</button></div></div><div class="frame"><div class="phone" id="d1new"></div></div></div>
+</div></section>
+
+<!-- 2 -->
+<section><h2>2 · Over Dismiss</h2>
+<div class="desc"><b>Now:</b> the card jumps to a fixed spot above Dismiss, and Dismiss loses its round corners when it grows (it grows past its own window, so the corners get cut). <b>New:</b> Dismiss keeps its <b>fully round pill</b> when it turns red and grows (the window gets room for the growth). The card <b>shrinks to 62% and stays under your finger</b>, drawn <b>on top of</b> the pill, so you can slide it around over Dismiss. Let go there and it shrinks away.</div>
+<div class="row">
+ <div class="live"><div class="lhead"><button class="play" onclick="play('d2old')">▶ Play</button><span class="tag">Now</span></div><div class="frame"><div class="phone" id="d2old"></div></div></div>
+ <div class="live"><div class="lhead"><button class="play" onclick="play('d2new')">▶ Play</button><span class="tag new">New</span></div><div class="frame"><div class="phone" id="d2new"></div></div></div>
+</div></section>
+
+<!-- 3 -->
+<section><h2>3 · Remembered per app</h2>
+<div class="desc">Each app keeps its own <b>place and state</b>: <b>docked</b> (left or right edge + height), <b>free</b> (the card where you dropped it), or <b>dismissed</b>. Switching apps moves the overlay to that app's saved spot. The demo switches Lyricsionary → Star Arena → YouTube → back.</div>
+<div class="row">
+ <div class="live"><div class="lhead"><button class="play" onclick="play('d3')">▶ Play</button><span class="tag new">New</span></div><div class="frame"><div class="phone" id="d3"></div></div></div>
+ <div class="note"><b>Where it's stored:</b> the overlay's own settings file on the phone (<code>timer-overlay</code>, same place as today's single position), one entry per app:<br>
+ <code>place:&lt;app package&gt;</code> = <code>{state, side, x, y}</code>
+ <table id="d3tbl"><tr><th>App</th><th>State</th><th>Where</th></tr>
+ <tr data-k="0"><td>Lyricsionary</td><td>docked</td><td>right edge, y 300</td></tr>
+ <tr data-k="1"><td>Star Arena</td><td>free</td><td>x 80, y 430</td></tr>
+ <tr data-k="2"><td>YouTube</td><td>dismissed</td><td>(last spot kept)</td></tr></table>
+ <br><b>How it's restored:</b> the app-switch watcher (accessibility service, already running) tells the overlay which app is in front, also while a normal timer runs. The overlay looks up that app's entry and puts itself there, with no animation.<br>
+ <b>An app with no entry yet</b> starts where you last left the overlay in any app (not dismissed).<br>
+ <b>Dismissed</b> now sticks for that app, also next time you open it. Bring it back with <b>Show overlay</b> in the notification while that app is open; that clears it for that app only. Opening Recupero no longer un-dismisses everything.<br>
+ <b>Screen rotation</b>: positions are saved as a share of the screen, so they still land on screen.</div>
+</div></section>
+
+<!-- 4 -->
+<section><h2>4 · Semi-transparent, with a setting</h2>
+<div class="desc">Default <b>75%</b> while it sits still, <b>fully solid while you touch it or it's peeking</b>. A new <b>Floating timer</b> card in Settings has an <b>Opacity</b> slider from <b>5% to 100%</b> (steps of 5). Moving the slider changes the overlay right away the next time it shows. Drag the slider next to the preview to try it.</div>
+<div class="row">
+ <div class="live"><div class="lhead"><input id="opr" type="range" min="5" max="100" step="5" value="75" oninput="op(this.value/100)" style="width:120px;accent-color:#4ADE80"><b id="opv" style="min-width:38px">75%</b><button class="play" id="touchbtn" onmousedown="touch(1)" onmouseup="touch(0)" onmouseleave="touch(0)" ontouchstart="touch(1)" ontouchend="touch(0)">Hold = touch</button></div>
+ <div class="frame"><div class="phone" id="d4"></div></div></div>
+ <div class="live"><div class="lhead"><span class="tag new">Settings screen</span></div>
+ <div class="frame"><div class="phone" style="background:#121212"><div class="sbar"><span>09:41</span><span>▾ ◉ 82%</span></div>
+  <div style="padding:14px 18px;font-size:22px;font-weight:600;color:#eee">Settings</div>
+  <div style="padding:0 16px;font-size:13px;color:#888;letter-spacing:.5px;margin-top:6px">FLOATING TIMER</div>
+  <div style="margin:8px 16px;background:#1c1c1c;border:1px solid #262626;border-radius:14px;padding:14px 16px;color:#ddd;font-size:16px">
+   <div style="display:flex;justify-content:space-between;white-space:nowrap"><span>Opacity when idle</span><b id="setv" style="color:#4ADE80">75%</b></div>
+   <input id="opr2" type="range" min="5" max="100" step="5" value="75" oninput="op(this.value/100)" style="width:100%;margin:14px 0 6px;accent-color:#4ADE80;height:28px">
+   <div style="display:flex;justify-content:space-between;font-size:13px;color:#777"><span>5%</span><span>100%</span></div>
+   <div style="font-size:13px;color:#888;margin-top:10px;line-height:1.5">Solid while you touch it.</div></div>
+  <div style="padding:0 16px;font-size:13px;color:#888;letter-spacing:.5px;margin-top:18px">SHOPPING TIMER APP</div>
+  <div style="margin:8px 16px;height:120px;background:#1c1c1c;border:1px solid #262626;border-radius:14px"></div>
+ </div></div></div>
+</div></section>
+
+<script>
+const LYR=`<div class="t">Lyricsionary</div>I've been walking down this empty road<br>nothing but the echo of my <b style="color:#8b86ff">footsteps</b><br><span style="color:#888">bước chân · footsteps</span><br>the city lights are fading out of view<br>and every sign I pass says turn around<br><span style="color:#888">quay lại · turn around</span><br>but I keep on going, keep on going<br>till the morning finds me here<br>I remember every word you said<br>written on the back of an old receipt<br><span style="color:#888">hoá đơn · receipt</span><br>every line a promise, every promise gone<br>still I'm singing it out loud<br>hold the note a little longer now<br>let the silence answer back`;
+const APPS={lyr:{n:'Lyricsionary',ic:'♫',bg:'#10121a',body:LYR},mr:{n:'Star Arena',ic:'M',bg:'#1a1210',body:'<div class="t" style="color:#f5c26b">MARVEL RIVALS</div><div style="height:420px;border-radius:12px;background:linear-gradient(160deg,#3b2410,#120c08);margin-top:10px"></div>'},yt:{n:'YouTube',ic:'▶',bg:'#0f0f0f',body:'<div class="t" style="color:#fff">YouTube</div><div style="height:230px;border-radius:12px;background:#222;margin:10px 0"></div><div style="height:16px;width:80%;background:#2a2a2a;border-radius:6px"></div><div style="height:16px;width:55%;background:#2a2a2a;border-radius:6px;margin-top:10px"></div>'}};
+function cardHTML(a){a=APPS[a||'lyr'];return `<div class="r1"><div class="appic">${a.ic}</div><span class="nm">${a.n}</span><span class="tm">01:28</span></div><div class="r2"><span class="e">🎮</span><span>Fun</span><div class="track"><div class="fill"></div></div><span class="pct">64%</span></div>`}
+function tabHTML(a){a=APPS[a||'lyr'];return `<div class="appic">${a.ic}</div><div class="ring"><span>🎮</span></div>`}
+function setup(id,app){const p=document.getElementById(id);const a=APPS[app||'lyr'];p.style.background=a.bg;p.innerHTML=`<div class="sbar"><span>09:41</span><span>▾ ◉ 82%</span></div><div class="app">${a.body}</div><div class="dis">✕&nbsp; Dismiss</div><div class="tab"></div><div class="card"></div><div class="finger"></div><div class="cap" style="display:none"></div>`;const q=s=>p.querySelector(s);q('.tab').innerHTML=tabHTML(app);q('.card').innerHTML=cardHTML(app);return {p,tab:q('.tab'),card:q('.card'),dis:q('.dis'),f:q('.finger'),cap:q('.cap')}}
+const ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3);const lerp=(a,b,t)=>a+(b-a)*t;const seg=(t,a,b)=>ease((t-a)/(b-a));
+function pos(el,x,y,s=1,o=1){el.style.left=x+'px';el.style.top=y+'px';el.style.transform=`scale(${s})`;el.style.opacity=o;el.style.display=o<=0?'none':''}
+function cap(e,txt){e.cap.style.display=txt?'':'none';e.cap.textContent=txt||''}
+const CW=250,CH=88,TW=56,TH=118;
+// finger path for demo 1 (dp)
+const WP=[[300,384,360],[520,320,345],[1000,220,600],[1550,190,230],[2100,230,640],[2500,200,420]];
+function fing1(t){if(t<=WP[0][0])return[WP[0][1],WP[0][2]];for(let i=1;i<WP.length;i++){const[a,ax,ay]=WP[i-1],[b,bx,by]=WP[i];if(t<=b){const k=(t-a)/(b-a),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;return[lerp(ax,bx,e),lerp(ay,by,e)]}}const l=WP[WP.length-1];return[l[1],l[2]]}
+const clampX=x=>Math.max(0,Math.min(412-CW,x)),clampY=y=>Math.max(28,Math.min(915-CH,y));
+const DEMOS={
+ d1old:{len:3200,init:()=>setup('d1old'),frame(e,t){const[fx,fy]=fing1(t);const on=t>150&&t<2600;pos(e.f,fx,fy,1,on?1:0);e.card.style.display='none';
+  const dx=fx-384,dy=fy-360;pos(e.tab,412-TW+(t>300?dx:0),300+(t>300?dy:0));cap(e,t>500?'Half-cut tab follows the finger both ways':'')}},
+ d1new:{len:3300,init:()=>setup('d1new'),frame(e,t){const[fx,fy]=fing1(t);const on=t>150&&t<2600;pos(e.f,fx,fy,1,on?1:0);
+  // grab offset: finger relative to card centre-ish
+  const lockX=412-CW-12,lockY=300+(TH-CH)/2;
+  if(t<400){pos(e.tab,412-TW,300);pos(e.card,0,0,1,0);cap(e,'');return}
+  pos(e.tab,0,0,1,0);
+  let x,y;
+  if(t<580){const k=seg(t,400,580);x=lerp(412-TW,lockX,k);y=lockY;cap(e,'1. Opens like a tap, height locked')}
+  else{const G=580+150*glide;const tx=clampX(fx-60),ty=clampY(fy-CH/2);const k=seg(t,580,G);x=lerp(lockX,tx,k);y=lerp(lockY,ty,k);cap(e,t<G?'2. Glides to the finger (height was locked)':t<2600?'3. Follows the finger, kept on screen':'Dropped: stays free here')}
+  e.card.style.clipPath=t<580?`inset(0 ${Math.max(0,(x+CW)-412)}px 0 0)`:'';pos(e.card,x,y)}},
+ d2old:{len:2800,init:()=>{const e=setup('d2old');e.dis.classList.add('chamfer');return e},frame(e,t){d2(e,t,false)}},
+ d2new:{len:2800,init:()=>setup('d2new'),frame(e,t){d2(e,t,true)}},
+ d3:{len:5600,init:()=>({}),frame(e,t){const i=t<1400?0:t<2800?1:t<4200?2:0;const app=['lyr','mr','yt'][i];if(e.app!==app){Object.assign(e,setup('d3',app));e.app=app;
+   document.querySelectorAll('#d3tbl tr[data-k]').forEach(r=>r.classList.toggle('cur',+r.dataset.k===i))}
+  pos(e.f,0,0,1,0);pos(e.tab,0,0,1,0);pos(e.card,0,0,1,0);
+  if(i===0){pos(e.tab,412-TW,300);cap(e,'Lyricsionary: docked right')}
+  if(i===1){pos(e.card,80,430);cap(e,'Star Arena: free, mid-screen')}
+  if(i===2){cap(e,'YouTube: dismissed, stays hidden')}
+  const local=t%1400;e.p.querySelector('.app').style.opacity=local<200?local/200:1}}
+};
+function d2(e,t,isNew){
+ const start=[206,300];let fx,fy;
+ if(t<300){[fx,fy]=start}else if(t<1100){const k=seg(t,300,1100);fx=lerp(206,206,k);fy=lerp(300,800,k)}else if(t<2000){const k=(t-1100)/900;fx=206+Math.sin(k*Math.PI*2)*45;fy=800+Math.sin(k*Math.PI*4)*8}else{fx=206;fy=800}
+ pos(e.tab,0,0,1,0);const rel=t>2000;pos(e.f,fx,fy,1,t>150&&!rel?1:0);
+ e.dis.style.opacity=t>350&&t<2300?1:0;const over=Math.hypot(fx-206,fy-807)<110&&t>350;e.dis.classList.toggle('hot',over);e.dis.style.zIndex=isNew?1:5;e.card.style.zIndex=isNew?5:1;
+ let cx=fx-CW/2,cy=fy-CH/2,s=1;
+ if(over){s=.62;if(!isNew){cx=206-CW/2;cy=807-64-CH/2}}
+ let o=1;if(rel){const k=seg(t,2000,2300);s=s*(1-k);o=1-k}
+ pos(e.card,cx,cy,s,o);
+ cap(e,over?(isNew?'Pill stays round, card under your finger':'Card stuck above, pill corners cut'):t>300&&!rel?'Dragging…':rel?'Dismissed':'')}
+const running={};let glide=1.5;
+function gm(v){glide=v;document.querySelectorAll('#gseg button').forEach(b=>b.classList.toggle('on',b.textContent===v+'x'));play('d1new')}
+function play(id){const d=DEMOS[id];const e=d.init();const t0=performance.now();const tok=Symbol();running[id]=tok;
+ (function step(now){if(running[id]!==tok)return;const t=now-t0;d.frame(e,Math.min(t,d.len));if(t<d.len)requestAnimationFrame(step)})(t0)}
+// initial still frames
+for(const id of Object.keys(DEMOS)){const e=DEMOS[id].init();DEMOS[id].frame(e,0)}
+// demo 4
+const e4=setup('d4');pos(e4.card,80,250);pos(e4.tab,412-TW,520);pos(e4.f,0,0,1,0);let opv=.75,touching=0;
+function apply4(){const o=touching?1:opv;e4.card.style.opacity=o;e4.tab.style.opacity=o;cap(e4,touching?'Touching: solid':`Resting: ${Math.round(opv*100)}%`)}
+function op(v){opv=+v;const pc=Math.round(opv*100);document.getElementById('opr').value=pc;document.getElementById('opr2').value=pc;document.getElementById('opv').textContent=pc+'%';document.getElementById('setv').textContent=pc+'%';apply4()}
+function touch(v){touching=v;apply4()}apply4();
+</script></body></html>

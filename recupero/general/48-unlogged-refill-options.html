@@ -1,0 +1,211 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="mockup-date" content="2026-11-26T13:45:06+07:00"><title>Unlogged refill row</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0b;color:#eee;font-family:Roboto,"Segoe UI",Inter,sans-serif;width:1240px;padding:24px 28px}
+h1{font-size:22px;margin-bottom:4px}.sub{font-size:12.5px;color:#999;margin-bottom:6px;line-height:1.55}.sub b{color:#ddd}
+.opt{display:grid;grid-template-columns:330px 412px 412px;gap:22px;margin-top:22px;border-top:1px solid #222;padding-top:18px}
+.opt h2{font-size:17px;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.pick{background:#F9A825;color:#000;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px}
+.desc{font-size:12px;line-height:1.6;color:#bbb}.desc b{color:#fff}.desc p{margin-bottom:8px}
+.pro{color:#86efac}.con{color:#fca5a5}
+.lbl{font-size:11px;color:#888;margin-bottom:5px}
+.phone{width:412px;height:915px;border:2px solid #2a2a2a;border-radius:30px;position:relative;overflow:hidden;background:#121212;font-size:15px}
+.sbar{height:28px;font-size:12px;color:#ddd;padding:6px 20px;display:flex;justify-content:space-between}
+.handle{width:40px;height:4px;background:#444;border-radius:2px;margin:4px auto 10px}
+.scr{padding:0 16px}
+.ttl{font-size:20px;font-weight:700;display:flex;gap:8px;align-items:center;margin-bottom:4px}.ttl .lv{color:#fbbf24}
+.subt{font-size:12px;color:#888;margin-bottom:10px;white-space:nowrap}
+.chart{height:120px;background:#1a1a1a;border-radius:10px;margin-bottom:6px;position:relative;overflow:hidden}
+.chart svg{position:absolute;inset:0}
+.sl{font-size:12px;color:#888;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin:14px 2px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 2px 7px}.slrow .sl{margin:0;flex:1;min-width:0}
+.row{display:flex;gap:6px}
+.ci{flex:1;background:#2a2a2a;border-radius:10px;padding:8px 0;text-align:center}
+.ci b{display:block;font-size:11px;color:#ccc;font-weight:600;white-space:nowrap}.ci i{font-style:normal;font-size:10px;color:#666}
+/* A chips */
+.ua{flex:1;background:#2a2a2a;border-radius:10px;padding:7px 0 6px;text-align:center;min-width:0}
+.ua b{display:block;font-size:16px;color:#4ade80;font-weight:700;white-space:nowrap}.ua i{font-style:normal;display:block;font-size:10.5px;color:#888;margin-top:1px;white-space:nowrap}
+.ua.mut b{color:#aaa}
+.when{display:flex;align-items:center;gap:5px;background:#1e2a3a;color:#93c5fd;border:1px solid #2c4a6e;border-radius:14px;padding:4px 10px;font-size:12.5px;font-weight:600;white-space:nowrap;flex:none}
+.when.now{background:#2a2a2a;border-color:#333;color:#ccc}
+/* B */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ub{background:#2a2a2a;border-radius:10px;height:44px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#4ade80;white-space:nowrap}
+.ub.mut{color:#aaa}.ub.span2{grid-column:span 2}
+.wrow{display:flex;gap:6px;align-items:center;margin-bottom:8px}
+.wrow .k{font-size:12px;color:#888;width:40px;flex:none}
+.wc{background:#2a2a2a;border:1px solid #2a2a2a;color:#ccc;border-radius:14px;padding:5px 0;font-size:12.5px;white-space:nowrap;flex:1;text-align:center}
+.wc.on{background:#14532d;border-color:#166534;color:#86efac;font-weight:600}
+.wc.ic{flex:none;width:38px}
+/* C */
+.addbtn{display:flex;align-items:center;justify-content:center;gap:8px;background:#14532d;color:#86efac;border-radius:12px;height:48px;font-size:15px;font-weight:700;white-space:nowrap}
+.hist{background:#1e1e1e;border-radius:10px;padding:2px 12px}
+.hr{display:flex;align-items:center;gap:8px;height:40px;font-size:13.5px;border-bottom:1px solid #262626}.hr:last-child{border:0}
+.hr .n{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hr .a{color:#4ade80;white-space:nowrap}.hr .t{color:#888;font-size:12px;white-space:nowrap}.hr .x{color:#666}
+.hr.new{background:#16241a;margin:0 -12px;padding:0 12px}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.menu{position:absolute;right:16px;width:220px;background:#333;border-radius:12px;padding:6px 0;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+.menu div{padding:10px 16px;font-size:14.5px;white-space:nowrap;display:flex;justify-content:space-between}.menu div.on{color:#86efac}.menu div.sep{border-top:1px solid #444;color:#93c5fd}
+.menu div span{color:#888;font-size:12px}
+.dlg{position:absolute;left:16px;right:16px;background:#1e1e1e;border-radius:16px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.7)}
+.dlg h3{font-size:17px;margin-bottom:12px;white-space:nowrap}
+.fl{font-size:12px;color:#888;margin:12px 0 6px}
+.inp{background:#2a2a2a;border-radius:10px;height:44px;display:flex;align-items:center;padding:0 12px;font-size:16px;gap:6px}.inp .u{color:#888;margin-left:auto}
+.inp.foc{outline:2px solid #4ade80}
+.two{display:flex;gap:8px}.two .inp{flex:1;font-size:14.5px;white-space:nowrap}
+.dbtns{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}.dbtns span{padding:10px 16px;border-radius:10px;font-size:14px;font-weight:700}.dbtns .ok{background:#14532d;color:#86efac}.dbtns .cx{color:#aaa}
+.kb{position:absolute;left:0;right:0;bottom:0;height:300px;background:#202124;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px}
+.kb span{background:#3c4043;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:20px;color:#ddd}
+.note{position:absolute;left:12px;right:12px;bottom:12px;background:#2b2118;border:1px solid #4a2f1a;color:#e5b48a;font-size:11.5px;line-height:1.5;border-radius:10px;padding:8px 10px}
+table{border-collapse:collapse;font-size:12px;margin-top:6px}td{padding:2px 8px 2px 0;color:#bbb;white-space:nowrap}td:first-child{color:#888}
+</style></head><body>
+<h1>48 · "Ate something you didn't log?" redesign + pick when</h1>
+<div class="sub">Need sheet row for topping up a need without a log. Today the 5 chips squeeze <b>+500 kcal</b> to the chip edges. Every option adds a <b>when</b> (default <b>Now</b>) that works for <b>all needs</b> (kcal for Hunger, % for the rest), and the backdated top-up slots into the need history at that time. Phones at Galaxy S20 FE 412×915 dp. Shorter section titles so the longest one fits on one line next to the when chip (table under A).</div>
+
+<!-- ============ A ============ -->
+<div class="opt">
+ <div>
+  <h2>A · Two-line chips + "when" chip <span class="pick">RECOMMENDED</span></h2>
+  <div class="desc">
+   <p>Chips match the "How hungry" check-ins right above them: <b>big number on top, unit below</b> (+100 / kcal). Same 5 chips in one row, but the text has room.</p>
+   <p>A <b>when chip</b> sits at the right of the section title. It says <b>Now</b> until tapped. Tap opens a short menu: Now, 30 min ago, 1 h ago, 2 h ago, 4 h ago, <b>Pick date &amp; time…</b> (system date then time picker). Once set, the chip turns blue (e.g. "Yest 9:40 PM") and the next chip tap logs at that time. Reset to Now each time the sheet opens. Custom uses the same time.</p>
+   <p class="pro">+ Still one tap for the usual "just now" case.</p>
+   <p class="pro">+ Looks like the row above it, so the sheet feels consistent.</p>
+   <p class="con">− Time is a little hidden behind a chip.</p>
+   <table>
+    <tr><td>Hunger</td><td>Ate something unlogged?</td></tr>
+    <tr><td>Thirst</td><td>Drank something unlogged?</td></tr>
+    <tr><td>Hygiene</td><td>Washed up, not logged?</td></tr>
+    <tr><td>Energy</td><td>Rested, not logged?</td></tr>
+    <tr><td>Fun</td><td>Had fun, not logged?</td></tr>
+    <tr><td>Social</td><td>Saw someone, not logged?</td></tr>
+    <tr><td>Comfort</td><td>Relaxed, not logged?</td></tr>
+    <tr><td>Movement</td><td>Moved, not logged?</td></tr>
+    <tr><td>Tidiness</td><td>Tidied, not logged?</td></tr>
+   </table>
+  </div>
+ </div>
+ <div><div class="lbl">Hunger sheet, after backdating +250 kcal to last night</div>
+  <div class="phone"><div class="sbar"><span>1:42</span><span>▾ ◢ 87%</span></div><div class="handle"></div>
+   <div class="scr">
+    <div class="ttl">🍔 Hunger <span class="lv">· 42%</span></div>
+    <div class="subt">Empty in ~3h · Full to empty in ~8h · learned from 12 check-ins</div>
+    <div class="chart"><svg width="380" height="120"><polyline points="0,30 70,60 90,25 170,70 230,95 250,45 380,80" fill="none" stroke="#fbbf24" stroke-width="2.5"/><line x1="0" y1="84" x2="380" y2="84" stroke="#444" stroke-dasharray="4 4"/><circle cx="90" cy="25" r="4" fill="#93c5fd"/></svg></div>
+    <div class="sl">How hungry are you?</div>
+    <div class="row"><div class="ci"><b>Starving</b><i>0%</i></div><div class="ci"><b>Hungry</b><i>25%</i></div><div class="ci"><b>Peckish</b><i>50%</i></div><div class="ci"><b>Satisfied</b><i>75%</i></div><div class="ci"><b>Full</b><i>100%</i></div><div class="ci"><b>✎</b><i>Custom</i></div></div>
+    <div class="slrow"><div class="sl">Ate something unlogged?</div><div class="when">🕘 Yest 9:40 PM ▾</div></div>
+    <div class="row"><div class="ua"><b>+100</b><i>kcal</i></div><div class="ua"><b>+250</b><i>kcal</i></div><div class="ua"><b>+500</b><i>kcal</i></div><div class="ua"><b>Full</b><i>100%</i></div><div class="ua mut"><b>✎</b><i>Custom</i></div></div>
+    <div class="sl">Logged today</div>
+    <div class="hist">
+     <div class="hr"><span>🥣</span><span class="n">Breakfast</span><span class="a">+35%</span><span class="t">8:10 AM</span><span class="x">›</span></div>
+     <div class="hr"><span>🍌</span><span class="n">Snack</span><span class="a">+12%</span><span class="t">11:30 AM</span><span class="x">›</span></div>
+    </div>
+    <div class="sl">Earlier</div>
+    <div class="hist"><div class="hr new"><span>🍔</span><span class="n">Updated without a log</span><span class="a">+250 kcal</span><span class="t">Yest 9:40 PM</span><span class="x">✕</span></div></div>
+   </div></div></div>
+ <div><div class="lbl">Thirst sheet (% need), when chip tapped</div>
+  <div class="phone"><div class="sbar"><span>1:42</span><span>▾ ◢ 87%</span></div><div class="handle"></div>
+   <div class="scr">
+    <div class="ttl">💧 Thirst <span class="lv">· 38%</span></div>
+    <div class="subt">Empty in ~2h · Full to empty in ~5h · default</div>
+    <div class="chart"><svg width="380" height="120"><polyline points="0,40 120,90 140,20 300,85 380,95" fill="none" stroke="#fbbf24" stroke-width="2.5"/></svg></div>
+    <div class="sl">How thirsty are you?</div>
+    <div class="row"><div class="ci"><b>Parched</b><i>0%</i></div><div class="ci"><b>Thirsty</b><i>25%</i></div><div class="ci"><b>Could drink</b><i>50%</i></div><div class="ci"><b>Fine</b><i>75%</i></div><div class="ci"><b>Quenched</b><i>100%</i></div><div class="ci"><b>✎</b><i>Custom</i></div></div>
+    <div class="slrow"><div class="sl">Drank something unlogged?</div><div class="when now">🕘 Now ▾</div></div>
+    <div class="row"><div class="ua"><b>+10</b><i>%</i></div><div class="ua"><b>+25</b><i>%</i></div><div class="ua"><b>+50</b><i>%</i></div><div class="ua"><b>Full</b><i>100%</i></div><div class="ua mut"><b>✎</b><i>Custom</i></div></div>
+   </div>
+   <div class="dim"></div>
+   <div class="menu" style="top:398px">
+    <div class="on">Now <span>✓</span></div><div>30 min ago <span>1:12 PM</span></div><div>1 h ago <span>12:42 PM</span></div><div>2 h ago <span>11:42 AM</span></div><div>4 h ago <span>9:42 AM</span></div><div class="sep">📅 Pick date &amp; time…</div>
+   </div>
+  </div></div>
+</div>
+
+<!-- ============ B ============ -->
+<div class="opt">
+ <div>
+  <h2>B · Roomy grid + "When" row</h2>
+  <div class="desc">
+   <p>Amounts move to a <b>3-wide grid</b> (2 rows) so each chip keeps "+100 kcal" on one line at a bigger size.</p>
+   <p>Above it, a <b>When row</b> is always visible: <b>Now · 1h · 2h · 4h · 📅</b>. 📅 opens the date then time pickers, and that chip then shows the picked time ("Tue 9:40 PM"). Selected chip is green.</p>
+   <p class="pro">+ When is visible, no menu to find.</p>
+   <p class="pro">+ Biggest amount text.</p>
+   <p class="con">− Takes 3 rows instead of 1, so the history list moves down.</p>
+  </div>
+ </div>
+ <div><div class="lbl">Hunger sheet, Now selected</div>
+  <div class="phone"><div class="sbar"><span>1:42</span><span>▾ ◢ 87%</span></div><div class="handle"></div>
+   <div class="scr">
+    <div class="ttl">🍔 Hunger <span class="lv">· 42%</span></div>
+    <div class="subt">Empty in ~3h · Full to empty in ~8h · learned from 12 check-ins</div>
+    <div class="chart"><svg width="380" height="120"><polyline points="0,30 70,60 90,25 170,70 230,95 250,45 380,80" fill="none" stroke="#fbbf24" stroke-width="2.5"/></svg></div>
+    <div class="sl">How hungry are you?</div>
+    <div class="row"><div class="ci"><b>Starving</b><i>0%</i></div><div class="ci"><b>Hungry</b><i>25%</i></div><div class="ci"><b>Peckish</b><i>50%</i></div><div class="ci"><b>Satisfied</b><i>75%</i></div><div class="ci"><b>Full</b><i>100%</i></div><div class="ci"><b>✎</b><i>Custom</i></div></div>
+    <div class="sl">Ate something unlogged?</div>
+    <div class="wrow"><span class="k">When</span><span class="wc on">Now</span><span class="wc">1h ago</span><span class="wc">2h ago</span><span class="wc">4h ago</span><span class="wc ic">📅</span></div>
+    <div class="grid3"><div class="ub">+100 kcal</div><div class="ub">+250 kcal</div><div class="ub">+500 kcal</div><div class="ub">Full</div><div class="ub mut span2">✎ Custom amount</div></div>
+    <div class="sl">Logged today</div>
+    <div class="hist">
+     <div class="hr"><span>🥣</span><span class="n">Breakfast</span><span class="a">+35%</span><span class="t">8:10 AM</span><span class="x">›</span></div>
+     <div class="hr"><span>🍌</span><span class="n">Snack</span><span class="a">+12%</span><span class="t">11:30 AM</span><span class="x">›</span></div>
+    </div>
+   </div></div></div>
+ <div><div class="lbl">Social sheet (longest title), past day picked via 📅</div>
+  <div class="phone"><div class="sbar"><span>1:42</span><span>▾ ◢ 87%</span></div><div class="handle"></div>
+   <div class="scr">
+    <div class="ttl">👥 Social <span class="lv">· 55%</span></div>
+    <div class="subt">Empty in ~2d · Full to empty in ~4d · default</div>
+    <div class="chart"><svg width="380" height="120"><polyline points="0,30 200,70 220,20 380,60" fill="none" stroke="#fbbf24" stroke-width="2.5"/></svg></div>
+    <div class="sl">How connected do you feel?</div>
+    <div class="row"><div class="ci"><b>Isolated</b><i>0%</i></div><div class="ci"><b>Lonely</b><i>25%</i></div><div class="ci"><b>Okay</b><i>50%</i></div><div class="ci"><b>Close</b><i>75%</i></div><div class="ci"><b>Full</b><i>100%</i></div><div class="ci"><b>✎</b><i>Custom</i></div></div>
+    <div class="sl">Saw someone, not logged?</div>
+    <div class="wrow"><span class="k">When</span><span class="wc">Now</span><span class="wc">1h ago</span><span class="wc">2h ago</span><span class="wc on" style="flex:2">📅 Tue 7:30 PM</span></div>
+    <div class="grid3"><div class="ub">+10%</div><div class="ub">+25%</div><div class="ub">+50%</div><div class="ub">Full</div><div class="ub mut span2">✎ Custom amount</div></div>
+    <div class="sl">Last logged</div>
+    <div class="hist"><div class="hr"><span>☕</span><span class="n">Coffee with Jordan</span><span class="a">+40%</span><span class="t">Mon 3:00 PM</span><span class="x">›</span></div></div>
+   </div></div></div>
+</div>
+
+<!-- ============ C ============ -->
+<div class="opt">
+ <div>
+  <h2>C · One button → "Add without a log" dialog</h2>
+  <div class="desc">
+   <p>The row becomes one wide button: <b>＋ Ate something unlogged</b>. Tapping opens a dialog with the amount chips, a typed amount, and <b>Date</b> + <b>Time</b> fields (default today, now). <b>Add</b> saves.</p>
+   <p>Dialog docks to the top when the keyboard shows (rule 9).</p>
+   <p class="pro">+ Cleanest sheet, all the room you want in the dialog.</p>
+   <p class="pro">+ Custom amount and time in one place.</p>
+   <p class="con">− Two taps (button, chip, Add = 3) even for "just now", which is the common case.</p>
+  </div>
+ </div>
+ <div><div class="lbl">Hunger sheet</div>
+  <div class="phone"><div class="sbar"><span>1:42</span><span>▾ ◢ 87%</span></div><div class="handle"></div>
+   <div class="scr">
+    <div class="ttl">🍔 Hunger <span class="lv">· 42%</span></div>
+    <div class="subt">Empty in ~3h · Full to empty in ~8h · learned from 12 check-ins</div>
+    <div class="chart"><svg width="380" height="120"><polyline points="0,30 70,60 90,25 170,70 230,95 250,45 380,80" fill="none" stroke="#fbbf24" stroke-width="2.5"/></svg></div>
+    <div class="sl">How hungry are you?</div>
+    <div class="row"><div class="ci"><b>Starving</b><i>0%</i></div><div class="ci"><b>Hungry</b><i>25%</i></div><div class="ci"><b>Peckish</b><i>50%</i></div><div class="ci"><b>Satisfied</b><i>75%</i></div><div class="ci"><b>Full</b><i>100%</i></div><div class="ci"><b>✎</b><i>Custom</i></div></div>
+    <div style="height:14px"></div>
+    <div class="addbtn">＋ Ate something unlogged</div>
+    <div class="sl">Logged today</div>
+    <div class="hist">
+     <div class="hr"><span>🥣</span><span class="n">Breakfast</span><span class="a">+35%</span><span class="t">8:10 AM</span><span class="x">›</span></div>
+     <div class="hr"><span>🍌</span><span class="n">Snack</span><span class="a">+12%</span><span class="t">11:30 AM</span><span class="x">›</span></div>
+    </div>
+   </div></div></div>
+ <div><div class="lbl">Dialog, typing an amount (docked top)</div>
+  <div class="phone"><div class="sbar"><span>1:42</span><span>▾ ◢ 87%</span></div>
+   <div class="dim"></div>
+   <div class="dlg" style="top:40px">
+    <h3>Ate something unlogged</h3>
+    <div class="row"><div class="ua"><b>+100</b><i>kcal</i></div><div class="ua"><b>+250</b><i>kcal</i></div><div class="ua"><b>+500</b><i>kcal</i></div><div class="ua"><b>Full</b><i>100%</i></div></div>
+    <div class="fl">Amount</div>
+    <div class="inp foc">320<span class="u">kcal · +16%</span></div>
+    <div class="fl">When</div>
+    <div class="two"><div class="inp">📅 Yesterday</div><div class="inp">🕘 9:40 PM</div></div>
+    <div class="dbtns"><span class="cx">Cancel</span><span class="ok">Add</span></div>
+   </div>
+   <div class="kb"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>,</span><span>0</span><span>⌫</span></div>
+  </div></div>
+</div>
+</body></html>

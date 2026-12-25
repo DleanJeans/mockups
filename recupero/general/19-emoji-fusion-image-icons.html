@@ -1,0 +1,170 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="mockup-date" content="2026-11-09T11:42:06+07:00"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0b;color:#eee;font-family:-apple-system,"Inter","Segoe UI",Roboto,sans-serif,"Noto Color Emoji";width:1600px;padding:24px}
+h1{font-size:22px;margin-bottom:4px}
+.lead{font-size:12px;color:#999;margin-bottom:18px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:26px}
+.row4{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px}
+h2{font-size:17px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.pick{background:#F9A825;color:#000;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px}
+.desc{font-size:11.5px;line-height:1.55;color:#bbb;min-height:92px;margin-bottom:12px}
+.desc b{color:#fff}
+.phone{background:#121212;border:1px solid #2a2a2a;border-radius:22px;height:470px;padding:14px 12px 10px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.lbl{font-size:9.5px;letter-spacing:.08em;color:#777;text-transform:uppercase;margin:8px 2px 6px}
+.field{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.ic{width:48px;height:40px;background:#1f1f1f;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none;position:relative}
+.ic.on{outline:2px solid #F9A825}
+.ic.dash{border:1px dashed #444;background:transparent;color:#777;font-size:16px}
+.inp{flex:1;height:40px;background:#1f1f1f;border-radius:8px;display:flex;align-items:center;padding:0 10px;font-size:13px;color:#ddd}
+.inp.ph{color:#666}
+.sheet{margin-top:auto;background:#1b1b1b;border-radius:16px 16px 0 0;margin-left:-12px;margin-right:-12px;margin-bottom:-10px;padding:8px 12px 12px;border-top:1px solid #2a2a2a}
+.knob{width:36px;height:4px;background:#333;border-radius:2px;margin:0 auto 8px}
+.seg{display:flex;background:#111;border-radius:10px;padding:3px;margin-bottom:8px}
+.seg div{flex:1;text-align:center;font-size:11.5px;padding:6px;border-radius:8px;color:#888}
+.seg .on{background:#333;color:#fff;font-weight:600}
+.search{background:#262626;border-radius:8px;padding:7px 10px;font-size:11px;color:#777;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;font-size:19px;text-align:center}
+.grid span{padding:3px 0;border-radius:6px}
+.grid .dim{opacity:.18}
+.grid .sel{background:#3a3220;outline:1px solid #F9A825}
+.slots{display:flex;align-items:center;gap:8px;justify-content:center;margin:2px 0 8px}
+.slot{width:46px;height:46px;border-radius:10px;background:#262626;display:flex;align-items:center;justify-content:center;font-size:24px}
+.slot.act{outline:2px solid #F9A825}
+.slot.empty{border:1px dashed #555;background:transparent;color:#666;font-size:12px}
+.op{color:#777;font-size:16px}
+.res{width:58px;height:58px;border-radius:12px;background:#2a2410;display:flex;align-items:center;justify-content:center}
+.hint{font-size:10px;color:#888;text-align:center;margin-bottom:6px}
+.strip{display:flex;gap:6px;overflow:hidden;margin-bottom:8px}
+.strip .s{flex:none;width:40px;height:40px;background:#262626;border-radius:9px;display:flex;align-items:center;justify-content:center}
+.btn{background:#fff;color:#000;font-weight:700;font-size:12px;border-radius:10px;padding:9px;text-align:center}
+.btn.ghost{background:#262626;color:#ddd;font-weight:600}
+/* simulated fusion: base emoji with partner merged in */
+.fx{position:relative;display:inline-block;line-height:1}
+.fx b{font-weight:400}
+.fx i{position:absolute;font-style:normal;right:-.18em;bottom:-.12em;font-size:.62em;filter:drop-shadow(0 0 1px #000)}
+.img{display:inline-block;border-radius:22%;background-size:cover}
+.img.a{background:linear-gradient(135deg,#7c3aed,#ec4899 60%,#f59e0b)}
+.img.b{background:radial-gradient(circle at 35% 35%,#fde68a,#f59e0b 30%,#7c2d12 70%)}
+.img.c{background:linear-gradient(160deg,#0ea5e9,#065f46)}
+.img.d{background:repeating-linear-gradient(45deg,#2a2a2a 0 4px,#333 4px 8px)}
+.card{background:#1e1e1e;border-radius:10px;padding:9px 10px;display:flex;align-items:center;gap:10px;margin-bottom:6px;font-size:12.5px}
+.card .em{width:30px;height:30px;border-radius:8px;background:#2a2a2a;display:flex;align-items:center;justify-content:center;font-size:17px;flex:none;overflow:hidden}
+.card .sub{font-size:10px;color:#888;margin-top:2px}
+.card .r{margin-left:auto;font-size:10px;color:#888}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chip{font-size:11px;padding:4px 9px;border-radius:12px;border:1px solid #333;background:#1a1a1a;color:#ccc;display:flex;align-items:center;gap:5px}
+.panel{background:#141414;border:1px solid #2a2a2a;border-radius:16px;padding:16px;font-size:11.5px;line-height:1.6;color:#bbb}
+.panel h3{font-size:13px;color:#fff;margin:10px 0 4px}
+.panel h3:first-child{margin-top:0}
+.panel code{background:#222;border-radius:4px;padding:1px 5px;color:#fcd34d;font-size:10.5px}
+.panel b{color:#fff}
+.state{display:flex;gap:14px;margin-top:6px}
+.state div{text-align:center;font-size:10px;color:#888}
+.state .bx{width:40px;height:40px;border-radius:9px;background:#2a2a2a;display:flex;align-items:center;justify-content:center;font-size:21px;margin:0 auto 4px}
+.marker{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#1e1e1e;border:2px solid #F9A825;font-size:17px}
+.note{font-size:9.5px;color:#666;margin-top:6px;font-style:italic}
+.toast{background:#2a2410;border:1px solid #6b5313;color:#fcd34d;border-radius:8px;font-size:10.5px;padding:6px 8px;margin-bottom:8px}
+</style></head><body>
+<h1>19 · Emoji fusion + image icons</h1>
+<div class="lead">One icon value everywhere (behaviors, groups, places, checklists, cue options). Fused icons below are drawn as a base emoji + partner for the mockup; in the app they're the real Emoji Kitchen art.</div>
+
+<div class="row">
+ <div>
+  <h2>A · Tabs in the picker sheet <span class="pick">PICK</span></h2>
+  <div class="desc">Same icon button as today. The sheet gets a <b>Emoji · Mix · Image</b> switch on top. <b>Emoji</b> is the current keyboard, unchanged. <b>Mix</b> has two slots: tap one, pick from the grid, and only emoji that actually combine with the other slot stay lit. The result previews live, and a row shows every mix for slot 1. <b>Image</b> is a URL box with a preview (paste is auto-filled if the clipboard holds an image link).</div>
+  <div class="phone">
+   <div class="field"><div class="ic on"><span class="fx" style="font-size:20px"><b>🍕</b><i>🔥</i></span></div><div class="inp">Spicy pizza night</div></div>
+   <div class="sheet">
+    <div class="knob"></div>
+    <div class="seg"><div>Emoji</div><div class="on">Mix</div><div>Image</div></div>
+    <div class="slots"><div class="slot">🍕</div><span class="op">+</span><div class="slot act">🔥</div><span class="op">=</span><div class="res"><span class="fx" style="font-size:30px"><b>🍕</b><i>🔥</i></span></div></div>
+    <div class="hint">All 🍕 mixes</div>
+    <div class="strip"><div class="s"><span class="fx" style="font-size:20px"><b>🍕</b><i>😍</i></span></div><div class="s"><span class="fx" style="font-size:20px"><b>🍕</b><i>🐱</i></span></div><div class="s"><span class="fx" style="font-size:20px"><b>🍕</b><i>👽</i></span></div><div class="s"><span class="fx" style="font-size:20px"><b>🍕</b><i>💀</i></span></div><div class="s"><span class="fx" style="font-size:20px"><b>🍕</b><i>🌈</i></span></div><div class="s"><span class="fx" style="font-size:20px"><b>🍕</b><i>⭐</i></span></div></div>
+    <div class="search">🔍 Search second emoji</div>
+    <div class="grid">
+     <span>😀</span><span>😍</span><span class="dim">🫠</span><span>😴</span><span>🥵</span><span class="dim">🫡</span><span>💀</span><span>👽</span>
+     <span class="sel">🔥</span><span>⭐</span><span>🌈</span><span class="dim">🏃</span><span>❤️</span><span class="dim">🧹</span><span>🐱</span><span>🌵</span>
+     <span>☕</span><span class="dim">🛌</span><span>💧</span><span>🎂</span><span class="dim">🚿</span><span>🧠</span><span>📚</span><span>🥗</span>
+    </div>
+    <div class="btn" style="margin-top:8px">Use this mix</div>
+   </div>
+  </div>
+ </div>
+
+ <div>
+  <h2>B · Second slot on the field</h2>
+  <div class="desc">The icon field grows a small <b>+</b> slot beside it. Tap <b>+</b> to add a second emoji; if the pair exists in Emoji Kitchen the field swaps to the fused art, otherwise it shakes and says "no mix for this pair". A <b>🔗</b> button opens a URL box. Fewest taps, but discovery is poor: you guess pairs blind, and the form row gets crowded on small forms (places, cue options).</div>
+  <div class="phone">
+   <div class="field"><div class="ic"><span class="fx" style="font-size:20px"><b>☕</b><i>😴</i></span></div><div class="ic" style="width:34px;font-size:15px">😴</div><div class="ic dash" style="width:34px">🔗</div><div class="inp">Coffee</div></div>
+   <div class="field"><div class="ic">💪</div><div class="ic dash" style="width:34px">+</div><div class="ic dash" style="width:34px">🔗</div><div class="inp">Push-ups</div></div>
+   <div class="field"><div class="ic">🏃</div><div class="ic" style="width:34px;font-size:15px;outline:2px solid #f87171">🔥</div><div class="ic dash" style="width:34px">🔗</div><div class="inp">Run</div></div>
+   <div class="toast" style="background:#2a1414;border-color:#7f1d1d;color:#fca5a5">No mix for 🏃 + 🔥. Kept 🏃.</div>
+   <div class="lbl">URL box (from 🔗)</div>
+   <div class="field"><div class="ic" style="padding:6px"><span class="img a" style="width:28px;height:28px"></span></div><div class="inp" style="font-size:11px">https://i.imgur.com/k3Xz.png</div></div>
+   <div style="display:flex;gap:8px;margin-top:auto"><div class="btn ghost" style="flex:1">Remove image</div><div class="btn" style="flex:1">Use image</div></div>
+  </div>
+ </div>
+
+ <div>
+  <h2>C · "Mix it" bar after you pick</h2>
+  <div class="desc">No new mode. After you pick an emoji in the normal keyboard, the sheet stays open a beat with a <b>Mix it</b> bar of that emoji's fusions, ranked by the item's name (Coffee → 😴 ☕ 😊). Tap one to use it, or close to keep the plain emoji. Pasting a <b>URL into the search box</b> shows "Use this image". Lightest change, but you can only browse fusions of the emoji you just picked, and the URL path is hidden.</div>
+  <div class="phone">
+   <div class="field"><div class="ic on">☕</div><div class="inp">Coffee</div></div>
+   <div class="sheet">
+    <div class="knob"></div>
+    <div class="search">🔍 Search</div>
+    <div class="grid">
+     <span>🍵</span><span class="sel">☕</span><span>🧃</span><span>🥤</span><span>🧋</span><span>🍶</span><span>🍺</span><span>🥛</span>
+     <span>🍕</span><span>🍔</span><span>🍟</span><span>🌭</span><span>🥪</span><span>🌮</span><span>🥗</span><span>🍜</span>
+    </div>
+    <div style="background:#262626;border-radius:12px;padding:8px;margin-top:10px">
+     <div style="font-size:10.5px;color:#ccc;margin-bottom:6px;display:flex">Mix ☕ with… <span style="margin-left:auto;color:#888">See all 212 ›</span></div>
+     <div class="strip" style="margin:0"><div class="s" style="background:#1b1b1b"><span class="fx" style="font-size:20px"><b>☕</b><i>😴</i></span></div><div class="s" style="background:#1b1b1b"><span class="fx" style="font-size:20px"><b>☕</b><i>😊</i></span></div><div class="s" style="background:#1b1b1b"><span class="fx" style="font-size:20px"><b>☕</b><i>🔥</i></span></div><div class="s" style="background:#1b1b1b"><span class="fx" style="font-size:20px"><b>☕</b><i>❤️</i></span></div><div class="s" style="background:#1b1b1b"><span class="fx" style="font-size:20px"><b>☕</b><i>🐻</i></span></div><div class="s" style="background:#1b1b1b"><span class="fx" style="font-size:20px"><b>☕</b><i>🌙</i></span></div></div>
+    </div>
+    <div class="lbl">Search box with a pasted link</div>
+    <div class="search" style="color:#ddd">https://i.imgur.com/k3Xz.png</div>
+    <div class="card" style="background:#262626;margin:0"><div class="em"><span class="img b" style="width:30px;height:30px"></span></div><div>Use this image<div class="sub">Saved to the phone after first load</div></div></div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div class="row4">
+ <div>
+  <h2>How fused and image icons render</h2>
+  <div class="desc" style="min-height:0">Fused art and images draw as a square at the same size the emoji glyph takes today, so rows don't shift. Images get a 22% corner radius; Emoji Kitchen art is transparent and needs none. Where only text fits (notification titles, the Day timeline label) the icon falls back to its first emoji, or nothing for a plain image.</div>
+  <div class="phone" style="height:auto">
+   <div class="lbl" style="margin-top:0">Behavior list</div>
+   <div class="card"><div class="em"><span class="fx" style="font-size:18px"><b>☕</b><i>😴</i></span></div><div>Coffee<div class="sub">2 today</div></div><div class="r">Lv 4</div></div>
+   <div class="card"><div class="em" style="background:none"><span class="img b" style="width:30px;height:30px"></span></div><div>Sourdough<div class="sub">Image icon</div></div><div class="r">Lv 2</div></div>
+   <div class="card"><div class="em">💧</div><div>Drink water<div class="sub">Plain emoji, unchanged</div></div><div class="r">Lv 7</div></div>
+   <div class="lbl">Group chips · checklist pills · map pin</div>
+   <div class="chips"><div class="chip"><span class="fx" style="font-size:13px"><b>🥗</b><i>💖</i></span> Eat well</div><div class="chip"><span class="img c" style="width:14px;height:14px"></span> Morning</div><div class="chip"><span class="fx" style="font-size:13px"><b>💪</b><i>⭐</i></span> Gym</div>
+    <span class="marker"><span class="fx" style="font-size:16px"><b>🛒</b><i>💸</i></span></span><span class="marker" style="padding:5px"><span class="img a" style="width:20px;height:20px;border-radius:50%"></span></span></div>
+   <div class="lbl">States</div>
+   <div class="state">
+    <div><div class="bx" style="opacity:.35">☕</div>Loading<br>(first emoji, faded)</div>
+    <div><div class="bx"><span class="fx" style="font-size:21px"><b>☕</b><i>😴</i></span></div>Cached<br>(works offline)</div>
+    <div><div class="bx" style="font-size:16px;opacity:.6">🖼️</div>Failed<br>(retries next open)</div>
+    <div><div class="bx"><span class="img d" style="width:30px;height:30px"></span></div>Image<br>loading</div>
+   </div>
+  </div>
+ </div>
+
+ <div class="panel" style="grid-column:span 2">
+  <h3>Stored value (no migration)</h3>
+  The existing <code>emoji</code> string fields keep their names and old values stay valid. New values are tagged:
+  <code>🍕</code> plain · <code>mix:1f355_1f525</code> fusion · <code>https://…</code> image. One <code>&lt;Icon value size /&gt;</code> component replaces the <code>&lt;Text&gt;{emoji}&lt;/Text&gt;</code> renders across the app, plus an <code>iconText()</code> helper for text-only places. Backups and exports carry the string, so another phone just fetches it again.
+
+  <h3>Emoji Kitchen source</h3>
+  Fusion art is Google's Emoji Kitchen PNGs on <code>gstatic.com/android/keyboard/emojikitchen/&lt;date&gt;/…</code>. The URL needs a per-pair release date, so I'd bundle a compact index built from the community metadata (xsalazar/emoji-kitchen-backend): <b>619 emoji, 147k pairs, 43 dates → ~1 MB of JS (~170 KB gzipped)</b>. That's what lets the picker dim emoji with no mix and show "all 🍕 mixes" offline, with no API key. Only the chosen PNG is downloaded. A script regenerates the index when Google ships new mixes. Not every pair exists (🏃+🔥, 🛌+🌙 don't), hence the dimming.
+
+  <h3>Caching</h3>
+  <b>Recommended:</b> on first render, <code>expo-file-system</code> (already installed) downloads the PNG/URL once to <code>documentDirectory/icons/&lt;hash&gt;.png</code> and the icon renders from that local file with RN <code>Image</code>. Permanent (the OS won't evict it like a cache), works offline, and needs <b>no new native module</b>, so it ships as an OTA update. An in-memory map dedupes downloads for icons shown in long lists.<br>
+  <b>Alternative:</b> <code>expo-image</code> with <code>cachePolicy="disk"</code>. Less code and animated GIF/WebP support, but it's a native module (new APK) and its disk cache can be cleared by Android.
+
+  <h3>Recommendation</h3>
+  <b>A (tabs in the picker sheet)</b> + file-system cache. It's the only option where you can browse what mixes exist, every icon field gets it for free because they all use the same <code>EmojiPicker</code>, and the Image tab makes URLs findable. From C I'd also borrow "paste a link into search → Use this image".
+ </div>
+</div>
+</body></html>

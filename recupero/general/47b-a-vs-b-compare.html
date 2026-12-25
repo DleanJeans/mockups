@@ -1,0 +1,89 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="mockup-date" content="2026-11-24T18:26:10+07:00"><title>A vs B</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0b;color:#eee;font-family:Roboto,"Segoe UI",Inter,sans-serif;width:1700px;padding:24px 28px}
+h1{font-size:22px;margin-bottom:4px}.sub{font-size:12.5px;color:#999;margin-bottom:6px;line-height:1.55;max-width:1620px}.sub b{color:#ddd}
+.opt{display:grid;grid-template-columns:330px 412px 412px 412px;gap:22px;margin-top:22px;border-top:1px solid #222;padding-top:18px}
+.opt h2{font-size:17px;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.pick{background:#F9A825;color:#000;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px}
+.desc{font-size:12px;line-height:1.6;color:#bbb}.desc b{color:#fff}.desc p{margin-bottom:8px}
+.pro{color:#86efac}.con{color:#fca5a5}
+.lbl{font-size:11px;color:#888;margin-bottom:5px}
+.phone{width:412px;height:915px;border:2px solid #2a2a2a;border-radius:30px;position:relative;overflow:hidden;background:#121212;font-size:15px}
+.sbar{height:28px;font-size:12px;color:#ddd;padding:6px 20px;display:flex;justify-content:space-between}
+.scr{padding:6px 16px}.hd{font-size:22px;font-weight:700;margin:6px 0 12px;display:flex;align-items:center;justify-content:space-between}
+.hd .gear{font-size:18px;color:#888;font-weight:400}
+.tabs{display:flex;gap:6px;margin-bottom:14px}.tabs span{background:#1e1e1e;border-radius:16px;padding:6px 11px;font-size:13px;color:#aaa;white-space:nowrap;display:flex;gap:6px;align-items:center}
+.tabs span.on{background:#14532d;color:#86efac}.tabs i{font-style:normal;background:#2c2c2c;border-radius:9px;padding:0 6px;font-size:11px;color:#bbb}.tabs span.on i{background:#166534;color:#bbf7d0}
+.sh{display:flex;align-items:center;justify-content:space-between;margin:14px 2px 8px;font-size:13px;color:#999;font-weight:600;white-space:nowrap}
+.sortc{display:flex;align-items:center;gap:5px;background:#1e1e1e;border-radius:14px;padding:4px 10px;font-size:12px;color:#ddd;font-weight:500}
+.sortc.on{background:#3a1d0e;color:#fdba74}
+.tc{background:#1e1e1e;border-radius:12px;min-height:60px;margin-bottom:8px;display:flex;align-items:center;gap:10px;padding:9px 12px;position:relative}
+.tc .cb{width:22px;height:22px;border:2px solid #666;border-radius:5px;flex:none}
+.tc .tx{flex:1;min-width:0}.tc .tt{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tc .mt{font-size:12px;color:#888;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc .mt b{color:#fdba74;font-weight:500}
+.rw{background:#3b2f0a;color:#F9A825;border-radius:12px;padding:3px 8px;font-size:12px;white-space:nowrap;flex:none}
+.bug{display:flex;align-items:center;gap:4px;border-radius:14px;height:30px;padding:0 9px;font-size:13px;white-space:nowrap;flex:none;background:#2a2a2a;color:#ddd;border:1px solid #333}
+.bug.hot{background:#3a1d0e;border-color:#7c2d12;color:#fdba74}.bug.warm{background:#2b2118;border-color:#4a2f1a;color:#e5b48a}
+.bug.pulse{outline:3px solid #fb923c;outline-offset:2px}
+.plus1{position:absolute;right:66px;top:-12px;background:#fb923c;color:#000;font-weight:800;font-size:12px;border-radius:10px;padding:1px 7px}
+.heat{height:4px;border-radius:2px;background:#2a2a2a;margin-top:6px;overflow:hidden}.heat i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#ef4444)}
+.nav{position:absolute;left:0;right:0;bottom:0;height:64px;background:#181818;border-top:1px solid #262626;display:flex;justify-content:space-around;align-items:center;font-size:11px;color:#888}
+.nav span.on{color:#86efac}
+.fab{position:absolute;right:16px;bottom:80px;background:#4ADE80;color:#000;border-radius:16px;height:52px;padding:0 18px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;white-space:nowrap}
+.fab2{position:absolute;right:16px;bottom:142px;background:#3a1d0e;color:#fdba74;border:1px solid #7c2d12;border-radius:16px;height:46px;padding:0 16px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;white-space:nowrap}
+.snack{position:absolute;left:12px;right:12px;bottom:76px;background:#2d2d2d;border-radius:12px;padding:0 6px 0 14px;height:52px;display:flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap;box-shadow:0 6px 20px #000}
+.snack .m{flex:1;overflow:hidden;text-overflow:ellipsis}.snack .a{color:#fdba74;font-weight:600;padding:8px 8px}
+.scrim{position:absolute;inset:0;background:#000000b8}
+.menu{position:absolute;background:#262626;border-radius:12px;box-shadow:0 10px 30px #000;padding:6px 0;width:236px}
+.menu .mi{padding:10px 14px;font-size:14px;white-space:nowrap;display:flex;gap:10px;align-items:flex-start}.menu .mi small{display:block;font-size:11px;color:#888;margin-top:2px;white-space:nowrap}
+.menu .mi.sel{color:#fdba74}.menu .mi .ck{width:14px;flex:none}
+.dlg{position:absolute;left:16px;right:16px;background:#1e1e1e;border-radius:20px;padding:16px;box-shadow:0 10px 40px #000}
+.dlg .t{font-size:17px;font-weight:600;margin-bottom:4px;white-space:nowrap}.dlg .s{font-size:12.5px;color:#999;margin-bottom:12px;white-space:nowrap}
+.in{background:#2a2a2a;border-radius:10px;height:46px;display:flex;align-items:center;padding:0 12px;font-size:15px;white-space:nowrap;overflow:hidden}
+.in.focus{outline:2px solid #fb923c}.caret{display:inline-block;width:2px;height:18px;background:#fb923c;margin-left:1px;vertical-align:middle}.ph{color:#777}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.cp{border-radius:16px;height:32px;padding:0 11px;display:flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap;background:#2a2a2a;color:#ccc}
+.cp.on{background:#3a1d0e;color:#fdba74;outline:1px solid #7c2d12}
+.foot{display:flex;align-items:center;gap:10px;margin-top:14px}
+.btn{border-radius:10px;height:42px;display:grid;place-items:center;font-size:15px;white-space:nowrap;padding:0 14px}
+.ghost{color:#bbb;margin-left:auto}.pri{background:#fff;color:#000;font-weight:600;min-width:90px}.org{background:#fb923c;color:#000;font-weight:600}
+.kb{position:absolute;left:0;right:0;bottom:0;height:300px;background:#2b2b2b;border-top:1px solid #333;display:grid;grid-template-rows:repeat(4,1fr);padding:8px 4px 40px;gap:8px}
+.kb div{display:flex;gap:5px;justify-content:center}.kb span{background:#3d3d3d;border-radius:6px;width:34px;display:grid;place-items:center;font-size:15px;color:#ddd}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#1a1a1a;border-radius:22px 22px 0 0;padding:10px 18px 24px;box-shadow:0 -10px 40px #000}
+.grab{width:40px;height:4px;border-radius:2px;background:#444;margin:0 auto 12px}
+.big{display:flex;gap:10px;margin:10px 0 6px}.big div{flex:1;background:#232323;border-radius:12px;padding:10px 12px;white-space:nowrap}
+.big b{display:block;font-size:22px;color:#fdba74}.big small{font-size:11.5px;color:#999}
+.weeks{display:flex;gap:6px;align-items:flex-end;height:70px;margin:14px 0 4px;padding:0 2px}
+.weeks div{flex:1;background:#3a1d0e;border-radius:4px 4px 0 0;position:relative}.weeks div.n{background:#fb923c}
+.wl{display:flex;justify-content:space-between;font-size:10.5px;color:#777;padding:0 2px;white-space:nowrap}
+.inc{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #262626;font-size:14px}
+.inc .d{width:74px;flex:none;color:#999;font-size:12px;white-space:nowrap;padding-top:1px}.inc .n{flex:1}.inc .n small{display:block;color:#888;font-size:12px;margin-top:1px}
+.inc .x{color:#666;font-size:14px}
+.h4{font-size:12px;color:#888;margin:14px 0 2px;white-space:nowrap}
+.nudge{background:linear-gradient(135deg,#2b1a10,#1e1e1e);border:1px solid #7c2d12;border-radius:14px;padding:12px;margin-bottom:6px}
+.nudge .q{font-size:14px;line-height:1.45}.nudge .q b{color:#fdba74}.nudge .r{display:flex;gap:8px;margin-top:10px;justify-content:flex-end}
+.nb{border-radius:9px;height:34px;padding:0 12px;display:grid;place-items:center;font-size:13px;white-space:nowrap}
+.swipe{position:relative;height:60px;margin-bottom:8px;border-radius:12px;overflow:hidden;background:#c2410c}
+.swipe .act{position:absolute;left:0;top:0;bottom:0;width:150px;display:flex;align-items:center;gap:8px;padding-left:16px;font-weight:700;color:#fff;font-size:14px;white-space:nowrap}
+.swipe .tc{position:absolute;left:140px;right:-140px;top:0;margin:0;height:60px}
+.chart{position:relative;height:120px;margin:12px 0 4px;background:#1f1f1f;border-radius:12px;overflow:hidden}
+.lb{display:flex;align-items:center;gap:10px;background:#1e1e1e;border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.lb .rk{width:20px;font-size:13px;color:#777;flex:none;text-align:center}
+.lb .tx{flex:1;min-width:0}.lb .tt{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb .ln{font-size:12px;color:#86efac;margin-top:2px;white-space:nowrap}.lb .ln.no{color:#888}
+.lb .p1{width:40px;height:40px;border-radius:20px;background:#3a1d0e;color:#fdba74;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none;border:1px solid #7c2d12}
+.cnt{font-size:13px;color:#fdba74;white-space:nowrap;flex:none;text-align:right}.cnt small{display:block;color:#888;font-size:11px}
+.mk{font-size:12px;border-radius:8px;padding:3px 8px;background:#14532d;color:#86efac;white-space:nowrap}
+.note{margin-top:26px;background:#161616;border:1px solid #262626;border-radius:10px;padding:14px 18px;font-size:12.5px;line-height:1.65;color:#bbb}.note b{color:#fff}
+.note h3{font-size:14px;color:#fff;margin-bottom:6px}.note .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px}
+code{background:#222;border-radius:4px;padding:0 4px;color:#fdba74;font-size:11.5px}
+
+.opt{grid-template-columns:412px 412px 560px}.cmp td,.cmp th{padding:8px 10px;border-bottom:1px solid #262626;font-size:12.5px;text-align:left;vertical-align:top;line-height:1.5}.cmp th{color:#fff}.cmp td:first-child{color:#999;white-space:nowrap}</style></head><body><h1>47b · A vs B, same tasks side by side</h1><div class="sub">Same 5 Shopping tasks, same bugs, sorted by recent bugs in both.</div><div class="opt"><div><div class="lbl">A · count chip</div><div class="phone"><div class="sbar"><span>18:42</span><span>▴ ◢ 82%</span></div><div class="scr"><div class="hd">Tasks <span class="gear">⚙</span></div><div class="tabs"><span>Today <i>3</i></span><span class="on">Shopping <i>5</i></span><span>Later <i>4</i></span></div><div class="sh">To buy <span class="sortc on">⇅ Most bugged ▾</span></div><div class="tc"><div class="cb"></div><div class="tx"><div class="tt">☂️ Buy umbrella</div><div class="mt"><b>5 bugs · 2d ago</b></div></div><div class="bug hot">😣 5</div><div class="rw">⭐ 2</div></div><div class="tc"><div class="cb"></div><div class="tx"><div class="tt">🔌 Buy long USB-C cable</div><div class="mt"><b>3 bugs · 5d ago</b></div></div><div class="bug hot">😣 3</div><div class="rw">⭐ 1</div></div><div class="tc"><div class="cb"></div><div class="tx"><div class="tt">👟 Buy shoe rack</div><div class="mt">4 bugs · 3w ago</div></div><div class="bug warm">😣 4</div><div class="rw">⭐ 2</div></div><div class="tc"><div class="cb"></div><div class="tx"><div class="tt">📱 Buy phone stand</div><div class="mt">No bugs</div></div><div class="bug">😣</div><div class="rw">⭐ 1</div></div><div class="tc"><div class="cb"></div><div class="tx"><div class="tt">🧴 Buy hand cream</div><div class="mt">No bugs</div></div><div class="bug">😣</div><div class="rw">⭐ 1</div></div></div><div class="fab">＋ Add to buy</div><div class="nav"><span>Home</span><span>Needs</span><span class="on">Tasks</span><span>Cues</span><span>Stats</span></div></div></div><div><div class="lbl">B · heat bar</div><div class="phone"><div class="sbar"><span>18:42</span><span>▴ ◢ 82%</span></div><div class="scr"><div class="hd">Tasks <span class="gear">⚙</span></div><div class="tabs"><span>Today <i>3</i></span><span class="on">Shopping <i>5</i></span><span>Later <i>4</i></span></div><div class="sh">To buy <span class="sortc on">⇅ Heat ▾</span></div><div class="tc"><div class="cb"></div><div class="tx"><div class="tt">☂️ Buy umbrella</div><div class="heat"><i style="width:86%"></i></div><div class="mt"><b>5 bugs · 2d ago</b></div></div><div class="rw">⭐ 2</div></div><div class="tc"><div class="cb"></div><div class="tx"><div class="tt">🔌 Buy long USB-C cable</div><div class="heat"><i style="width:55%"></i></div><div class="mt"><b>3 bugs · 5d ago</b></div></div><div class="rw">⭐ 1</div></div><div class="tc"><div class="cb"></div><div class="tx"><div class="tt">👟 Buy shoe rack</div><div class="heat"><i style="width:38%"></i></div><div class="mt">4 bugs · 3w ago</div></div><div class="rw">⭐ 2</div></div><div class="tc"><div class="cb"></div><div class="tx"><div class="tt">📱 Buy phone stand</div><div class="heat"><i style="width:0%"></i></div><div class="mt">No bugs</div></div><div class="rw">⭐ 1</div></div><div class="tc"><div class="cb"></div><div class="tx"><div class="tt">🧴 Buy hand cream</div><div class="heat"><i style="width:0%"></i></div><div class="mt">No bugs</div></div><div class="rw">⭐ 1</div></div></div><div class="fab">＋ Add to buy</div><div class="nav"><span>Home</span><span>Needs</span><span class="on">Tasks</span><span>Cues</span><span>Stats</span></div></div></div><div><table class="cmp"><tr><th></th><th>A · count chip</th><th>B · heat bar</th></tr>
+<tr><td>Log</td><td>Tap 😣 on card</td><td>Swipe right, then sheet</td></tr>
+<tr><td>Reads as</td><td>Exact count + colour for recent</td><td>One blended level, no number on the bar</td></tr>
+<tr><td>Old bugs</td><td>Count stays; only order and colour fade</td><td>Bar itself cools, so old tasks look calm</td></tr>
+<tr><td>Shoe rack (4 old)</td><td>"😣 4", warm orange</td><td>Bar 38%, half-full</td></tr>
+<tr><td>Learnable</td><td>Visible button</td><td>Swipe is hidden</td></tr>
+<tr><td>Card space</td><td>One more chip</td><td>Thin bar, no chip</td></tr>
+<tr><td>Extras</td><td>Sort chip, history</td><td>Fix first section, Today's 3 nudge</td></tr>
+<tr><td>Mix</td><td colspan="2">Possible: A's chip + B's nudge (recommended). Add the bar only if you want the fade visible.</td></tr></table></div></div></body></html>

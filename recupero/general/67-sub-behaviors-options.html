@@ -1,0 +1,154 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="mockup-date" content="2026-12-06T15:35:54+07:00"><title>Sub-behaviors options</title><style>*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0a0a;color:#ddd;font-family:Roboto,"Noto Sans",system-ui,sans-serif;padding:28px 32px;width:1960px}
+h1{font-size:26px;color:#fff;margin-bottom:6px}.lead{color:#999;font-size:15px;margin-bottom:22px}
+.row{display:flex;gap:44px}.col{width:412px}.lab{height:84px;font-size:15px;color:#bbb}.lab b{color:#fff;font-size:18px}
+.phone{width:412px;height:915px;background:#121212;border-radius:28px;overflow:hidden;position:relative;border:1px solid #333}
+.sb{height:28px;display:flex;justify-content:space-between;padding:6px 22px;font-size:12px;color:#ccc}
+.top{height:56px;display:flex;align-items:center;padding:0 14px;gap:12px}.back{font-size:22px;color:#ccc}.ttl{flex:1;font-size:22px;font-weight:800;color:#fff;white-space:nowrap}
+.ic{width:36px;height:36px;border-radius:9px;background:#d97757;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:18px;flex-shrink:0}
+.sum{margin:0 16px 12px;background:#1e1e1e;border-radius:16px;padding:14px}
+.sumtop{display:flex;align-items:center;gap:10px}.rk{background:#3b2f1a;color:#fbbf24;font-weight:900;font-size:14px;border-radius:8px;padding:4px 9px}
+.k{color:#777;font-size:12px}.v{color:#fff;font-weight:800;font-size:15px;white-space:nowrap}
+.bar{height:6px;background:#2a2a2a;border-radius:3px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;border-radius:3px}
+.subs{display:flex;gap:8px;margin:0 16px 14px}.st{flex:1;background:#1e1e1e;border-radius:14px;padding:10px;min-width:0;border:1px solid #2a2a2a}
+.st .n{color:#eee;font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.st .t{color:#888;font-size:12px;margin-top:3px;white-space:nowrap}
+.sec{display:flex;align-items:center;padding:0 18px;height:34px;color:#666;font-size:12px;font-weight:700;letter-spacing:1.5px}.sec b{color:#fbbf24;margin-left:8px;letter-spacing:0}
+.log{margin:0 16px 8px;background:#1e1e1e;border-radius:14px;padding:11px 12px}
+.lt{display:flex;align-items:center;gap:8px}.lt .tm{flex:1;color:#ddd;font-size:14px;font-weight:600;white-space:nowrap}.lt .d{color:#fff;font-weight:800;font-size:14px;white-space:nowrap}
+.auto{color:#666;font-size:11px;border:1px solid #333;border-radius:6px;padding:1px 6px}
+.pick{display:flex;gap:6px;margin-top:9px}.pc{flex:1;height:34px;border-radius:17px;border:1px solid #333;background:#181818;color:#bbb;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+.tag{font-size:12px;font-weight:700;border-radius:10px;padding:3px 8px;white-space:nowrap}
+.g{background:rgba(74,222,128,.13);color:#4ade80}.p{background:rgba(192,132,252,.15);color:#c084fc}.o{background:#262626;color:#999}
+.unsorted{border:1px dashed #6b5a2a}
+.hint{color:#666;font-size:12px;padding:2px 18px 10px}
+/* routines */
+.title{height:62px;display:flex;align-items:center;padding:0 18px}.big{flex:1;font-size:30px;font-weight:800;color:#fff}
+.card{margin:0 16px 8px;background:#1e1e1e;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px}
+.cn{color:#eee;font-weight:700;font-size:15px}.cs{color:#777;font-size:12px;margin-top:2px;white-space:nowrap}.ct{flex:1;min-width:0}
+.emo{font-size:24px;width:36px;text-align:center}
+.lg{background:#14532d;color:#86efac;font-weight:700;font-size:13px;padding:7px 14px;border-radius:14px}
+.wo{display:flex;align-items:center;gap:6px;margin-top:8px}.wol{color:#777;font-size:12px;white-space:nowrap}
+.seg{display:flex;background:#151515;border:1px solid #2c2c2c;border-radius:16px;padding:2px;gap:2px}.sg{height:28px;padding:0 10px;border-radius:14px;display:flex;align-items:center;font-size:12px;font-weight:700;color:#777;white-space:nowrap}
+.sg.on{background:rgba(74,222,128,.18);color:#4ade80}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#1a1a1a;border-radius:22px 22px 0 0;padding:10px 16px 40px}
+.grab{width:40px;height:4px;background:#444;border-radius:2px;margin:0 auto 14px}
+.sh{color:#fff;font-weight:800;font-size:18px;margin-bottom:4px}.ss{color:#888;font-size:13px;margin-bottom:14px}
+.opt{height:58px;border-radius:14px;background:#222;border:1px solid #2e2e2e;margin-bottom:8px;display:flex;align-items:center;padding:0 14px;gap:12px}
+.opt .on2{font-size:22px}.opt .nm{flex:1;color:#eee;font-weight:700;font-size:15px}.opt .xx{color:#888;font-size:12px;white-space:nowrap}
+.opt.sel{border-color:#4ade80;background:rgba(74,222,128,.08)}
+.radio{width:20px;height:20px;border-radius:10px;border:2px solid #555}.sel .radio{border-color:#4ade80;background:radial-gradient(#4ade80 45%,transparent 50%)}
+/* notification */
+.shade{background:#1b1b1f;height:100%;padding:0}
+.qs{padding:14px 16px 10px;display:flex;gap:10px}.qt{flex:1;height:52px;border-radius:26px;background:#2c2c33}.qt.on{background:#a8c7fa}
+.notif{margin:8px 10px;background:#2a2a30;border-radius:22px;padding:14px 14px 12px}
+.nh{display:flex;align-items:center;gap:8px;color:#aaa;font-size:12px}.nh .a{width:20px;height:20px;border-radius:10px;background:#4ade80;color:#000;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:900}
+.nt{color:#fff;font-weight:700;font-size:15px;margin-top:8px}.nb{color:#bbb;font-size:14px;margin-top:3px}
+.na{display:flex;gap:18px;margin-top:12px;padding-left:2px}.na span{color:#a8c7fa;font-weight:700;font-size:13px;letter-spacing:.4px;white-space:nowrap}
+/* split */
+.split{margin:6px 0 16px}.sbar{height:44px;border-radius:12px;display:flex;overflow:hidden;position:relative}
+.sbar div{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;white-space:nowrap}
+.knob{position:absolute;top:-4px;bottom:-4px;width:6px;background:#fff;border-radius:3px;box-shadow:0 0 0 3px #1a1a1a}
+.axis{display:flex;justify-content:space-between;color:#666;font-size:11px;margin-top:6px}
+.btn{height:48px;border-radius:24px;background:#4ade80;color:#000;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;margin-top:8px}
+.nav{position:absolute;left:0;right:0;bottom:24px;height:64px;background:#0e0e0e;border-top:1px solid #222;display:flex;justify-content:space-around;align-items:center;text-align:center;font-size:11px;color:#666;line-height:1.5}.nav .on{color:#fff}
+.sys{position:absolute;left:0;right:0;bottom:0;height:24px;background:#000}
+.notes{margin-top:26px;max-width:1760px;font-size:16px;line-height:1.55;color:#bbb}.notes p{margin-bottom:10px}.notes b{color:#fff}
+.form{padding:0 16px}.fl{color:#888;font-size:12px;font-weight:700;letter-spacing:1.4px;margin:14px 2px 8px}
+.fr{height:54px;background:#1e1e1e;border-radius:12px;margin-bottom:6px;display:flex;align-items:center;padding:0 12px;gap:10px}
+.fr .nm{flex:1;color:#eee;font-weight:700;font-size:15px}.tog{width:40px;height:22px;border-radius:11px;background:#4ade80;position:relative}.tog::after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:8px;background:#000}
+.tog.off{background:#3a3a3a}.tog.off::after{left:3px;right:auto;background:#888}.tl{color:#777;font-size:12px;white-space:nowrap;width:58px;text-align:right}
+.add{height:44px;border:1px dashed #444;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#888;font-weight:700;font-size:14px}
+.dd{height:48px;background:#1e1e1e;border-radius:12px;display:flex;align-items:center;padding:0 14px;color:#eee;font-weight:700;font-size:15px;justify-content:space-between}
+</style></head><body>
+<h1>67 · Sub-behaviors for auto-tracked time (Claude → Recupero / Lyricsionary / Others)</h1>
+<div class="lead">Same base in every option: a behaviour gets a list of sub-behaviors (phone 1). Auto-tracked logs stay on Claude, each one gets tagged with a sub. Each sub has its own level and XP; Claude shows the total. A, B and C are three ways to do the tagging, and they can be combined.</div>
+<div class="row">
+
+<!-- 1 SETUP + SCREEN -->
+<div class="col"><div class="lab"><b>Base · Claude screen with subs</b><br>Sub tiles under the summary. Tap a tile to see only its logs. Every log shows its sub tag; tap the tag to change it.</div>
+<div class="phone"><div class="sb"><span>10:48</span><span>▾ ▴ 87%</span></div>
+<div class="top"><span class="back">←</span><div class="ic">✳</div><div class="ttl">Claude</div><span style="color:#aaa;font-size:20px">⋮</span></div>
+<div class="sum"><div class="sumtop"><span class="rk">B</span><div style="flex:1"><div class="k">Total, all subs</div><div class="v">Lv 14 · 212h 40m</div></div><div style="text-align:right"><div class="k">Today</div><div class="v">3h 12m</div></div></div><div class="bar"><i style="width:62%;background:#fbbf24"></i></div></div>
+<div class="subs">
+<div class="st" style="border-color:#2d5a3c"><div class="n">🌱 Recupero</div><div class="t">Lv 11 · 1h 50m today</div><div class="bar"><i style="width:44%;background:#4ade80"></i></div></div>
+<div class="st"><div class="n">🎵 Lyricsionary</div><div class="t">Lv 6 · 48m today</div><div class="bar"><i style="width:71%;background:#c084fc"></i></div></div>
+<div class="st"><div class="n">💬 Others</div><div class="t">No XP · 34m</div><div class="bar"><i style="width:0"></i></div></div>
+</div>
+<div class="sec">TODAY</div>
+<div class="log"><div class="lt"><span class="tm">10:02 – 10:44</span><span class="auto">auto</span><span class="tag g">🌱 Recupero</span><span class="d">42m</span></div></div>
+<div class="log"><div class="lt"><span class="tm">09:10 – 09:58</span><span class="auto">auto</span><span class="tag p">🎵 Lyricsionary</span><span class="d">48m</span></div></div>
+<div class="log"><div class="lt"><span class="tm">08:31 – 08:44</span><span class="auto">auto</span><span class="tag o">💬 Others</span><span class="d">13m</span></div></div>
+<div class="log"><div class="lt"><span class="tm">07:05 – 08:13</span><span class="auto">auto</span><span class="tag g">🌱 Recupero</span><span class="d">1h 08m</span></div></div>
+<div class="log"><div class="lt"><span class="tm">06:40 – 07:01</span><span class="auto">auto</span><span class="tag o">💬 Others</span><span class="d">21m</span></div></div>
+<div class="sec" style="margin-top:6px">SET UP (EDIT BEHAVIOUR)</div>
+<div class="form">
+<div class="fr"><span style="font-size:20px">🌱</span><span class="nm">Recupero</span><span class="tl">XP</span><div class="tog"></div></div>
+<div class="fr"><span style="font-size:20px">🎵</span><span class="nm">Lyricsionary</span><span class="tl">XP</span><div class="tog"></div></div>
+<div class="fr"><span style="font-size:20px">💬</span><span class="nm">Others</span><span class="tl">time only</span><div class="tog off"></div></div>
+</div>
+<div class="sys"></div></div></div>
+
+<!-- A INBOX -->
+<div class="col"><div class="lab"><b>A · Sort later (inbox)</b><br>New sessions land in "To sort" with one-tap buttons. Claude's Routines card shows "3 to sort" until done.</div>
+<div class="phone"><div class="sb"><span>10:48</span><span>▾ ▴ 87%</span></div>
+<div class="top"><span class="back">←</span><div class="ic">✳</div><div class="ttl">Claude</div><span style="color:#aaa;font-size:20px">⋮</span></div>
+<div class="sum"><div class="sumtop"><span class="rk">B</span><div style="flex:1"><div class="k">Total, all subs</div><div class="v">Lv 14 · 212h 40m</div></div><div style="text-align:right"><div class="k">Today</div><div class="v">3h 12m</div></div></div><div class="bar"><i style="width:62%;background:#fbbf24"></i></div></div>
+<div class="sec">TO SORT<b>3 · 2h 03m</b></div>
+<div class="log unsorted"><div class="lt"><span class="tm">10:02 – 10:44</span><span class="auto">auto</span><span class="d">42m</span></div>
+<div class="pick"><div class="pc">🌱 Recupero</div><div class="pc">🎵 Lyrics…</div><div class="pc">💬 Others</div><div class="pc" style="flex:0 0 40px">✂</div></div></div>
+<div class="log unsorted"><div class="lt"><span class="tm">07:05 – 08:13</span><span class="auto">auto</span><span class="d">1h 08m</span></div>
+<div class="pick"><div class="pc">🌱 Recupero</div><div class="pc">🎵 Lyrics…</div><div class="pc">💬 Others</div><div class="pc" style="flex:0 0 40px">✂</div></div></div>
+<div class="log unsorted"><div class="lt"><span class="tm">06:40 – 06:53</span><span class="auto">auto</span><span class="d">13m</span></div>
+<div class="pick"><div class="pc">🌱 Recupero</div><div class="pc">🎵 Lyrics…</div><div class="pc">💬 Others</div><div class="pc" style="flex:0 0 40px">✂</div></div></div>
+<div class="hint">✂ splits one session between two subs (see C's sheet). XP is only given to a sub once sorted.</div>
+<div class="sec">SORTED</div>
+<div class="log"><div class="lt"><span class="tm">09:10 – 09:58</span><span class="auto">auto</span><span class="tag p">🎵 Lyricsionary</span><span class="d">48m</span></div></div>
+<div class="sec" style="margin-top:8px">ROUTINES CARD</div>
+<div class="card"><div class="ic">✳</div><div class="ct"><div class="cn">Claude</div><div class="cs">Lv 14 · 3h 12m today</div></div><span class="tag" style="background:#3b2f1a;color:#fbbf24">3 to sort</span></div>
+<div class="sys"></div></div></div>
+
+<!-- B WORKING ON -->
+<div class="col"><div class="lab"><b>B · "Working on" switch</b><br>Pick the project once; every new auto session is tagged with it until you switch. Switch from Claude's Routines card.</div>
+<div class="phone"><div class="sb"><span>10:48</span><span>▾ ▴ 87%</span></div>
+<div class="title"><div class="big">Routines</div></div>
+<div class="card" style="align-items:flex-start"><div class="ic" style="margin-top:2px">✳</div><div class="ct"><div class="cn">Claude</div><div class="cs">Lv 14 · 3h 12m today</div>
+<div class="wo"><span class="wol">Working on</span><div class="seg"><div class="sg on">🌱 Recupero</div><div class="sg">🎵 Lyrics</div><div class="sg">💬 Other</div></div></div></div></div>
+<div class="card"><div class="emo">🧘</div><div class="ct"><div class="cn">Meditate</div><div class="cs">Lv 5 · yesterday</div></div><span class="lg">Log</span></div>
+<div class="card"><div class="emo">🚶</div><div class="ct"><div class="cn">Walk</div><div class="cs">Lv 9 · 2h ago</div></div><span class="lg">Log</span></div>
+<div class="card"><div class="emo">🍜</div><div class="ct"><div class="cn">Noodles</div><div class="cs">Lv 3 · 3 kinds</div></div><span class="lg">Log</span></div>
+<div class="dim"></div>
+<div class="sheet"><div class="grab"></div><div class="sh">Claude time goes to…</div><div class="ss">New auto-tracked sessions get this sub until you switch.</div>
+<div class="opt sel"><span class="on2">🌱</span><span class="nm">Recupero</span><span class="xx">Lv 11 · since 10:02</span><div class="radio"></div></div>
+<div class="opt"><span class="on2">🎵</span><span class="nm">Lyricsionary</span><span class="xx">Lv 6</span><div class="radio"></div></div>
+<div class="opt"><span class="on2">💬</span><span class="nm">Others</span><span class="xx">no XP</span><div class="radio"></div></div>
+<div class="opt"><span class="on2">📥</span><span class="nm">Ask me (sort later)</span><span class="xx">goes to inbox</span><div class="radio"></div></div>
+<div class="hint" style="padding:6px 2px 0">Also: "Back to Others after 2h idle" so a forgotten switch doesn't put the evening's chat into Recupero.</div>
+</div>
+<div class="sys"></div></div></div>
+
+<!-- C NOTIFICATION + SPLIT -->
+<div class="col"><div class="lab"><b>C · Ask in a notification</b><br>After a Claude session is synced, a notification asks which project. 3 buttons (Android's max). Long sessions can be split.</div>
+<div class="phone"><div class="shade"><div class="sb"><span>10:48</span><span>▾ ▴ 87%</span></div>
+<div class="qs"><div class="qt on"></div><div class="qt"></div><div class="qt"></div><div class="qt"></div></div>
+<div class="notif"><div class="nh"><span class="a">R</span>Recupero · now</div>
+<div class="nt">✳ Claude · 42m (10:02 – 10:44)</div><div class="nb">What was it for?</div>
+<div class="na"><span>RECUPERO</span><span>LYRICSIONARY</span><span>OTHERS</span></div></div>
+<div class="notif"><div class="nh"><span class="a">R</span>Recupero · 1h</div>
+<div class="nt">✳ Claude · 1h 08m (07:05 – 08:13)</div><div class="nb">What was it for? Tap to split it.</div>
+<div class="na"><span>RECUPERO</span><span>LYRICSIONARY</span><span>OTHERS</span></div></div>
+</div>
+<div class="dim"></div>
+<div class="sheet"><div class="grab"></div><div class="sh">Split 07:05 – 08:13</div><div class="ss">Drag to share this 1h 08m between two subs.</div>
+<div class="split"><div class="sbar"><div style="width:65%;background:rgba(74,222,128,.25);color:#4ade80">🌱 44m</div><div style="width:35%;background:rgba(192,132,252,.25);color:#c084fc">🎵 24m</div><span class="knob" style="left:calc(65% - 3px)"></span></div>
+<div class="axis"><span>07:05</span><span>split at 07:49</span><span>08:13</span></div></div>
+<div class="pick" style="margin-top:0"><div class="pc" style="border-color:#2d5a3c;color:#4ade80">🌱 Recupero</div><div class="pc">→</div><div class="pc" style="border-color:#5b3d7a;color:#c084fc">🎵 Lyricsionary</div></div>
+<div class="btn">Split</div></div>
+<div class="sys"></div></div></div>
+
+</div>
+<div class="notes">
+<p><b>My pick: B, with A underneath.</b> You usually work on one project for a stretch, so setting it once beats tagging every session. Picking "Ask me" (or a session that started before you switched) drops into A's "To sort" inbox, and you can retag any log by tapping its tag. C is noisy for a chat app you open many times a day, and the notification only shows when the app syncs, so it can arrive late.</p>
+<p><b>How it's stored:</b> Claude keeps every log (so app tracking and log merging stay as they are), each log gets a sub tag, and old logs show as unsorted. Sub levels use Claude's XP settings. "Others" has XP off, so it counts toward Claude's total time but has no level of its own. Skill-tree nodes can later target a sub (e.g. "Recupero 100h"). Any behaviour can have subs, not just tracked ones (this also covers the Cooking idea from the backlog).</p>
+<p><b>Open question:</b> should Claude's own total XP include Others' time? Mockup says yes (Claude = all Claude use).</p>
+</div></body></html>

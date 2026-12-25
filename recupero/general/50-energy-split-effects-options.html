@@ -1,0 +1,171 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="mockup-date" content="2026-11-27T20:10:14+07:00"><title>Energy split and effects</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0b;color:#eee;font-family:Roboto,"Segoe UI",Inter,sans-serif;width:1340px;padding:24px 28px}
+h1{font-size:22px;margin-bottom:4px}.sub{font-size:12.5px;color:#999;line-height:1.55}.sub b{color:#ddd}
+.sec{font-size:15px;font-weight:800;margin:26px 0 4px;color:#fbbf24;letter-spacing:.3px}
+.grid{display:grid;grid-template-columns:repeat(3,412px);gap:24px;margin-top:10px}
+.col h2{font-size:16px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.pick{background:#F9A825;color:#000;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px}
+.desc{font-size:12px;line-height:1.55;color:#bbb;min-height:76px;margin-bottom:10px}.desc b{color:#fff}
+.pro{color:#86efac}.con{color:#fca5a5}
+.phone{width:412px;height:915px;border:2px solid #2a2a2a;border-radius:30px;position:relative;overflow:hidden;background:#121212;font-size:15px}
+.sbar{height:28px;font-size:12px;color:#ddd;padding:6px 20px;display:flex;justify-content:space-between}
+.scr{padding:0 16px}
+.hdr{display:flex;align-items:center;gap:10px;padding:8px 0 12px}
+.hdr .back{color:#aaa;font-size:20px}.hdr b{font-size:20px}
+.sl{font-size:12px;color:#888;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin:16px 2px 8px;white-space:nowrap}
+.card{background:#1e1e1e;border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.nb{display:flex;align-items:center;gap:10px;padding:9px 0}
+.nb .e{width:26px;font-size:19px;text-align:center;flex-shrink:0}
+.nb .n{width:112px;font-size:14px;white-space:nowrap;flex-shrink:0}
+.nb .t{flex:1;height:9px;background:#2c2c2c;border-radius:5px;overflow:hidden;position:relative;min-width:0}
+.nb .t i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.nb .t s{position:absolute;top:-3px;bottom:-3px;width:2px;background:#777}
+.nb .v{min-width:44px;text-align:right;font-size:13px;color:#ccc;white-space:nowrap;flex-shrink:0}
+.new{font-size:9.5px;font-weight:800;background:#1e3a2a;color:#4ade80;border-radius:4px;padding:1px 5px;margin-left:4px;vertical-align:2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;border-radius:14px;padding:4px 9px;white-space:nowrap}
+.neg{background:#3a1d1d;color:#fca5a5;border:1px solid #5a2a2a}
+.pos{background:#183324;color:#86efac;border:1px solid #23533a}
+.mut{background:#262626;color:#aaa;border:1px solid #333}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:700;white-space:nowrap}
+.pri{background:#F9A825;color:#000}.sec2{background:#2a2a2a;color:#ddd}.ghost{color:#aaa}
+.warn{display:flex;gap:9px;align-items:flex-start;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45}
+.warn.y{background:#2e2610;border:1px solid #5a4716;color:#fcd34d}
+.warn.g{background:#15281d;border:1px solid #23533a;color:#a7f3c0}
+.warn.r{background:#2e1616;border:1px solid #5a2626;color:#fecaca}
+.warn b{color:#fff}
+.nw{white-space:nowrap}
+.field{background:#1a1a1a;border-radius:10px;padding:11px 12px;margin-bottom:8px;font-size:14px;color:#ddd;display:flex;justify-content:space-between}
+.field span{color:#888}
+.tabbar{position:absolute;bottom:0;left:0;right:0;height:62px;border-top:1px solid #222;background:#151515;display:flex;justify-content:space-around;align-items:center;font-size:11px;color:#777;padding-bottom:10px}
+.tabbar .on{color:#fbbf24}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#1c1c1c;border-radius:20px 20px 0 0;padding:10px 18px 34px}
+.handle{width:40px;height:4px;background:#444;border-radius:2px;margin:2px auto 14px}
+.toast{position:absolute;left:12px;right:12px;top:36px;background:#232323;border:1px solid #333;border-radius:16px;padding:10px 14px;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+.row{display:flex;gap:8px;align-items:center}
+.li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #242424;font-size:14px}
+.li:last-child{border:0}.li .ic{width:32px;height:32px;border-radius:8px;background:#262626;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.li .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note{font-size:11px;color:#777;margin-top:4px}
+.chart{height:110px;background:#1a1a1a;border-radius:10px;position:relative;overflow:hidden;margin-bottom:6px}
+</style></head><body>
+<h1>50 · Brain / Body energy split + behaviour effects</h1>
+<div class="sub">Plan: <b>plans/brain-body-energy-and-effects.md</b>. All JS, no APK. Top row is the same in every option (split, learning, overlay). Bottom row is the pick: <b>how effects are shown and how you're warned</b>.</div>
+
+<div class="sec">SHARED · split + how effects are learned</div>
+<div class="grid">
+<div class="col"><h2>1 · Needs after the split</h2><div class="desc"><b>Energy → 🧠 Brain energy</b> (same history, sleep scoring, "sleepy" words). New <b>💪 Body energy</b>: slow decay, drained by effects, refilled by sleep and rest.</div>
+<div class="phone"><div class="sbar"><span>14:32</span><span>▾ ▮ 82%</span></div><div class="scr">
+<div class="hdr"><b>Cravings</b></div>
+<div class="sl">Needs</div>
+<div class="card">
+<div class="nb"><span class="e">🍽️</span><span class="n">Hunger</span><span class="t"><i style="width:58%;background:#4ade80"></i><s style="left:30%"></s></span><span class="v">58%</span></div>
+<div class="nb"><span class="e">💧</span><span class="n">Thirst</span><span class="t"><i style="width:40%;background:#4ade80"></i><s style="left:30%"></s></span><span class="v">40%</span></div>
+<div class="nb"><span class="e">🧠</span><span class="n">Brain energy</span><span class="t"><i style="width:22%;background:#f87171"></i><s style="left:25%"></s></span><span class="v">22%</span></div>
+<div class="nb"><span class="e">💪</span><span class="n">Body energy<span class="new">NEW</span></span><span class="t"><i style="width:31%;background:#fbbf24"></i><s style="left:30%"></s></span><span class="v">31%</span></div>
+<div class="nb"><span class="e">🛋️</span><span class="n">Comfort</span><span class="t"><i style="width:66%;background:#4ade80"></i><s style="left:30%"></s></span><span class="v">66%</span></div>
+<div class="nb"><span class="e">🚶</span><span class="n">Movement</span><span class="t"><i style="width:100%;background:#4ade80"></i><s style="left:30%"></s></span><span class="v">100%</span></div>
+</div>
+<div class="sl">What refills what</div>
+<div class="card" style="font-size:13px;line-height:1.7;color:#bbb">
+<div>😴 Sleep → <b style="color:#eee">🧠 + 💪</b> (8 h = full)</div>
+<div>☕ Coffee, ☀️ sunlight → <b style="color:#eee">🧠</b></div>
+<div>🛋️ Rest / Comfort → <b style="color:#eee">💪</b> at half rate</div>
+<div>🏋️ Workout → <b style="color:#fca5a5">effects</b> (learned)</div>
+</div>
+</div><div class="tabbar"><span>Routines</span><span>Tasks</span><span class="on">Cravings</span><span>Cues</span></div></div></div>
+
+<div class="col"><h2>2 · Learn it from a check-in</h2><div class="desc">You tap 🧠 <b>Drowsy</b> (or log "Sleepy") 12 min after Workout. It's 20 points lower than expected, so the app <b>asks</b>, it never blames on its own.</div>
+<div class="phone"><div class="sbar"><span>18:47</span><span>▾ ▮ 71%</span></div><div class="scr">
+<div class="hdr"><b>🧠 Brain energy</b></div>
+<div class="chart"><svg width="380" height="110"><polyline points="0,30 120,42 250,52 300,56 302,82 380,84" fill="none" stroke="#fbbf24" stroke-width="3"/><polyline points="300,56 380,60" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 4" opacity=".5"/><circle cx="302" cy="82" r="5" fill="#f87171"/><text x="270" y="104" fill="#888" font-size="10">Workout</text></svg></div>
+<div class="sl">How alert are you?</div>
+<div class="row" style="gap:6px">
+<span class="btn sec2" style="flex:1;font-size:11.5px;padding:9px 0">Exhausted</span><span class="btn pri" style="flex:1;font-size:11.5px;padding:9px 0">Drowsy</span><span class="btn sec2" style="flex:1;font-size:11.5px;padding:9px 0">Okay</span><span class="btn sec2" style="flex:1;font-size:11.5px;padding:9px 0">Alert</span><span class="btn sec2" style="flex:1;font-size:11.5px;padding:9px 0">Sharp</span>
+</div>
+<div class="card" style="margin-top:14px;border:1px solid #5a4716;background:#211c10">
+<div style="font-size:14px;line-height:1.5;color:#fde68a"><b style="color:#fff">20% lower than expected.</b><br>🏋️ Workout ended 12 min ago. Was it the workout?</div>
+<div class="row" style="margin-top:12px"><span class="btn pri">Yes, 🧠 −20%</span><span class="btn sec2">Other…</span><span class="btn ghost">Just tired</span></div>
+<div class="note">Yes saves it as a Workout effect. Seen again → the amount averages.</div>
+</div>
+<div class="sl">Refilled today</div>
+<div class="li"><span class="ic">😴</span><span class="nm">Sleep · 7h 10m</span><span style="color:#86efac" class="nw">+82%</span></div>
+<div class="li"><span class="ic">☕</span><span class="nm">Coffee</span><span style="color:#86efac" class="nw">+10%</span></div>
+</div></div></div>
+
+<div class="col"><h2>3 · See it land after logging</h2><div class="desc">The slide-down fill card (already shows refills) also shows <b>drops in red</b>, so you feel the effect right when you log. Same in every option.</div>
+<div class="phone"><div class="sbar"><span>18:35</span><span>▾ ▮ 72%</span></div>
+<div class="toast">
+<div style="font-size:12px;color:#888;margin-bottom:4px">🏋️ Workout logged</div>
+<div class="nb"><span class="e">🚶</span><span class="n">Movement</span><span class="t"><i style="width:100%;background:#4ade80"></i></span><span class="v" style="color:#86efac">+60%</span></div>
+<div class="nb"><span class="e">🧠</span><span class="n">Brain energy</span><span class="t"><i style="width:22%;background:#f87171"></i><i style="left:22%;width:20%;background:#f87171;opacity:.3;border-radius:0"></i></span><span class="v" style="color:#fca5a5">−20%</span></div>
+<div class="nb"><span class="e">💪</span><span class="n">Body energy</span><span class="t"><i style="width:31%;background:#fbbf24"></i><i style="left:31%;width:35%;background:#fbbf24;opacity:.3;border-radius:0"></i></span><span class="v" style="color:#fca5a5">−35%</span></div>
+</div>
+<div class="scr" style="margin-top:210px;opacity:.45">
+<div class="hdr"><b>Routines</b></div>
+<div class="card" style="height:70px"></div><div class="card" style="height:70px"></div><div class="card" style="height:70px"></div><div class="card" style="height:70px"></div>
+</div><div class="tabbar"><span class="on">Routines</span><span>Tasks</span><span>Cravings</span><span>Cues</span></div></div></div>
+</div>
+
+<div class="sec">PICK ONE · where effects show + how you're warned</div>
+<div class="grid">
+<div class="col"><h2>A · Chips + quiet heads-up <span class="pick">RECOMMENDED</span></h2><div class="desc">Effect chips on the behaviour screen. Logging or starting the timer shows a <b>one-line forecast</b>; amber when it'd cross your line. Never blocks. <span class="pro">Always visible, zero extra taps.</span> <span class="con">Easy to ignore.</span></div>
+<div class="phone"><div class="sbar"><span>18:02</span><span>▾ ▮ 76%</span></div><div class="scr">
+<div class="hdr"><span class="back">‹</span><b>🏋️ Workout</b></div>
+<div class="card">
+<div style="font-size:12px;color:#888">Effects · learned from 3 check-ins</div>
+<div class="chips"><span class="chip neg">🧠 −20%</span><span class="chip neg">💪 −35%</span><span class="chip pos">🚶 +60%</span><span class="chip mut">＋ Add</span></div>
+</div>
+<div class="sl">Log</div>
+<div class="field">Start <span>18:02</span></div>
+<div class="field">Duration <span>45 min</span></div>
+<div class="warn y"><span>⚠️</span><span>Usually <b>🧠 −20%</b>: <span class="nw">42% → ~22%</span>, below your 25% line.</span></div>
+<div class="row" style="margin-top:12px"><span class="btn pri" style="flex:1">Log</span><span class="btn sec2" style="flex:1">▶ Start timer</span></div>
+<div class="sl">Recent</div>
+<div class="li"><span class="ic">🏋️</span><span class="nm">Yesterday 17:40 · 50 min</span><span class="chip neg" style="font-size:11px">🧠 −22%</span></div>
+<div class="li"><span class="ic">🏋️</span><span class="nm">Mon 07:15 · 40 min</span><span class="chip neg" style="font-size:11px">🧠 −18%</span></div>
+<div class="sl">Brain energy sheet · Lowers this</div>
+<div class="warn g"><span>🌙</span><span>Can't sleep? <b>Workout</b> usually drops Brain energy <span class="nw">20%.</span></span></div>
+</div></div></div>
+
+<div class="col"><h2>B · Confirm before it hurts</h2><div class="desc">Same chips. If an effect would push a need <b>under its line</b>, Log / Start opens a sheet first. <span class="pro">Hard to miss.</span> <span class="con">One extra tap on those logs; can feel naggy.</span></div>
+<div class="phone"><div class="sbar"><span>18:02</span><span>▾ ▮ 76%</span></div><div class="scr">
+<div class="hdr"><span class="back">‹</span><b>🏋️ Workout</b></div>
+<div class="card"><div class="chips" style="margin:0"><span class="chip neg">🧠 −20%</span><span class="chip neg">💪 −35%</span><span class="chip pos">🚶 +60%</span></div></div>
+<div class="field">Duration <span>45 min</span></div>
+<div class="row"><span class="btn pri" style="flex:1">Log</span><span class="btn sec2" style="flex:1">▶ Start timer</span></div>
+</div>
+<div class="dim"></div>
+<div class="sheet"><div class="handle"></div>
+<div style="font-size:18px;font-weight:700;margin-bottom:10px">Heads up</div>
+<div style="font-size:14px;color:#ccc;line-height:1.55;margin-bottom:14px">Workout usually makes you sleepy.</div>
+<div class="card" style="background:#252525">
+<div class="nb"><span class="e">🧠</span><span class="n">Brain energy</span><span class="t"><i style="width:22%;background:#f87171"></i><i style="left:22%;width:20%;background:#f87171;opacity:.3;border-radius:0"></i><s style="left:25%"></s></span><span class="v nw" style="min-width:86px">42 → 22%</span></div>
+<div class="nb"><span class="e">💪</span><span class="n">Body energy</span><span class="t"><i style="width:30%;background:#fbbf24"></i><i style="left:30%;width:35%;background:#fbbf24;opacity:.3;border-radius:0"></i><s style="left:30%"></s></span><span class="v nw" style="min-width:86px">65 → 30%</span></div>
+</div>
+<div class="warn r" style="margin:6px 0 16px"><span>⏰</span><span>You have <b>Study</b> at 19:00. Coffee after <span class="nw">(+10%)</span> would help.</span></div>
+<div class="row"><span class="btn pri" style="flex:1">Do it anyway</span><span class="btn sec2" style="flex:1">Not now</span></div>
+<div class="note" style="text-align:center;margin-top:10px">Only when a need would cross its line.</div>
+</div></div></div>
+
+<div class="col"><h2>C · Need-first</h2><div class="desc">No chips on behaviours. Each need's sheet lists <b>Raises / Lowers</b>, and the Needs panel shows a forecast notch after a log. <span class="pro">Cleanest screens; best for the insomnia use.</span> <span class="con">No warning at the moment you log.</span></div>
+<div class="phone"><div class="sbar"><span>01:12</span><span>▾ ▮ 34%</span></div><div class="scr">
+<div class="hdr"><b>🧠 Brain energy</b><span style="margin-left:auto;color:#fbbf24;font-size:18px;font-weight:700">74%</span></div>
+<div class="warn g"><span>🌙</span><span>Still <b>74%</b> after your bedtime. These usually lower it:</span></div>
+<div class="sl">Lowers this</div>
+<div class="li"><span class="ic">🏋️</span><span class="nm">Workout</span><span class="chip neg">−20%</span><span class="note nw" style="margin:0">seen 3×</span></div>
+<div class="li"><span class="ic">🛁</span><span class="nm">Hot shower</span><span class="chip neg">−12%</span><span class="note nw" style="margin:0">seen 2×</span></div>
+<div class="li"><span class="ic">📖</span><span class="nm">Read paper book</span><span class="chip neg">−8%</span><span class="note nw" style="margin:0">you set</span></div>
+<div class="sl">Raises this</div>
+<div class="li"><span class="ic">📱</span><span class="nm">Scroll phone</span><span class="chip pos">+10%</span><span class="note nw" style="margin:0">seen 4×</span></div>
+<div class="li"><span class="ic">☕</span><span class="nm">Coffee</span><span class="chip pos">+10%</span><span class="note nw" style="margin:0">refill</span></div>
+<div class="sl">Needs panel after a log</div>
+<div class="card" style="padding:6px 14px">
+<div class="nb"><span class="e">🧠</span><span class="n">Brain energy</span><span class="t"><i style="width:42%;background:#fbbf24"></i><s style="left:22%;background:#f87171;width:3px"></s></span><span class="v">42%</span></div>
+<div class="note" style="margin:0 0 6px">Red notch = where Workout's effect will land when the timer stops.</div>
+</div>
+</div></div></div>
+</div>
+</body></html>

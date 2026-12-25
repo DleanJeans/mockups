@@ -1,0 +1,94 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="mockup-date" content="2026-11-26T16:34:52+07:00"><title>Drive card</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0b;color:#eee;font-family:Roboto,"Segoe UI",Inter,sans-serif;width:1330px;padding:24px 28px 40px}
+h1{font-size:22px;margin-bottom:4px}.sub{font-size:12.5px;color:#999;line-height:1.55;margin-bottom:14px;max-width:1100px}.sub b{color:#ddd}
+.grid{display:grid;grid-template-columns:repeat(3,412px);gap:28px;margin-top:18px}
+.col h2{font-size:17px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.pick{background:#F9A825;color:#000;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px}
+.desc{font-size:12px;line-height:1.55;color:#bbb;margin-bottom:10px;min-height:92px}.desc b{color:#fff}
+.pro{color:#86efac}.con{color:#fca5a5}
+.phone{width:412px;height:915px;border:2px solid #2a2a2a;border-radius:30px;position:relative;overflow:hidden;background:#121212;font-size:15px}
+.sbar{height:28px;font-size:12px;color:#ddd;padding:6px 20px;display:flex;justify-content:space-between}
+.hd{font-size:22px;font-weight:700;padding:6px 16px 10px}
+.tabs{display:flex;gap:8px;padding:0 16px 12px}.tab{padding:6px 14px;border-radius:16px;background:#222;color:#aaa;font-size:13px}.tab.on{background:#1e3a5f;color:#93c5fd;font-weight:700}
+.tl{padding:0 16px;position:relative;display:flex;flex-direction:column;gap:6px}
+.tl:before{content:"";position:absolute;left:25px;top:10px;bottom:10px;width:3px;background:#2a2a2a}
+.r{display:flex;gap:10px;align-items:center;position:relative}
+.dot{width:20px;flex:none;display:flex;justify-content:center;z-index:1}.dot i{width:14px;height:14px;border-radius:50%;border:3px solid #4a9eff;background:#121212;display:block}.dot i.f{background:#4a9eff}.dot i.g{border-color:#4ade80;background:#4ade80}
+.now{color:#4a9eff;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;flex:1}.now:after{content:"";flex:1;height:2px;background:#1e3a5f}
+.task{flex:1;background:#1c1c1c;border-radius:14px;padding:10px 12px;min-width:0;display:flex;gap:10px;align-items:center;border:1px solid #262626}
+.task .cb{width:26px;height:26px;border:2px solid #555;border-radius:7px;flex:none}
+.task b{font-size:16px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.task small{font-size:12px;color:#888;display:block;margin-top:2px;white-space:nowrap}
+.task .tx{flex:1;min-width:0}
+/* drive cards */
+.dc{flex:1;background:#14202e;border:1px solid #23415f;border-radius:14px;min-width:0;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px}
+.dc .em{font-size:20px;flex:none}
+.dc .tx{flex:1;min-width:0}.dc b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#dbeafe}
+.dc small{font-size:12px;color:#93c5fd;display:block;margin-top:2px;white-space:nowrap}
+.ib{width:34px;height:34px;border-radius:50%;background:#1d3550;color:#bfdbfe;display:flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+.ib.go{background:#2563eb;color:#fff}
+.dc.tall{flex-direction:column;align-items:stretch;gap:8px;padding:10px 12px}
+.dc.tall .top{display:flex;gap:8px;align-items:center}
+.chips{display:flex;gap:6px}.chip{flex:1;background:#1d3550;color:#bfdbfe;border-radius:10px;height:34px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:12.5px;font-weight:600;white-space:nowrap}.chip.go{background:#2563eb;color:#fff}
+.dc.slim{padding:6px 6px 6px 12px}
+.go2{background:#2563eb;color:#fff;border-radius:16px;height:32px;padding:0 14px;display:flex;align-items:center;gap:5px;font-size:13px;font-weight:700;flex:none}
+.note{margin:14px 16px 0;font-size:11.5px;line-height:1.5;color:#e5b48a;background:#2b2118;border:1px solid #4a2f1a;border-radius:10px;padding:8px 10px}
+.row2{display:grid;grid-template-columns:412px 412px;gap:28px;margin-top:30px}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.6)}
+.dlg{position:absolute;left:16px;right:16px;top:120px;background:#1e1e1e;border-radius:16px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.7)}
+.dlg h3{font-size:17px;margin-bottom:4px;white-space:nowrap}.dlg .s{font-size:12px;color:#888;margin-bottom:14px}
+.est{display:flex;align-items:center;gap:10px;background:#2a2a2a;border-radius:12px;padding:8px 10px}.est b{flex:1;font-size:20px}.est span{width:40px;height:40px;border-radius:10px;background:#333;display:flex;align-items:center;justify-content:center;font-size:20px}
+.sug{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}.sug i{font-style:normal;background:#2a2a2a;border-radius:14px;padding:6px 12px;font-size:12.5px;color:#ccc;white-space:nowrap}.sug i.sp{color:#86efac}
+.dbtns{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}.dbtns span{padding:10px 16px;border-radius:10px;font-size:14px;font-weight:700}.dbtns .ok{background:#2563eb;color:#fff}.dbtns .cx{color:#aaa}
+/* maps mock */
+.map{position:absolute;inset:28px 0 0 0;background:#1b2a1f}
+.map .road{position:absolute;background:#2f3f33;border-radius:6px}
+.mtop{position:absolute;left:0;right:0;top:0;background:#202124;padding:10px 14px 12px;font-size:13px}
+.mtop div{background:#303134;border-radius:8px;padding:8px 10px;margin-top:6px;color:#ddd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mtop span{color:#8ab4f8}
+.msheet{position:absolute;left:0;right:0;bottom:0;background:#202124;border-radius:18px 18px 0 0;padding:14px 16px 24px}
+.msheet b{font-size:22px;color:#fbbc04}.msheet small{display:block;color:#9aa0a6;font-size:12.5px;margin-top:3px}
+.hint{position:absolute;left:12px;right:12px;bottom:130px;background:#2b2118;border:1px solid #4a2f1a;color:#e5b48a;font-size:11.5px;line-height:1.5;border-radius:10px;padding:8px 10px}
+</style></head><body>
+<h1>Drive card on the timeline</h1>
+<div class="sub">The thin "🚗 Drive to ... Leave 4:45 PM" row becomes a compact card with three actions: <b>Start</b> (Driving timer, ends on arrival), <b>Edit estimate</b> (your own minutes, remembered for this place), <b>Open in Google Maps</b> (route with 2 points: the previous task's place, or where you are now, to this task's place, so you can read the live traffic time and type it in). Phones are 412 x 915 dp (Galaxy S20 FE). Names stay on one line with an ellipsis, the times never wrap.</div>
+<div class="grid">
+
+<div class="col"><h2>A · Icon buttons in the card <span class="pick">RECOMMENDED</span></h2>
+<div class="desc"><p>One row, ~52 dp tall. Left: name + "~15m · Leave 4:45 PM". Right: three round buttons: ✎ edit, 🗺 maps, ▶ start (filled blue = main action).</p><p><span class="pro">+ Smallest, closest to today's row.</span> <span class="con">− Needs long-press hints to learn the icons.</span></p></div>
+<div class="phone"><div class="sbar"><span>4:33</span><span>▮▮▮</span></div><div class="hd">Tasks</div><div class="tabs"><span class="tab on">Today</span><span class="tab">Shopping</span><span class="tab">Later</span></div>
+<div class="tl"><div class="r"><span class="dot"><i class="f"></i></span><span class="now">Now · 4:33 PM</span></div>
+<div class="r"><span class="dot"><i></i></span><div class="dc"><span class="em">🚗</span><div class="tx"><b>Drive to TechShop Central</b><small>~15m · Leave 4:45 PM</small></div><span class="ib">✎</span><span class="ib">🗺</span><span class="ib go">▶</span></div></div>
+<div class="r"><span class="dot"><i></i></span><div class="task"><span class="cb"></span><div class="tx"><b>📱 Buy new phone</b><small>📍 TechShop Central · 5:00 PM · ~5m</small></div></div></div></div></div></div>
+
+<div class="col"><h2>B · Card with labelled buttons</h2>
+<div class="desc"><p>Two rows: name + time on top, then three labelled chips: <b>▶ Start</b>, <b>✎ 15m</b> (shows the estimate, tap to change), <b>🗺 Route</b>.</p><p><span class="pro">+ Self-explanatory, the estimate is the edit button.</span> <span class="con">− ~96 dp tall, taller than the task it leads to.</span></p></div>
+<div class="phone"><div class="sbar"><span>4:33</span><span>▮▮▮</span></div><div class="hd">Tasks</div><div class="tabs"><span class="tab on">Today</span><span class="tab">Shopping</span><span class="tab">Later</span></div>
+<div class="tl"><div class="r"><span class="dot"><i class="f"></i></span><span class="now">Now · 4:33 PM</span></div>
+<div class="r"><span class="dot"><i></i></span><div class="dc tall"><div class="top"><span class="em">🚗</span><div class="tx"><b>Drive to TechShop Central</b><small>Leave 4:45 PM</small></div></div><div class="chips"><span class="chip go">▶ Start</span><span class="chip">✎ 15m</span><span class="chip">🗺 Route</span></div></div></div>
+<div class="r"><span class="dot"><i></i></span><div class="task"><span class="cb"></span><div class="tx"><b>📱 Buy new phone</b><small>📍 TechShop Central · 5:00 PM · ~5m</small></div></div></div></div></div></div>
+
+<div class="col"><h2>C · Start button + tap-to-edit</h2>
+<div class="desc"><p>Slimmest: the card shows <b>▶ Start</b> as a pill on the right. Tapping the card body opens a small menu: Edit estimate · Open in Google Maps. Long-press not needed.</p><p><span class="pro">+ Calm, one obvious action.</span> <span class="con">− Maps and edit are one tap further away.</span></p></div>
+<div class="phone"><div class="sbar"><span>4:33</span><span>▮▮▮</span></div><div class="hd">Tasks</div><div class="tabs"><span class="tab on">Today</span><span class="tab">Shopping</span><span class="tab">Later</span></div>
+<div class="tl"><div class="r"><span class="dot"><i class="f"></i></span><span class="now">Now · 4:33 PM</span></div>
+<div class="r"><span class="dot"><i></i></span><div class="dc slim"><span class="em">🚗</span><div class="tx"><b>Drive to TechShop Central</b><small>~15m · Leave 4:45 PM</small></div><span class="go2">▶ Start</span></div></div>
+<div class="r"><span class="dot"><i></i></span><div class="task"><span class="cb"></span><div class="tx"><b>📱 Buy new phone</b><small>📍 TechShop Central · 5:00 PM · ~5m</small></div></div></div></div></div></div>
+</div>
+
+<div class="row2">
+<div class="col"><h2>Edit estimate (all options)</h2>
+<div class="desc"><p>Dialog with a 5-minute stepper. Suggestions: <b>your average to this place</b>, your overall Driving average, and later the Google estimate. Your own value is saved per task place and used from then on ("set by you").</p></div>
+<div class="phone"><div class="sbar"><span>4:33</span><span>▮▮▮</span></div><div class="hd">Tasks</div>
+<div class="dim"></div><div class="dlg"><h3>Drive to TechShop Central</h3><div class="s">How long does it take?</div>
+<div class="est"><span>−</span><b>25m</b><span>+</span></div>
+<div class="sug"><i class="sp">Use average 22m</i><i>All drives 18m</i><i>Reset 15m</i></div>
+<div class="dbtns"><span class="cx">Cancel</span><span class="ok">Save</span></div></div></div></div>
+
+<div class="col"><h2>Open in Google Maps (all options)</h2>
+<div class="desc"><p>Opens the Maps app on a driving route: from <b>the previous task's place</b> (or <b>your location</b> for the first task) to this task's place, so you can read the live traffic time and type it into the estimate. Uses a Maps link, no API key needed.</p></div>
+<div class="phone"><div class="map"><div class="road" style="left:40px;top:260px;width:340px;height:10px"></div><div class="road" style="left:200px;top:140px;width:10px;height:520px"></div><div class="road" style="left:60px;top:420px;width:290px;height:8px;transform:rotate(-20deg)"></div></div>
+<div class="mtop"><div><span>●</span> Your location</div><div><span>📍</span> TechShop Central</div></div>
+<div class="hint">When the task before it has a place, the first point is that place instead of "Your location".</div>
+<div class="msheet"><b>22 min</b><small>(7.4 km) · fastest route, usual traffic</small></div></div></div>
+</div>
+</body></html>

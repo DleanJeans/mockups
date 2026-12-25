@@ -1,0 +1,297 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="mockup-date" content="2026-11-24T14:52:35+07:00"><title>Bugged me tracking</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0b;color:#eee;font-family:Roboto,"Segoe UI",Inter,sans-serif;width:1700px;padding:24px 28px}
+h1{font-size:22px;margin-bottom:4px}.sub{font-size:12.5px;color:#999;margin-bottom:6px;line-height:1.55;max-width:1620px}.sub b{color:#ddd}
+.opt{display:grid;grid-template-columns:330px 412px 412px 412px;gap:22px;margin-top:22px;border-top:1px solid #222;padding-top:18px}
+.opt h2{font-size:17px;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.pick{background:#F9A825;color:#000;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px}
+.desc{font-size:12px;line-height:1.6;color:#bbb}.desc b{color:#fff}.desc p{margin-bottom:8px}
+.pro{color:#86efac}.con{color:#fca5a5}
+.lbl{font-size:11px;color:#888;margin-bottom:5px}
+.phone{width:412px;height:915px;border:2px solid #2a2a2a;border-radius:30px;position:relative;overflow:hidden;background:#121212;font-size:15px}
+.sbar{height:28px;font-size:12px;color:#ddd;padding:6px 20px;display:flex;justify-content:space-between}
+.scr{padding:6px 16px}.hd{font-size:22px;font-weight:700;margin:6px 0 12px;display:flex;align-items:center;justify-content:space-between}
+.hd .gear{font-size:18px;color:#888;font-weight:400}
+.tabs{display:flex;gap:6px;margin-bottom:14px}.tabs span{background:#1e1e1e;border-radius:16px;padding:6px 11px;font-size:13px;color:#aaa;white-space:nowrap;display:flex;gap:6px;align-items:center}
+.tabs span.on{background:#14532d;color:#86efac}.tabs i{font-style:normal;background:#2c2c2c;border-radius:9px;padding:0 6px;font-size:11px;color:#bbb}.tabs span.on i{background:#166534;color:#bbf7d0}
+.sh{display:flex;align-items:center;justify-content:space-between;margin:14px 2px 8px;font-size:13px;color:#999;font-weight:600;white-space:nowrap}
+.sortc{display:flex;align-items:center;gap:5px;background:#1e1e1e;border-radius:14px;padding:4px 10px;font-size:12px;color:#ddd;font-weight:500}
+.sortc.on{background:#3a1d0e;color:#fdba74}
+.tc{background:#1e1e1e;border-radius:12px;min-height:60px;margin-bottom:8px;display:flex;align-items:center;gap:10px;padding:9px 12px;position:relative}
+.tc .cb{width:22px;height:22px;border:2px solid #666;border-radius:5px;flex:none}
+.tc .tx{flex:1;min-width:0}.tc .tt{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tc .mt{font-size:12px;color:#888;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc .mt b{color:#fdba74;font-weight:500}
+.rw{background:#3b2f0a;color:#F9A825;border-radius:12px;padding:3px 8px;font-size:12px;white-space:nowrap;flex:none}
+.bug{display:flex;align-items:center;gap:4px;border-radius:14px;height:30px;padding:0 9px;font-size:13px;white-space:nowrap;flex:none;background:#2a2a2a;color:#ddd;border:1px solid #333}
+.bug.hot{background:#3a1d0e;border-color:#7c2d12;color:#fdba74}.bug.warm{background:#2b2118;border-color:#4a2f1a;color:#e5b48a}
+.bug.pulse{outline:3px solid #fb923c;outline-offset:2px}
+.plus1{position:absolute;right:66px;top:-12px;background:#fb923c;color:#000;font-weight:800;font-size:12px;border-radius:10px;padding:1px 7px}
+.heat{height:4px;border-radius:2px;background:#2a2a2a;margin-top:6px;overflow:hidden}.heat i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#ef4444)}
+.nav{position:absolute;left:0;right:0;bottom:0;height:64px;background:#181818;border-top:1px solid #262626;display:flex;justify-content:space-around;align-items:center;font-size:11px;color:#888}
+.nav span.on{color:#86efac}
+.fab{position:absolute;right:16px;bottom:80px;background:#4ADE80;color:#000;border-radius:16px;height:52px;padding:0 18px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;white-space:nowrap}
+.fab2{position:absolute;right:16px;bottom:142px;background:#3a1d0e;color:#fdba74;border:1px solid #7c2d12;border-radius:16px;height:46px;padding:0 16px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;white-space:nowrap}
+.snack{position:absolute;left:12px;right:12px;bottom:76px;background:#2d2d2d;border-radius:12px;padding:0 6px 0 14px;height:52px;display:flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap;box-shadow:0 6px 20px #000}
+.snack .m{flex:1;overflow:hidden;text-overflow:ellipsis}.snack .a{color:#fdba74;font-weight:600;padding:8px 8px}
+.scrim{position:absolute;inset:0;background:#000000b8}
+.menu{position:absolute;background:#262626;border-radius:12px;box-shadow:0 10px 30px #000;padding:6px 0;width:236px}
+.menu .mi{padding:10px 14px;font-size:14px;white-space:nowrap;display:flex;gap:10px;align-items:flex-start}.menu .mi small{display:block;font-size:11px;color:#888;margin-top:2px;white-space:nowrap}
+.menu .mi.sel{color:#fdba74}.menu .mi .ck{width:14px;flex:none}
+.dlg{position:absolute;left:16px;right:16px;background:#1e1e1e;border-radius:20px;padding:16px;box-shadow:0 10px 40px #000}
+.dlg .t{font-size:17px;font-weight:600;margin-bottom:4px;white-space:nowrap}.dlg .s{font-size:12.5px;color:#999;margin-bottom:12px;white-space:nowrap}
+.in{background:#2a2a2a;border-radius:10px;height:46px;display:flex;align-items:center;padding:0 12px;font-size:15px;white-space:nowrap;overflow:hidden}
+.in.focus{outline:2px solid #fb923c}.caret{display:inline-block;width:2px;height:18px;background:#fb923c;margin-left:1px;vertical-align:middle}.ph{color:#777}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.cp{border-radius:16px;height:32px;padding:0 11px;display:flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap;background:#2a2a2a;color:#ccc}
+.cp.on{background:#3a1d0e;color:#fdba74;outline:1px solid #7c2d12}
+.foot{display:flex;align-items:center;gap:10px;margin-top:14px}
+.btn{border-radius:10px;height:42px;display:grid;place-items:center;font-size:15px;white-space:nowrap;padding:0 14px}
+.ghost{color:#bbb;margin-left:auto}.pri{background:#fff;color:#000;font-weight:600;min-width:90px}.org{background:#fb923c;color:#000;font-weight:600}
+.kb{position:absolute;left:0;right:0;bottom:0;height:300px;background:#2b2b2b;border-top:1px solid #333;display:grid;grid-template-rows:repeat(4,1fr);padding:8px 4px 40px;gap:8px}
+.kb div{display:flex;gap:5px;justify-content:center}.kb span{background:#3d3d3d;border-radius:6px;width:34px;display:grid;place-items:center;font-size:15px;color:#ddd}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#1a1a1a;border-radius:22px 22px 0 0;padding:10px 18px 24px;box-shadow:0 -10px 40px #000}
+.grab{width:40px;height:4px;border-radius:2px;background:#444;margin:0 auto 12px}
+.big{display:flex;gap:10px;margin:10px 0 6px}.big div{flex:1;background:#232323;border-radius:12px;padding:10px 12px;white-space:nowrap}
+.big b{display:block;font-size:22px;color:#fdba74}.big small{font-size:11.5px;color:#999}
+.weeks{display:flex;gap:6px;align-items:flex-end;height:70px;margin:14px 0 4px;padding:0 2px}
+.weeks div{flex:1;background:#3a1d0e;border-radius:4px 4px 0 0;position:relative}.weeks div.n{background:#fb923c}
+.wl{display:flex;justify-content:space-between;font-size:10.5px;color:#777;padding:0 2px;white-space:nowrap}
+.inc{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #262626;font-size:14px}
+.inc .d{width:74px;flex:none;color:#999;font-size:12px;white-space:nowrap;padding-top:1px}.inc .n{flex:1}.inc .n small{display:block;color:#888;font-size:12px;margin-top:1px}
+.inc .x{color:#666;font-size:14px}
+.h4{font-size:12px;color:#888;margin:14px 0 2px;white-space:nowrap}
+.nudge{background:linear-gradient(135deg,#2b1a10,#1e1e1e);border:1px solid #7c2d12;border-radius:14px;padding:12px;margin-bottom:6px}
+.nudge .q{font-size:14px;line-height:1.45}.nudge .q b{color:#fdba74}.nudge .r{display:flex;gap:8px;margin-top:10px;justify-content:flex-end}
+.nb{border-radius:9px;height:34px;padding:0 12px;display:grid;place-items:center;font-size:13px;white-space:nowrap}
+.swipe{position:relative;height:60px;margin-bottom:8px;border-radius:12px;overflow:hidden;background:#c2410c}
+.swipe .act{position:absolute;left:0;top:0;bottom:0;width:150px;display:flex;align-items:center;gap:8px;padding-left:16px;font-weight:700;color:#fff;font-size:14px;white-space:nowrap}
+.swipe .tc{position:absolute;left:140px;right:-140px;top:0;margin:0;height:60px}
+.chart{position:relative;height:120px;margin:12px 0 4px;background:#1f1f1f;border-radius:12px;overflow:hidden}
+.lb{display:flex;align-items:center;gap:10px;background:#1e1e1e;border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.lb .rk{width:20px;font-size:13px;color:#777;flex:none;text-align:center}
+.lb .tx{flex:1;min-width:0}.lb .tt{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb .ln{font-size:12px;color:#86efac;margin-top:2px;white-space:nowrap}.lb .ln.no{color:#888}
+.lb .p1{width:40px;height:40px;border-radius:20px;background:#3a1d0e;color:#fdba74;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none;border:1px solid #7c2d12}
+.cnt{font-size:13px;color:#fdba74;white-space:nowrap;flex:none;text-align:right}.cnt small{display:block;color:#888;font-size:11px}
+.mk{font-size:12px;border-radius:8px;padding:3px 8px;background:#14532d;color:#86efac;white-space:nowrap}
+.note{margin-top:26px;background:#161616;border:1px solid #262626;border-radius:10px;padding:14px 18px;font-size:12.5px;line-height:1.65;color:#bbb}.note b{color:#fff}
+.note h3{font-size:14px;color:#fff;margin-bottom:6px}.note .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px}
+code{background:#222;border-radius:4px;padding:0 4px;color:#fdba74;font-size:11.5px}
+</style></head><body>
+<h1>47 · Tasks: "Bugged me" count, to fix what keeps annoying you first</h1>
+<div class="sub">Example: <b>Buy umbrella</b> sits in Shopping. Every time it rains and you get wet, you log one <b>bug</b> on it. Tasks that bug you <b>often and lately</b> rise to the top. Three ways to log it, show it, sort by it and see its history. All three are JS only (OTA, no APK build). Phones at Galaxy S20 FE size (412 × 915 dp). Orange = annoyance colour, so it never mixes up with stars (yellow) or done (green).</div>
+
+<!-- ================= OPTION A ================= -->
+<div class="opt">
+<div class="desc">
+<h2>A · Bug chip on the card <span class="pick">RECOMMENDED</span></h2>
+<p><b>Log:</b> every open task gets a small <b>😣 chip</b> next to the stars. One tap = +1 bug, logged now. A snackbar offers <b>Note</b> and <b>Undo</b> for 4 s. Note is optional and opens a short dialog with a few quick tags (🌧 Rain, ⏱ Lost time, 💸 Cost me) and a "When" picker for something that happened earlier.</p>
+<p><b>On the card:</b> the chip shows the count, and its colour shows how recent: <b>hot</b> (bugged in the last 7 days), <b>warm</b> (last 30 days), grey (older or never). The meta line says "Bugged 5× · 2d ago".</p>
+<p><b>Sort:</b> a sort chip on each section header (To buy, Next up, Someday): <b>Oldest</b> (today's order), <b>Most bugged</b> (recent bugs weigh more, see below) or <b>Priority</b> (stars + bugs). Remembered per tab.</p>
+<p><b>History:</b> tap the task → menu → "Bug history": counts, 8-week bars, each bug with its note, swipe one away to remove a mistake.</p>
+<p class="pro">+ One tap from the place you already look. No new screen or tab. Fits the current card.</p>
+<p class="con">− Only logs from inside the app. One more chip per card (it hides on done tasks).</p>
+</div>
+<div><div class="lbl">1 · Shopping tab, sorted by Most bugged, sort menu open</div>
+<div class="phone"><div class="sbar"><span>18:42</span><span>▴ ◢ 82%</span></div>
+<div class="scr"><div class="hd">Tasks <span class="gear">⚙</span></div>
+<div class="tabs"><span>Today <i>3</i></span><span class="on">Shopping <i>5</i></span><span>Later <i>4</i></span></div>
+<div class="sh">To buy <span class="sortc on">⇅ Most bugged ▾</span></div>
+<div class="tc"><div class="cb"></div><div class="tx"><div class="tt">☂️ Buy umbrella</div><div class="mt"><b>Bugged 5× · 2d ago</b> · Shopee</div></div><div class="bug hot">😣 5</div><div class="rw">⭐ 2</div></div>
+<div class="tc"><div class="cb"></div><div class="tx"><div class="tt">🔌 Buy long USB-C cable</div><div class="mt"><b>Bugged 3× · 5d ago</b> · Shopee</div></div><div class="bug hot">😣 3</div><div class="rw">⭐ 1</div></div>
+<div class="tc"><div class="cb"></div><div class="tx"><div class="tt">👟 Buy shoe rack</div><div class="mt">Bugged 4× · 3w ago · Shopee</div></div><div class="bug warm">😣 4</div><div class="rw">⭐ 2</div></div>
+<div class="tc"><div class="cb"></div><div class="tx"><div class="tt">📱 Buy phone stand</div><div class="mt">Shopee</div></div><div class="bug">😣</div><div class="rw">⭐ 1</div></div>
+<div class="tc"><div class="cb"></div><div class="tx"><div class="tt">🧴 Buy hand cream</div><div class="mt">Shopee</div></div><div class="bug">😣</div><div class="rw">⭐ 1</div></div>
+</div>
+<div class="scrim" style="background:#0000004d"></div>
+<div class="menu" style="right:16px;top:150px">
+<div class="mi"><span class="ck"></span><div>Oldest first<small>The order you added them</small></div></div>
+<div class="mi sel"><span class="ck">✓</span><div>Most bugged<small>Recent bugs count more</small></div></div>
+<div class="mi"><span class="ck"></span><div>Priority<small>Stars + bugs together</small></div></div>
+</div>
+<div class="fab" style="bottom:80px">＋ Add to buy</div>
+<div class="nav"><span>Home</span><span>Needs</span><span class="on">Tasks</span><span>Cues</span><span>Stats</span></div>
+</div></div>
+<div><div class="lbl">2 · Tap 😣 → +1, snackbar → Note dialog (docks to top with keyboard)</div>
+<div class="phone"><div class="sbar"><span>18:43</span><span>▴ ◢ 82%</span></div>
+<div class="scr" style="opacity:.35"><div class="hd">Tasks <span class="gear">⚙</span></div>
+<div class="tabs"><span>Today <i>3</i></span><span class="on">Shopping <i>5</i></span><span>Later <i>4</i></span></div>
+<div class="sh">To buy <span class="sortc on">⇅ Most bugged ▾</span></div>
+<div class="tc"><div class="cb"></div><div class="tx"><div class="tt">☂️ Buy umbrella</div><div class="mt"><b>Bugged 6× · now</b></div></div><div class="bug hot pulse">😣 6</div><div class="rw">⭐ 2</div></div>
+</div>
+<div class="scrim"></div>
+<div class="dlg" style="top:40px">
+<div class="t">😣 Buy umbrella bugged you</div>
+<div class="s">6th time · optional note</div>
+<div class="in focus">Got soaked walking to Circle K<span class="caret"></span></div>
+<div class="chips"><span class="cp on">🌧 Rain</span><span class="cp">⏱ Lost time</span><span class="cp">💸 Cost me</span><span class="cp">＋ Tag</span></div>
+<div class="chips"><span class="cp on">🕒 Now</span><span class="cp">Earlier today</span><span class="cp">Yesterday</span></div>
+<div class="foot"><span class="btn ghost">Skip</span><span class="btn pri">Save</span></div>
+</div>
+<div class="kb"><div><span>q</span><span>w</span><span>e</span><span>r</span><span>t</span><span>y</span><span>u</span><span>i</span><span>o</span><span>p</span></div><div><span>a</span><span>s</span><span>d</span><span>f</span><span>g</span><span>h</span><span>j</span><span>k</span><span>l</span></div><div><span>⇧</span><span>z</span><span>x</span><span>c</span><span>v</span><span>b</span><span>n</span><span>m</span><span>⌫</span></div><div><span style="width:60px">?123</span><span style="width:170px"></span><span style="width:60px">↵</span></div></div>
+<div class="lbl" style="position:absolute;left:16px;right:16px;top:318px;background:#2d2d2d;color:#ddd;border-radius:12px;padding:14px;font-size:13px;white-space:nowrap">Before this: snackbar "😣 Buy umbrella · 6×   <span style="color:#fdba74;font-weight:600">Note   Undo</span>"</div>
+</div></div>
+<div><div class="lbl">3 · Tap task → Bug history sheet</div>
+<div class="phone"><div class="sbar"><span>18:44</span><span>▴ ◢ 82%</span></div>
+<div class="scr" style="opacity:.35"><div class="hd">Tasks</div><div class="tabs"><span>Today <i>3</i></span><span class="on">Shopping <i>5</i></span><span>Later <i>4</i></span></div></div>
+<div class="scrim"></div>
+<div class="sheet" style="top:120px">
+<div class="grab"></div>
+<div style="font-size:18px;font-weight:600;white-space:nowrap">☂️ Buy umbrella · Bug history</div>
+<div class="big"><div><b>6</b><small>All time</small></div><div><b>4</b><small>Last 30 days</small></div><div><b>Now</b><small>Last time</small></div></div>
+<div class="weeks"><div style="height:8%"></div><div style="height:30%"></div><div style="height:8%"></div><div style="height:8%"></div><div style="height:30%"></div><div style="height:60%"></div><div style="height:30%"></div><div class="n" style="height:60%"></div></div>
+<div class="wl"><span>8 weeks ago</span><span>This week</span></div>
+<div class="h4">BUGS</div>
+<div class="inc"><span class="d">Today 18:43</span><span class="n">🌧 Got soaked walking to Circle K</span><span class="x">✕</span></div>
+<div class="inc"><span class="d">Sat 07:50</span><span class="n">🌧 Late, waited out the rain<small>⏱ Lost time</small></span><span class="x">✕</span></div>
+<div class="inc"><span class="d">Nov 17</span><span class="n">🌧 Rain</span><span class="x">✕</span></div>
+<div class="inc"><span class="d">Nov 12</span><span class="n">Borrowed one from Sam</span><span class="x">✕</span></div>
+<div class="inc"><span class="d">Nov 4</span><span class="n">🌧 Rain</span><span class="x">✕</span></div>
+<div class="foot" style="margin-top:16px"><span class="btn" style="background:#2a2a2a">Add to Today's 3</span><span class="btn org" style="margin-left:auto">😣 Bugged me</span></div>
+</div>
+</div></div>
+</div>
+
+<!-- ================= OPTION B ================= -->
+<div class="opt">
+<div class="desc">
+<h2>B · Swipe to log + "Fix first" heat</h2>
+<p><b>Log:</b> swipe a task card right → <b>😣 Bugged me</b>. A small sheet (no keyboard) asks what happened with tags and when; a note is optional. Nothing extra on the card when idle.</p>
+<p><b>On the card:</b> a thin <b>heat bar</b> under the title that fills with each bug and cools by half every 2 weeks. A task you stopped caring about drifts down on its own.</p>
+<p><b>Sort:</b> automatic. A <b>"Fix first"</b> section at the top of Today shows the 3 hottest tasks from any tab. Each tab can also sort by heat.</p>
+<p><b>Nudge:</b> when a task gets 3 bugs in 2 weeks, a card asks "Add to Today's 3?". That links bugs to the Today's 3 bonus you already have.</p>
+<p><b>History:</b> a heat line over 8 weeks with a dot per bug, and the list.</p>
+<p class="pro">+ Cleanest cards. Priority takes care of itself; the nudge turns annoyance into action.</p>
+<p class="con">− Swipe is hidden until learned. Heat is fuzzier than a plain count. Swiping cards clashes a bit with scrolling.</p>
+</div>
+<div><div class="lbl">1 · Today tab: Fix first section + nudge</div>
+<div class="phone"><div class="sbar"><span>18:42</span><span>▴ ◢ 82%</span></div>
+<div class="scr"><div class="hd">Tasks <span class="gear">⚙</span></div>
+<div class="tabs"><span class="on">Today <i>3</i></span><span>Shopping <i>5</i></span><span>Later <i>4</i></span></div>
+<div class="nudge"><div class="q">☂️ <b>Buy umbrella</b> bugged you 4× in 2 weeks. Add it to Today's 3?</div><div class="r"><span class="nb" style="color:#aaa">Not now</span><span class="nb org">Add</span></div></div>
+<div class="sh">🔥 Fix first <span style="font-weight:400;font-size:12px;color:#777">Hottest bugs</span></div>
+<div class="tc"><div class="cb"></div><div class="tx"><div class="tt">☂️ Buy umbrella</div><div class="heat"><i style="width:86%"></i></div><div class="mt"><b>5 bugs · 2d ago</b> · Shopping</div></div><div class="rw">⭐ 2</div></div>
+<div class="tc"><div class="cb"></div><div class="tx"><div class="tt">🔌 Buy long USB-C cable</div><div class="heat"><i style="width:55%"></i></div><div class="mt"><b>3 bugs · 5d ago</b> · Shopping</div></div><div class="rw">⭐ 1</div></div>
+<div class="tc"><div class="cb"></div><div class="tx"><div class="tt">🚪 Fix squeaky door</div><div class="heat"><i style="width:30%"></i></div><div class="mt">2 bugs · 9d ago · Today</div></div><div class="rw">⭐ 1</div></div>
+<div class="sh">Today's 3 <span style="font-weight:400;font-size:12px;color:#86efac">1 of 3 done</span></div>
+<div class="tc"><div class="cb" style="background:#4ADE80;border-color:#4ADE80"></div><div class="tx"><div class="tt" style="color:#777;text-decoration:line-through">🧺 Laundry</div></div><div class="rw">⭐ 1</div></div>
+<div class="tc"><div class="cb"></div><div class="tx"><div class="tt">📧 Reply to landlord</div></div><div class="rw">⭐ 2</div></div>
+</div>
+<div class="fab">＋ Add task</div>
+<div class="nav"><span>Home</span><span>Needs</span><span class="on">Tasks</span><span>Cues</span><span>Stats</span></div>
+</div></div>
+<div><div class="lbl">2 · Swipe right → quick sheet (no keyboard)</div>
+<div class="phone"><div class="sbar"><span>18:43</span><span>▴ ◢ 82%</span></div>
+<div class="scr"><div class="hd">Tasks <span class="gear">⚙</span></div>
+<div class="tabs"><span>Today <i>3</i></span><span class="on">Shopping <i>5</i></span><span>Later <i>4</i></span></div>
+<div class="sh">To buy <span class="sortc on">⇅ Heat ▾</span></div>
+<div class="swipe"><div class="act">😣 Bugged me</div><div class="tc"><div class="cb"></div><div class="tx"><div class="tt">☂️ Buy umbrella</div><div class="heat"><i style="width:86%"></i></div></div></div></div>
+<div class="tc"><div class="cb"></div><div class="tx"><div class="tt">🔌 Buy long USB-C cable</div><div class="heat"><i style="width:55%"></i></div></div><div class="rw">⭐ 1</div></div>
+</div>
+<div class="scrim" style="top:300px"></div>
+<div class="sheet">
+<div class="grab"></div>
+<div style="font-size:17px;font-weight:600;white-space:nowrap">😣 Buy umbrella bugged you</div>
+<div style="font-size:12.5px;color:#999;margin-top:2px;white-space:nowrap">6th time · heat 86% → 100%</div>
+<div class="h4">WHAT HAPPENED</div>
+<div class="chips"><span class="cp on">🌧 Rain</span><span class="cp">⏱ Lost time</span><span class="cp">💸 Cost me</span><span class="cp">😤 Just annoying</span><span class="cp">✏️ Note…</span></div>
+<div class="h4">WHEN</div>
+<div class="chips"><span class="cp on">🕒 Now</span><span class="cp">1 h ago</span><span class="cp">This morning</span><span class="cp">Yesterday</span></div>
+<div class="foot" style="margin-top:18px"><span class="btn ghost">Cancel</span><span class="btn org" style="min-width:110px">Log it</span></div>
+</div>
+</div></div>
+<div><div class="lbl">3 · History: heat line + bug dots</div>
+<div class="phone"><div class="sbar"><span>18:44</span><span>▴ ◢ 82%</span></div>
+<div class="scr"><div class="hd" style="justify-content:flex-start;gap:12px;font-size:19px">←  ☂️ Buy umbrella</div>
+<div class="big"><div><b>6</b><small>Bugs</small></div><div><b>100%</b><small>Heat now</small></div><div><b>⭐ 2</b><small>Reward</small></div></div>
+<div class="chart"><svg width="380" height="120" viewBox="0 0 380 120">
+<polyline fill="none" stroke="#fb923c" stroke-width="2.5" points="0,110 40,110 50,90 90,98 130,104 140,84 180,92 230,58 240,40 280,52 320,36 330,22 375,10"/>
+<g fill="#fdba74"><circle cx="50" cy="90" r="4"/><circle cx="140" cy="84" r="4"/><circle cx="230" cy="58" r="4"/><circle cx="240" cy="40" r="4"/><circle cx="330" cy="22" r="4"/><circle cx="375" cy="10" r="4"/></g>
+</svg></div>
+<div class="wl"><span>Oct 1</span><span>Today</span></div>
+<div style="font-size:12px;color:#888;margin-top:8px;line-height:1.5">Heat cools by half every 2 weeks with no new bugs.</div>
+<div class="h4">BUGS</div>
+<div class="inc"><span class="d">Today 18:43</span><span class="n">🌧 Rain</span><span class="x">✕</span></div>
+<div class="inc"><span class="d">Sat 07:50</span><span class="n">🌧 Rain<small>⏱ Lost time</small></span><span class="x">✕</span></div>
+<div class="inc"><span class="d">Nov 17</span><span class="n">🌧 Rain</span><span class="x">✕</span></div>
+<div class="inc"><span class="d">Nov 12</span><span class="n">😤 Borrowed one from Sam</span><span class="x">✕</span></div>
+<div class="inc"><span class="d">Nov 4</span><span class="n">🌧 Rain</span><span class="x">✕</span></div>
+</div>
+<div class="nav"><span>Home</span><span>Needs</span><span class="on">Tasks</span><span>Cues</span><span>Stats</span></div>
+</div></div>
+</div>
+
+<!-- ================= OPTION C ================= -->
+<div class="opt">
+<div class="desc">
+<h2>C · "Bugs" tab: the annoyance comes first</h2>
+<p><b>Idea:</b> log the <b>problem</b> ("No umbrella when it rains"), not the solution. Each bug can link to one or more fix tasks. Some annoyances have no task yet, and you still want to count them.</p>
+<p><b>Log:</b> a <b>😣 Bugged me</b> button on the Tasks screen (and later an Android app-icon shortcut, which needs an APK). It opens a search sheet: recent bugs with a +1 button, or type a new one.</p>
+<p><b>On the list:</b> a 4th tab <b>Bugs</b> ranks annoyances by recent count, shows the linked fix task, or "Make a task" if none.</p>
+<p><b>After the fix:</b> ticking the task marks the bug <b>Fixed</b>. If it bugs you again later, it comes back: "Fixed, but bugged you again". So you learn if the fix worked.</p>
+<p class="pro">+ Best model of the real thing. Works for annoyances you have no plan for yet.</p>
+<p class="con">− A new tab and a new kind of item to manage. Most work to build.</p>
+</div>
+<div><div class="lbl">1 · Bugs tab: ranked annoyances</div>
+<div class="phone"><div class="sbar"><span>18:42</span><span>▴ ◢ 82%</span></div>
+<div class="scr"><div class="hd">Tasks <span class="gear">⚙</span></div>
+<div class="tabs"><span>Today <i>3</i></span><span>Shopping <i>5</i></span><span>Later <i>4</i></span><span class="on" style="background:#3a1d0e;color:#fdba74">Bugs <i style="background:#7c2d12;color:#fed7aa">4</i></span></div>
+<div class="sh">Bugging you most <span style="font-weight:400;font-size:12px;color:#777">Last 30 days</span></div>
+<div class="lb"><span class="rk">1</span><div class="tx"><div class="tt">🌧 No umbrella when it rains</div><div class="ln">→ ☂️ Buy umbrella · Shopping</div></div><div class="cnt">4×<small>2d ago</small></div><div class="p1">+1</div></div>
+<div class="lb"><span class="rk">2</span><div class="tx"><div class="tt">🔋 Phone dies on the bus</div><div class="ln no">No fix yet · <span style="color:#86efac">Make a task</span></div></div><div class="cnt">4×<small>1d ago</small></div><div class="p1">+1</div></div>
+<div class="lb"><span class="rk">3</span><div class="tx"><div class="tt">🔌 Cable won't reach the bed</div><div class="ln">→ 🔌 Buy long USB-C cable</div></div><div class="cnt">3×<small>5d ago</small></div><div class="p1">+1</div></div>
+<div class="lb"><span class="rk">4</span><div class="tx"><div class="tt">🚪 Door squeaks at night</div><div class="ln">→ 🚪 Fix squeaky door · Today</div></div><div class="cnt">2×<small>9d ago</small></div><div class="p1">+1</div></div>
+<div class="sh">Fixed <span style="font-weight:400;font-size:12px;color:#777">Quiet since the fix</span></div>
+<div class="lb" style="opacity:.7"><span class="rk">✓</span><div class="tx"><div class="tt">👟 Shoes all over the floor</div><div class="ln">Fixed Nov 10 · bugged 6× before</div></div><span class="mk">Fixed</span></div>
+</div>
+<div class="fab2">😣 Bugged me</div>
+<div class="fab">＋ Add task</div>
+<div class="nav"><span>Home</span><span>Needs</span><span class="on">Tasks</span><span>Cues</span><span>Stats</span></div>
+</div></div>
+<div><div class="lbl">2 · 😣 Bugged me → search or add (docks to top)</div>
+<div class="phone"><div class="sbar"><span>18:43</span><span>▴ ◢ 82%</span></div>
+<div class="scrim"></div>
+<div class="dlg" style="top:40px">
+<div class="t">😣 What bugged you?</div>
+<div class="s">Pick one, or type a new one</div>
+<div class="in focus">ph<span class="caret"></span></div>
+<div class="lb" style="background:#262626;margin-top:10px"><div class="tx"><div class="tt">🔋 Phone dies on the bus</div><div class="ln no">4× · 1d ago</div></div><div class="p1">+1</div></div>
+<div class="lb" style="background:#262626"><div class="tx"><div class="tt">📱 Phone slides off the desk</div><div class="ln no">1× · 3w ago</div></div><div class="p1">+1</div></div>
+<div class="lb" style="background:#262626;border:1px dashed #555"><div class="tx"><div class="tt">＋ New bug "ph…"</div><div class="ln no">Logs it once now</div></div></div>
+</div>
+<div class="kb"><div><span>q</span><span>w</span><span>e</span><span>r</span><span>t</span><span>y</span><span>u</span><span>i</span><span>o</span><span>p</span></div><div><span>a</span><span>s</span><span>d</span><span>f</span><span>g</span><span>h</span><span>j</span><span>k</span><span>l</span></div><div><span>⇧</span><span>z</span><span>x</span><span>c</span><span>v</span><span>b</span><span>n</span><span>m</span><span>⌫</span></div><div><span style="width:60px">?123</span><span style="width:170px"></span><span style="width:60px">↵</span></div></div>
+</div></div>
+<div><div class="lbl">3 · Bug detail: fixes, history, "came back"</div>
+<div class="phone"><div class="sbar"><span>18:44</span><span>▴ ◢ 82%</span></div>
+<div class="scr"><div class="hd" style="justify-content:flex-start;gap:12px;font-size:19px">←  🌧 No umbrella when it rains</div>
+<div class="big"><div><b>4</b><small>Last 30 days</small></div><div><b>6</b><small>All time</small></div><div><b>2d</b><small>Last time</small></div></div>
+<div class="h4">FIX TASKS</div>
+<div class="tc" style="margin-top:6px"><div class="cb"></div><div class="tx"><div class="tt">☂️ Buy umbrella</div><div class="mt">Shopping · ticking it marks this Fixed</div></div><div class="rw">⭐ 2</div></div>
+<div class="tc" style="border:1px dashed #444;background:transparent;color:#aaa;font-size:14px;justify-content:center">＋ Link or add a fix task</div>
+<div class="weeks" style="height:56px"><div style="height:8%"></div><div style="height:30%"></div><div style="height:8%"></div><div style="height:8%"></div><div style="height:30%"></div><div style="height:60%"></div><div style="height:30%"></div><div class="n" style="height:60%"></div></div>
+<div class="wl"><span>8 weeks ago</span><span>This week</span></div>
+<div class="h4">LOG</div>
+<div class="inc"><span class="d">Sat 07:50</span><span class="n">Late, waited out the rain</span><span class="x">✕</span></div>
+<div class="inc"><span class="d">Nov 17</span><span class="n">Got soaked</span><span class="x">✕</span></div>
+<div class="inc"><span class="d">Nov 12</span><span class="n">Borrowed one from Sam</span><span class="x">✕</span></div>
+<div class="foot" style="margin-top:14px"><span class="btn" style="background:#2a2a2a">Mark fixed</span><span class="btn org" style="margin-left:auto">😣 +1</span></div>
+</div>
+<div class="nav"><span>Home</span><span>Needs</span><span class="on">Tasks</span><span>Cues</span><span>Stats</span></div>
+</div></div>
+</div>
+
+<div class="note"><div class="cols">
+<div><h3>Shared: how "Most bugged" and "Priority" rank</h3>
+Each bug starts worth <b>1</b> and halves every <b>14 days</b>: <code>heat = Σ 0.5^(days ago / 14)</code>.<br>
+Umbrella, bugs 0, 3, 10, 17, 21 days ago → heat ≈ 3.2. Shoe rack, 4 bugs ~3 weeks ago → ≈ 1.4. So the umbrella wins even with fewer total bugs.<br>
+<b>Priority</b> = stars + heat (a fresh bug ≈ 1 star). Ties go to the oldest task. The card always shows the plain <b>all-time count</b>; decay only drives the order and the hot/warm colour.</div>
+<div><h3>Shared: data and rewards</h3>
+<code>TaskEntry.bugs?: {at: number; note?: string; tags?: string[]}[]</code>, kept in backups and import/export. Done tasks keep their bugs and the chip hides.<br>
+Ticking a bugged task shows "Fixed! It bugged you 6×". Optional later: suggest raising stars when a 1⭐ task gets 5+ bugs.<br>
+Possible later add-on for any option: a "Bugged me" Android app-icon shortcut or notification action (needs an APK, so a mockup first).</div>
+<div><h3>Recommendation: A, plus B's nudge</h3>
+A is one tap from the card you already look at, shows a plain count you can trust, and the sort chip leaves today's order as the default. Add B's <b>"Add to Today's 3?"</b> nudge at 3 bugs in 2 weeks so the count turns into action.<br>
+Pick C if you often want to log annoyances that have no task yet. A can grow into C later, since the bug list moves over as-is.<br>
+<b>Patch note (A):</b> "Tasks: tap 😣 when something bugs you again. Sort by Most bugged."</div>
+</div></div>
+</body></html>

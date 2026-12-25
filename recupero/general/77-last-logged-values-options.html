@@ -1,0 +1,52 @@
+<meta charset="utf-8"><meta name="mockup-date" content="2026-12-08T10:36:08+07:00"><html><body style="margin:0;background:#0b0c0b;font-family:Roboto,sans-serif;color:#fff;width:1780px;padding:20px;box-sizing:border-box">
+<style>
+.w{display:flex;gap:26px}.ph{width:412px;background:#111;border:2px solid #333;border-radius:24px;padding:16px 12px;box-sizing:border-box;height:560px}
+h3{margin:0 0 8px;font-size:15px;white-space:nowrap}.s{font-size:12px;color:#aaa;margin:8px 0 0;width:400px}.w>div{flex:none}
+.card{background:#1e1e1e;border-radius:14px;padding:12px;margin-bottom:12px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.lb{color:#888;font-size:13px;font-weight:600;white-space:nowrap}
+.seg{display:flex;background:#2a2a2a;border-radius:10px;padding:2px;font-size:13px;color:#888}.seg span{padding:5px 12px;border-radius:8px;white-space:nowrap}.seg .on{background:#383838;color:#fff}
+.in{background:#2a2a2a;border-radius:8px;padding:10px 12px;font-size:16px;display:flex;justify-content:space-between;align-items:center;white-space:nowrap}
+.ph0{color:#666}.chips{display:flex;gap:6px;margin-top:8px;align-items:center}
+.ch{background:#2a2a2a;border:1px solid #3a3a3a;border-radius:14px;padding:4px 10px;font-size:13px;color:#ccc;white-space:nowrap}.ch.sel{border-color:#4ade80;color:#4ade80}
+.hint{font-size:12px;color:#777;white-space:nowrap}.g{color:#4ade80}.r{color:#f87171}
+.bars{display:flex;align-items:flex-end;gap:5px;height:34px;margin-top:8px}.bars div{flex:1;background:#3a3a3a;border-radius:3px}.bars div:last-child{background:#4ade80}
+.bl{display:flex;gap:5px;font-size:10px;color:#666;margin-top:2px}.bl span{flex:1;text-align:center;white-space:nowrap}
+</style>
+<h2 style="margin:0 0 14px;font-size:18px">Show last logged values on inputs (S20 FE, 412 dp) - Weight (g) example, last logs 35.5, 34, 36</h2>
+<div class="w">
+
+<div><h3>A: tappable recent-value chips (recommended)</h3><div class="ph">
+<div class="card"><div class="top"><span class="lb">Weight (g)</span><div class="seg"><span class="on">Manual</span><span>Formula</span></div></div>
+<div class="in"><span class="ph0">0</span></div>
+<div class="chips"><span class="hint">Last</span><span class="ch">35.5</span><span class="ch">34</span><span class="ch">36</span></div></div>
+<div class="card"><div class="top"><span class="lb">Weight (g)</span><div class="seg"><span class="on">Manual</span><span>Formula</span></div></div>
+<div class="in">35.5</div>
+<div class="chips"><span class="hint">Last</span><span class="ch sel">35.5</span><span class="ch">34</span><span class="ch">36</span></div></div>
+<p class="s">Up to 3 distinct values from the last logs of this behavior, newest first. Tap fills the input (selected one turns green). Empty history = row hidden. Dim row, no layout shift while typing.</p></div></div>
+
+<div><h3>B: last value as hint + one-tap use</h3><div class="ph">
+<div class="card"><div class="top"><span class="lb">Weight (g)</span><div class="seg"><span class="on">Manual</span><span>Formula</span></div></div>
+<div class="in"><span class="ph0">0</span><span class="ch" style="font-size:12px">Use 35.5</span></div>
+<div class="chips"><span class="hint">Last log: 35.5 · yesterday</span></div></div>
+<div class="card"><div class="top"><span class="lb">Weight (g)</span><div class="seg"><span class="on">Manual</span><span>Formula</span></div></div>
+<div class="in">37</div>
+<div class="chips"><span class="hint">Last log: 35.5 · yesterday · <span class="g">+1.5</span></span></div></div>
+<p class="s">Placeholder stays 0; one pill inside the input fills the last value. Under it: last value and when, plus the live difference once you type (green up, red down).</p></div></div>
+
+<div><h3>C: mini history strip of last 5 logs</h3><div class="ph">
+<div class="card"><div class="top"><span class="lb">Weight (g)</span><div class="seg"><span class="on">Manual</span><span>Formula</span></div></div>
+<div class="in"><span class="ph0">0</span></div>
+<div class="bars"><div style="height:60%"></div><div style="height:50%"></div><div style="height:85%"></div><div style="height:72%"></div><div style="height:78%"></div></div>
+<div class="bl"><span>32</span><span>30</span><span>36</span><span>34</span><span>35.5</span></div>
+<div class="bl" style="margin-top:0"><span>Dec 1</span><span>Dec 3</span><span>Dec 5</span><span>Dec 6</span><span>Dec 7</span></div></div>
+<p class="s">Bars for the last 5 values with value and date under each; last bar green. Tap a bar to fill. Richer trend view but ~70 dp taller per field, so heavy for behaviors with many fields (Food).</p></div></div>
+
+<div><h3>D: prefill the input with the last value</h3><div class="ph">
+<div class="card"><div class="top"><span class="lb">Weight (g)</span><div class="seg"><span class="on">Manual</span><span>Formula</span></div></div>
+<div class="in" style="color:#999"><span>35.5</span><span class="hint">last · tap to edit</span></div></div>
+<div class="card"><div class="top"><span class="lb">Weight (g)</span><div class="seg"><span class="on">Manual</span><span>Formula</span></div></div>
+<div class="in"><span>37</span><span class="hint">was 35.5</span></div></div>
+<p class="s">Input starts filled with the last value (faded until touched, selected on focus so typing replaces it). Fastest for repeat values, but a forgotten field logs stale data silently, so least safe.</p></div></div>
+
+</div></body></html>

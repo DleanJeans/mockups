@@ -1,0 +1,241 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="mockup-date" content="2026-12-03T10:59:50+07:00"><title>Skill tree layouts</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0b;color:#eee;font-family:Roboto,"Segoe UI",Inter,sans-serif;width:1340px;padding:24px 28px}
+h1{font-size:22px;margin-bottom:4px}.sub{font-size:12.5px;color:#999;line-height:1.55;max-width:1250px}.sub b{color:#ddd}
+.row{display:grid;grid-template-columns:412px 412px 412px;gap:24px;margin-top:22px;border-top:1px solid #222;padding-top:18px}
+.col h2{font-size:17px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.pick{background:#F9A825;color:#000;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px}
+.desc{font-size:12px;line-height:1.55;color:#bbb;min-height:118px;margin-bottom:10px}.desc b{color:#fff}.pro{color:#86efac}.con{color:#fca5a5}
+.phone{position:relative;width:412px;height:915px;border:2px solid #2a2a2a;border-radius:30px;overflow:hidden;background:#121212}
+.sbar{height:28px;font-size:12px;color:#ddd;padding:6px 20px;display:flex;justify-content:space-between}
+.hdr{display:flex;align-items:center;gap:10px;padding:6px 14px 4px;height:52px}
+.hdr .bk{font-size:22px;color:#ccc;width:28px}
+.hdr .t{font-size:21px;font-weight:700;flex:1;white-space:nowrap}
+.hdr .ib{width:34px;height:34px;border-radius:10px;background:#2a2a2a;display:flex;align-items:center;justify-content:center;font-size:15px;color:#ccc}
+.sum{margin:4px 16px 0;background:#1e1e1e;border:1px solid #333;border-radius:14px;padding:10px 12px}
+.sum .l1{display:flex;justify-content:space-between;font-size:13px;white-space:nowrap}.sum .l1 b{color:#4ade80}
+.trk{height:5px;background:#333;border-radius:3px;overflow:hidden;margin:7px 0 6px}.trk i{display:block;height:100%;background:#4ade80;border-radius:3px}
+.sum .l2{font-size:11.5px;color:#888;white-space:nowrap}
+.abs{position:absolute}
+.node{position:absolute;width:60px;height:60px;border-radius:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;font-size:26px}
+.node.u{background:#14532d;border:3px solid #4ade80}
+.node.o{background:conic-gradient(#4ade80 var(--p),#333 0);padding:4px}
+.node.o .in{width:100%;height:100%;border-radius:50%;background:#1e1e1e;display:flex;align-items:center;justify-content:center}
+.node.l{background:#1a1a1a;border:2px dashed #444}.node.l span{filter:grayscale(1);opacity:.35}
+.badge{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:800}
+.badge.ok{background:#4ade80;color:#06240f}.badge.lk{background:#333;color:#aaa;font-size:10px}
+.lbl{position:absolute;width:124px;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.lbl .n{font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.lbl .s{font-size:11px;color:#888}.lbl .s.g{color:#86efac}.lbl.lk .n{color:#777}
+.ln{position:absolute;background:#4ade80}
+.ln.d{background:none;border-color:#444;border-style:dashed;border-width:0}
+.fab{position:absolute;right:18px;bottom:30px;background:#14532d;color:#86efac;border-radius:16px;padding:12px 16px;font-size:14px;font-weight:700;white-space:nowrap}
+.sel{box-shadow:0 0 0 4px rgba(249,168,37,.55)}
+/* list B */
+.sec{display:flex;justify-content:space-between;font-size:12px;color:#888;font-weight:700;letter-spacing:.4px;margin:16px 18px 7px;text-transform:uppercase}
+.card{display:flex;align-items:center;gap:12px;background:#1e1e1e;border:1px solid #333;border-radius:16px;margin:0 16px 9px;padding:11px 12px}
+.card .ic{width:42px;height:42px;border-radius:12px;background:#2a2a2a;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.card .mid{flex:1;min-width:0}
+.card .nm{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .cd{font-size:11.5px;color:#999;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.card .trk{margin:7px 0 0;height:4px}
+.card .v{flex:none;min-width:44px;text-align:right;font-size:13px;font-weight:700;color:#86efac;white-space:nowrap}
+.card.lock{opacity:.6}.card.lock .ic{filter:grayscale(1)}
+.card.open{border-color:#2f5d3d}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 16px}
+.chip{background:#14532d;color:#86efac;border-radius:12px;padding:6px 10px;font-size:12px;white-space:nowrap}
+.chip span{color:#4c9a66;margin-left:4px}
+/* C */
+.hint{position:absolute;left:50%;transform:translateX(-50%);top:150px;background:#2a2a2a;color:#aaa;font-size:11px;border-radius:12px;padding:4px 10px;white-space:nowrap}
+.zoom{position:absolute;right:14px;top:560px;display:flex;flex-direction:column;gap:6px}
+.zoom div{width:36px;height:36px;border-radius:10px;background:#2a2a2a;color:#ccc;display:flex;align-items:center;justify-content:center;font-size:17px}
+.c .node{width:48px;height:48px;font-size:21px}
+.c .lbl{width:84px}.c .lbl .n{font-size:11.5px}.c .lbl .s{font-size:10px}
+.peek{position:absolute;left:10px;right:10px;bottom:16px;background:#1e1e1e;border:1px solid #444;border-radius:20px;padding:14px}
+.peek .r{display:flex;align-items:center;gap:12px}
+.btn{background:#2a2a2a;border-radius:12px;padding:9px 12px;font-size:13px;font-weight:600;color:#ddd;white-space:nowrap;text-align:center}
+.btn.p{background:#14532d;color:#86efac}
+/* shared */
+.pills{display:flex;gap:6px;padding:4px 16px 12px}.pills span{background:#2a2a2a;border-radius:14px;padding:6px 11px;font-size:12.5px;color:#ccc;white-space:nowrap}.pills .on{background:#14532d;color:#86efac}
+.proj{background:#1e1e1e;border:1px solid #333;border-radius:16px;margin:0 16px 10px;padding:12px}
+.proj .top{display:flex;align-items:center;gap:11px}
+.proj .em{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:23px;flex:none}
+.proj .nm{font-size:16px;font-weight:700;flex:1;white-space:nowrap}
+.proj .ct{font-size:13px;color:#aaa;white-space:nowrap;flex:none}
+.proj .nx{font-size:11.5px;color:#999;white-space:nowrap;margin-top:6px;display:flex;justify-content:space-between}
+.proj .nx b{color:#ddd;font-weight:600}
+.nav{position:absolute;left:0;right:0;bottom:0;height:78px;background:#191919;border-top:1px solid #2a2a2a;display:flex;padding:6px 6px 16px}
+.nav div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:#888;gap:3px;border-radius:12px}
+.nav div i{font-style:normal;font-size:18px}.nav .on{background:#262626;color:#fff}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.6)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#1e1e1e;border-radius:24px 24px 0 0;border-top:1px solid #444;padding:10px 18px 30px}
+.grab{width:40px;height:4px;border-radius:2px;background:#555;margin:0 auto 14px}
+.kv{display:flex;justify-content:space-between;font-size:13px;padding:9px 0;border-top:1px solid #2a2a2a;white-space:nowrap}.kv span:first-child{color:#888}
+.field{background:#2a2a2a;border-radius:12px;padding:11px 12px;font-size:14px;margin:0 16px 10px;display:flex;justify-content:space-between;white-space:nowrap}
+.field span{color:#888}
+.flab{font-size:12px;color:#888;margin:12px 18px 6px;font-weight:600}
+.kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 16px}
+.kinds div{background:#2a2a2a;border-radius:12px;padding:9px 6px;font-size:12.5px;text-align:center;white-space:nowrap;color:#ccc}
+.kinds .on{background:#14532d;color:#86efac;box-shadow:inset 0 0 0 1.5px #4ade80}
+.seg{display:flex;background:#2a2a2a;border-radius:12px;margin:0 16px;padding:3px}.seg div{flex:1;text-align:center;font-size:13px;padding:8px;border-radius:10px;color:#aaa;white-space:nowrap}.seg .on{background:#3a3a3a;color:#fff}
+</style></head><body>
+<h1>61 · Skill tree for projects: 3 layouts</h1>
+<p class="sub">Each project is a small tree. A node unlocks by itself when its parents are unlocked and an app metric hits a target: a behavior rank, a number of logs, a macro total, a goal hit on enough days, a task done, a checklist finished, or a tap by hand.
+Same sample project in all three: <b>💪 Get fit</b>, 3 of 8 nodes unlocked. States: <b style="color:#86efac">unlocked</b> (filled, check), <b>open</b> (progress ring, counting now), <b style="color:#888">locked</b> (dashed, waiting on a parent).
+<b>No APK needed</b> for any option: lines are plain Views, pan and zoom use libraries already installed.</p>
+
+<div class="row">
+<div class="col"><h2>A · Top-down tree <span class="pick">MY PICK</span></h2>
+<div class="desc">Classic game skill tree. Root at the top, branches flow down, merge nodes sit where branches join. Tap a node for its sheet. Scrolls vertically, three columns wide.<br>
+<span class="pro">+ Feels like a skill tree, shows at a glance what leads where. Fits 412 dp with readable labels.</span><br>
+<span class="con">− Wide trees (4+ side by side) need horizontal scroll. Condition text is only in the sheet.</span></div>
+<div class="phone" id="A">
+<div class="sbar"><span>10:56</span><span>▴ ▮ 82%</span></div>
+<div class="hdr"><span class="bk">←</span><span class="t">💪 Get fit</span><span class="ib">✎</span></div>
+<div class="sum"><div class="l1"><span><b>3</b> of 8 unlocked</span><span style="color:#888">38%</span></div><div class="trk"><i style="width:38%"></i></div><div class="l2">Closest: Gym regular · 5 more logs</div></div>
+</div></div>
+
+<div class="col"><h2>B · Quest log list</h2>
+<div class="desc">Same tree, sorted by what you can work on. Open nodes first with their condition and progress bar, then what opens next, then unlocked nodes as chips. A tree icon in the header switches to A.<br>
+<span class="pro">+ Every condition readable without tapping. Best for "what do I do today".</span><br>
+<span class="con">− The branching shape is hidden; feels more like a to-do list than a tree.</span></div>
+<div class="phone">
+<div class="sbar"><span>10:56</span><span>▴ ▮ 82%</span></div>
+<div class="hdr"><span class="bk">←</span><span class="t">💪 Get fit</span><span class="ib">🌳</span><span class="ib">✎</span></div>
+<div class="sum"><div class="l1"><span><b>3</b> of 8 unlocked</span><span style="color:#888">38%</span></div><div class="trk"><i style="width:38%"></i></div><div class="l2">Closest: Gym regular · 5 more logs</div></div>
+<div class="sec"><span>Open now · 3</span></div>
+<div class="card open"><div class="ic">🏋️</div><div class="mid"><div class="nm">Gym regular</div><div class="cd">12 Gym logs since Nov 28</div><div class="trk"><i style="width:58%"></i></div></div><div class="v">7/12</div></div>
+<div class="card open"><div class="ic">🍲</div><div class="mid"><div class="nm">Meal prep</div><div class="cd">Cook a batch 5 times</div><div class="trk"><i style="width:60%"></i></div></div><div class="v">3/5</div></div>
+<div class="card open"><div class="ic">🚶</div><div class="mid"><div class="nm">Walk rank B</div><div class="cd">Walk reaches rank B (now C)</div><div class="trk"><i style="width:62%"></i></div></div><div class="v">62%</div></div>
+<div class="sec"><span>Opens next · 2</span></div>
+<div class="card lock"><div class="ic">🛡️</div><div class="mid"><div class="nm">Fit base</div><div class="cd">2,000 g protein · after 3 open nodes</div></div><div class="v" style="color:#777">🔒</div></div>
+<div class="card lock"><div class="ic">🏃</div><div class="mid"><div class="nm">Run a 5K</div><div class="cd">Tick by hand · after Fit base</div></div><div class="v" style="color:#777">🔒</div></div>
+<div class="sec"><span>Unlocked · 3</span></div>
+<div class="chips"><div class="chip">🚶 Start walking<span>Nov 12</span></div><div class="chip">🥩 Protein habit<span>Nov 20</span></div><div class="chip">🎫 Join a gym<span>Nov 28</span></div></div>
+<div class="fab">＋ Node</div>
+</div></div>
+
+<div class="col"><h2>C · Free canvas</h2>
+<div class="desc">Left-to-right map you drag and pinch-zoom, nodes placed freely (drag to arrange in edit mode). Tapping a node shows a peek card at the bottom.<br>
+<span class="pro">+ Scales to big trees, most "skill tree" feel, any shape.</span><br>
+<span class="con">− Smaller labels, more fiddly on a phone; most work to build (layout editor, gestures). Lines are straight, curves would need an APK.</span></div>
+<div class="phone c" id="C">
+<div class="sbar"><span>10:56</span><span>▴ ▮ 82%</span></div>
+<div class="hdr"><span class="bk">←</span><span class="t">💪 Get fit</span><span class="ib">3/8</span><span class="ib">✎</span></div>
+<div class="hint">Drag to move · pinch to zoom</div>
+<div class="zoom"><div>＋</div><div>−</div><div>⤢</div></div>
+<div class="peek"><div class="r"><div class="node o" style="position:relative;transform:none;--p:58%;width:46px;height:46px;font-size:20px"><div class="in">🏋️</div></div><div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:700">Gym regular</div><div style="font-size:11.5px;color:#999;white-space:nowrap">12 Gym logs since Nov 28</div></div><div style="font-size:15px;font-weight:700;color:#86efac">7/12</div></div>
+<div class="trk" style="margin:11px 0 12px"><i style="width:58%"></i></div>
+<div style="display:flex;gap:8px"><div class="btn p" style="flex:1">Log Gym</div><div class="btn" style="flex:1">Details</div></div></div>
+</div></div>
+</div>
+
+<div class="row">
+<div class="col"><h2>Projects list (all options)</h2>
+<div class="desc">A <b>Projects</b> pill on the Tasks tab, next to Next up / Shopping / Someday, so no 6th tab is needed. Each row shows progress and the closest open node.</div>
+<div class="phone">
+<div class="sbar"><span>10:56</span><span>▴ ▮ 82%</span></div>
+<div class="hdr"><span class="t">Tasks</span><span class="ib">⋯</span></div>
+<div class="pills"><span>Next up</span><span>Shopping</span><span>Someday</span><span class="on">Projects</span></div>
+<div class="proj"><div class="top"><div class="em" style="background:#14532d">💪</div><div class="nm">Get fit</div><div class="ct">3/8</div></div><div class="trk"><i style="width:38%"></i></div><div class="nx"><span>Next: <b>Gym regular</b></span><span>7/12 logs</span></div></div>
+<div class="proj"><div class="top"><div class="em" style="background:#5b3a12">🍳</div><div class="nm">Learn to cook</div><div class="ct">5/6</div></div><div class="trk"><i style="width:83%;background:#fb923c"></i></div><div class="nx"><span>Next: <b>Protein week</b></span><span>4/7 days</span></div></div>
+<div class="proj"><div class="top"><div class="em" style="background:#1e3a5f">🏠</div><div class="nm">Move apartment</div><div class="ct">1/7</div></div><div class="trk"><i style="width:14%;background:#60a5fa"></i></div><div class="nx"><span>Next: <b>Pack the kitchen</b></span><span>Task</span></div></div>
+<div class="proj"><div class="top"><div class="em" style="background:#3b2a5c">🎸</div><div class="nm">Guitar</div><div class="ct">0/5</div></div><div class="trk"><i style="width:4%;background:#b388ff"></i></div><div class="nx"><span>Next: <b>Guitar rank D</b></span><span>rank E</span></div></div>
+<div class="btn" style="margin:6px 16px;padding:12px">＋ New project</div>
+<div class="nav"><div><i>👁</i>Cues</div><div><i>🔥</i>Cravings</div><div><i>🔁</i>Routines</div><div><i>📅</i>Daily</div><div class="on"><i>✔</i>Tasks</div></div>
+</div></div>
+
+<div class="col"><h2>Node sheet (A and B)</h2>
+<div class="desc">Tapping a node. Shows the condition, live progress, what it unlocks next and the reward. Buttons jump to the behavior to log it.</div>
+<div class="phone" id="S">
+<div class="sbar"><span>10:56</span><span>▴ ▮ 82%</span></div>
+<div class="hdr"><span class="bk">←</span><span class="t">💪 Get fit</span><span class="ib">✎</span></div>
+<div class="dim"></div>
+<div class="sheet"><div class="grab"></div>
+<div style="display:flex;align-items:center;gap:14px"><div class="node o" style="position:relative;transform:none;--p:58%"><div class="in">🏋️</div></div><div style="flex:1"><div style="font-size:20px;font-weight:700">Gym regular</div><div style="font-size:12px;color:#86efac;margin-top:2px">Open since Nov 28</div></div></div>
+<div style="display:flex;align-items:baseline;gap:6px;margin:18px 0 6px;white-space:nowrap"><span style="font-size:34px;font-weight:800">7</span><span style="font-size:17px;color:#888">/ 12 logs</span><span style="flex:1"></span><span style="font-size:13px;color:#aaa">5 more to unlock</span></div>
+<div class="trk" style="height:8px;margin-bottom:14px"><i style="width:58%"></i></div>
+<div class="kv"><span>Unlocks when</span><span>12 Gym logs</span></div>
+<div class="kv"><span>Counts from</span><span>When it opened</span></div>
+<div class="kv"><span>Needed first</span><span>🎫 Join a gym ✓</span></div>
+<div class="kv"><span>Leads to</span><span>🛡️ Fit base</span></div>
+<div class="kv"><span>Reward</span><span style="color:#86efac">+$5</span></div>
+<div style="display:flex;gap:8px;margin-top:14px"><div class="btn p" style="flex:1;padding:12px">Log Gym</div><div class="btn" style="flex:1;padding:12px">Edit node</div></div>
+</div></div></div>
+
+<div class="col"><h2>Add / edit node</h2>
+<div class="desc">Pick what unlocks it, then the target. Each kind uses data the app already tracks. "Counts from" decides if old logs count.</div>
+<div class="phone">
+<div class="sbar"><span>10:56</span><span>▴ ▮ 82%</span></div>
+<div class="hdr"><span class="bk">✕</span><span class="t">New node</span></div>
+<div style="display:flex;gap:10px;margin:6px 16px 0"><div class="ic" style="width:48px;height:48px;border-radius:12px;background:#2a2a2a;display:flex;align-items:center;justify-content:center;font-size:24px">🏋️</div><div class="field" style="flex:1;margin:0;align-items:center">Gym regular</div></div>
+<div class="flab">Unlocks when</div>
+<div class="kinds"><div>🏅 Rank</div><div class="on">🔢 Logs</div><div>⏱ Time</div><div>⭐ Stars</div><div>🥩 Macro total</div><div>🎯 Goal days</div><div>✅ Task</div><div>📋 Checklist</div><div>👆 By hand</div></div>
+<div class="flab">Target</div>
+<div class="field"><span>Behavior</span>🏋️ Gym</div>
+<div class="field"><span>Logs needed</span>12</div>
+<div class="flab">Counts from</div>
+<div class="seg"><div class="on">When it opens</div><div>All time</div></div>
+<div class="flab">Needed first</div>
+<div style="display:flex;gap:7px;margin:0 16px"><div class="chip">🎫 Join a gym ✕</div><div class="chip" style="background:#2a2a2a;color:#ccc">＋ Add</div></div>
+<div class="flab">Reward on unlock</div>
+<div class="field"><span>Money</span>$5</div>
+<div class="btn p" style="position:absolute;left:16px;right:16px;bottom:28px;padding:14px;font-size:15px">Save node</div>
+</div></div>
+</div>
+
+<script>
+const G='#4ade80';
+function N(ph,x,y,emoji,state,title,sub,opt={}){
+  const p=document.getElementById(ph);const d=document.createElement('div');
+  d.className='node '+state+(opt.sel?' sel':'');
+  if(state==='o'){d.style.setProperty('--p',opt.p+'%');d.innerHTML='<div class="in">'+emoji+'</div>';}
+  else d.innerHTML='<span>'+emoji+'</span>'+(state==='u'?'<div class="badge ok">✓</div>':'<div class="badge lk">🔒</div>');
+  if(state==='u')d.innerHTML=emoji+'<div class="badge ok">✓</div>';
+  d.style.left=x+'px';d.style.top=y+'px';p.appendChild(d);
+  const r=opt.r||30;const l=document.createElement('div');l.className='lbl'+(state==='l'?' lk':'');
+  l.style.left=x+'px';l.style.top=(y+r+5)+'px';
+  l.innerHTML='<div class="n">'+title+'</div><div class="s'+(state==='u'?' g':'')+'">'+sub+'</div>';p.appendChild(l);
+}
+function V(ph,x,y1,y2,dash){L(ph,x-1.5,y1,3,y2-y1,dash,'v')}
+function H(ph,x1,x2,y,dash){L(ph,x1,y-1.5,x2-x1,3,dash,'h')}
+function L(ph,x,y,w,h,dash,o){const e=document.createElement('div');e.className='ln'+(dash?' d':'');
+  Object.assign(e.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
+  if(dash){if(o==='v'){e.style.borderLeftWidth='3px';e.style.width='3px'}else{e.style.borderTopWidth='3px';e.style.height='3px'}}
+  document.getElementById(ph).insertBefore(e,document.getElementById(ph).children[3]);}
+// A
+const c=[76,206,336],R=[230,360,490,620,750];
+// Start -> row1 + walk B
+V('A',206,R[0]+66,R[0]+82);H('A',76,336,R[0]+82);V('A',76,R[0]+82,R[1]-30);V('A',336,R[0]+82,R[1]-30);V('A',206,R[0]+82,R[2]-30);
+V('A',76,R[1]+66,R[2]-30);V('A',336,R[1]+66,R[2]-30);
+V('A',76,R[2]+66,R[2]+82,1);V('A',206,R[2]+66,R[2]+82,1);V('A',336,R[2]+66,R[2]+82,1);H('A',76,336,R[2]+82,1);V('A',206,R[2]+82,R[3]-30,1);
+V('A',206,R[3]+66,R[4]-30,1);
+N('A',206,R[0],'🚶','u','Start walking','Nov 12');
+N('A',76,R[1],'🥩','u','Protein habit','Nov 20');
+N('A',336,R[1],'🎫','u','Join a gym','Nov 28');
+N('A',76,R[2],'🍲','o','Meal prep','3/5 batches',{p:60});
+N('A',206,R[2],'🚶','o','Walk rank B','C · 62%',{p:62});
+N('A',336,R[2],'🏋️','o','Gym regular','7/12 logs',{p:58});
+N('A',206,R[3],'🛡️','l','Fit base','Locked');
+N('A',206,R[4],'🏃','l','Run a 5K','Locked');
+const fab=document.createElement('div');fab.className='fab';fab.textContent='＋ Node';document.getElementById('A').appendChild(fab);
+// C diagonal lines
+function D(ph,x1,y1,x2,y2,dash){const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),a=Math.atan2(dy,dx)*180/Math.PI;
+  const e=document.createElement('div');e.className='ln';Object.assign(e.style,{left:x1+'px',top:(y1-1.5)+'px',width:len+'px',height:'3px',transformOrigin:'0 50%',transform:'rotate('+a+'deg)'});
+  if(dash){e.style.background='repeating-linear-gradient(90deg,#444 0 6px,transparent 6px 11px)'}
+  document.getElementById(ph).insertBefore(e,document.getElementById(ph).children[3]);}
+const X=[46,134,224,316,404],Y={t:270,m:420,b:570,mt:330,mb:510};
+D('C',X[0],Y.m,X[1],Y.mt);D('C',X[0],Y.m,X[1],Y.mb);D('C',X[0],Y.m,X[2],Y.m);
+D('C',X[1],Y.mt,X[2],Y.t);D('C',X[1],Y.mb,X[2],Y.b);
+D('C',X[2],Y.t,X[3],Y.m,1);D('C',X[2],Y.m,X[3],Y.m,1);D('C',X[2],Y.b,X[3],Y.m,1);D('C',X[3],Y.m,X[4],Y.m,1);
+const o={r:24};
+N('C',X[0],Y.m,'🚶','u','Start walking','Nov 12',o);
+N('C',X[1],Y.mt,'🥩','u','Protein habit','Nov 20',o);
+N('C',X[1],Y.mb,'🎫','u','Join a gym','Nov 28',o);
+N('C',X[2],Y.t,'🍲','o','Meal prep','3/5',{p:60,r:24});
+N('C',X[2],Y.m,'🚶','o','Walk rank B','62%',{p:62,r:24});
+N('C',X[2],Y.b,'🏋️','o','Gym regular','7/12',{p:58,r:24,sel:1});
+N('C',X[3],Y.m,'🛡️','l','Fit base','Locked',o);
+N('C',X[4],Y.m,'🏃','l','Run a 5K','Locked',o);
+</script>
+</body></html>

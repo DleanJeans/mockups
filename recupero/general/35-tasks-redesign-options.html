@@ -1,0 +1,311 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="mockup-date" content="2026-11-19T10:14:30+07:00"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0b;color:#eee;font-family:-apple-system,Inter,"Segoe UI",Roboto,sans-serif;width:1720px;padding:24px 28px}
+h1{font-size:22px;margin-bottom:4px}.sub{font-size:12.5px;color:#999;margin-bottom:16px;line-height:1.55;max-width:1500px}
+h3{font-size:16px;margin:26px 0 4px;color:#fff;border-top:1px solid #222;padding-top:18px}
+.secsub{font-size:12px;color:#999;margin-bottom:12px;max-width:1500px;line-height:1.5}
+.diag{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:6px}
+.diag div{background:#161616;border:1px solid #262626;border-radius:10px;padding:10px 12px;font-size:11.5px;line-height:1.5;color:#bbb}.diag b{color:#fff;display:block;font-size:12.5px;margin-bottom:3px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:22px 18px}
+.col h2{font-size:14px;margin:8px 0 4px;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.pick{background:#F9A825;color:#000;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px}
+.alt{background:#333;color:#ccc;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px}
+.desc{font-size:11.3px;line-height:1.55;color:#bbb}.desc b{color:#fff}
+/* phone */
+.phone{zoom:0.62;width:412px;height:915px;background:#121212;border:2px solid #2a2a2a;border-radius:34px;position:relative;overflow:hidden;font-size:15px;color:#eee}
+.sb{height:34px}
+.hdr{display:flex;align-items:center;padding:6px 18px 8px;height:58px}
+.ttl{font-size:28px;font-weight:800;color:#fff;flex:1;white-space:nowrap}
+.cog{font-size:26px;color:#ccc}
+.back{font-size:28px;color:#fff;width:34px}
+.pad{padding:0 16px}
+.tabs{display:flex;gap:5px;padding:4px 16px 10px;white-space:nowrap}
+.tabs b{font-weight:600;background:#1e1e1e;color:#aaa;border-radius:18px;padding:8px 10px;font-size:13.5px;display:flex;gap:5px;align-items:center;white-space:nowrap}
+.tabs b.on{background:#fff;color:#000}.tabs b i{font-style:normal;font-size:12px;background:#333;color:#ddd;border-radius:9px;padding:0 6px;line-height:18px}.tabs b.on i{background:#000;color:#fff}
+.strip{display:flex;align-items:center;gap:10px;background:#1a1a1a;border-radius:14px;padding:10px 14px;margin:0 16px 12px}
+.strip .big{font-size:22px}.strip .t{flex:1;font-size:14px;color:#ddd;white-space:nowrap}.strip .t small{display:block;color:#888;font-size:12px}
+.dots{display:flex;gap:5px}.dots i{width:22px;height:8px;border-radius:4px;background:#333}.dots i.on{background:#fbbf24}
+.lbl{font-size:12px;letter-spacing:.06em;color:#888;margin:12px 16px 7px;display:flex;justify-content:space-between;white-space:nowrap;text-transform:uppercase}
+.lbl span{text-transform:none;letter-spacing:0;color:#666}
+.card{background:#1e1e1e;border-radius:14px;margin:0 16px 8px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.card.focus{background:#1f2430;border:1px solid #2f3b55;padding:14px}
+.card.done{background:#191919}.card.done .ct{color:#777;text-decoration:line-through}
+.ck{width:24px;height:24px;border-radius:12px;border:2px solid #666;flex:none}
+.ck.on{background:#A5D6A7;border-color:#A5D6A7;display:flex;align-items:center;justify-content:center;color:#121212;font-size:14px;font-weight:900}
+.ck.sq{border-radius:7px}
+.cm{flex:1;min-width:0}
+.ct{font-size:16px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs{font-size:12.5px;color:#888;margin-top:3px;white-space:nowrap;display:flex;gap:6px;align-items:center}
+.nx{font-size:13px;color:#9cc2ff;margin-top:4px;white-space:nowrap}
+.rw{font-size:12px;font-weight:700;color:#fbbf24;background:#2a2410;border-radius:10px;padding:3px 8px;white-space:nowrap;flex:none}
+.rw.g{color:#86efac;background:#13281b}
+.ctx{font-size:11.5px;background:#2a2a2a;color:#bbb;border-radius:8px;padding:2px 7px;white-space:nowrap}
+.sp{width:20px;height:20px;border-radius:6px;background:#ee4d2d;color:#fff;font-weight:900;font-size:12px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.pbar{height:6px;border-radius:3px;background:#333;margin-top:7px;overflow:hidden}.pbar i{display:block;height:100%;background:#4ade80}
+.ring{width:38px;height:38px;border-radius:19px;flex:none;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff}
+.play{width:40px;height:40px;border-radius:20px;background:#2a2a2a;display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;flex:none}
+.inbox{display:flex;align-items:center;gap:10px;margin:0 16px 10px;background:#22202a;border:1px solid #3a3550;border-radius:14px;padding:10px 14px;font-size:14px;color:#cfc4ff;white-space:nowrap}
+.inbox b{flex:1}
+.fab{position:absolute;right:18px;bottom:112px;height:56px;border-radius:28px;background:#fff;color:#000;font-weight:800;font-size:16px;display:flex;align-items:center;gap:8px;padding:0 20px;box-shadow:0 6px 18px #000c;white-space:nowrap}
+.fab.round{width:56px;padding:0;justify-content:center;font-size:28px}
+.bigbtn{margin:6px 16px 10px;height:54px;border-radius:27px;background:#ee4d2d;color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap}
+.bigbtn.w{background:#fff;color:#000}
+.nav{position:absolute;left:16px;right:16px;bottom:20px;height:78px;border:1px solid #2a2a2a;border-radius:20px;background:#151515;display:flex;align-items:center}
+.nav div{flex:1;text-align:center;font-size:12px;color:#777;white-space:nowrap}.nav div i{display:block;font-style:normal;font-size:20px;margin-bottom:3px}
+.nav div.on{color:#fff;background:#222;border-radius:14px;padding:8px 0;margin:0 4px}
+.gest{position:absolute;bottom:6px;left:0;right:0;display:flex;justify-content:center}.gest i{width:120px;height:4px;border-radius:2px;background:#555}
+.seg{display:flex;background:#1e1e1e;border-radius:14px;padding:4px;margin:0 16px 10px}.seg b{flex:1;text-align:center;padding:8px 2px;border-radius:11px;color:#888;font-size:13px;white-space:nowrap;font-weight:600}.seg b.on{background:#fff;color:#000}
+.price{font-size:13px;color:#ddd;font-weight:700;white-space:nowrap}
+.tag{font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.need{background:#13281b;color:#86efac}.want{background:#2b1f33;color:#d8b4fe}
+.kb{position:absolute;left:0;right:0;bottom:0;height:300px;background:#1c1c1e;border-top:1px solid #2a2a2a;display:flex;align-items:center;justify-content:center;color:#555;font-size:18px}
+.dim{position:absolute;inset:0;background:#000a}
+.sheet{position:absolute;left:10px;right:10px;background:#202020;border-radius:20px;padding:16px;box-shadow:0 10px 30px #000}
+.inp{background:#2a2a2a;border-radius:12px;height:48px;display:flex;align-items:center;padding:0 14px;color:#fff;font-size:15px;white-space:nowrap}
+.opt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.opt div{background:#2a2a2a;border-radius:12px;padding:10px 10px;font-size:13.5px;color:#eee;white-space:nowrap;display:flex;gap:7px;align-items:center}
+.opt div.hl{background:#1f2430;border:1px solid #3a4a6e}
+.step{display:flex;gap:12px;align-items:center;padding:11px 14px;border-bottom:1px solid #262626;font-size:15px;white-space:nowrap}
+.step:last-child{border-bottom:0}.step.d{color:#777;text-decoration:line-through}.step.n{background:#1f2430;color:#fff;font-weight:700}
+.stepbox{background:#1e1e1e;border-radius:14px;margin:0 16px 10px;overflow:hidden}
+.shopee{position:absolute;inset:0;background:#f5f5f5}
+.shtop{background:#ee4d2d;height:118px;padding:46px 14px 0;color:#fff}
+.shsearch{background:#fff;border-radius:4px;height:36px;color:#999;font-size:14px;display:flex;align-items:center;padding:0 10px}
+.prod{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px}.prod div{background:#fff;height:210px;border-radius:4px;display:flex;flex-direction:column;justify-content:flex-end;padding:8px;color:#333;font-size:12px}
+.prod div i{flex:1;background:#e8e8e8;border-radius:3px;margin-bottom:8px;display:block}
+.bubble{position:absolute;left:12px;right:12px;top:128px;background:#181818ee;border:1px solid #333;border-radius:18px;padding:12px 14px;color:#eee;box-shadow:0 10px 30px #0008}
+.bubble .h{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;white-space:nowrap}
+.bubble .r{display:flex;align-items:center;gap:10px;font-size:14px;padding:7px 0;white-space:nowrap}
+.mini{font-size:11px;background:#333;border-radius:8px;padding:3px 8px;color:#ddd;white-space:nowrap}
+.note{font-size:12.5px;color:#aaa;line-height:1.65;max-width:1600px}.note b{color:#fff}
+.mech{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mech div{background:#161616;border:1px solid #262626;border-radius:10px;padding:10px 12px;font-size:11.5px;line-height:1.5;color:#bbb}.mech b{color:#fff;display:block;font-size:12.5px;margin-bottom:3px}
+.gtd{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.gtd div{background:#14161c;border:1px solid #252a36;border-radius:10px;padding:10px;font-size:11.2px;line-height:1.5;color:#bbb}.gtd b{color:#9cc2ff;display:block;font-size:12.5px;margin-bottom:3px}
+.rec{background:#1c1a10;border:1px solid #4a3f12;border-radius:12px;padding:14px 18px;font-size:12.8px;line-height:1.7;color:#ddd;margin-top:10px}.rec b{color:#fbbf24}
+</style></head><body>
+
+<h1>35 · Tasks screen redesign: Shopping list, steps, Getting Things Done, motivation</h1>
+<div class="sub">Today (screenshot, Nov 19): one flat "Scheduled" list of 12 tasks, 0 done, 0 stars. Mostly Shopee "Buy …" tasks with a play button, plus "Visit Ben T." and "Assemble the mirror". Phones are drawn at Galaxy S20 FE proportions (412×915 dp). Header is the shared tab header with the Settings cog. Bottom UI sits above the nav bar inset, and sheets with a text field dock to the top while the keyboard shows.</div>
+
+<div class="diag">
+<div><b>1 · A wall, not a plan</b>Every unfinished task rolls over to today forever, so "today" means "everything". 12 equal cards with no order make every one feel optional.</div>
+<div><b>2 · Shopping pays nothing</b>From the code: a task linked to a behavior (Shopee-ng) gets 0 stars and 0 money (<i>isOneOffTask</i> is false). So 8 of your 12 tasks give no reward at all.</div>
+<div><b>3 · Not next actions</b>"Buy new phone" and "Assemble the mirror" are projects or decisions. They are not one step. Your brain stalls on "how?" and skips them.</div>
+<div><b>4 · Wrong place, wrong time</b>Shopping can only happen in Shopee, the visit only with Ben T.. They all show at once, wherever you are, instead of when you can act.</div>
+<div><b>5 · Trash beats reward</b>Each row's loudest icon is a delete can. The reward (stars, money, XP) is hidden or missing, and there is no streak or "done for today".</div>
+</div>
+
+<h3>Getting Things Done, adapted to Recupero</h3>
+<div class="secsub">GTD's core idea: get everything out of your head, decide the very next physical action for each, sort actions by where you can do them, and review weekly so you trust the system. How each part maps to this app:</div>
+<div class="gtd">
+<div><b>Capture</b>One-tap "+ Capture": just a title, no fields. It lands in the Inbox. Share-to-Recupero from Shopee (a product link) captures straight to Shopping.</div>
+<div><b>Clarify</b>The Inbox sorts one item at a time: Do it now (under 2 min), Next step, Shopping, Waiting for, Someday, Delete.</div>
+<div><b>Next actions</b>Each task shows its concrete next step ("Find the screwdriver"), never just the project name.</div>
+<div><b>Projects</b>Any task with 2+ steps becomes a project, with a progress bar and steps that each earn a star.</div>
+<div><b>Contexts</b>Contexts are where you can act: <i>@Shopee</i> (an app), <i>@Home</i> or <i>@Out</i> (saved places), <i>@Ben T.</i> (a person). These reuse the place and app-open triggers that already exist.</div>
+<div><b>Waiting for</b>Ordered on Shopee → waiting for delivery → arrived. When it arrives it can spawn a follow-up task ("Assemble the mirror").</div>
+<div><b>Weekly review</b>A Sunday checklist run (same screen as the Behavior stack): empty the inbox, check every project has a next step, chase deliveries, look at Someday. It pays a bonus.</div>
+</div>
+
+<h3>Main screen options</h3>
+<div class="secsub">A, B and C are different ways to lay out the tab. All three fix the rewards and add the Shopping list. A is my pick.</div>
+<div class="grid">
+
+<!-- A Today -->
+<div class="col"><div class="phone">
+<div class="sb"></div><div class="hdr"><div class="ttl">Tasks</div><div class="cog">⚙︎</div></div>
+<div class="tabs"><b class="on">Today <i>3</i></b><b>Shopping <i>5</i></b><b>Projects <i>2</i></b><b>Later</b></div>
+<div class="strip"><div class="big">🔥</div><div class="t">4-day streak<small>1 of 3 done · +5★ bonus at 3</small></div><div class="dots"><i class="on"></i><i></i><i></i></div></div>
+<div class="lbl">Today's 3 <span>tap ✎ to swap</span></div>
+<div class="card focus done"><div class="ck on">✓</div><div class="cm"><div class="ct">Order the 3 cheap Shopee items</div><div class="cs"><span class="sp">S</span>Shopping · 3 items</div></div><div class="rw">+3★</div></div>
+<div class="card focus"><div class="ck"></div><div class="cm"><div class="ct">Assemble the mirror</div><div class="nx">Next: find the screwdriver</div><div class="pbar"><i style="width:25%"></i></div></div><div class="rw">+1★</div></div>
+<div class="card focus"><div class="ck"></div><div class="cm"><div class="ct">Visit Ben T.</div><div class="nx">Next: text him a time</div></div><div class="rw">+3★</div></div>
+<div class="inbox"><span>📥</span><b>2 in Inbox to sort</b><span>Sort ›</span></div>
+<div class="lbl">Next up <span>by where you are</span></div>
+<div class="card"><div class="ck"></div><div class="cm"><div class="ct">Take out recycling</div><div class="cs"><span class="ctx">@Home</span>2 min</div></div><div class="rw">+1★</div></div>
+<div class="fab">＋ Capture</div>
+<div class="nav"><div><i>👁</i>Cues</div><div><i>🔥</i>Cravings</div><div><i>⇄</i>Routines</div><div><i>📅</i>Daily</div><div class="on"><i>✓</i>Tasks</div></div><div class="gest"><i></i></div>
+</div>
+<h2>A · Today's 3 + lists <span class="pick">PICK</span></h2>
+<div class="desc">Tabs split the pile: <b>Today · Shopping · Projects · Later</b> (Later = Someday + Waiting for). Today shows only <b>3 picked tasks</b> big, each with its next step and its reward on the right. Doing all 3 pays a bonus and keeps the <b>day streak</b>. "Next up" lists other doable actions for where you are now. Delete moves to long-press. The FAB is "＋ Capture" at the top and shrinks to ＋ when you scroll.</div></div>
+
+<!-- A Shopping -->
+<div class="col"><div class="phone">
+<div class="sb"></div><div class="hdr"><div class="ttl">Tasks</div><div class="cog">⚙︎</div></div>
+<div class="tabs"><b>Today <i>3</i></b><b class="on">Shopping <i>5</i></b><b>Projects <i>2</i></b><b>Later</b></div>
+<div class="seg"><b class="on">To buy 4</b><b>Ordered 1</b><b>Got it 6</b></div>
+<div class="bigbtn"><span class="sp" style="background:#fff;color:#ee4d2d">S</span>Shop on Shopee · 4 items</div>
+<div class="lbl">Need <span>~430k ₫</span></div>
+<div class="card"><div class="ck sq"></div><div class="cm"><div class="ct">Phone holder</div><div class="cs"><span class="tag need">Need</span>link saved</div></div><div class="price">~90k</div></div>
+<div class="card"><div class="ck sq"></div><div class="cm"><div class="ct">laptop case</div><div class="cs"><span class="tag need">Need</span>compare 2</div></div><div class="price">~220k</div></div>
+<div class="card"><div class="ck sq"></div><div class="cm"><div class="ct">Umbrella</div><div class="cs"><span class="tag need">Need</span>before rain season</div></div><div class="price">~120k</div></div>
+<div class="lbl">Want <span>earn it in the Shop</span></div>
+<div class="card"><div class="ck sq"></div><div class="cm"><div class="ct">new phone</div><div class="cs"><span class="tag want">Want</span>12% earned</div><div class="pbar"><i style="width:12%;background:#c084fc"></i></div></div><div class="price">~25M</div></div>
+<div class="nav"><div><i>👁</i>Cues</div><div><i>🔥</i>Cravings</div><div><i>⇄</i>Routines</div><div><i>📅</i>Daily</div><div class="on"><i>✓</i>Tasks</div></div><div class="gest"><i></i></div>
+</div>
+<h2>A · Shopping tab</h2>
+<div class="desc">Shopee tasks become a <b>shopping list</b>, not 5 separate chores. Items go <b>To buy → Ordered → Got it</b>. Each step pays a star, so ordering 3 items = +3★. One big button starts <b>one shopping trip</b>: timer + open Shopee (backlog idea). <b>Need vs Want</b>: wants like the new phone can link to a Shop reward and fill up as you earn money, so the purchase becomes the reward for habits.</div></div>
+
+<!-- A trip -->
+<div class="col"><div class="phone">
+<div class="shopee"><div class="shtop"><div class="shsearch">phone holder</div></div>
+<div class="prod"><div><i></i>Phone holder 360°<br><b style="color:#ee4d2d">₫89.000</b></div><div><i></i>Car mount magnet<br><b style="color:#ee4d2d">₫65.000</b></div><div><i></i>Desk stand<br><b style="color:#ee4d2d">₫120.000</b></div><div><i></i>Bike holder<br><b style="color:#ee4d2d">₫99.000</b></div></div></div>
+<div class="bubble"><div class="h"><span>🛒</span><span style="flex:1">Shopping trip · 08:12</span><span class="mini">Done</span></div>
+<div class="r"><div class="ck sq on" style="width:20px;height:20px">✓</div><span style="flex:1;color:#888;text-decoration:line-through">Phone holder</span><span class="rw">+1★</span></div>
+<div class="r"><div class="ck sq" style="width:20px;height:20px"></div><span style="flex:1">laptop case</span><span class="mini">Open link</span></div>
+<div class="r"><div class="ck sq" style="width:20px;height:20px"></div><span style="flex:1">Umbrella</span><span class="mini">Open link</span></div>
+<div class="r" style="color:#888;font-size:12.5px">Tap ✓ when it's ordered · pull up to hide</div></div>
+<div class="gest"><i></i></div>
+</div>
+<h2>A · Shopping trip over Shopee</h2>
+<div class="desc">"Shop on Shopee" starts a timer, then opens Shopee with a small <b>overlay checklist</b> (plus the same list in the notification). You tick items as you order them, each one <b>+1★ right away</b>, and "Done" logs the trip with its time. It needs the overlay permission. A notification-only version works without it. Opening Shopee on your own (app-open watch) can also offer "You have 4 to buy".</div></div>
+
+<!-- B checklist look -->
+<div class="col"><div class="phone">
+<div class="sb"></div><div class="hdr"><div class="ttl">Tasks</div><div class="cog">⚙︎</div></div>
+<div class="strip"><div class="big">⭐</div><div class="t">0 of 12 today<small>3★ · 1 day streak</small></div></div>
+<div class="card"><div class="ring" style="background:conic-gradient(#ee4d2d 0 0%,#333 0)"><div style="width:30px;height:30px;border-radius:15px;background:#1e1e1e;display:flex;align-items:center;justify-content:center">0/5</div></div><div class="cm"><div class="ct">Shopee list</div><div class="cs">5 to buy · ~25.4M ₫</div></div><div class="play">▶</div></div>
+<div class="card"><div class="ring" style="background:conic-gradient(#4ade80 0 25%,#333 0)"><div style="width:30px;height:30px;border-radius:15px;background:#1e1e1e;display:flex;align-items:center;justify-content:center">1/4</div></div><div class="cm"><div class="ct">Assemble the mirror</div><div class="nx">Next: find the screwdriver</div></div><div class="play">▶</div></div>
+<div class="card"><div class="ring" style="background:conic-gradient(#4ade80 0 0%,#333 0)"><div style="width:30px;height:30px;border-radius:15px;background:#1e1e1e;display:flex;align-items:center;justify-content:center">0/2</div></div><div class="cm"><div class="ct">Visit Ben T.</div><div class="nx">Next: text him a time</div></div><div class="play">▶</div></div>
+<div class="lbl">Single tasks</div>
+<div class="card"><div class="ck"></div><div class="cm"><div class="ct">Take out recycling</div><div class="cs">2 min</div></div><div class="rw">+1★</div></div>
+<div class="card"><div class="ck"></div><div class="cm"><div class="ct">Reply to landlord</div><div class="cs">5 min</div></div><div class="rw">+1★</div></div>
+<div class="fab round">＋</div>
+<div class="nav"><div><i>👁</i>Cues</div><div><i>🔥</i>Cravings</div><div><i>⇄</i>Routines</div><div><i>📅</i>Daily</div><div class="on"><i>✓</i>Tasks</div></div><div class="gest"><i></i></div>
+</div>
+<h2>B · Checklist look <span class="alt">ALT</span></h2>
+<div class="desc">This is the 2026-11-17 backlog idea: the screen looks like the Behavior stack strip. Every multi-step task and the Shopee list is a <b>card with a progress ring</b>. ▶ opens the existing checklist run screen, so you tick steps one by one. It's the least new UI because it reuses the checklist store and run screen. The drawback: there's still no "today" focus, so a long list still feels like a wall.</div></div>
+
+<!-- C contexts -->
+<div class="col"><div class="phone">
+<div class="sb"></div><div class="hdr"><div class="ttl">Tasks</div><div class="cog">⚙︎</div></div>
+<div class="tabs"><b class="on">@Home <i>3</i></b><b>@Shopee <i>5</i></b><b>@Out <i>2</i></b><b>@Bin</b></div>
+<div class="strip"><div class="big">📍</div><div class="t">You're at Home<small>switches when you arrive somewhere</small></div></div>
+<div class="card"><div class="ck"></div><div class="cm"><div class="ct">Find the screwdriver</div><div class="cs">Assemble the mirror · step 2/4</div></div><div class="rw">+1★</div></div>
+<div class="card"><div class="ck"></div><div class="cm"><div class="ct">Take out recycling</div><div class="cs">2 min</div></div><div class="rw">+1★</div></div>
+<div class="card"><div class="ck"></div><div class="cm"><div class="ct">Text Ben T. a time</div><div class="cs">Visit Ben T. · step 1/2</div></div><div class="rw">+1★</div></div>
+<div class="lbl">Waiting for</div>
+<div class="card"><div class="cm"><div class="ct">Mirror delivery</div><div class="cs"><span class="sp">S</span>ordered Nov 12 · 7 days</div></div><div class="mini">Arrived</div></div>
+<div class="fab">＋ Capture</div>
+<div class="nav"><div><i>👁</i>Cues</div><div><i>🔥</i>Cravings</div><div><i>⇄</i>Routines</div><div><i>📅</i>Daily</div><div class="on"><i>✓</i>Tasks</div></div><div class="gest"><i></i></div>
+</div>
+<h2>C · Context board <span class="alt">ALT</span></h2>
+<div class="desc">Pure GTD: tabs are <b>contexts</b>, and the app picks the tab from where you are (saved places) or which app you open (@Shopee). You only ever see what you can do <b>right now</b>, shown as single steps. It's powerful, but you have to tag every task with a context. A can borrow this later as the "Next up" section.</div></div>
+</div>
+
+<h3>Steps, capture and review (go with any option)</h3>
+<div class="grid">
+
+<!-- Task detail -->
+<div class="col"><div class="phone">
+<div class="sb"></div><div class="hdr"><div class="back">‹</div><div class="ttl" style="font-size:24px">Assemble the mirror</div><div class="cog">⋮</div></div>
+<div class="pad" style="display:flex;gap:8px;margin-bottom:12px"><span class="ctx" style="font-size:13px;padding:5px 10px">@Home</span><span class="ctx" style="font-size:13px;padding:5px 10px">~40 min</span><span class="ctx" style="font-size:13px;padding:5px 10px;color:#fbbf24">4★ total</span></div>
+<div class="pad" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:13px;color:#aaa;white-space:nowrap"><span>1 of 4 steps</span><span>+1★ each · +2★ to finish</span></div><div class="pbar" style="height:8px"><i style="width:25%"></i></div></div>
+<div class="stepbox">
+<div class="step d"><div class="ck on" style="width:22px;height:22px">✓</div>Unbox and check the parts</div>
+<div class="step n"><div class="ck" style="width:22px;height:22px;border-color:#9cc2ff"></div><span style="flex:1">Find the screwdriver</span><span class="mini" style="background:#2f3b55">Next</span></div>
+<div class="step"><div class="ck" style="width:22px;height:22px"></div>Attach the 2 brackets</div>
+<div class="step"><div class="ck" style="width:22px;height:22px"></div>Hang it on the wall</div>
+<div class="step" style="color:#888"><span style="width:22px;text-align:center">＋</span>Add step</div>
+</div>
+<div class="card" style="background:#191919"><div class="cm"><div class="cs" style="margin:0"><span class="sp">S</span>From Shopping: "Mirror" arrived Nov 12</div></div></div>
+<div style="position:absolute;left:16px;right:16px;bottom:40px;display:flex;gap:10px">
+<div class="bigbtn w" style="flex:1;margin:0">▶ Start step · timer</div></div>
+<div class="gest"><i></i></div>
+</div>
+<h2>Steps (projects)</h2>
+<div class="desc">Any task can have <b>steps</b>. The list shows only the <b>next step</b>. Each step pays +1★ and finishing pays a bonus, so a big task pays out early instead of only at the end. "Start step" opens the timer (and an app, if one is set). A shopping item that arrives can create a follow-up project, like Mirror → Assemble the mirror.</div></div>
+
+<!-- Clarify -->
+<div class="col"><div class="phone">
+<div class="sb"></div><div class="hdr"><div class="ttl">Tasks</div><div class="cog">⚙︎</div></div>
+<div class="dim"></div>
+<div class="sheet" style="top:44px">
+<div style="display:flex;justify-content:space-between;font-size:13px;color:#888;white-space:nowrap"><span>📥 Sort inbox · 1 of 2</span><span>Skip ›</span></div>
+<div style="font-size:21px;font-weight:800;margin:8px 0 12px;white-space:nowrap">"mirror thing"</div>
+<div style="font-size:13px;color:#aaa;margin-bottom:6px">What's the very next step?</div>
+<div class="inp">Unbox and check the parts<span style="color:#9cc2ff">|</span></div>
+<div class="opt">
+<div class="hl">➡️ Next step</div><div>⚡ Do now (&lt;2 min)</div>
+<div>🛒 Shopping list</div><div>⏳ Waiting for</div>
+<div>🌙 Someday</div><div>🗑 Delete</div></div>
+</div>
+<div class="kb">keyboard</div>
+</div>
+<h2>Capture → Sort (Clarify)</h2>
+<div class="desc"><b>＋ Capture</b> only asks for a title, so dumping a thought takes 2 seconds. Later, <b>Sort inbox</b> goes one card at a time and asks GTD's question: <i>what's the very next step?</i> Shown with the keyboard open, so the sheet <b>docks to the top</b> (rule 9). With the keyboard closed it sits in its normal place. Sorting each item pays +1★, so clearing the inbox feels good.</div></div>
+
+<!-- Weekly review -->
+<div class="col"><div class="phone">
+<div class="sb"></div><div class="hdr"><div class="back">‹</div><div class="ttl" style="font-size:24px">Weekly review</div></div>
+<div class="strip"><div class="big">🗓</div><div class="t">Sunday · 3rd week in a row<small>+10★ when all done</small></div></div>
+<div class="stepbox">
+<div class="step d"><div class="ck sq on" style="width:22px;height:22px">✓</div>Empty the inbox (2)</div>
+<div class="step n"><div class="ck sq" style="width:22px;height:22px;border-color:#9cc2ff"></div><span style="flex:1">Every project has a next step</span><span class="mini">2</span></div>
+<div class="step"><div class="ck sq" style="width:22px;height:22px"></div><span style="flex:1">Chase deliveries</span><span class="mini">1</span></div>
+<div class="step"><div class="ck sq" style="width:22px;height:22px"></div><span style="flex:1">Shopping: still need these?</span><span class="mini">5</span></div>
+<div class="step"><div class="ck sq" style="width:22px;height:22px"></div><span style="flex:1">Someday: promote one?</span><span class="mini">7</span></div>
+<div class="step"><div class="ck sq" style="width:22px;height:22px"></div>Pick Monday's 3</div>
+</div>
+<div class="card" style="background:#191919"><div class="cm"><div class="cs" style="margin:0;white-space:normal;line-height:1.4">Stale: "Buy new phone" has been in To buy for 21 days. Move it to Want?</div></div></div>
+<div class="nav" style="display:none"></div><div class="gest"><i></i></div>
+</div>
+<h2>Weekly review</h2>
+<div class="desc">This is a built-in <b>Checklist</b> with a Sunday reminder, using the same run screen as the Behavior stacks. Each line opens the right list. It catches <b>stale tasks</b> (more than 14 days old) and asks you to move them to Someday, so the Today list stays honest. It pays a bonus and keeps a weekly streak.</div></div>
+
+<!-- Later tab -->
+<div class="col"><div class="phone">
+<div class="sb"></div><div class="hdr"><div class="ttl">Tasks</div><div class="cog">⚙︎</div></div>
+<div class="tabs"><b>Today <i>3</i></b><b>Shopping <i>5</i></b><b>Projects <i>2</i></b><b class="on">Later <i>8</i></b></div>
+<div class="lbl">Waiting for</div>
+<div class="card"><div class="cm"><div class="ct">laptop case delivery</div><div class="cs"><span class="sp">S</span>ordered 3 days ago</div></div><div class="mini">Arrived</div></div>
+<div class="card"><div class="cm"><div class="ct">Reply from Ben T.</div><div class="cs">asked yesterday</div></div><div class="mini">Got it</div></div>
+<div class="lbl">Someday</div>
+<div class="card"><div class="cm"><div class="ct">Learn to solder</div><div class="cs">added Oct 30</div></div><div class="mini">Do soon</div></div>
+<div class="card"><div class="cm"><div class="ct">Repaint the desk</div><div class="cs">added Nov 2</div></div><div class="mini">Do soon</div></div>
+<div class="card"><div class="cm"><div class="ct">Trip to the coast</div><div class="cs">project idea</div></div><div class="mini">Do soon</div></div>
+<div class="fab">＋ Capture</div>
+<div class="nav"><div><i>👁</i>Cues</div><div><i>🔥</i>Cravings</div><div><i>⇄</i>Routines</div><div><i>📅</i>Daily</div><div class="on"><i>✓</i>Tasks</div></div><div class="gest"><i></i></div>
+</div>
+<h2>Later: Waiting for + Someday</h2>
+<div class="desc">This is where the guilt goes. <b>Someday</b> tasks never show up in Today and never count as overdue. <b>Waiting for</b> keeps orders and replies out of your action list until you tap Arrived or Got it, which pays a star and can create the next task.</div></div>
+
+<!-- Today pick sheet -->
+<div class="col"><div class="phone">
+<div class="sb"></div><div class="hdr"><div class="ttl">Tasks</div><div class="cog">⚙︎</div></div>
+<div class="dim"></div>
+<div class="sheet" style="bottom:20px;padding-bottom:40px">
+<div style="font-size:19px;font-weight:800;margin-bottom:4px;white-space:nowrap">Pick today's 3</div>
+<div style="font-size:13px;color:#888;margin-bottom:10px;white-space:nowrap">Energy 62% · you're at Home</div>
+<div class="card" style="margin:0 0 8px;background:#2a2a2a"><div class="ck sq on">✓</div><div class="cm"><div class="ct">Order cheap Shopee items</div><div class="cs">@Shopee · 15 min</div></div><div class="rw">+3★</div></div>
+<div class="card" style="margin:0 0 8px;background:#2a2a2a"><div class="ck sq on">✓</div><div class="cm"><div class="ct">Assemble the mirror</div><div class="cs">@Home · 40 min</div></div><div class="rw">+4★</div></div>
+<div class="card" style="margin:0 0 8px;background:#2a2a2a"><div class="ck sq on">✓</div><div class="cm"><div class="ct">Visit Ben T.</div><div class="cs">@Out · 2 h</div></div><div class="rw">+3★</div></div>
+<div class="card" style="margin:0 0 8px;background:#2a2a2a"><div class="ck sq"></div><div class="cm"><div class="ct">Take out recycling</div><div class="cs">@Home · 2 min · easy</div></div><div class="rw">+1★</div></div>
+<div class="card" style="margin:0 0 12px;background:#2a2a2a"><div class="ck sq"></div><div class="cm"><div class="ct">Buy new phone</div><div class="cs">Want · 21 days old</div></div><div class="rw">+3★</div></div>
+<div class="bigbtn w" style="margin:0">Start the day · 3 picked</div>
+</div>
+<div class="gest"><i></i></div>
+</div>
+<h2>Pick today's 3 (morning)</h2>
+<div class="desc">This opens from the Today tab, or from a morning notification. It sorts by where you are and by your <b>Energy</b> (the Fitbit need): when energy is low, quick tasks go to the top. Three is a hard cap. The rest is never "failed", it just waits in its list. This uses the existing Suggest-by-notification plumbing.</div></div>
+</div>
+
+<h3>Motivation mechanics (shared by every option)</h3>
+<div class="mech">
+<div><b>Every task pays</b>Fix the 0★ / 0 ₫ gap: linked tasks earn stars and money too. Steps pay +1★, finishing pays a bonus. The reward chip sits on the right where the trash can is now.</div>
+<div><b>Today's 3 + streak</b>Finish your picked 3 = +5★ and the day counts toward a 🔥 streak (shown on Daily too). A small, winnable target instead of 12 open items.</div>
+<div><b>Wants as rewards</b>A Want item can link to a Shop reward. Its bar fills from the money habits earn, so "Buy new phone" stops being a chore and becomes the prize (the Reward step of the Atomic Habits loop).</div>
+<div><b>Right place, right time</b>Contexts reuse what exists: place tasks (geofence), app-open watches (opening Shopee shows the list), Suggest-by-notification, timer that opens an app.</div>
+<div><b>Tasks feed the Needs</b>Optional: an "Errands" need that decays like the others and fills when you finish tasks, so open loops show up on Cues next to Hunger and Sunlight (reverse need bar backlog idea).</div>
+<div><b>Stale check</b>Tasks older than 14 days get a quiet "still want this?" chip with Someday and Delete. Nothing sits there for weeks making you feel bad.</div>
+<div><b>Quick win first</b>Each list shows the easiest item first (2-min tag), because one small win makes the next task easier to start.</div>
+<div><b>Celebrate</b>Ticking off plays the same star animation and haptic as a level-up, and the Daily tab shows tasks done as part of the day.</div>
+</div>
+
+<div class="rec"><b>Recommendation: A (Today's 3 + lists), built in 3 steps.</b><br>
+<b>Step 1 (biggest effect, small change):</b> every task pays stars and money, delete moves to long-press, the reward chip goes on the right, tabs Today · Shopping · Later, Today's 3 picker with streak and bonus, and Shopee tasks move to the Shopping list automatically (any task linked to a Shopee behavior).<br>
+<b>Step 2:</b> steps on tasks (next step shown, +1★ per step), Capture → Inbox → Sort, Waiting for (Ordered → Arrived, follow-up task), and the shopping trip button (timer + open Shopee + checklist in a notification).<br>
+<b>Step 3:</b> Weekly review checklist, Wants linked to Shop rewards, contexts from places and apps, the Shopee overlay bubble, and the optional Errands need.<br>
+Data: <i>TaskEntry</i> gains <i>list</i> ('inbox' | 'next' | 'shopping' | 'waiting' | 'someday'), <i>steps?</i>, <i>focusDates?</i>, <i>context?</i> and shopping fields (<i>price?</i>, <i>url?</i>, <i>need|want</i>, <i>status</i>). Old tasks default to 'next', and Shopee-linked ones to 'shopping'. No native code in steps 1 and 2. Step 3's overlay would need a native module.</div>
+</body></html>

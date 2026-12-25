@@ -1,0 +1,121 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="mockup-date" content="2026-12-06T16:10:13+07:00"><title>Claude screen with subs</title><style>*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0a0a;color:#ddd;font-family:Roboto,"Noto Sans",system-ui,sans-serif;padding:28px 32px;width:1960px}
+h1{font-size:26px;color:#fff;margin-bottom:6px}.lead{color:#999;font-size:15px;margin-bottom:22px;max-width:1800px}
+.row{display:flex;gap:44px}.col{width:412px}.lab{height:92px;font-size:15px;color:#bbb;line-height:1.45}.lab b{color:#fff;font-size:18px}
+.rec{background:#fbbf24;color:#000;font-size:11px;font-weight:800;border-radius:5px;padding:2px 6px;margin-left:6px;vertical-align:3px}
+.phone{width:412px;height:915px;background:#121212;border-radius:28px;overflow:hidden;position:relative;border:1px solid #333}
+.sb{height:28px;display:flex;justify-content:space-between;padding:6px 22px;font-size:12px;color:#ccc}
+.top{height:54px;display:flex;align-items:center;padding:0 14px 0 22px;gap:14px}.back{font-size:24px;color:#ddd}
+.ai{width:44px;height:44px;border-radius:12px;background:#d97757;color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center}
+.ttl{flex:1;font-size:24px;font-weight:800;color:#fff}
+.sum{margin:6px 18px 10px;background:#1e1e1e;border-radius:18px;padding:10px 12px}
+.pr{display:flex;gap:8px;align-items:center;flex-wrap:nowrap}
+.pill{height:32px;border-radius:12px;background:#2a2a2a;display:flex;align-items:center;gap:8px;padding:0 10px;color:#bbb;font-size:14px;white-space:nowrap}
+.rk{font-weight:800;font-size:13px;border-radius:7px;padding:3px 6px;white-space:nowrap}
+.sss{background:#4a1d1d;color:#f87171}.ra{background:#3b2f1a;color:#fbbf24}.rc{background:#14361f;color:#4ade80}.rt{background:#262626;color:#888}
+.mb{width:46px;height:5px;border-radius:3px;background:#3a3a3a;overflow:hidden}.mb i{display:block;height:100%}
+.dec{background:#3b3416;color:#facc15;font-weight:700}
+.chev{margin-left:auto;color:#aaa;font-size:16px}
+.k{color:#888;font-size:11px;letter-spacing:1.2px;margin:10px 0 4px;font-weight:600}
+.xr{display:flex;align-items:center;gap:8px;white-space:nowrap}.xr .bar{flex:1;height:5px;background:#333;border-radius:3px;overflow:hidden}.xr .bar i{display:block;height:100%}.xr span{color:#999;font-size:12px;min-width:56px;text-align:right}.xr .rk{min-width:0;text-align:center}
+.sec{display:flex;align-items:center;padding:0 22px;height:30px;color:#888;font-size:12px;letter-spacing:1.4px;font-weight:600}
+.subs{display:flex;gap:6px;margin:0 18px 8px}.st{flex:1;min-width:0;background:#1e1e1e;border-radius:14px;padding:9px 8px;border:1.5px solid transparent}
+.st .n{color:#eee;font-weight:700;font-size:12px;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.st .l{display:flex;align-items:center;gap:6px;margin-top:6px}.st .t{color:#888;font-size:11px;margin-top:5px;white-space:nowrap}
+.st .bar{flex:1;height:4px;background:#333;border-radius:2px;overflow:hidden}.st .bar i{display:block;height:100%}
+.st.sel{border-color:#4ade80;background:#17241b}
+.log{margin:0 18px;background:#1e1e1e;border-radius:16px;padding:12px 16px;display:flex;align-items:flex-start;gap:10px}
+.lm{flex:1;min-width:0}.lt{color:#fff;font-size:17px;white-space:nowrap}.lt small{font-size:14px;color:#ddd}.la{color:#888;font-size:14px;margin-top:4px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.xp{color:#4ade80;font-weight:800;font-size:15px;white-space:nowrap}.xp.no{color:#666;font-weight:600}
+.tag{font-size:12px;font-weight:700;border-radius:9px;padding:2px 8px;white-space:nowrap}.g{background:rgba(74,222,128,.14);color:#4ade80}.p{background:rgba(192,132,252,.16);color:#c084fc}.o{background:#2a2a2a;color:#999}.u{border:1px dashed #a3893b;color:#fbbf24}
+.gap{height:34px;display:flex;align-items:center;justify-content:center;color:#666;font-size:12px;position:relative}.gap::before{content:"";position:absolute;left:50%;top:3px;bottom:3px;width:1px;background:#333}.gap span{background:#121212;padding:0 4px;position:relative}
+.bot{position:absolute;left:18px;right:18px;bottom:40px;height:54px;display:flex;gap:8px}.more{width:54px;border-radius:16px;background:#2a2a2a;color:#ccc;display:flex;align-items:center;justify-content:center;font-size:20px}
+.split{flex:1;display:flex;border-radius:18px;overflow:hidden}.stt{flex:1;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;white-space:nowrap}.stt small{font-size:12px;color:#555}.lg{width:76px;background:#e4e4e4;color:#222;display:flex;align-items:center;justify-content:center;font-size:17px}
+.sys{position:absolute;left:0;right:0;bottom:0;height:24px;background:#000}
+.tabs{display:flex;gap:6px;padding:2px 18px 8px;white-space:nowrap;overflow:hidden}.tb{height:34px;border-radius:17px;border:1px solid #333;background:#1a1a1a;color:#999;display:flex;align-items:center;gap:6px;padding:0 11px;font-weight:700;font-size:13px;flex-shrink:0}.tb.on{background:#fff;color:#000;border-color:#fff}
+.tb .rk{font-size:11px;padding:1px 5px}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.6)}.sheet{position:absolute;left:0;right:0;bottom:0;background:#1a1a1a;border-radius:22px 22px 0 0;padding:10px 18px 44px}
+.grab{width:40px;height:4px;background:#444;border-radius:2px;margin:0 auto 14px}.sh{color:#fff;font-weight:800;font-size:18px}.ss{color:#888;font-size:13px;margin:3px 0 12px}
+.opt{height:52px;border-radius:14px;background:#222;border:1px solid #2e2e2e;margin-bottom:7px;display:flex;align-items:center;padding:0 14px;gap:12px}.opt .nm{flex:1;color:#eee;font-weight:700;font-size:15px}.opt .xx{color:#888;font-size:12px;white-space:nowrap}.opt.sel{border-color:#4ade80;background:rgba(74,222,128,.08)}
+.sbar{height:42px;border-radius:12px;display:flex;overflow:hidden;position:relative;margin-top:4px}.sbar div{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;white-space:nowrap}
+.knob{position:absolute;top:0;bottom:0;width:6px;background:#fff;border-radius:3px}
+.axis{display:flex;justify-content:space-between;color:#666;font-size:11px;margin-top:5px}
+.btn{height:46px;border-radius:23px;background:#4ade80;color:#000;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;margin-top:12px}
+.notes{margin-top:26px;max-width:1800px;font-size:16px;line-height:1.55;color:#bbb}.notes p{margin-bottom:10px}.notes b{color:#fff}
+.now img{width:412px;display:block;margin-top:44px}
+</style></head><body>
+<h1>67c · Claude screen with subs, from the real screen</h1>
+<div class="lead">Everything on today's screen stays: rank + bar, last log, decay timer, Highest habit XP, Total XP, Decayed, log times/durations/"ago"/+XP, gaps, and the ··· / Start timer / Log bar. Subs are added on top. Sample numbers: Recupero rank A, Lyricsionary C, Others no XP.</div>
+<div class="row">
+
+<div class="col"><div class="lab"><b>Now</b><br>Your screenshot, scaled to 412 dp.</div>
+<div class="phone now" style="background:#121212"><div style="padding:40px 16px;color:#888;text-align:center">Screenshot left out</div></div></div>
+
+<!-- A -->
+<div class="col"><div class="lab"><b>A · Sub tiles under the summary</b><span class="rec">RECOMMENDED</span><br>Claude's numbers stay on top. One tile per sub with its rank, bar and today's time. Each log gets a sub tag. Tap a tile to see B's view.</div>
+<div class="phone"><div class="sb"><span>16:07</span><span>▾ ◉ 82%</span></div>
+<div class="top"><span class="back">‹</span><div class="ai">✳</div><div class="ttl">Claude</div></div>
+<div class="sum"><div class="pr"><div class="pill"><span class="rk sss">SSS</span><div class="mb"><i style="width:38%;background:#f87171"></i></div>163/425</div><div class="pill">◷ Just now</div><span class="chev">⌄</span></div>
+<div class="pr" style="margin-top:8px"><div class="pill dec">↘ 23h 59m</div><div class="pill">Today 1h 18m</div></div>
+<div class="k">HIGHEST HABIT XP</div><div class="xr"><span class="rk sss">SSS</span><div class="bar"><i style="width:38%;background:#f87171"></i></div><span>163/425</span></div>
+<div class="k">TOTAL XP</div><div class="xr"><span class="rk sss">SSS</span><div class="bar"><i style="width:39%;background:#f87171"></i></div><span>165/425</span></div>
+<div class="k" style="color:#f87171;opacity:.8">DECAYED <span style="letter-spacing:0;font-weight:400;margin-left:6px">−2 XP · 1 log</span></div></div>
+<div class="sec">SUBS</div>
+<div class="subs">
+<div class="st"><div class="n">🌱 Recupero</div><div class="l"><span class="rk ra">A</span><div class="bar"><i style="width:44%;background:#fbbf24"></i></div></div><div class="t">42m today</div></div>
+<div class="st"><div class="n">🎵 Lyricsionary</div><div class="l"><span class="rk rc">C</span><div class="bar"><i style="width:71%;background:#4ade80"></i></div></div><div class="t">6m today</div></div>
+<div class="st"><div class="n">💬 Others</div><div class="l"><span class="rk rt">no XP</span></div><div class="t">5m today</div></div>
+</div>
+<div class="sec">TODAY</div>
+<div class="log"><div class="lm"><div class="lt">3:30 PM - 4:06 PM <small>(36m)</small></div><div class="la">Just now <span class="tag g">🌱 Recupero</span></div></div><span class="xp">+36 XP</span></div>
+<div class="gap"><span>4m</span></div>
+<div class="log"><div class="lm"><div class="lt">3:18 PM - 3:25 PM <small>(6m)</small></div><div class="la">40m ago <span class="tag p">🎵 Lyricsionary</span></div></div><span class="xp">+7 XP</span></div>
+<div class="gap"><span>27m</span></div>
+<div class="log"><div class="lm"><div class="lt">2:45 PM - 2:51 PM <small>(5m)</small></div><div class="la">1h 15m ago <span class="tag o">💬 Others</span></div></div><span class="xp no">no XP</span></div>
+<div class="bot"><div class="more">•••</div><div class="split"><div class="stt">◷ Start timer <small>🌱</small></div><div class="lg">Log</div></div></div>
+<div class="sys"></div></div></div>
+
+<!-- B -->
+<div class="col"><div class="lab"><b>B · Sub tabs filter the whole screen</b><br>All / Recupero / Lyricsionary / Others. Picking a sub swaps every number, bar and log to that sub's. Start timer and Log then go to that sub. Shown: Recupero.</div>
+<div class="phone"><div class="sb"><span>16:07</span><span>▾ ◉ 82%</span></div>
+<div class="top"><span class="back">‹</span><div class="ai">✳</div><div class="ttl">Claude</div></div>
+<div class="tabs"><div class="tb">All <span class="rk sss">SSS</span></div><div class="tb on">🌱 Recupero <span class="rk ra">A</span></div><div class="tb">🎵 <span class="rk rc">C</span></div><div class="tb">💬</div></div>
+<div class="sum"><div class="pr"><div class="pill"><span class="rk ra">A</span><div class="mb"><i style="width:44%;background:#fbbf24"></i></div>88/200</div><div class="pill">◷ Just now</div><span class="chev">⌄</span></div>
+<div class="pr" style="margin-top:8px"><div class="pill dec">↘ 23h 59m</div><div class="pill">Today 42m</div></div>
+<div class="k">HIGHEST HABIT XP</div><div class="xr"><span class="rk ra">A</span><div class="bar"><i style="width:44%;background:#fbbf24"></i></div><span>88/200</span></div>
+<div class="k">TOTAL XP</div><div class="xr"><span class="rk ra">A</span><div class="bar"><i style="width:45%;background:#fbbf24"></i></div><span>90/200</span></div>
+<div class="k" style="color:#f87171;opacity:.8">DECAYED <span style="letter-spacing:0;font-weight:400;margin-left:6px">−2 XP · 1 log</span></div></div>
+<div class="sec">TODAY · RECUPERO</div>
+<div class="log"><div class="lm"><div class="lt">3:30 PM - 4:06 PM <small>(36m)</small></div><div class="la">Just now</div></div><span class="xp">+36 XP</span></div>
+<div class="gap"><span>7h 29m</span></div>
+<div class="log"><div class="lm"><div class="lt">7:05 AM - 7:11 AM <small>(6m)</small></div><div class="la">9h ago</div></div><span class="xp">+6 XP</span></div>
+<div class="gap"><span>1d</span></div>
+<div class="sec">YESTERDAY · RECUPERO</div>
+<div class="log"><div class="lm"><div class="lt">9:40 PM - 11:02 PM <small>(1h 22m)</small></div><div class="la">18h ago</div></div><span class="xp">+82 XP</span></div>
+<div class="bot"><div class="more">•••</div><div class="split"><div class="stt">◷ Start timer <small>🌱</small></div><div class="lg">Log</div></div></div>
+<div class="sys"></div></div></div>
+
+<!-- tag sheet -->
+<div class="col"><div class="lab"><b>Tap a log's tag (A or B)</b><br>Change its sub, or split it. Untagged old logs show a dashed "Tag" chip. This is the in-app fix-up for the overlay.</div>
+<div class="phone"><div class="sb"><span>16:07</span><span>▾ ◉ 82%</span></div>
+<div class="top"><span class="back">‹</span><div class="ai">✳</div><div class="ttl">Claude</div></div>
+<div class="sec" style="margin-top:6px">YESTERDAY</div>
+<div class="log"><div class="lm"><div class="lt">9:40 PM - 11:02 PM <small>(1h 22m)</small></div><div class="la">18h ago <span class="tag u">+ Tag</span></div></div><span class="xp">+82 XP</span></div>
+<div class="gap"><span>2h 10m</span></div>
+<div class="log"><div class="lm"><div class="lt">6:58 PM - 7:30 PM <small>(32m)</small></div><div class="la">21h ago <span class="tag u">+ Tag</span></div></div><span class="xp">+32 XP</span></div>
+<div class="dim"></div>
+<div class="sheet"><div class="grab"></div><div class="sh">9:40 PM - 11:02 PM · 1h 22m</div><div class="ss">Which sub was this for?</div>
+<div class="opt sel"><span style="font-size:20px">🌱</span><span class="nm">Recupero</span><span class="xx">A · 88/200</span></div>
+<div class="opt"><span style="font-size:20px">🎵</span><span class="nm">Lyricsionary</span><span class="xx">C · 51/72</span></div>
+<div class="opt"><span style="font-size:20px">💬</span><span class="nm">Others</span><span class="xx">no XP</span></div>
+<div class="ss" style="margin:12px 0 4px;color:#bbb;font-weight:700">✂ Split between two subs</div>
+<div class="sbar"><div style="width:62%;background:rgba(74,222,128,.25);color:#4ade80">🌱 51m</div><div style="width:38%;background:rgba(192,132,252,.25);color:#c084fc">🎵 31m</div><span class="knob" style="left:calc(62% - 3px)"></span></div>
+<div class="axis"><span>9:40 PM</span><span>split at 10:31 PM</span><span>11:02 PM</span></div>
+<div class="btn">Save</div></div>
+<div class="sys"></div></div></div>
+
+</div>
+<div class="notes">
+<p><b>My pick: A, and tapping a tile opens B's view for that sub</b> (with an "All" tab to go back). A keeps your Claude numbers exactly where they are now and adds one row; B is how you look at one project's history and decay.</p>
+<p><b>Decay per sub:</b> each sub decays on Claude's decay settings, from its own last log (B shows Recupero's own 23h 59m). "Others" has no XP, so no rank, bar or decay. <b>Start timer</b> shows the sub it will go to (🌱 = the overlay's current sub); long-press it to pick another.</p>
+<p><b>Claude's own XP</b> stays all Claude time, Others included, like today (so your SSS doesn't drop).</p>
+</div></body></html>

@@ -1,0 +1,111 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="mockup-date" content="2026-11-16T05:36:40+07:00"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0b;color:#eee;font-family:-apple-system,"Inter","Segoe UI",Roboto,sans-serif;width:1680px;padding:24px}
+h1{font-size:20px;margin-bottom:4px}.sub{font-size:12px;color:#999;margin-bottom:18px;line-height:1.5;max-width:1400px}
+.row{display:grid;grid-template-columns:360px 360px 360px 1fr;gap:20px;align-items:start}
+h2{font-size:17px;font-weight:700;margin-bottom:6px;display:flex;gap:8px;align-items:center}
+.pick{background:#4ade80;color:#000;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px}
+.desc{font-size:11.5px;line-height:1.55;color:#bbb;min-height:92px;margin-bottom:10px}.desc b{color:#fff}
+.lbl{font-size:9.5px;letter-spacing:.08em;color:#888;text-transform:uppercase;margin:12px 2px 5px;font-weight:700}
+.phone{position:relative;background:#121212;border:1px solid #2a2a2a;border-radius:22px;height:560px;overflow:hidden;font-size:12px}
+.phone.short{height:300px}
+.sb{height:22px;display:flex;justify-content:space-between;padding:6px 14px 0;font-size:9.5px;color:#aaa}
+.page{padding:6px 12px}
+.pt{font-size:16px;font-weight:700;margin:4px 0 8px}
+.bh{display:flex;gap:9px;align-items:center;background:#1d1d1d;border-radius:12px;padding:10px;margin-bottom:7px}
+.bh .ic{width:34px;height:34px;border-radius:10px;background:#2a2a2a;display:flex;align-items:center;justify-content:center;font-size:18px}
+.bh b{font-size:12.5px;display:block}.bh span{font-size:10px;color:#888}
+.bh .btn{margin-left:auto;background:#F9A825;color:#000;font-weight:700;font-size:11px;padding:6px 10px;border-radius:9px}
+.nav{position:absolute;left:0;right:0;bottom:0;background:#171717;border-top:1px solid #262626;height:62px;display:flex;justify-content:space-around;padding-top:7px;font-size:9px;color:#777;text-align:center}
+.nav i{display:block;font-style:normal;font-size:17px;margin-bottom:1px}.nav .on{color:#F9A825}
+.gest{position:absolute;left:0;right:0;bottom:0;height:20px;background:#0c0c0c;display:flex;align-items:center;justify-content:center}
+.gest:after{content:"";width:90px;height:4px;border-radius:2px;background:#666}
+.nav{bottom:20px}
+.inset{position:absolute;left:0;right:0;bottom:0;height:20px;border-top:1px dashed #f8717166;background:#f871710d}
+.insetl{position:absolute;right:6px;bottom:22px;font-size:8px;color:#f87171}
+/* toasts */
+.tw{position:absolute;left:10px;right:10px;display:flex;flex-direction:column;gap:6px}
+.sn{background:#2b2d31;border:1px solid #3a3d44;border-radius:12px;padding:10px 12px;box-shadow:0 6px 18px #000a;position:relative;overflow:hidden}
+.sn .l1,.ban .l1{display:flex;align-items:center;gap:8px}.sn .tx,.ban .tx,.card .tx{flex:1;font-size:11.5px;line-height:1.35}.sn .tx b,.ban .tx b,.card .tx b{display:block;font-size:12px}.sn .tx span,.ban .tx span,.card .tx span{display:block;color:#9aa}
+.sn .x,.ban .x{color:#888;font-size:14px}
+.sn .ac,.ban .ac{display:flex;gap:6px;margin-top:8px;justify-content:flex-end}
+.bt{padding:5px 11px;border-radius:8px;font-size:11px;font-weight:700;background:#3a3d44;color:#ddd}
+.bt.p{background:#4ade80;color:#000}
+.hair{position:absolute;left:0;bottom:0;height:2px;background:#4ade80;width:60%}
+.ban{background:#25282c;border:1px solid #3a3d44;border-radius:14px;padding:9px 11px;box-shadow:0 6px 18px #000a;position:relative;overflow:hidden}
+.card{background:#25282c;border:1px solid #3a4a40;border-radius:18px;padding:12px;box-shadow:0 8px 22px #000c;position:relative}
+.ring{position:relative;width:44px;height:44px;flex:none}
+.ring svg{position:absolute;inset:0}.ring .e{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:21px}
+.cnt{font-size:9.5px;color:#4ade80;font-weight:700}
+.deck{position:absolute;left:18px;right:18px;height:18px;background:#202226;border:1px solid #33363c;border-radius:0 0 14px 14px}
+.cnts{background:#4ade80;color:#000;font-size:9px;font-weight:800;border-radius:9px;padding:1px 6px}
+.vars .phone{margin-bottom:10px}
+.notes{background:#151515;border:1px solid #2a2a2a;border-radius:14px;padding:16px;font-size:12px;line-height:1.6;color:#ccc}
+.notes h3{font-size:13.5px;color:#fff;margin:14px 0 4px}.notes h3:first-child{margin-top:0}.notes b{color:#fff}
+.notes ul{padding-left:16px}.notes li{margin-bottom:3px}.notes code{background:#222;padding:0 4px;border-radius:3px;font-size:11px}
+.rec{background:#13261a;border:1px solid #1f5131;border-radius:10px;padding:10px 12px;margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:11px}td,th{border-bottom:1px solid #2a2a2a;padding:4px 5px;text-align:left}th{color:#888;font-weight:600}
+</style></head><body><h1>26 · In-app reminder toast</h1><div class="sub">When a Habit reminder ("After logging Egg Noodles", just a message or with a suggested behavior) would fire while the app is open, show a toast instead of a system notification. Three looks, each in three states.</div><div class="row"><div><h2>A · Bottom snackbar</h2><div class="desc"><b>Sits just above the bottom nav</b> (lifted by the gesture-bar inset, rule 8). Closest to what Android users know; thumb-reachable buttons. Compact: message-only is one line, suggestions add <b>Later / Start</b>. Hairline at the bottom drains as the auto-dismiss timer.</div><div class="lbl">Just a message</div><div class="phone short"><div class="sb"><span>9:41</span><span>▮▮ 🔋</span></div><div class="page"><div class="pt">Cues</div>
+<div class="bh"><div class="ic">🍜</div><div><b>Egg Noodles</b><span>Logged just now</span></div><div class="btn">Log</div></div>
+<div class="bh"><div class="ic">💧</div><div><b>Drink water</b><span>2 h ago</span></div><div class="btn">Log</div></div>
+<div class="bh"><div class="ic">🧹</div><div><b>Wash dishes</b><span>Yesterday</span></div><div class="btn">Log</div></div>
+<div class="bh"><div class="ic">🏃</div><div><b>Cardio</b><span>3 d ago</span></div><div class="btn">Log</div></div></div>
+<div class="nav"><div class="on"><i>🎯</i>Cues</div><div><i>📋</i>Log</div><div><i>🕒</i>Day</div><div><i>⚙️</i>Settings</div></div><div class="gest"></div><div class="tw" style="bottom:88px"><div class="sn"><div class="l1"><div style="font-size:18px">🔗</div><div class="tx"><b>After Egg Noodles</b><span>Time to drink some water</span></div><div class="x">✕</div></div><div class="hair" style="width:45%"></div></div></div></div><div class="lbl">With suggested behavior</div><div class="phone short"><div class="sb"><span>9:41</span><span>▮▮ 🔋</span></div><div class="page"><div class="pt">Cues</div>
+<div class="bh"><div class="ic">🍜</div><div><b>Egg Noodles</b><span>Logged just now</span></div><div class="btn">Log</div></div>
+<div class="bh"><div class="ic">💧</div><div><b>Drink water</b><span>2 h ago</span></div><div class="btn">Log</div></div>
+<div class="bh"><div class="ic">🧹</div><div><b>Wash dishes</b><span>Yesterday</span></div><div class="btn">Log</div></div>
+<div class="bh"><div class="ic">🏃</div><div><b>Cardio</b><span>3 d ago</span></div><div class="btn">Log</div></div></div>
+<div class="nav"><div class="on"><i>🎯</i>Cues</div><div><i>📋</i>Log</div><div><i>🕒</i>Day</div><div><i>⚙️</i>Settings</div></div><div class="gest"></div><div class="tw" style="bottom:88px"><div class="sn"><div class="l1"><div style="font-size:20px">🥤</div><div class="tx"><b>Next: Drink water</b><span>After Egg Noodles · 250 ml</span></div><div class="x">✕</div></div><div class="ac"><div class="bt">Later 30m</div><div class="bt p">▶ Start</div></div><div class="hair"></div></div></div></div><div class="lbl">3 reminders stacked</div><div class="phone"><div class="sb"><span>9:41</span><span>▮▮ 🔋</span></div><div class="page"><div class="pt">Cues</div>
+<div class="bh"><div class="ic">🍜</div><div><b>Egg Noodles</b><span>Logged just now</span></div><div class="btn">Log</div></div>
+<div class="bh"><div class="ic">💧</div><div><b>Drink water</b><span>2 h ago</span></div><div class="btn">Log</div></div>
+<div class="bh"><div class="ic">🧹</div><div><b>Wash dishes</b><span>Yesterday</span></div><div class="btn">Log</div></div>
+<div class="bh"><div class="ic">🏃</div><div><b>Cardio</b><span>3 d ago</span></div><div class="btn">Log</div></div></div>
+<div class="nav"><div class="on"><i>🎯</i>Cues</div><div><i>📋</i>Log</div><div><i>🕒</i>Day</div><div><i>⚙️</i>Settings</div></div><div class="gest"></div><div class="tw" style="bottom:88px">
+<div style="align-self:flex-end"><span class="cnts">+2 more</span></div>
+<div class="sn"><div class="l1"><div style="font-size:20px">🧹</div><div class="tx"><b>Next: Wash dishes</b><span>After Egg Noodles</span></div><div class="x">✕</div></div><div class="ac"><div class="bt">Later 30m</div><div class="bt p">▶ Start</div></div></div>
+<div class="sn"><div class="l1"><div style="font-size:20px">🥤</div><div class="tx"><b>Next: Drink water</b><span>After Egg Noodles · 250 ml</span></div><div class="x">✕</div></div><div class="ac"><div class="bt">Later 30m</div><div class="bt p">▶ Start</div></div><div class="hair"></div></div></div><div class="insetl">nav inset</div></div></div><div><h2>B · Top banner</h2><div class="desc"><b>Docks under the status bar</b> like a heads-up notification, so it feels like the notification it replaces. Swipe up to dismiss, tap body to open the log. Stack collapses to one banner with <b>1/3</b> pager. Needs to hide while the keyboard is up (it would collide with top-docked dialogs).</div><div class="lbl">Just a message</div><div class="phone short"><div class="sb"><span>9:41</span><span>▮▮ 🔋</span></div><div class="page"><div class="pt">Cues</div>
+<div class="bh"><div class="ic">🍜</div><div><b>Egg Noodles</b><span>Logged just now</span></div><div class="btn">Log</div></div>
+<div class="bh"><div class="ic">💧</div><div><b>Drink water</b><span>2 h ago</span></div><div class="btn">Log</div></div>
+<div class="bh"><div class="ic">🧹</div><div><b>Wash dishes</b><span>Yesterday</span></div><div class="btn">Log</div></div>
+<div class="bh"><div class="ic">🏃</div><div><b>Cardio</b><span>3 d ago</span></div><div class="btn">Log</div></div></div>
+<div class="nav"><div class="on"><i>🎯</i>Cues</div><div><i>📋</i>Log</div><div><i>🕒</i>Day</div><div><i>⚙️</i>Settings</div></div><div class="gest"></div><div class="tw" style="top:26px"><div class="ban"><div class="l1"><div style="font-size:18px">🔗</div><div class="tx"><b>After Egg Noodles</b><span>Time to drink some water</span></div><div class="x">⌃</div></div><div class="hair" style="width:40%"></div></div></div></div><div class="lbl">With suggested behavior</div><div class="phone short"><div class="sb"><span>9:41</span><span>▮▮ 🔋</span></div><div class="page"><div class="pt">Cues</div>
+<div class="bh"><div class="ic">🍜</div><div><b>Egg Noodles</b><span>Logged just now</span></div><div class="btn">Log</div></div>
+<div class="bh"><div class="ic">💧</div><div><b>Drink water</b><span>2 h ago</span></div><div class="btn">Log</div></div>
+<div class="bh"><div class="ic">🧹</div><div><b>Wash dishes</b><span>Yesterday</span></div><div class="btn">Log</div></div>
+<div class="bh"><div class="ic">🏃</div><div><b>Cardio</b><span>3 d ago</span></div><div class="btn">Log</div></div></div>
+<div class="nav"><div class="on"><i>🎯</i>Cues</div><div><i>📋</i>Log</div><div><i>🕒</i>Day</div><div><i>⚙️</i>Settings</div></div><div class="gest"></div><div class="tw" style="top:26px"><div class="ban"><div class="l1"><div style="font-size:20px">🥤</div><div class="tx"><b>Next: Drink water</b><span>After Egg Noodles · 250 ml</span></div><div class="x">✕</div></div><div class="ac"><div class="bt">Later 30m</div><div class="bt p">▶ Start</div></div><div class="hair"></div></div></div></div><div class="lbl">3 reminders stacked</div><div class="phone"><div class="sb"><span>9:41</span><span>▮▮ 🔋</span></div><div class="page"><div class="pt">Cues</div>
+<div class="bh"><div class="ic">🍜</div><div><b>Egg Noodles</b><span>Logged just now</span></div><div class="btn">Log</div></div>
+<div class="bh"><div class="ic">💧</div><div><b>Drink water</b><span>2 h ago</span></div><div class="btn">Log</div></div>
+<div class="bh"><div class="ic">🧹</div><div><b>Wash dishes</b><span>Yesterday</span></div><div class="btn">Log</div></div>
+<div class="bh"><div class="ic">🏃</div><div><b>Cardio</b><span>3 d ago</span></div><div class="btn">Log</div></div></div>
+<div class="nav"><div class="on"><i>🎯</i>Cues</div><div><i>📋</i>Log</div><div><i>🕒</i>Day</div><div><i>⚙️</i>Settings</div></div><div class="gest"></div><div class="tw" style="top:26px">
+<div class="ban"><div class="l1"><div style="font-size:20px">🥤</div><div class="tx"><b>Next: Drink water</b><span>After Egg Noodles</span></div><span class="cnts" style="background:#F9A825">1 / 3</span></div><div class="ac"><div class="bt">Later 30m</div><div class="bt p">▶ Start</div></div></div>
+<div class="deck" style="top:100px;left:16px;right:16px"></div><div class="deck" style="top:112px;left:22px;right:22px;opacity:.6"></div>
+</div><div style="position:absolute;top:170px;left:0;right:0;text-align:center;font-size:9.5px;color:#777">swipe ↑ dismiss · swipe ← → next</div></div></div><div><h2>C · Icon card + countdown<span class=pick>RECOMMENDED</span></h2><div class="desc"><b>Floating card above the nav</b> with the suggested behavior's icon inside a <b>countdown ring</b>. Three buttons: Later · Log · Start timer (the same action set as the notification). Stack shows a deck behind the front card with a <b>1/3</b> badge; only one card is interactive at once.</div><div class="lbl">Just a message</div><div class="phone short"><div class="sb"><span>9:41</span><span>▮▮ 🔋</span></div><div class="page"><div class="pt">Cues</div>
+<div class="bh"><div class="ic">🍜</div><div><b>Egg Noodles</b><span>Logged just now</span></div><div class="btn">Log</div></div>
+<div class="bh"><div class="ic">💧</div><div><b>Drink water</b><span>2 h ago</span></div><div class="btn">Log</div></div>
+<div class="bh"><div class="ic">🧹</div><div><b>Wash dishes</b><span>Yesterday</span></div><div class="btn">Log</div></div>
+<div class="bh"><div class="ic">🏃</div><div><b>Cardio</b><span>3 d ago</span></div><div class="btn">Log</div></div></div>
+<div class="nav"><div class="on"><i>🎯</i>Cues</div><div><i>📋</i>Log</div><div><i>🕒</i>Day</div><div><i>⚙️</i>Settings</div></div><div class="gest"></div><div class="tw" style="bottom:88px"><div class="card"><div style="display:flex;gap:10px;align-items:center"><div class="ring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="none" stroke="#333" stroke-width="3"/><circle cx="22" cy="22" r="19" fill="none" stroke="#4ade80" stroke-width="3" stroke-dasharray="48 119" transform="rotate(-90 22 22)" stroke-linecap="round"/></svg><div class="e">🔗</div></div><div class="tx" style="flex:1"><b style="font-size:13px">After Egg Noodles</b><span style="color:#9aa;font-size:11px">Time to drink some water</span></div><span class="cnt">4s</span></div></div></div></div><div class="lbl">With suggested behavior</div><div class="phone short"><div class="sb"><span>9:41</span><span>▮▮ 🔋</span></div><div class="page"><div class="pt">Cues</div>
+<div class="bh"><div class="ic">🍜</div><div><b>Egg Noodles</b><span>Logged just now</span></div><div class="btn">Log</div></div>
+<div class="bh"><div class="ic">💧</div><div><b>Drink water</b><span>2 h ago</span></div><div class="btn">Log</div></div>
+<div class="bh"><div class="ic">🧹</div><div><b>Wash dishes</b><span>Yesterday</span></div><div class="btn">Log</div></div>
+<div class="bh"><div class="ic">🏃</div><div><b>Cardio</b><span>3 d ago</span></div><div class="btn">Log</div></div></div>
+<div class="nav"><div class="on"><i>🎯</i>Cues</div><div><i>📋</i>Log</div><div><i>🕒</i>Day</div><div><i>⚙️</i>Settings</div></div><div class="gest"></div><div class="tw" style="bottom:88px"><div class="card"><div style="display:flex;gap:10px;align-items:center"><div class="ring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="none" stroke="#333" stroke-width="3"/><circle cx="22" cy="22" r="19" fill="none" stroke="#4ade80" stroke-width="3" stroke-dasharray="78 119" transform="rotate(-90 22 22)" stroke-linecap="round"/></svg><div class="e">🥤</div></div><div class="tx" style="flex:1"><b style="font-size:13px">Drink water</b><span style="color:#9aa;font-size:11px">After Egg Noodles · 250 ml</span></div><span class="cnt">8s</span></div><div class="ac" style="display:flex;gap:6px;margin-top:10px"><div class="bt" style="flex:1;text-align:center">Later</div><div class="bt" style="flex:1;text-align:center">Log</div><div class="bt p" style="flex:1.4;text-align:center">▶ Start timer</div></div></div></div></div><div class="lbl">3 reminders stacked</div><div class="phone"><div class="sb"><span>9:41</span><span>▮▮ 🔋</span></div><div class="page"><div class="pt">Cues</div>
+<div class="bh"><div class="ic">🍜</div><div><b>Egg Noodles</b><span>Logged just now</span></div><div class="btn">Log</div></div>
+<div class="bh"><div class="ic">💧</div><div><b>Drink water</b><span>2 h ago</span></div><div class="btn">Log</div></div>
+<div class="bh"><div class="ic">🧹</div><div><b>Wash dishes</b><span>Yesterday</span></div><div class="btn">Log</div></div>
+<div class="bh"><div class="ic">🏃</div><div><b>Cardio</b><span>3 d ago</span></div><div class="btn">Log</div></div></div>
+<div class="nav"><div class="on"><i>🎯</i>Cues</div><div><i>📋</i>Log</div><div><i>🕒</i>Day</div><div><i>⚙️</i>Settings</div></div><div class="gest"></div><div class="tw" style="bottom:88px">
+<div class="deck" style="position:relative;left:0;right:0;height:10px;margin:0 20px -6px;opacity:.5"></div>
+<div class="deck" style="position:relative;left:0;right:0;height:10px;margin:0 10px -6px;opacity:.8"></div>
+<div class="card"><div style="display:flex;gap:10px;align-items:center"><div class="ring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="none" stroke="#333" stroke-width="3"/><circle cx="22" cy="22" r="19" fill="none" stroke="#4ade80" stroke-width="3" stroke-dasharray="78 119" transform="rotate(-90 22 22)" stroke-linecap="round"/></svg><div class="e">🥤</div></div><div class="tx" style="flex:1"><b style="font-size:13px">Drink water</b><span style="color:#9aa;font-size:11px">After Egg Noodles · 250 ml</span></div><span class="cnt">8s</span></div><div class="ac" style="display:flex;gap:6px;margin-top:10px"><div class="bt" style="flex:1;text-align:center">Later</div><div class="bt" style="flex:1;text-align:center">Log</div><div class="bt p" style="flex:1.4;text-align:center">▶ Start timer</div></div></div></div><div style="position:absolute;bottom:200px;right:14px"><span class="cnts">1 / 3</span></div></div></div><div class="notes"><h3>Behaviour (same for all three)</h3><ul>
+<li><b>Trigger:</b> a Habit reminder (After logging X / N min after X) fires while the app is foreground. Instead of a system notification, show the toast. Place and time reminders keep using notifications.</li>
+<li><b>Buttons:</b> message-only → no buttons, just ✕. With suggested behavior → <b>Later (30 min)</b> and <b>▶ Start timer</b> (timed behaviors) or <b>Log</b>. Same action handler as notification actions (<code>timer:id</code>, <code>log:id</code>, <code>snooze</code>), so no new logic.</li>
+<li><b>Tap body</b> opens the BehaviorLog for the suggested behavior, as the notification tap does.</li>
+</ul><h3>Auto-dismiss</h3><table><tr><th>Type</th><th>Time</th></tr><tr><td>Message only</td><td>5 s</td></tr><tr><td>With buttons</td><td>10 s, then it becomes the system notification (nothing is lost)</td></tr><tr><td>Touch / hold</td><td>Pauses the countdown</td></tr><tr><td>Swipe / ✕</td><td>Dismiss, no snooze</td></tr></table>
+<h3>Stacking</h3><ul><li>Max 2 visible (A) or one at a time with a pager (B, C); extras queue and show "+N".</li><li>Duplicates from the same reminder within the cooldown (15 min) are merged.</li></ul>
+<h3>Nav bar insets (AGENTS.md rule 8)</h3><ul><li>Bottom toasts: <code>bottom = insets.bottom + tabBarHeight + 8</code> (the red dashed band in the mockups). They never sit under the gesture bar.</li><li>Top banner: <code>top = insets.top + 6</code>; hidden while the keyboard shows.</li></ul>
+<h3>System notification while in app?</h3><div class="rec">Skip it when the app is foreground, and fall back to the system notification if the toast is not acted on (A/B/C timeout), so a reminder is never lost. Add <b>Settings → Reminders → "In-app toast when app is open"</b> (on by default; off = always use system notifications).</div>
+<h3>Recommendation</h3><div class="rec"><b>C.</b> It has the most room for the suggested behavior (icon, amount, 3 actions) and the countdown ring shows the toast will go away without a separate timer line. A is the cheapest to build and a fine fallback look. B is the weakest: it competes with the status bar and top-docked dialogs.</div>
+<h3>Build</h3><ul><li>JS only (OTA). New <code>ToastHost</code> in App, a small toast store, and the reminder engine calls it when <code>AppState === 'active'</code>.</li></ul></div></div></body></html>

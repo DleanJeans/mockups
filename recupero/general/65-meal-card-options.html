@@ -1,0 +1,51 @@
+<meta charset="utf-8"><meta name="mockup-date" content="2026-12-05T14:38:36+07:00"><html><head><style>
+*{box-sizing:border-box}body{margin:0;background:#1b1b1f;font-family:Roboto,Arial,sans-serif;color:#eee}
+.wrap{display:flex;gap:30px;padding:28px;align-items:flex-start}
+.col{width:412px}.col h2{margin:0 0 6px;font-size:21px}.col p{margin:0 0 14px;color:#aaa;font-size:14px;line-height:1.45;min-height:104px}
+.phone{width:412px;background:#121212;border:2px solid #444;border-radius:24px;padding:14px 12px}
+.card{background:#1d1d1f;border:1px solid #2c2c2e;border-radius:16px;padding:12px 12px 12px 16px;position:relative;margin-bottom:10px}
+.card:before{content:'';position:absolute;left:6px;top:12px;bottom:12px;width:4px;border-radius:2px;background:#facc15}
+.r{display:flex;align-items:center;gap:10px}
+.ic{width:46px;height:46px;border-radius:12px;background:#2a2a2d;display:grid;place-items:center;font-size:26px;flex-shrink:0}
+.t{flex:1;min-width:0}.t b{font-size:17px;white-space:nowrap}.t .d{color:#6a6a6e;font-weight:500}
+.ago{color:#9a9a9a;font-size:12px;white-space:nowrap}
+.sub{color:#9a9a9a;font-size:12px;margin-top:2px}
+.g{color:#4ade80}
+.bar{height:6px;background:#2a2a2d;border-radius:3px;overflow:hidden;margin-top:6px}.bar div{height:6px;background:#4ade80;width:74%}
+.btn{background:#f5f5f5;color:#111;border-radius:10px;padding:0 14px;height:38px;display:grid;place-items:center;font-weight:700;font-size:14px;white-space:nowrap}
+.ghost{border:1px solid #3a3a3e;border-radius:10px;height:38px;min-width:38px;display:grid;place-items:center;color:#ccc;font-size:16px}
+.chip{border:1px solid #3a3a3e;border-radius:10px;padding:6px 0;text-align:center;font-size:13px;font-weight:700;flex:1}
+.chip small{display:block;font-weight:400;color:#8a8a8a;font-size:10px}
+.chip.done{background:#1f3d2b;border-color:#2f6b45;color:#4ade80;text-decoration:line-through}
+.dots{display:flex;gap:4px}.dots i{width:10px;height:10px;border-radius:5px;border:2px solid #4ade80}.dots i.f{background:#4ade80}
+.menu{position:absolute;right:12px;top:118px;background:#2a2a2e;border-radius:10px;padding:4px 0;font-size:13px;box-shadow:0 6px 16px #000a;z-index:2}
+.menu div{padding:8px 16px}
+.other{opacity:.45}
+.ring{width:52px;height:52px;border-radius:26px;background:conic-gradient(#4ade80 0 74%,#2a2a2d 74% 100%);display:grid;place-items:center;flex-shrink:0}
+.ring span{width:44px;height:44px;border-radius:22px;background:#1d1d1f;display:grid;place-items:center;font-size:24px}
+.ib{width:34px;height:34px;display:grid;place-items:center;color:#bbb;font-size:15px;border-radius:17px;background:#26262a}
+</style></head><body><div class="wrap">
+
+<div class="col"><h2>A · Log next portion (recommended)</h2><p>One line for the name, with the date faint. The middle line shows portions eaten and grams left. One white button logs the next portion with its weight filled in. Weigh, Edit and Finish move into a ⋯ menu, shown open here.</p>
+<div class="phone">
+<div class="card"><div class="r"><div class="ic">🍲</div><div class="t"><b>Chicken Soup <span class="d">· Dec 5</span></b><div class="sub"><span class="g">1 of 4 portions</span> · 1694 g left</div></div><span class="ago">2h 54m ago</span></div>
+<div class="bar"><div></div></div>
+<div class="r" style="margin-top:10px"><div class="dots"><i class="f"></i><i></i><i></i><i></i></div><div style="flex:1"></div><div class="btn">Log portion 2 · 600 g</div><div class="ghost">⋯</div></div>
+<div class="menu"><div>⚖ Weigh leftover</div><div>✏️ Edit meal</div><div>🏁 Finish</div></div></div>
+<div class="card other"><div class="r"><div class="ic">🍳</div><div class="t"><b>Fried Egg</b><div class="sub">Food</div></div><span class="ago">5h ago</span></div></div>
+</div></div>
+
+<div class="col"><h2>B · Portion chips</h2><p>Each weighed portion is a chip. Tap a chip to log it, and eaten ones turn green and crossed out. Edit, Weigh and Finish are small icon buttons on the name row. A meal without portions shows the bar and a single "Log" chip.</p>
+<div class="phone">
+<div class="card"><div class="r"><div class="ic">🍲</div><div class="t"><b>Chicken Soup <span class="d">· Dec 5</span></b><div class="sub">1694 g left of 2294 g</div></div><div class="ib">⚖</div><div class="ib">✏️</div><div class="ib">🏁</div></div>
+<div class="r" style="margin-top:10px;gap:6px"><div class="chip done">600 g<small>eaten</small></div><div class="chip">600 g<small>log</small></div><div class="chip">600 g<small>log</small></div><div class="chip">494 g<small>log</small></div></div></div>
+<div class="card other"><div class="r"><div class="ic">🍳</div><div class="t"><b>Fried Egg</b><div class="sub">Food</div></div><span class="ago">5h ago</span></div></div>
+</div></div>
+
+<div class="col"><h2>C · Pot gauge</h2><p>A ring around the icon shows how much of the pot is left, so the card stays as short as a normal behavior card. Tapping the card logs the next portion. Holding it opens Weigh, Edit and Finish in the usual action sheet.</p>
+<div class="phone">
+<div class="card"><div class="r"><div class="ring"><span>🍲</span></div><div class="t"><b>Chicken Soup <span class="d">· Dec 5</span></b><div class="sub"><span class="g">74% left</span> · 1694 / 2294 g · 3 portions</div></div><span class="ago">2h 54m ago</span></div></div>
+<div class="card other"><div class="r"><div class="ic">🍳</div><div class="t"><b>Fried Egg</b><div class="sub">Food</div></div><span class="ago">5h ago</span></div></div>
+</div></div>
+
+</div></body></html>

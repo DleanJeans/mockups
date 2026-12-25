@@ -1,0 +1,252 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="mockup-date" content="2026-11-08T03:35:24+07:00"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0b;color:#eee;font-family:-apple-system,"Inter","Segoe UI",Roboto,sans-serif;width:1600px;padding:24px}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:26px}
+h2{font-size:17px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.pick{background:#F9A825;color:#000;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px}
+.desc{font-size:11.5px;line-height:1.55;color:#bbb;min-height:92px;margin-bottom:12px}
+.desc b{color:#fff}
+.phone{background:#121212;border:1px solid #2a2a2a;border-radius:22px;height:640px;padding:16px 12px 10px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.title{font-size:18px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.title .r{margin-left:auto;font-size:13px;color:#888;font-weight:500}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{font-size:10.5px;padding:4px 9px;border-radius:12px;border:1px solid #333;background:#1a1a1a;color:#ccc;white-space:nowrap}
+.chip.on{border-color:#F9A825;color:#fff;background:#2a2410}
+.chip.dash{border-style:dashed}
+.card{background:#1e1e1e;border-radius:10px;padding:9px 10px;display:flex;align-items:center;gap:10px;margin-bottom:6px;font-size:12.5px}
+.card .em{width:28px;height:28px;border-radius:8px;background:#2a2a2a;display:flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+.card .sub{font-size:10px;color:#888;margin-top:2px}
+.card .r{margin-left:auto;font-size:10px;color:#888;text-align:right}
+.green{color:#4ade80}.amber{color:#fbbf24}.red{color:#f87171}
+.nav{margin-top:auto;display:flex;justify-content:space-around;border-top:1px solid #222;padding-top:8px;font-size:9.5px;color:#888}
+.nav div{text-align:center;padding:4px 8px;border-radius:8px}
+.nav .on{background:#222;color:#fff}
+.nav i{display:block;font-style:normal;font-size:13px;margin-bottom:2px}
+.strip{display:flex;gap:8px;margin-bottom:10px;overflow:hidden}
+.sc{flex:none;width:118px;background:#1b1b1b;border:1px solid #2c2c2c;border-radius:12px;padding:9px}
+.sc .n{font-size:12px;font-weight:600;margin:4px 0 6px}
+.bar{height:5px;border-radius:3px;background:#2e2e2e;overflow:hidden}
+.bar i{display:block;height:100%;background:#4ade80;border-radius:3px}
+.sc .m{font-size:9.5px;color:#888;margin-top:5px}
+.sc.add{width:70px;border-style:dashed;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#888;font-size:10px}
+.lbl{font-size:9.5px;letter-spacing:.08em;color:#777;text-transform:uppercase;margin:8px 2px 6px}
+.seg{display:flex;background:#1a1a1a;border-radius:10px;padding:3px;margin-bottom:10px}
+.seg div{flex:1;text-align:center;font-size:11.5px;padding:6px;border-radius:8px;color:#888}
+.seg .on{background:#333;color:#fff;font-weight:600}
+.big{background:#1e1e1e;border-radius:12px;padding:11px;margin-bottom:8px}
+.big .h{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600}
+.big .h .r{margin-left:auto;font-size:10px;color:#888;font-weight:400}
+.pills{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}
+.pills span{font-size:10px;background:#2a2a2a;border-radius:8px;padding:3px 7px;color:#ccc}
+.pills span.done{color:#4ade80;background:#15291b}
+.btn{background:#fff;color:#000;font-weight:700;font-size:12.5px;border-radius:10px;padding:10px;text-align:center}
+.btn.sm{font-size:10.5px;padding:5px 10px;border-radius:8px;display:inline-block}
+.btn.ghost{background:#2a2a2a;color:#eee}
+.chk{width:20px;height:20px;border-radius:6px;border:2px solid #555;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900}
+.chk.on{background:#4ade80;border-color:#4ade80;color:#000}
+.chk.skip{border-color:#444;color:#666;font-size:10px}
+.card.sel{outline:1.5px solid #F9A825;background:#262113}
+.dim{opacity:.4}
+.bottombar{position:absolute;left:0;right:0;bottom:0;background:#1b1b1b;border-top:1px solid #333;padding:12px;display:flex;gap:8px;align-items:center}
+.input{background:#2a2a2a;border-radius:9px;padding:9px 10px;font-size:12.5px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.input .ph{color:#777}
+.drag{color:#555;font-size:14px;letter-spacing:-2px}
+.x{color:#666;font-size:12px}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#1b1b1b;border-radius:18px 18px 0 0;border-top:1px solid #333;padding:10px 12px 12px}
+.grab{width:36px;height:4px;background:#444;border-radius:2px;margin:0 auto 10px}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.prog{display:flex;align-items:center;gap:8px;font-size:11px;color:#aaa;margin-bottom:10px}
+.prog .bar{flex:1;height:7px}
+.toast{position:absolute;left:12px;right:12px;bottom:58px;background:#eee;color:#111;border-radius:9px;padding:9px 11px;font-size:11px;display:flex;justify-content:space-between;font-weight:600}
+.meta{font-size:10px;color:#6aa9e8;margin-top:2px}
+.focus{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.focus .e{font-size:54px;width:96px;height:96px;background:#1e1e1e;border-radius:26px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.dots{display:flex;gap:5px;justify-content:center;margin-bottom:12px}
+.dots i{width:22px;height:5px;border-radius:3px;background:#333}
+.dots i.d{background:#4ade80}.dots i.c{background:#fff}
+.notes{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px}
+.note{background:#161616;border:1px solid #2a2a2a;border-radius:12px;padding:14px 16px;font-size:11.5px;line-height:1.6;color:#ccc}
+.note h3{font-size:13.5px;color:#fff;margin-bottom:8px}
+.note.mine{background:#1f1a0c;border-color:#5c4a12}
+.note table{border-collapse:collapse;width:100%}
+.note td{padding:3px 6px 3px 0;vertical-align:top;border-bottom:1px solid #242424}
+.note td:first-child{color:#fff;font-weight:600;white-space:nowrap}
+.note ul{padding-left:16px}
+.note b{color:#fff}
+</style></head><body>
+
+<div class="row">
+<!-- A -->
+<div><h2>A · Strip at the top of Routines <span class="pick">PICK</span></h2>
+<div class="desc">A row of <b>checklist cards</b> sits above the category chips. Each card shows today's progress, so a half-done Morning routine is the first thing you see. Tap a card to run it, long-press to edit, <b>+ New</b> at the end. Scrolls sideways when you have many. The list below stays exactly as it is.</div>
+<div class="phone">
+<div class="title">Routines <span class="r">🔍</span></div>
+<div class="strip">
+ <div class="sc" style="border-color:#3a5a3a"><div>☀️</div><div class="n">Morning</div><div class="bar"><i style="width:50%"></i></div><div class="m">2 of 4 · now</div></div>
+ <div class="sc"><div>🌙</div><div class="n">Night</div><div class="bar"><i style="width:0"></i></div><div class="m">3 items · 22:30</div></div>
+ <div class="sc add"><div style="font-size:18px">+</div>New</div>
+</div>
+<div class="chips"><span class="chip on">All 186</span><span class="chip">⏳ Cooldown</span><span class="chip">🍎 Food</span><span class="chip">💪 Fitness</span><span class="chip">🧼 Hygiene</span></div>
+<div class="card"><div class="em">🪥</div><div>Brush teeth<div class="sub">Today 07:12</div></div><div class="r green">ready</div></div>
+<div class="card"><div class="em">🧴</div><div>Wash face<div class="sub">Today 07:14</div></div></div>
+<div class="card"><div class="em">🍳</div><div>Breakfast<div class="sub">Yesterday</div></div></div>
+<div class="card"><div class="em">🚶</div><div>Go outside<div class="sub">Yesterday</div></div></div>
+<div class="card"><div class="em">💊</div><div>Supplements<div class="sub">Yesterday 22:41</div></div></div>
+<div class="card"><div class="em">☕</div><div>Coffee<div class="sub">2 days ago</div></div></div>
+<div class="nav"><div><i>👁</i>Cues</div><div><i>🔥</i>Cravings</div><div class="on"><i>⇄</i>Routines</div><div><i>📅</i>Day</div><div><i>✓</i>Tasks</div></div>
+</div></div>
+
+<!-- B -->
+<div><h2>B · Checklists chip</h2>
+<div class="desc">A <b>✓ Checklists 3</b> chip joins Cooldown and Archived in the chip row. Selecting it swaps the list for checklist cards with their items as pills. Cheapest to build and reuses the chip pattern, but checklists are hidden until you go looking, so a morning routine won't nudge you.</div>
+<div class="phone">
+<div class="title">Routines <span class="r">🔍</span></div>
+<div class="chips"><span class="chip">All 186</span><span class="chip">⏳ Cooldown</span><span class="chip on">✓ Checklists 3</span><span class="chip">🍎 Food</span><span class="chip">💪 Fitness</span><span class="chip dash">🗄 Archived 12</span></div>
+<div class="big"><div class="h">☀️ Morning routine <span class="r">2 of 4</span></div>
+<div class="pills"><span class="done">✓ Brush teeth</span><span class="done">✓ Wash face</span><span>Breakfast</span><span>Go outside</span></div>
+<div class="bar"><i style="width:50%"></i></div></div>
+<div class="big"><div class="h">🌙 Night routine <span class="r">Done yesterday</span></div>
+<div class="pills"><span>Brush teeth</span><span>Wash face</span><span>Supplements</span></div></div>
+<div class="big"><div class="h">🎒 Going out <span class="r">5 items</span></div>
+<div class="pills"><span>Fill water</span><span>Keys</span><span>Wallet</span><span>Charger</span><span>Sunscreen</span></div></div>
+<div style="text-align:center;color:#888;font-size:11px;margin-top:6px;border:1px dashed #333;border-radius:10px;padding:10px">+ New checklist</div>
+<div class="nav"><div><i>👁</i>Cues</div><div><i>🔥</i>Cravings</div><div class="on"><i>⇄</i>Routines</div><div><i>📅</i>Day</div><div><i>✓</i>Tasks</div></div>
+</div></div>
+
+<!-- C -->
+<div><h2>C · Behaviours | Checklists toggle</h2>
+<div class="desc">A two-way switch under the title splits Routines into <b>Behaviours</b> (today's list) and <b>Checklists</b>. Gives checklists a full page with room for reminders and "last done" info. Costs a tap every time and adds a second level of navigation to the busiest tab.</div>
+<div class="phone">
+<div class="title">Routines <span class="r">＋</span></div>
+<div class="seg"><div>Behaviours</div><div class="on">Checklists</div></div>
+<div class="lbl">Up next</div>
+<div class="big" style="border:1px solid #3a5a3a"><div class="h">☀️ Morning routine <span class="r">2 of 4</span></div>
+<div class="sub" style="font-size:10px;color:#888;margin:4px 0 8px">⏰ 07:00 · after Wake up</div>
+<div class="bar"><i style="width:50%"></i></div>
+<div style="display:flex;gap:6px;margin-top:9px"><span class="btn sm">Continue</span><span class="btn sm ghost">Edit</span></div></div>
+<div class="lbl">All</div>
+<div class="card"><div class="em">🌙</div><div>Night routine<div class="sub">3 items · ⏰ 22:30</div></div><div class="r">Done<br>yesterday</div></div>
+<div class="card"><div class="em">🎒</div><div>Going out<div class="sub">5 items · 📍 leaving Home</div></div><div class="r">Done<br>Wed</div></div>
+<div class="card"><div class="em">🏋️</div><div>Gym bag<div class="sub">6 items</div></div><div class="r">Done<br>Mon</div></div>
+<div class="nav"><div><i>👁</i>Cues</div><div><i>🔥</i>Cravings</div><div class="on"><i>⇄</i>Routines</div><div><i>📅</i>Day</div><div><i>✓</i>Tasks</div></div>
+</div></div>
+
+<!-- Create via select -->
+<div><h2>Create · select behaviours</h2>
+<div class="desc">How you "select a bunch of behaviours": long-press a card and pick <b>Select</b> (new line in the existing long-press menu), then tap others to add them. Numbers show the order you tapped them in. <b>Make checklist</b> opens the editor (next row) prefilled. + New on the strip opens the same editor empty.</div>
+<div class="phone">
+<div class="title" style="font-size:15px">✕ &nbsp;3 selected <span class="r" style="color:#F9A825">Select all</span></div>
+<div class="chips"><span class="chip on">All 186</span><span class="chip">🧼 Hygiene</span><span class="chip">🍎 Food</span><span class="chip">💪 Fitness</span></div>
+<div class="card sel"><div class="chk on" style="background:#F9A825;border-color:#F9A825">1</div><div class="em">🪥</div><div>Brush teeth<div class="sub">Hygiene</div></div></div>
+<div class="card sel"><div class="chk on" style="background:#F9A825;border-color:#F9A825">2</div><div class="em">🧴</div><div>Wash face<div class="sub">Hygiene</div></div></div>
+<div class="card"><div class="chk"></div><div class="em">☕</div><div>Coffee<div class="sub">Drinks</div></div></div>
+<div class="card sel"><div class="chk on" style="background:#F9A825;border-color:#F9A825">3</div><div class="em">🍳</div><div>Breakfast<div class="sub">Food</div></div></div>
+<div class="card"><div class="chk"></div><div class="em">🚶</div><div>Go outside<div class="sub">Fitness</div></div></div>
+<div class="card"><div class="chk"></div><div class="em">💊</div><div>Supplements<div class="sub">Health</div></div></div>
+<div class="card"><div class="chk"></div><div class="em">📖</div><div>Read<div class="sub">Mind</div></div></div>
+<div class="bottombar"><div style="font-size:11px;color:#aaa;flex:1">🪥 🧴 🍳</div><div class="btn" style="padding:10px 16px">Make checklist (3)</div></div>
+</div></div>
+</div>
+
+<div class="row">
+<!-- Editor -->
+<div><h2>Edit checklist</h2>
+<div class="desc">Name + emoji, then the items. <b>Drag ☰ to reorder</b>, ✕ to remove. Two kinds of item: a <b>behaviour</b> (ticking it logs it) or a <b>plain item</b> like "Keys" that is only ticked, for packing lists where making a behaviour for every object would be clutter. Optional <b>reminder</b> reuses Cues (time, place, after a behaviour).</div>
+<div class="phone">
+<div class="title" style="font-size:15px">‹ &nbsp;Edit checklist <span class="r" style="color:#fff;font-weight:700">Save</span></div>
+<div class="input"><span style="font-size:18px">🎒</span>Going out</div>
+<div class="lbl">Items · drag to reorder</div>
+<div class="card"><span class="drag">☰</span><div class="em">💧</div><div>Fill water bottle<div class="sub">Behaviour · logs 1 bottle</div></div><span class="x" style="margin-left:auto">✕</span></div>
+<div class="card" style="outline:1.5px solid #555;transform:translateX(6px) rotate(-1deg);box-shadow:0 6px 16px #000"><span class="drag">☰</span><div class="em">🧴</div><div>Sunscreen<div class="sub">Behaviour</div></div><span class="x" style="margin-left:auto">✕</span></div>
+<div class="card"><span class="drag">☰</span><div class="em" style="background:none;border:1px dashed #444;font-size:11px">•</div><div>Keys<div class="sub">Plain item</div></div><span class="x" style="margin-left:auto">✕</span></div>
+<div class="card"><span class="drag">☰</span><div class="em" style="background:none;border:1px dashed #444;font-size:11px">•</div><div>Wallet<div class="sub">Plain item</div></div><span class="x" style="margin-left:auto">✕</span></div>
+<div class="card"><span class="drag">☰</span><div class="em" style="background:none;border:1px dashed #444;font-size:11px">•</div><div>Phone charger<div class="sub">Plain item</div></div><span class="x" style="margin-left:auto">✕</span></div>
+<div style="display:flex;gap:6px;margin:4px 0 10px"><div class="btn ghost" style="flex:1;font-size:11px">+ Behaviour</div><div class="btn ghost" style="flex:1;font-size:11px">+ Plain item</div></div>
+<div class="lbl">Remind me</div>
+<div class="input" style="font-size:11.5px">📍 When leaving <b>Home</b><span class="x" style="margin-left:auto">✕</span></div>
+<div class="input" style="font-size:11.5px"><span class="ph">+ Add time, place or "after a behaviour"</span></div>
+</div></div>
+
+<!-- Picker -->
+<div><h2>+ Behaviour · multi-pick sheet</h2>
+<div class="desc">The habit-stack picker, now with checkboxes so you add several at once. Same ranking it has today: <b>Stacked before</b> first (behaviours you already log together, which is your routine in disguise), then same category, then the rest. Archived ones stay hidden.</div>
+<div class="phone">
+<div class="title" style="font-size:15px">‹ &nbsp;Morning routine</div>
+<div class="card"><span class="drag">☰</span><div class="em">🪥</div><div>Brush teeth</div></div>
+<div class="card"><span class="drag">☰</span><div class="em">🧴</div><div>Wash face</div></div>
+<div class="scrim"></div>
+<div class="sheet" style="height:470px">
+<div class="grab"></div>
+<div class="input"><span class="ph">🔍 Search behaviours</span></div>
+<div class="lbl">Stacked before with Brush teeth</div>
+<div class="card"><div class="chk on">✓</div><div class="em">🍳</div><div>Breakfast<div class="sub">12 times together</div></div></div>
+<div class="card"><div class="chk on">✓</div><div class="em">🚶</div><div>Go outside<div class="sub">8 times together</div></div></div>
+<div class="card"><div class="chk"></div><div class="em">☕</div><div>Coffee<div class="sub">5 times together</div></div></div>
+<div class="lbl">Same category · Hygiene</div>
+<div class="card"><div class="chk"></div><div class="em">🚿</div><div>Shower</div></div>
+<div class="card"><div class="chk"></div><div class="em">🦷</div><div>Floss</div></div>
+<div class="btn" style="margin-top:8px">Add 2</div>
+</div>
+</div></div>
+
+<!-- Run checklist -->
+<div><h2>Run · checklist <span class="pick">PICK</span></h2>
+<div class="desc">Tap a box to <b>log that behaviour right now</b> with its usual metadata (last values), with Undo. Tap the row itself to open the log form when you want to change the amount. <b>Skip</b> is a swipe. All logs from one run share a stack, so the Day timeline shows them grouped. Resets daily.</div>
+<div class="phone">
+<div class="title" style="font-size:15px">‹ &nbsp;☀️ Morning routine <span class="r">✎</span></div>
+<div class="prog"><div class="bar"><i style="width:50%"></i></div>2 of 4</div>
+<div class="card"><div class="chk on">✓</div><div class="em">🪥</div><div style="flex:1"><span style="text-decoration:line-through;color:#888">Brush teeth</span><div class="sub">07:12</div></div><span class="green" style="font-size:10px">+10 XP</span></div>
+<div class="card"><div class="chk on">✓</div><div class="em">🧴</div><div style="flex:1"><span style="text-decoration:line-through;color:#888">Wash face</span><div class="sub">07:14</div></div><span class="green" style="font-size:10px">+10 XP</span></div>
+<div class="card" style="background:#232323;outline:1px solid #3a3a3a"><div class="chk"></div><div class="em">🍳</div><div style="flex:1">Breakfast<div class="meta">2 eggs · 1 toast · 310 kcal</div></div><span style="font-size:10px;color:#888">›</span></div>
+<div class="card"><div class="chk"></div><div class="em">🚶</div><div style="flex:1">Go outside<div class="meta">⏱ 15 min</div></div><span style="font-size:10px;color:#888">›</span></div>
+<div class="card dim" style="justify-content:space-between"><span style="font-size:10.5px">← swipe a row to Skip</span></div>
+<div style="margin-top:auto"></div>
+<div style="display:flex;gap:6px;margin-bottom:6px"><div class="btn ghost" style="flex:1;font-size:11.5px">Tick all left</div><div class="btn" style="flex:1.4">Finish</div></div>
+<div class="toast" style="bottom:56px;opacity:0">.</div>
+</div></div>
+
+<!-- Step mode -->
+<div><h2>Run · one at a time</h2>
+<div class="desc">A focus mode: one big card per item with <b>Done</b> and <b>Skip</b>, auto-advancing. Good half-asleep, since there's one decision on screen. Could be a "Focus" toggle on the checklist screen later rather than a separate option. Worse for packing lists, where you want to see everything at once.</div>
+<div class="phone">
+<div class="title" style="font-size:15px">✕ &nbsp;☀️ Morning routine <span class="r">3 / 4</span></div>
+<div class="dots"><i class="d"></i><i class="d"></i><i class="c"></i><i></i></div>
+<div class="focus">
+<div class="e">🍳</div>
+<div style="font-size:20px;font-weight:700">Breakfast</div>
+<div class="meta" style="font-size:12px;margin-top:6px">2 eggs · 1 toast · 310 kcal</div>
+<div style="font-size:11px;color:#6aa9e8;margin-top:6px">Change amounts</div>
+<div style="font-size:10.5px;color:#666;margin-top:22px">Next: 🚶 Go outside</div>
+</div>
+<div class="btn" style="margin-bottom:6px;padding:13px">Done</div>
+<div style="display:flex;gap:6px"><div class="btn ghost" style="flex:1;font-size:11.5px">Skip</div><div class="btn ghost" style="flex:1;font-size:11.5px">⏱ Start timer</div></div>
+</div></div>
+</div>
+
+<div class="notes">
+<div class="note"><h3>What to call it</h3>
+<table>
+<tr><td>Checklist</td><td>Says exactly what it does and fits all three examples, packing list included. "Morning checklist" reads fine. <b>My pick.</b></td></tr>
+<tr><td>Stack</td><td>Atomic Habits term, and the Log form already has "Stack". But it means "do B after A", and a packing list isn't a stack.</td></tr>
+<tr><td>Routine</td><td>Most natural for morning/night, but the tab is already called Routines (the loop stage), so "a routine in Routines" gets confusing.</td></tr>
+<tr><td>Ritual</td><td>Warm for morning/night, odd for packing.</td></tr>
+<tr><td>Sequence / Flow</td><td>Implies strict order; fine for step mode only.</td></tr>
+<tr><td>Kit / Pack</td><td>Great for "going out", wrong for morning.</td></tr>
+<tr><td>Preset / Bundle</td><td>Accurate but technical; sounds like a settings feature.</td></tr>
+</table></div>
+<div class="note"><h3>Behaviour details</h3><ul>
+<li>Ticking logs at the current time with the behaviour's last metadata; Undo deletes that log</li>
+<li>One run = one shared stackId, so Day shows it as a group and "Stacked before" learns from it</li>
+<li>Progress resets at the day boundary; a checklist can be run more than once a day</li>
+<li>Plain items have no logs or XP, they're just ticks</li>
+<li>Archived behaviours drop out of a checklist's run view but stay in the saved list</li>
+<li>Finish could award a small bonus (e.g. +XP or coins for a full run), optional</li>
+</ul></div>
+<div class="note mine"><h3>My pick: A + Run checklist, named "Checklist"</h3><ul>
+<li><b>A</b> keeps today's progress in view on the tab you open most, which is the point for a morning routine</li>
+<li>Create from <b>Select</b> on Routines or <b>+ New</b>; editor has drag reorder, behaviour + plain items</li>
+<li><b>Checklist run</b> with tap-to-log; step mode later as a Focus toggle if you want it</li>
+<li>Reminder via Cues can come in a second pass</li>
+</ul></div>
+</div>
+</body></html>

@@ -1,0 +1,165 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="mockup-date" content="2026-12-07T04:52:24+07:00"><title>73 · Decayed since last open dialog</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0a0a;color:#ddd;font-family:Roboto,"Noto Sans",system-ui,sans-serif;padding:28px 32px;width:1880px}
+h1{font-size:26px;color:#fff;margin-bottom:6px}.lead{color:#999;font-size:15px;margin-bottom:22px}
+.prow{display:flex;gap:44px}.col{width:412px}.lab{height:84px;font-size:15px;color:#bbb;line-height:1.35}.lab b{color:#fff;font-size:18px}
+.replay{margin-left:8px;background:#3b82f6;color:#fff;border:0;border-radius:8px;padding:3px 10px;font-weight:700;font-size:13px;cursor:pointer}
+.phone{width:412px;height:915px;background:#121212;border-radius:28px;overflow:hidden;position:relative;border:1px solid #333}
+.sb{height:28px;display:flex;justify-content:space-between;padding:6px 22px;font-size:12px;color:#ccc}
+.bgtitle{height:56px;display:flex;align-items:center;padding:0 16px;gap:18px;font-size:22px;font-weight:800;color:#fff}
+.bgcard{height:62px;margin:0 16px 8px;background:#1e1e1e;border-radius:14px}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.62)}
+.dlg{position:absolute;left:14px;right:14px;top:44px;bottom:34px;background:#1a1a1a;border:1px solid #2e2e2e;border-radius:22px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+.hd{display:flex;align-items:center;gap:12px;padding:18px 14px 10px 18px}
+.hic{width:40px;height:40px;border-radius:20px;background:rgba(248,113,113,.14);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ht{flex:1;min-width:0}.ht1{font-size:19px;font-weight:800;color:#fff;white-space:nowrap}.ht2{font-size:13px;color:#8a8a8a;margin-top:2px;white-space:nowrap}
+.xb{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:18px;flex-shrink:0}
+.sum{display:flex;gap:8px;padding:2px 18px 12px}
+.chip{height:28px;border-radius:14px;padding:0 11px;display:flex;align-items:center;gap:5px;font-size:13px;font-weight:700;white-space:nowrap}
+.chip.r{background:rgba(248,113,113,.13);color:#f87171}.chip.g{background:#242424;color:#bbb}
+.list{flex:1;overflow-y:auto;padding:0 12px;position:relative;scrollbar-width:none}.list::-webkit-scrollbar{display:none}
+.rowc{height:62px;margin-bottom:8px;background:#232323;border-radius:14px;display:flex;align-items:center;gap:11px;padding:0 12px;transform-origin:50% 60%;will-change:transform,opacity}
+.ic{font-size:26px;width:32px;text-align:center;flex-shrink:0}
+.rt{flex:1;min-width:0}
+.l1{display:flex;align-items:center;gap:8px}.nm{flex:1;color:#eee;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lost{font-size:13px;color:#f87171;font-weight:800;white-space:nowrap}
+.l2{display:flex;align-items:center;gap:7px;margin-top:6px}
+.rp{font-size:10px;font-weight:800;border-radius:5px;padding:1px 5px;min-width:18px;text-align:center;line-height:13px;flex-shrink:0;position:relative}
+.was{display:flex;align-items:center;gap:1px;font-size:11px;font-weight:800;color:#f87171;white-space:nowrap;flex-shrink:0}.was s{color:#9a9a9a;text-decoration-thickness:1.5px}
+.bar{flex:1;height:6px;background:#2d2d2d;border-radius:3px;overflow:hidden;position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+.bar .gh{background:#f87171}
+.xv{font-size:12px;color:#ddd;font-weight:700;white-space:nowrap;min-width:52px;text-align:right}
+.shd{height:30px;display:flex;align-items:flex-end;padding:0 4px 8px;color:#777;font-size:12px;font-weight:700;letter-spacing:1px;justify-content:space-between}.shd span:last-child{letter-spacing:0;font-weight:600;color:#666}
+.nrow{height:40px;margin-bottom:4px;display:flex;align-items:center;gap:8px;padding:0 10px;background:#232323;border-radius:11px;transform-origin:50% 60%}
+.nem{font-size:16px;width:22px;text-align:center;flex-shrink:0}.nlb{color:#eee;font-size:14px;font-weight:600;width:88px;white-space:nowrap;overflow:hidden;flex-shrink:0}
+.ntr{flex:1;height:10px;border-radius:5px;background:#2d2d2d;position:relative;overflow:hidden}.ntr i{position:absolute;top:0;bottom:0;left:0;border-radius:5px}.ntr .tk{position:absolute;top:-1px;bottom:-1px;width:2px;background:#888;border-radius:1px}
+.npc{font-size:13px;font-weight:800;width:38px;text-align:right;white-space:nowrap;display:inline-block}
+.ndl{font-size:12px;font-weight:700;color:#f87171;width:34px;text-align:right;white-space:nowrap}
+.ft{padding:12px 16px 16px;border-top:1px solid #262626}
+.btn{height:48px;border-radius:14px;background:#3b82f6;color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center}
+.fade{position:absolute;left:0;right:0;height:18px;pointer-events:none}
+.notes{margin-top:26px;max-width:1800px;font-size:16px;line-height:1.55;color:#bbb}.notes p{margin-bottom:10px}.notes b{color:#fff}
+.strip{display:flex;gap:16px;margin-top:10px}.step{width:350px}.step .cap{font-size:13px;color:#aaa;margin-bottom:6px;height:36px;line-height:1.35}.step .cap b{color:#fff}
+.stepbox{background:#1a1a1a;border-radius:14px;padding:8px}
+h2{color:#fff;font-size:19px;margin-top:30px}
+</style></head><body>
+<h1>73c · "While you were away": 0.5 s pops, plain rank pop</h1>
+<p class="lead">Opens on app open when any behavior lost XP to decay, or any need dropped 5% or more, since the last open. Needs come first, then behaviors. Rows pop in one by one (0.5 s each) until the screen is full; rows below the fold stay still until scrolled into view. Galaxy S20 FE (412×915 dp), Ionicons, F to SSS+ rank pills.</p>
+<div class="prow" id="phones"></div>
+<h2>A need crossing its craving line, step by step (Fun: 45% → 26%)</h2>
+<div class="strip" id="nstrip"></div>
+<h2>A rank drop, step by step (Run: SSS → SS)</h2>
+<div class="strip" id="strip"></div>
+<div class="notes">
+<p><b>Pop (0.5 s):</b> each row scales 0.5 → 1.06 → 1 and fades in. The next row starts when the previous pop ends, so a full screen (6 needs + 5 behaviors here) fills in about 5.7 s. Rows below the fold are not animated at open; when you scroll, each row pops as it enters (0.1 s apart if several enter together), then drains.</p>
+<p><b>XP drain (0.8 s):</b> starts just before the pop ends. The fill shrinks to the new XP, the lost part flashes red then fades, the XP number counts down and "−N XP" counts up.</p>
+<p><b>Rank drop:</b> the bar drains to empty, the pill swaps to the lower rank and pops in exactly like a card (0.5 s, scale 0.5 → 1.06 → 1, no flash or ring) while the bar refills full in the lower rank's color, then drains to the new XP. A small red "▾ <s>SSS</s>" stays next to the pill. Two ranks lost = two pops.</p>
+<p><b>Needs:</b> only needs that dropped at least 5 points since the last open (Comfort −3% and Tidiness −2% are left out here). Same bar as the Cues panel, with the tick at the craving line. Each row pops, then the bar drains from the old level to now while the % counts down and the color steps green → amber → red. When a need crosses its craving line, the tick turns red and the % pops red the same plain way (no flash). A need you refilled since (higher now) is not listed. Tap a need to open its sheet.</p>
+<p><b>Order:</b> needs (biggest drop first), then behaviors: rank drops first, then most XP lost. If only needs or only behaviors changed, only that section shows. Tap a row to open that behavior. "Got it" (or ✕, or back) closes it and saves the open time, so the next dialog only covers new decay. With Reduce motion on, rows and bars show their end state with no animation.</p>
+<p><b>Build notes:</b> need and behavior icons render with the shared AppIcon (emoji, mixes, image URLs), never in a Text. Rank pill = the existing RankPill, bar = RankFill. Reanimated, JS only, so it ships as an OTA update (no APK).</p>
+</div>
+<script>
+const COLORS={F:'#a3a3ad',E:'#d4a373',D:'#60a5fa',C:'#4ade80',B:'#e2e8f0',A:'#b388ff',S:'#f472b6',SS:'#fb923c',SSS:'#ff5a5a','SSS+':'#fbbf24'};
+const RANKS=['F','E','D','C','B','A','S','SS','SSS','SSS+'];
+const req=n=>25+10*n+5*n*n;
+const cum=n=>{let s=0;for(let k=0;k<n;k++)s+=req(k);return s};
+const lvl=xp=>{let n=0;while(cum(n+1)<=xp)n++;return n};
+const rank=l=>RANKS[Math.min(9,l)];
+const ICON={down:'<svg width="22" height="22" viewBox="0 0 512 512" style="color:#f87171"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32" d="M352 368h112V256"/><path d="M48 144l121.37 121.37a32 32 0 0045.26 0l50.74-50.74a32 32 0 0145.26 0L448 352" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32"/></svg>',
+close:'<svg width="22" height="22" viewBox="0 0 512 512" style="color:#999"><path fill="currentColor" d="M289.94 256l95-95A24 24 0 00351 127l-95 95-95-95a24 24 0 00-34 34l95 95-95 95a24 24 0 1034 34l95-95 95 95a24 24 0 0034-34z"/></svg>',
+caret:'<svg width="10" height="10" viewBox="0 0 512 512" style="color:#f87171"><path fill="currentColor" d="M98 190.06l139.78 163.12a24 24 0 0036.44 0L414 190.06c13.34-15.57 2.28-39.62-18.22-39.62h-279.6c-20.5 0-31.56 24.05-18.18 39.62z"/></svg>',
+time:'<svg width="13" height="13" viewBox="0 0 512 512" style="color:#999"><path d="M256 64C150 64 64 150 64 256s86 192 192 192 192-86 192-192S362 64 256 64z" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="32"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32" d="M256 128v144h96"/></svg>'};
+const RAW=[['🏃','Run',1210,1160],['📝','Journal',600,550],['🧹','Tidy desk',150,122],['💊','Vitamins',75,51],['🛏️','Make bed',40,20],
+['🧘','Stretch',1700,1660],['📖','Read',1000,965],['🚶','Walk outside',700,670],['🍳','Cook breakfast',300,272],['🎸','Practice guitar',300,275],
+['🪥','Brush teeth',450,430],['💧','Drink water',350,335],['📞','Call Mom',180,167],['🦷','Floss',50,38]];
+const DATA=RAW.map(([e,n,a,b])=>({e,n,a,b,drop:lvl(a)-lvl(b)}));
+DATA.sort((x,y)=>(y.drop>0)-(x.drop>0)||(y.a-y.b)-(x.a-x.b));
+const totalLost=DATA.reduce((s,d)=>s+d.a-d.b,0), drops=DATA.filter(d=>d.drop>0).length;
+const NRAW=[['🍽️','Hunger',64,18],['🏃','Movement',40,12],['💧','Thirst',72,35],['🎮','Fun',45,26],['🧼','Hygiene',88,70],['👥','Social',52,46],['🛋️','Comfort',60,57],['🧹','Tidiness',80,78]];
+const NEEDS=NRAW.map(([e,n,a,b])=>({e,n,a,b,line:30})).filter(d=>d.a-d.b>=5).sort((x,y)=>(y.a-y.b)-(x.a-x.b));
+const newCravings=NEEDS.filter(d=>d.a>=d.line&&d.b<d.line).length;
+const tone=(v,line)=>v<line?'#f87171':v<50?'#fbbf24':'#4ade80';
+const POP=0.5, DRAIN_AT=0.35;
+const clamp=x=>Math.max(0,Math.min(1,x));
+const eio=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+const back=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+// timeline of one row's drain: segments + pops
+function plan(d){const segs=[];let x=d.a;const L0=lvl(d.a),L1=lvl(d.b);
+ if(L0===L1){segs.push({k:'d',from:d.a,to:d.b,dur:0.8});}
+ else{for(let L=L0;L>L1;L--){const bnd=cum(L);segs.push({k:'d',from:x,to:bnd,dur:0.45});segs.push({k:'p',L:L-1,dur:POP});x=bnd-0.0001;}segs.push({k:'d',from:x,to:d.b,dur:0.6});}
+ return segs;}
+function stateAt(d,local){ // local = seconds since row start
+ const s={op:0,sc:0.5,xp:d.a,lost:0,L:lvl(d.a),pill:1,ring:0,ghostTop:null,ghostOp:0,was:0};
+ if(local<0)return s;
+ const p=clamp(local/POP); s.op=clamp(p*2); s.sc=0.5+0.5*back(p);
+ let t=local-DRAIN_AT; if(t<0)return s;
+ const segs=plan(d); let gTop=d.a;
+ for(const g of segs){ if(t<=0)break;
+  if(g.k==='d'){const q=eio(clamp(t/g.dur)); s.xp=g.from+(g.to-g.from)*q; s.ghostTop=gTop; s.ghostOp=1; if(t<g.dur){t=-1;break;} t-=g.dur; s.xp=g.to;}
+  else{const q=clamp(t/g.dur); s.pill=0.5+0.5*back(q); s.ring=0; s.L=g.L; s.was=1; s.ghostTop=null; if(t<g.dur){t=-1;break;} t-=g.dur; s.L=g.L; s.pill=1; s.ring=0; gTop=cum(g.L+1)-0.0001;}
+ }
+ if(t>0){s.ghostTop=gTop; s.ghostOp=clamp(1-t/0.45); s.xp=d.b; s.L=lvl(d.b); s.was=d.drop>0?1:0;}
+ s.lost=Math.round(d.a-s.xp); return s;}
+function needHTML(d,local){let op=0,sc=0.5,v=d.a,pc=1,tk=0;
+ if(local>=0){const p=clamp(local/POP);op=clamp(p*2);sc=0.5+0.5*back(p);
+  const t=local-DRAIN_AT;if(t>0){const q=eio(clamp(t/0.8));v=d.a+(d.b-d.a)*q;
+   if(d.a>=d.line&&d.b<d.line){const tc=0.8*(()=>{let lo=0,hi=1;for(let k=0;k<30;k++){const m=(lo+hi)/2;(d.a+(d.b-d.a)*eio(m))<d.line?hi=m:lo=m}return hi})();const u=(t-tc)/POP;if(u>=0&&u<=1){pc=0.5+0.5*back(u);}}}}
+ const c=tone(v,d.line);const lost=Math.round(d.a-v);const ghostOp=local<0?0:clamp(1-(local-DRAIN_AT-0.8)/0.45);
+ const ghost=lost>0&&ghostOp>0?`<i style="left:calc(${v}% - 5px);width:calc(${d.a-v}% + 5px);background:#f87171;opacity:${0.7*ghostOp}"></i>`:'';
+ const tkst=v<d.line?'background:#f87171':'';
+ return `<div class="nrow" style="opacity:${op};transform:scale(${sc.toFixed(3)})"><span class="nem">${d.e}</span><span class="nlb">${d.n}</span><span class="ntr">${ghost}<i style="width:${Math.max(2,v)}%;background:${c}"></i><span class="tk" style="left:${d.line}%;${tkst}"></span></span><span class="npc" style="color:${c};transform:scale(${pc})">${Math.round(v)}%</span><span class="ndl" style="opacity:${lost>0?1:0}">−${lost}</span></div>`;}
+function pillHTML(L,scale,ring){const r=rank(L),c=COLORS[r];const top=r==='SSS+';
+ const bg=top?'background:linear-gradient(100deg,#fde047,#f59e0b,#fff7c2,#f59e0b,#fde047);color:#3d2600':`background:${c}29;color:${c}`;
+ const sh=ring>0?`box-shadow:0 0 0 ${2+3*ring}px ${c}${Math.round(ring*140).toString(16).padStart(2,'0')}`:'';
+ return `<span class="rp" style="${bg};transform:scale(${scale});${sh}">${r}</span>`;}
+function rowHTML(d,local){const s=stateAt(d,local);const L=s.L,r=rank(L),c=COLORS[r];
+ const base=cum(L),span=req(L);const prog=clamp((s.xp-base)/span);
+ let ghost='';if(s.ghostTop!=null&&s.ghostOp>0){const gp=clamp((Math.min(s.ghostTop,base+span)-base)/span);if(gp>prog)ghost=`<i class="gh" style="left:calc(${prog*100}% - 3px);width:calc(${(gp-prog)*100}% + 3px);opacity:${0.75*s.ghostOp}"></i>`;}
+ const fillBg=r==='SSS+'?'linear-gradient(90deg,#fde047,#f59e0b)':c;
+ const was=s.was?`<span class="was">${ICON.caret}<s>${rank(lvl(d.a))}</s></span>`:'';
+ return `<div class="rowc" style="opacity:${s.op};transform:scale(${s.sc.toFixed(3)})"><span class="ic">${d.e}</span><div class="rt"><div class="l1"><span class="nm">${d.n}</span><span class="lost" style="opacity:${s.lost>0?1:0}">−${s.lost} XP</span></div><div class="l2">${pillHTML(L,s.pill,s.ring)}${was}<span class="bar">${ghost}<i style="width:${prog*100}%;background:${fillBg}"></i></span><span class="xv">${Math.round(s.xp).toLocaleString('en-US')} XP</span></div></div></div>`;}
+function phoneShell(id){return `<div class="phone"><div class="sb"><span>04:47</span><span>▴ ◉ 87%</span></div><div class="bgtitle">Behaviors</div>${'<div class="bgcard"></div>'.repeat(11)}<div class="scrim"></div>
+<div class="dlg"><div class="hd"><span class="hic">${ICON.down}</span><div class="ht"><div class="ht1">While you were away</div><div class="ht2">Since 11:40 PM · 5 h ago</div></div><span class="xb">${ICON.close}</span></div>
+<div class="sum"><span class="chip r">−${totalLost} XP</span><span class="chip r">${ICON.caret} ${drops} rank drops</span><span class="chip r">${newCravings} new cravings</span></div>
+<div class="list" id="${id}"></div><div class="ft"><div class="btn">Got it</div></div></div></div>`;}
+const ITEMS=[];let Y=0;
+function addH(a,b){ITEMS.push({k:'h',a,b,y:Y,h:30});Y+=30}
+addH('NEEDS','down 5% or more');NEEDS.forEach(d=>{ITEMS.push({k:'n',d,y:Y,h:44});Y+=44});
+addH('BEHAVIORS',DATA.length+' decayed');DATA.forEach(d=>{ITEMS.push({k:'b',d,y:Y,h:70});Y+=70});
+const TOTALH=Y+4;
+function itemHTML(it,local){if(it.k==='h')return `<div class="shd" style="opacity:${local<0?0:clamp(local/0.15)}"><span>${it.a}</span><span>${it.b}</span></div>`;return it.k==='n'?needHTML(it.d,local):rowHTML(it.d,local);}
+function renderList(el,starts,t){el.innerHTML=ITEMS.map((it,i)=>itemHTML(it,starts[i]==null?-1:t-starts[i])).join('')+'<div style="height:4px"></div>';}
+// headers start with the row after them and take no slot
+function assign(starts,idxs,t0,gap){let t=t0;idxs.forEach(i=>{if(ITEMS[i].k==='h'){starts[i]=t;}else{starts[i]=t;t+=gap;}});return t;}
+function visibleIdx(top,h){return ITEMS.map((it,i)=>i).filter(i=>ITEMS[i].y<top+h-12&&ITEMS[i].y+ITEMS[i].h>top);}
+function initialStarts(viewH,t0=0.25){const s=ITEMS.map(()=>null);assign(s,visibleIdx(0,viewH),t0,POP);return s;}
+const phones=document.getElementById('phones');
+const cols=[
+ {id:'live',lab:'<b>Live demo</b><button class="replay" onclick="startLive()">Replay</button><br>Open the HTML and scroll the list to see rows pop as they enter. The PNG shows its end state.'},
+ {id:'f1',lab:'<b>1 · 1.45 s in</b><br>Hunger has dropped below its craving line, Thirst drains, Movement is mid-pop. Nothing below has started.'},
+ {id:'f2',lab:'<b>2 · 4.25 s in</b><br>Needs settled. Run\'s pill pops in as SS, Journal drains. The screen fills by about 5.7 s; rows below the fold wait.'},
+ {id:'f3',lab:'<b>3 · Scrolled to the bottom</b><br>Rows entering the view pop 0.1 s apart and drain. Rows that were on screen at open are settled.'}];
+phones.innerHTML=cols.map(c=>`<div class="col"><div class="lab">${c.lab}</div>${phoneShell(c.id)}</div>`).join('');
+const viewH=document.getElementById('f1').clientHeight;
+const st=initialStarts(viewH);
+renderList(document.getElementById('f1'),st,1.45);
+renderList(document.getElementById('f2'),st,4.25);
+{const el=document.getElementById('f3');const maxScroll=TOTALH-viewH;const s=[...st];
+ assign(s,visibleIdx(maxScroll,viewH).filter(i=>s[i]==null),10,0.1);
+ renderList(el,s,10.7);el.scrollTop=maxScroll;}
+// live
+let live={starts:[],t0:0,raf:0,next:0};
+function now(){return (performance.now()-live.t0)/1000}
+function startLive(){const el=document.getElementById('live');el.scrollTop=0;live.t0=performance.now();live.starts=initialStarts(el.clientHeight);live.next=0;cancelAnimationFrame(live.raf);tick();}
+function tick(){const el=document.getElementById('live');const t=now();const top=el.scrollTop,h=el.clientHeight;
+ const fresh=visibleIdx(top,h).filter(i=>live.starts[i]==null);if(fresh.length){live.next=assign(live.starts,fresh,Math.max(t,live.next),0.1);}
+ renderList(el,live.starts,t);el.scrollTop=top;
+ if(!window.STATIC)live.raf=requestAnimationFrame(tick);}
+if(window.location.hash==='#static'){window.STATIC=1;const el=document.getElementById('live');renderList(el,ITEMS.map(()=>-99),0);}else startLive();
+// strip
+const fun=NEEDS.find(d=>d.n==='Fun');const nsteps=[[0.25,'<b>0.25 s</b> · popping in'],[0.75,'<b>0.75 s</b> · draining, amber, lost part red'],[1.02,'<b>1.0 s</b> · crosses 30%: % pops in red'],[1.3,'<b>1.3 s</b> · settles at 26%'],[2.2,'<b>2.2 s</b> · red lost part faded']];
+document.getElementById('nstrip').innerHTML=nsteps.map(([t,c])=>`<div class="step"><div class="cap">${c}</div><div class="stepbox">${needHTML(fun,t)}</div></div>`).join('');
+const run=DATA[0];const steps=[[0.25,'<b>0.25 s</b> · popping in'],[0.65,'<b>0.65 s</b> · draining SSS bar, lost XP red'],[0.93,'<b>0.95 s</b> · SS pill pops in like a card, bar refilled'],[1.55,'<b>1.55 s</b> · draining to the new XP'],[2.8,'<b>2.8 s</b> · settled, red lost part faded']];
+document.getElementById('strip').innerHTML=steps.map(([t,c])=>`<div class="step"><div class="cap">${c}</div><div class="stepbox">${rowHTML(run,t)}</div></div>`).join('');
+</script></body></html>

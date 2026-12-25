@@ -1,0 +1,193 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="mockup-date" content="2026-11-12T20:59:23+07:00"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0b;color:#eee;font-family:-apple-system,"Inter","Segoe UI",Roboto,sans-serif;width:1600px;padding:24px}
+h1{font-size:20px;margin-bottom:4px}
+.sub{font-size:12px;color:#999;margin-bottom:18px;line-height:1.5}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+h2{font-size:17px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.pick{background:#F9A825;color:#000;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px}
+.desc{font-size:11.5px;line-height:1.55;color:#bbb;min-height:120px;margin-bottom:12px}
+.desc b{color:#fff}
+.phone{background:#121212;border:1px solid #2a2a2a;border-radius:22px;height:740px;padding:14px 14px 14px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.nav{display:flex;justify-content:space-between;align-items:center;height:36px;margin-bottom:8px}
+.nav .bk{font-size:24px;color:#fff;width:24px}
+.nav .t{font-size:17px;font-weight:700}
+.money{font-size:12px;font-weight:700;color:#fbbf24;background:#1e1e1e;border-radius:20px;padding:4px 9px}
+.chip{align-self:center;display:flex;align-items:center;gap:9px;background:#1e1e1e;border:1px solid #333;border-radius:999px;padding:7px 13px}
+.chip .e{font-size:20px}.chip small{display:block;font-size:9.5px;color:#666;font-weight:600}
+.chip b{font-size:14px}.chip .st{color:#4ade80;font-size:11px;font-weight:700;margin-left:6px}
+.digits{font-size:54px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.muted{color:#888;font-size:12px;font-weight:600}
+.mini{display:inline-block;background:#2a2a2a;color:#888;font-size:10.5px;font-weight:700;border-radius:8px;padding:4px 7px}
+.btn{border-radius:15px;height:54px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+.pri{background:#4ade80;color:#06240f}.sec{background:#2a2a2a;color:#ddd}.ghost{color:#f87171;font-size:13px;height:30px}
+.xpp{display:inline-flex;gap:6px;align-items:center;background:#14532d;color:#86efac;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700}
+.xpp .m{color:#fbbf24}
+.lvbar{height:10px;border-radius:5px;background:#2a2a2a;position:relative;overflow:hidden}
+.lvbar .old{position:absolute;left:0;top:0;bottom:0;background:#2f6f45}
+.lvbar .new{position:absolute;top:0;bottom:0;background:#4ade80}
+.lvrow{display:flex;justify-content:space-between;font-size:11.5px;color:#aaa;margin-top:6px}
+.lvrow b{color:#fff}
+.card{background:#1e1e1e;border-radius:14px;padding:11px 12px}
+.lab{font-size:9.5px;letter-spacing:.08em;color:#777;text-transform:uppercase;margin-bottom:6px;font-weight:700}
+.sp{flex:1}
+.note{font-size:10.5px;color:#888;line-height:1.45}
+.rbtn{width:74px;height:74px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800}
+/* section 2 */
+h3{font-size:16px;margin:30px 0 4px}
+.row2{display:grid;grid-template-columns:1.05fr 1fr 1.25fr;gap:18px}
+.panel{background:#121212;border:1px solid #2a2a2a;border-radius:18px;padding:14px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{background:#1e1e1e;border-radius:14px;padding:10px 8px;text-align:center;position:relative}
+.tile .e{font-size:24px}.tile b{display:block;font-size:12px;margin-top:4px}
+.tile small{display:block;font-size:10px;color:#888;margin-top:1px}
+.tile .tb{height:3px;border-radius:2px;background:#2a2a2a;margin-top:7px;overflow:hidden}
+.tile .tb i{display:block;height:100%;background:#4ade80}
+.tile .play{position:absolute;top:6px;right:7px;color:#4ade80;font-size:10px}
+.search{background:#2a2a2a;border-radius:12px;padding:10px 12px;font-size:13px;color:#777;margin-bottom:10px}
+.pillwrap{background:#121212;border-radius:12px;padding:12px 10px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.pill{display:flex;align-items:center;gap:7px;background:#14532d;color:#86efac;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;position:relative;overflow:hidden}
+.pill .dot{width:7px;height:7px;border-radius:4px;background:#4ade80}
+.pill .u{position:absolute;left:0;bottom:0;height:3px;background:#4ade80}
+.pill.st{background:#333;color:#ccc}
+.cap{font-size:10.5px;color:#888;text-align:center}
+.notif{background:#2b2d31;border-radius:18px;padding:11px 13px;margin-bottom:10px}
+.notif .h{font-size:10.5px;color:#aaa;display:flex;gap:6px;align-items:center}
+.notif .h i{font-style:normal;width:14px;height:14px;border-radius:4px;background:#4ade80;display:inline-block}
+.notif b{display:block;font-size:13.5px;margin-top:5px}
+.notif .s{font-size:12px;color:#ccc;margin-top:2px}
+.notif .acts{display:flex;gap:18px;margin-top:9px;font-size:12px;font-weight:700;color:#8ab4f8}
+.notif .lvbar{height:6px;margin-top:8px}
+</style></head><body>
+<h1>22 · Redesign the Timer screen (running state)</h1>
+<div class="sub">Example: <b style="color:#fff">German</b>, 24 min into a session, Lv7 with 280 / 340 XP before this session (timer XP = 1 XP per minute, so after 24.6 XP Lv8 is about 35 min away). Today the screen shows a status chip, a rotating ring that only measures the current minute, a reward pill, and Stop / Restart. Every option keeps Stop → Log form, Resume, Restart, Discard and −1 min; they differ in what the screen helps you feel while it runs.</div>
+<div class="row">
+
+<!-- A -->
+<div><h2>A · Level ring <span class="pick">MY PICK</span></h2>
+<div class="desc">The ring becomes the <b>behaviour's level progress</b> instead of a seconds sweep: the dark arc is XP you had, the bright arc is this session, and it closes as you approach the next level. Under the clock: <b>"Lv8 in 35m"</b>. When the ring closes it bursts and rolls over to Lv8 mid-session. <b>Pros:</b> turns idea #3 into the main visual, same layout you know. <b>Cons:</b> at high levels (Lv20 = 2,525 XP/level) the arc barely moves in one session.</div>
+<div class="phone">
+<div class="nav"><span class="bk">‹</span><span class="t">Timer</span><span class="money">💰 1,240</span></div>
+<div class="chip"><span class="e">🇩🇪</span><div><small>🗣️ Languages</small><b>German</b><span class="st">● Running</span></div></div>
+<div style="display:flex;justify-content:center;margin-top:22px">
+<svg width="250" height="250" viewBox="0 0 250 250">
+<circle cx="125" cy="125" r="112" fill="none" stroke="#2a2a2a" stroke-width="14"/>
+<circle cx="125" cy="125" r="112" fill="none" stroke="#2f6f45" stroke-width="14" stroke-dasharray="580 704" transform="rotate(-90 125 125)" stroke-linecap="round"/>
+<circle cx="125" cy="125" r="112" fill="none" stroke="#4ade80" stroke-width="14" stroke-dasharray="51 704" stroke-dashoffset="-580" transform="rotate(-90 125 125)" stroke-linecap="round"/>
+<text x="125" y="72" text-anchor="middle" fill="#888" font-size="13" font-weight="700">Lv7</text>
+<text x="125" y="136" text-anchor="middle" fill="#fff" font-size="50" font-weight="800" font-family="-apple-system,Inter,sans-serif">24:37</text>
+<text x="125" y="164" text-anchor="middle" fill="#4ade80" font-size="13" font-weight="700">Lv8 in 35m</text>
+<text x="125" y="186" text-anchor="middle" fill="#888" font-size="11.5" font-weight="600">since 2:11 PM</text>
+</svg></div>
+<div style="text-align:center;margin-top:6px"><span class="mini">−1 min</span></div>
+<div style="text-align:center;margin-top:14px"><span class="xpp">+24.6 XP <span class="m">· +$1.20</span></span></div>
+<div class="lvrow" style="justify-content:center;gap:6px;margin-top:8px"><span>304.6 / 340 XP if you stop now</span></div>
+<div class="sp"></div>
+<div class="btn pri" style="margin-bottom:10px">Stop</div>
+<div style="display:flex;gap:10px"><div class="btn sec" style="flex:1">Pause</div><div class="btn sec" style="flex:1">Restart</div></div>
+<div class="btn ghost">Discard</div>
+</div></div>
+
+<!-- B -->
+<div><h2>B · Focus mode</h2>
+<div class="desc">A calm, almost empty screen for long reading/language sessions: huge clock, behaviour name, and one <b>level bar along the bottom</b> with this session's slice highlighted. Controls are two round buttons (Pause, Stop). Header, money and reward pill are hidden; tap anywhere to reveal Restart / Discard / −1 min. <b>Pros:</b> least distracting, great to leave open on a desk. <b>Cons:</b> secondary actions are one tap further away.</div>
+<div class="phone" style="background:#0e0e0e">
+<div class="nav"><span class="bk" style="color:#666">‹</span><span></span><span class="muted" style="font-size:11px">tap for more</span></div>
+<div class="sp"></div>
+<div style="text-align:center"><div style="font-size:40px">🇩🇪</div><div style="font-size:18px;font-weight:700;margin-top:6px">German</div><div class="muted" style="margin-top:3px">since 2:11 PM</div></div>
+<div style="text-align:center;margin-top:18px"><div style="font-size:84px;font-weight:200;font-variant-numeric:tabular-nums;letter-spacing:-2px;line-height:1">24:37</div></div>
+<div style="text-align:center;margin-top:12px;color:#4ade80;font-weight:700;font-size:14px">+24.6 XP</div>
+<div class="sp"></div>
+<div style="display:flex;justify-content:center;gap:36px;margin-bottom:26px">
+<div style="text-align:center"><div class="rbtn" style="background:#2a2a2a;color:#ddd">❚❚</div><div class="muted" style="margin-top:6px">Pause</div></div>
+<div style="text-align:center"><div class="rbtn" style="background:#4ade80;color:#06240f">■</div><div class="muted" style="margin-top:6px">Stop & log</div></div>
+</div>
+<div style="padding:0 4px 4px">
+<div class="lvbar"><div class="old" style="width:82.4%"></div><div class="new" style="left:82.4%;width:7.2%"></div></div>
+<div class="lvrow"><span><b>Lv7</b> 305 / 340</span><span style="color:#4ade80;font-weight:700">Lv8 in 35m</span></div>
+</div>
+</div></div>
+
+<!-- C -->
+<div><h2>C · Session dashboard</h2>
+<div class="desc">Clock on top, then cards that show <b>everything this session moves</b>: level bar with ETA, today's total for this behaviour vs. your 7-day average, the Need it refills (if set in Needs), and money. <b>Pros:</b> the most motivating context ("today: 1h 04m, above your 41m average"). <b>Cons:</b> busiest option, and cards depend on which features a behaviour has turned on.</div>
+<div class="phone">
+<div class="nav"><span class="bk">‹</span><span class="t">Timer</span><span class="money">💰 1,240</span></div>
+<div class="card" style="display:flex;align-items:center;gap:12px">
+<div style="font-size:30px">🇩🇪</div>
+<div style="flex:1"><div style="font-size:15px;font-weight:700">German <span style="color:#4ade80;font-size:11px">● Running</span></div><div class="digits" style="font-size:40px;line-height:1.1">24:37</div><div class="muted">since 2:11 PM <span class="mini" style="margin-left:4px">−1 min</span></div></div>
+</div>
+<div class="card" style="margin-top:10px"><div class="lab">Level</div>
+<div class="lvbar"><div class="old" style="width:82.4%"></div><div class="new" style="left:82.4%;width:7.2%"></div></div>
+<div class="lvrow"><span><b>Lv7</b> · 305 / 340 XP</span><span style="color:#4ade80;font-weight:700">Lv8 in 35m</span></div></div>
+<div class="card" style="margin-top:10px"><div class="lab">Today</div>
+<div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:20px">1h 04m</b><span class="muted">7-day avg 41m</span></div>
+<div style="display:flex;gap:3px;margin-top:8px;align-items:flex-end;height:34px">
+<i style="flex:1;background:#2f6f45;height:40%;border-radius:3px"></i><i style="flex:1;background:#2f6f45;height:70%;border-radius:3px"></i><i style="flex:1;background:#2f6f45;height:20%;border-radius:3px"></i><i style="flex:1;background:#2f6f45;height:55%;border-radius:3px"></i><i style="flex:1;background:#2f6f45;height:0%;border-radius:3px"></i><i style="flex:1;background:#2f6f45;height:62%;border-radius:3px"></i><i style="flex:1;background:#4ade80;height:100%;border-radius:3px"></i></div></div>
+<div style="display:flex;gap:10px;margin-top:10px">
+<div class="card" style="flex:1"><div class="lab">Need · Learning</div><div class="lvbar" style="height:7px"><div class="old" style="width:48%;background:#5ab0ff"></div><div class="new" style="left:48%;width:22%;background:#89ddff"></div></div><div class="note" style="margin-top:5px">48% → 70%</div></div>
+<div class="card" style="flex:1"><div class="lab">Earned</div><b style="color:#86efac">+24.6 XP</b><div style="color:#fbbf24;font-weight:700;font-size:13px">+$1.20 <span class="note">×1.5 ⭐</span></div></div>
+</div>
+<div class="sp"></div>
+<div style="display:flex;gap:10px"><div class="btn sec" style="flex:1">Pause</div><div class="btn pri" style="flex:2">Stop</div></div>
+<div style="display:flex;justify-content:space-between;margin-top:4px"><div class="btn ghost" style="color:#888">Restart</div><div class="btn ghost">Discard</div></div>
+</div></div>
+
+<!-- D -->
+<div><h2>D · Stopwatch + session list</h2>
+<div class="desc">A "real stopwatch" layout: medium clock and a slim level bar at top, then <b>today's earlier sessions</b> of this behaviour as a list (you see the 3rd session stacking up). Adds a <b>Lap</b> button that splits the session into two logs without stopping (e.g. chapter by chapter). <b>Pros:</b> useful for workouts/reading in parts. <b>Cons:</b> Lap is new behaviour to build and test; less "game-y".</div>
+<div class="phone">
+<div class="nav"><span class="bk">‹</span><span class="t">🇩🇪 German</span><span class="money">💰 1,240</span></div>
+<div style="text-align:center;margin-top:10px"><div class="digits" style="font-size:64px">24:37</div><div class="muted">since 2:11 PM <span class="mini" style="margin-left:4px">−1 min</span> · <span style="color:#86efac">+24.6 XP</span></div></div>
+<div style="margin:16px 4px 0"><div class="lvbar" style="height:6px"><div class="old" style="width:82.4%"></div><div class="new" style="left:82.4%;width:7.2%"></div></div>
+<div class="lvrow"><span><b>Lv7</b> 305 / 340</span><span style="color:#4ade80;font-weight:700">Lv8 in 35m</span></div></div>
+<div style="display:flex;justify-content:center;gap:22px;margin-top:20px">
+<div class="rbtn" style="background:#2a2a2a;color:#ddd;font-size:14px;width:66px;height:66px">Lap</div>
+<div class="rbtn" style="background:#2a2a2a;color:#ddd;font-size:20px;width:66px;height:66px">❚❚</div>
+<div class="rbtn" style="background:#4ade80;color:#06240f;font-size:14px;width:66px;height:66px">Stop</div></div>
+<div class="lab" style="margin:22px 2px 6px">Today · 1h 04m</div>
+<div class="card" style="display:flex;justify-content:space-between;border:1px solid #2f6f45;margin-bottom:7px"><span style="font-size:12.5px;font-weight:600">● Now · 2:11 PM –</span><span style="font-size:12.5px;color:#86efac;font-weight:700">24m</span></div>
+<div class="card" style="display:flex;justify-content:space-between;margin-bottom:7px"><span style="font-size:12.5px">Lap 2 · 11:40 – 11:58 AM</span><span style="font-size:12.5px;color:#aaa">18m · +18 XP</span></div>
+<div class="card" style="display:flex;justify-content:space-between;margin-bottom:7px"><span style="font-size:12.5px">8:05 – 8:27 AM</span><span style="font-size:12.5px;color:#aaa">22m · +22 XP</span></div>
+<div class="sp"></div>
+<div style="display:flex;justify-content:space-between"><div class="btn ghost" style="color:#888">Restart</div><div class="btn ghost">Discard</div></div>
+</div></div>
+</div>
+
+<h3>Goes with any option: start in one tap, a pill with a level underline, and the notification (idea #3)</h3>
+<div class="sub">Today starting a timer takes 3 taps (pick → Continue → Start). These pieces can be built with whichever screen you pick.</div>
+<div class="row2">
+<div class="panel">
+<div class="lab">Picker · tap a tile to start immediately</div>
+<div class="search">🔍 Search timed behaviours</div>
+<div class="tiles">
+<div class="tile"><span class="play">▶</span><div class="e">🇩🇪</div><b>German</b><small>Lv7 · 35m to 8</small><div class="tb"><i style="width:90%"></i></div></div>
+<div class="tile"><span class="play">▶</span><div class="e">📖</div><b>Reading</b><small>Lv11 · 3h 40m</small><div class="tb"><i style="width:55%"></i></div></div>
+<div class="tile"><span class="play">▶</span><div class="e">🇫🇷</div><b>French</b><small>Lv5 · 1h 12m</small><div class="tb"><i style="width:38%"></i></div></div>
+<div class="tile"><span class="play">▶</span><div class="e">🏋️</div><b>Workout</b><small>Lv9 · 2h 05m</small><div class="tb"><i style="width:70%"></i></div></div>
+<div class="tile"><span class="play">▶</span><div class="e">🧘</div><b>Meditate</b><small>Lv3 · 40m</small><div class="tb"><i style="width:20%"></i></div></div>
+<div class="tile" style="background:#191919;border:1px dashed #444"><div class="e" style="color:#777">＋</div><b style="color:#aaa">New timed</b><small>behaviour</small></div>
+</div>
+<div class="note" style="margin-top:10px">Sorted by last used, like today. Long-press a tile to start with a back-dated start time.</div>
+</div>
+<div class="panel">
+<div class="lab">Floating timer pill</div>
+<div class="pillwrap">
+<div class="pill"><span class="dot"></span>⏱ German · 24:37 · Lv8 in 35m<span class="u" style="width:90%"></span></div>
+<div class="cap">Running: underline = level progress, ETA instead of nothing</div>
+<div class="pill" style="background:#5a4410;color:#fde68a"><span>🎉</span> German reached Lv8 · 1:00:02<span class="u" style="width:100%;background:#fbbf24"></span></div>
+<div class="cap">Flashes gold for a few seconds on level-up</div>
+<div class="pill st">⏱ German · 24:37 · tap to log</div>
+<div class="cap">Stopped, waiting to log (unchanged)</div>
+</div>
+</div>
+<div class="panel">
+<div class="lab">Ongoing notification + level-up</div>
+<div class="notif"><div class="h"><i></i>Recupero · 24:37</div><b>🇩🇪 German · Lv7</b><div class="s">+24.6 XP · Lv8 in 35m</div>
+<div class="lvbar"><div class="old" style="width:82.4%"></div><div class="new" style="left:82.4%;width:7.2%"></div></div>
+<div class="acts"><span>PAUSE</span><span>STOP & LOG</span><span>−1 MIN</span></div></div>
+<div class="notif"><div class="h"><i style="background:#fbbf24"></i>Recupero · now</div><b>🎉 German reached Lv8!</b><div class="s">60 min this session. Lv9 in 6h 05m.</div></div>
+<div class="note">Android shows a live chronometer and progress bar in an ongoing notification, so the timer is visible on the lock screen without opening the app.</div>
+</div>
+</div>
+</body></html>

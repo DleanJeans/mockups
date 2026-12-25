@@ -1,0 +1,93 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="mockup-date" content="2026-11-23T14:51:49+07:00"><title>Overlay multiple needs</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0b;color:#eee;font-family:Roboto,"Segoe UI",Inter,sans-serif,"Noto Color Emoji";width:1800px;padding:24px 28px}
+h1{font-size:22px;margin-bottom:4px}.sub{font-size:12.5px;color:#999;margin-bottom:18px;line-height:1.55;max-width:1650px}.sub b{color:#ddd}
+.grid{display:grid;grid-template-columns:repeat(4,412px);gap:28px}
+.col h2{font-size:15px;margin:0 0 4px;display:flex;gap:8px;align-items:center}
+.pick{background:#F9A825;color:#000;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px}
+.desc{font-size:11.5px;line-height:1.55;color:#bbb;margin-bottom:10px;min-height:92px}.desc b{color:#fff}
+.phone{width:412px;height:700px;border:2px solid #2a2a2a;border-radius:30px 30px 0 0;position:relative;overflow:hidden;background:#121212}
+.sbar{height:28px;font-size:12px;color:#ddd;padding:6px 18px;display:flex;justify-content:space-between}
+.row{margin:10px 16px;height:60px;border-radius:14px;background:#1c1c1c;border:1px solid #262626}
+.lbl{position:absolute;left:16px;font-size:10.5px;color:#8a8a8a;letter-spacing:.3px;text-transform:uppercase}
+.ov{position:absolute;left:50%;transform:translateX(-50%)}
+.card{background:#151515ee;border:2px solid #4ADE80;border-radius:18px;padding:8px 12px 9px;display:flex;flex-direction:column;gap:6px;box-shadow:0 4px 16px #0008;width:max-content}
+.r1{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.ic{flex:none;width:24px;text-align:center;font-size:17px}
+.nm{color:#e8f5ec;font-size:14px}.tm{color:#4ADE80;font-weight:700;font-size:16px;margin-left:14px;font-variant-numeric:tabular-nums}
+.r2{display:flex;align-items:center;gap:7px;font-size:12px;color:#cfe9d7;white-space:nowrap}
+.r2 .e{width:24px;text-align:center;font-size:15px}
+.track{height:7px;background:#ffffff1f;border-radius:4px;overflow:hidden}.fill{height:100%;background:#4ADE80;border-radius:4px}
+.pct{font-weight:700;color:#4ADE80;min-width:32px;text-align:right;font-variant-numeric:tabular-nums}
+.full{opacity:.55}
+.sep{height:1px;background:#4ADE8030;margin:1px 0}
+/* B chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px;max-width:250px}
+.chip{display:flex;align-items:center;gap:5px;background:#ffffff12;border-radius:10px;padding:3px 8px 3px 6px;font-size:12px;color:#cfe9d7;white-space:nowrap;position:relative;overflow:hidden}
+.chip i{position:absolute;left:0;bottom:0;height:3px;background:#4ADE80;border-radius:2px}
+.chip b{color:#4ADE80;font-variant-numeric:tabular-nums}
+/* tabs */
+.tab{position:absolute;right:0;width:46px;background:#151515f2;border:2px solid #4ADE80;border-right:none;border-radius:16px 0 0 16px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 0 8px;box-shadow:0 4px 14px #0008}
+.tab .ic{width:28px;font-size:20px}
+.ring{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;position:relative;font-size:14px}
+.ring::after{content:"";position:absolute;inset:3px;background:#151515;border-radius:50%}
+.ring span{position:relative;z-index:1;line-height:1}
+.more{font-size:11px;color:#4ADE80;font-weight:700}
+.tl{position:absolute;right:56px;font-size:11px;color:#8a8a8a}
+.note{margin-top:22px;background:#161616;border:1px solid #262626;border-radius:10px;padding:12px 16px;font-size:12.5px;line-height:1.65;color:#bbb;max-width:1730px}.note b{color:#fff}
+</style></head><body>
+<h1>44 · Overlay with several needs</h1>
+<div class="sub">One behavior can fill 2 or more needs (your "Lie in bed": Energy 59% and Comfort 100%). Drawn at 412 dp width. Every option shows <b>1 need</b>, <b>2 needs</b> (your case) and <b>4 needs</b>. The card width still comes from the name + timer row; labels never wrap.</div>
+<div class="grid">
+
+<div class="col"><h2>A · One bar row per need <span class="pick">RECOMMENDED</span></h2>
+<div class="desc">Same row as today, repeated <b>under the name row, for every need</b>, no limit. Lowest need first, so the one still filling is on top. A need that is already <b>full (100%) is dimmed with a ✓</b> so it doesn't distract. The card just grows taller.</div>
+<div class="phone"><div class="sbar"><span>15:28</span><span>▾ ◉ 82%</span></div>
+ <div class="lbl" style="top:40px">1 need</div>
+ <div class="ov" style="top:58px"><div class="card"><div class="r1"><span class="ic">🛏️</span><span class="nm">Lie in bed</span><span class="tm" style="margin-left:auto">2:04:32</span></div><div class="r2"><span class="e">⚡</span><span>Energy</span><div class="track" style="width:90px"><div class="fill" style="width:59%"></div></div><span class="pct">59%</span></div></div></div>
+ <div class="lbl" style="top:152px">2 needs (your case)</div>
+ <div class="ov" style="top:170px"><div class="card"><div class="r1"><span class="ic">🛏️</span><span class="nm">Lie in bed</span><span class="tm" style="margin-left:auto">2:04:32</span></div>
+  <div class="r2"><span class="e">⚡</span><span>Energy</span><div class="track" style="flex:1"><div class="fill" style="width:59%"></div></div><span class="pct">59%</span></div>
+  <div class="r2 full"><span class="e">🛋️</span><span>Comfort</span><div class="track" style="flex:1"><div class="fill" style="width:100%"></div></div><span class="pct">✓</span></div></div></div>
+ <div class="lbl" style="top:290px">4 needs</div>
+ <div class="ov" style="top:308px"><div class="card"><div class="r1"><span class="ic">🛏️</span><span class="nm">Lie in bed</span><span class="tm" style="margin-left:auto">2:04:32</span></div>
+  <div class="r2"><span class="e">⚡</span><span>Energy</span><div class="track" style="flex:1"><div class="fill" style="width:59%"></div></div><span class="pct">59%</span></div>
+  <div class="r2"><span class="e">🧼</span><span>Hygiene</span><div class="track" style="flex:1"><div class="fill" style="width:82%"></div></div><span class="pct">82%</span></div>
+  <div class="r2 full"><span class="e">🎮</span><span>Fun</span><div class="track" style="flex:1"><div class="fill" style="width:100%"></div></div><span class="pct">✓</span></div>
+  <div class="r2 full"><span class="e">🛋️</span><span>Comfort</span><div class="track" style="flex:1"><div class="fill" style="width:100%"></div></div><span class="pct">✓</span></div></div></div>
+</div></div>
+
+<div class="col"><h2>B · Compact chips</h2>
+<div class="desc">Needs become <b>small chips</b> (emoji, name, %, a thin fill line along the bottom), wrapping two per line. Shorter than A with many needs, but harder to compare levels at a glance and the chips are tiny to read.</div>
+<div class="phone"><div class="sbar"><span>15:28</span><span>▾ ◉ 82%</span></div>
+ <div class="lbl" style="top:40px">1 need</div>
+ <div class="ov" style="top:58px"><div class="card"><div class="r1"><span class="ic">🛏️</span><span class="nm">Lie in bed</span><span class="tm" style="margin-left:auto">2:04:32</span></div><div class="chips"><div class="chip">⚡ Energy <b>59%</b><i style="width:59%"></i></div></div></div></div>
+ <div class="lbl" style="top:150px">2 needs</div>
+ <div class="ov" style="top:168px"><div class="card"><div class="r1"><span class="ic">🛏️</span><span class="nm">Lie in bed</span><span class="tm" style="margin-left:auto">2:04:32</span></div><div class="chips"><div class="chip">⚡ Energy <b>59%</b><i style="width:59%"></i></div><div class="chip">🛋️ Comfort <b>✓</b><i style="width:100%"></i></div></div></div></div>
+ <div class="lbl" style="top:262px">4 needs</div>
+ <div class="ov" style="top:280px"><div class="card"><div class="r1"><span class="ic">🛏️</span><span class="nm">Lie in bed</span><span class="tm" style="margin-left:auto">2:04:32</span></div><div class="chips"><div class="chip">⚡ Energy <b>59%</b><i style="width:59%"></i></div><div class="chip">🧼 Hygiene <b>82%</b><i style="width:82%"></i></div><div class="chip">🎮 Fun <b>✓</b><i style="width:100%"></i></div><div class="chip">🛋️ Comfort <b>✓</b><i style="width:100%"></i></div></div></div></div>
+</div></div>
+
+<div class="col"><h2>C · Docked tab with several needs</h2>
+<div class="desc">For the slim side tab (works with A or B): <b>app icon on top, then one small ring per need</b>, stacked. More than 3 rings shows the lowest 3 and a <b>+N</b>. Tapping peeks the full card as before.</div>
+<div class="phone"><div class="sbar"><span>15:28</span><span>▾ ◉ 82%</span></div>
+ <div class="row"></div><div class="row"></div><div class="row"></div><div class="row"></div><div class="row"></div><div class="row"></div><div class="row"></div><div class="row"></div>
+ <div class="tab" style="top:70px"><div class="ic">🛏️</div><div class="ring" style="background:conic-gradient(#4ADE80 0 59%,#ffffff26 59% 100%)"><span>⚡</span></div></div><div class="tl" style="top:92px">1 need</div>
+ <div class="tab" style="top:190px"><div class="ic">🛏️</div><div class="ring" style="background:conic-gradient(#4ADE80 0 59%,#ffffff26 59% 100%)"><span>⚡</span></div><div class="ring" style="background:conic-gradient(#4ADE80 0 100%,#ffffff26 100% 100%)"><span>🛋️</span></div></div><div class="tl" style="top:222px">2 needs</div>
+ <div class="tab" style="top:350px"><div class="ic">🛏️</div><div class="ring" style="background:conic-gradient(#4ADE80 0 59%,#ffffff26 59% 100%)"><span>⚡</span></div><div class="ring" style="background:conic-gradient(#4ADE80 0 82%,#ffffff26 82% 100%)"><span>🧼</span></div><div class="ring" style="background:conic-gradient(#4ADE80 0 100%,#ffffff26 100% 100%)"><span>🎮</span></div><div class="more">+1</div></div><div class="tl" style="top:402px">4 needs</div>
+</div></div>
+
+<div class="col"><h2>How it behaves</h2>
+<div class="desc">Rules for A (and the tab):</div>
+<div class="note" style="margin-top:0;font-size:12px">
+<b>Order:</b> lowest level first, full needs last.<br><br>
+<b>Full needs:</b> dimmed with ✓ instead of 100%, so a bar sitting at 100% for hours doesn't pull the eye.<br><br>
+<b>Behavior level:</b> when the behavior has its own XP level and also fills needs, the needs show; the level bar is only the fallback when there are no needs (as now).<br><br>
+<b>Notification:</b> one line per need ("⚡ Energy 59% · full in ~6 h 37 m"), same as the Needs screen.<br><br>
+<b>Apps:</b> an app that fills several needs while in front (the app overlay) shows the same rows.<br><br>
+<b>Height:</b> grows with the number of needs; with 6 or more it scrolls off nothing, it just gets taller (about 22 dp per need).<br><br>
+<b>Build:</b> needs a new APK (overlay is native); the app sends all needs, and older APKs still show the first one.
+</div></div>
+
+</div>
+</body></html>

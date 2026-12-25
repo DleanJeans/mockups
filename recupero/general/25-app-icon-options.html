@@ -1,0 +1,223 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="mockup-date" content="2026-11-16T04:54:58+07:00"><style>@font-face{font-family:GSB;src:local("Google Sans Bold")}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0b;color:#eee;font-family:-apple-system,"Inter","Segoe UI",Roboto,sans-serif;width:1680px;padding:24px}
+h1{font-size:20px;margin-bottom:4px}
+.sub{font-size:12px;color:#999;margin-bottom:16px;line-height:1.5}
+.hd{display:grid;grid-template-columns:230px 160px 315px 315px 290px 190px;gap:18px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#777;font-weight:700;margin-bottom:6px;padding:0 14px}
+.row{display:grid;grid-template-columns:230px 160px 315px 315px 290px 190px;gap:18px;align-items:center;background:#141414;border:1px solid #232323;border-radius:16px;padding:14px;margin-bottom:12px}
+.row.rec{border-color:#F9A825;box-shadow:0 0 0 1px #F9A82555 inset}
+h2{font-size:16px;font-weight:700;margin-bottom:5px;display:flex;gap:8px;align-items:center}
+.pick{background:#F9A825;color:#000;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px}
+.alt{background:#333;color:#ddd;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px}
+.desc{font-size:11.5px;line-height:1.5;color:#bbb}.desc b{color:#fff}.good{color:#4ade80}.bad{color:#f87171}
+.master{display:flex;flex-direction:column;align-items:center;gap:8px}
+.sizes{display:flex;align-items:flex-end;gap:10px}
+.sizes span{font-size:9px;color:#666;display:block;text-align:center;margin-top:2px}
+.wall{height:150px;border-radius:14px;padding:14px 10px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;align-content:center}
+.wall.light{background:linear-gradient(135deg,#fde7d6,#e9dcf7 55%,#cfe6f7)}
+.wall.dark{background:linear-gradient(160deg,#0d1b2a,#1b1035 60%,#000)}
+.app{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10px}
+.wall.light .app{color:#222}.wall.dark .app{color:#eee}
+.app svg{width:52px;height:52px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.masks{display:flex;gap:10px;align-items:center}
+.masks .m{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;color:#777}
+.masks svg{width:56px;height:56px}
+.layer svg{width:92px;height:92px}
+.mono{display:flex;gap:8px}
+.mono div{border-radius:12px;padding:12px 10px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:9.5px;flex:1}
+.mono .ml{background:#e8ecf6;color:#333}.mono .md{background:#151a24;color:#bbb}
+.mono svg{width:52px;height:52px}
+.notes{background:#151515;border:1px solid #2a2a2a;border-radius:14px;padding:16px 18px;font-size:12px;line-height:1.6;color:#ccc;display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin-top:6px}
+.notes h3{font-size:13.5px;color:#fff;margin-bottom:4px}.notes b{color:#fff}
+.notes code{background:#222;padding:0 4px;border-radius:3px;font-size:11px}
+.notes ul{padding-left:16px}
+.cur{display:flex;gap:10px;align-items:center;font-size:11px;color:#999;margin-bottom:14px}
+.cur img{width:40px;height:40px;border-radius:10px}
+</style></head><body>
+<h1>25 · Recupero app icon: 18 concepts</h1>
+<div class="sub">Each concept is drawn as an Android adaptive icon (108dp layer, 72dp visible, 66dp safe circle) and shown at launcher size on light and dark wallpapers, under the four common launcher masks, and as the Android 13+ monochrome themed icon. Neighbour icons are generic placeholders.</div>
+<div class="cur">Today: <b style="color:#fff">&nbsp;the default Expo placeholder (grey grid + circles) on a white adaptive background</b>, so any of these is an upgrade.</div>
+<div class="hd"><div>Concept</div><div>Master · small sizes</div><div>Light wallpaper</div><div>Dark wallpaper</div><div>Masks · full layer w/ safe zone</div><div>Themed (monochrome)</div></div>
+<div id="rows"></div>
+<div class="notes">
+<div><h3>Recommendation: 1 · Habit Loop</h3>
+It is the app's own idea in one shape: the Atomic Habits loop Cue → Craving → Routine → Reward, coloured with the app's existing palette (blue, pink, amber, green). It is a circle, so every launcher mask keeps it whole, and its monochrome version is just four arrows, which still reads clearly. It also stays legible at 24px.<br><br>
+<b>Runner-up: 6 · Cooldown Dial</b>, if you want to honour the original "track the cooldown of everything" idea. It is the simplest and boldest at tiny sizes, but it says "timer" more than "habits".</div>
+<div><h3>Other notes</h3><ul>
+<li><b>2 R Spark</b> is the most "brand-like" and very readable, but says little about what the app does.</li>
+<li><b>3 Sunrise</b> ties to recovery and the Sunlight feature, but sun icons are common (weather apps).</li>
+<li><b>4 Need Bars</b> is the most literal take on the Sims-style needs, but looks like a settings/list icon when small.</li>
+<li><b>5 Sprout Level</b> (a favourite) is warm (growth + XP ring) but the leaves get fiddly at 24px.</li>
+<li>Any concept can swap its background colour, and pieces can be combined (e.g. Loop arrows around the Sprout).</li>
+</ul></div>
+<div><h3>Shipping it (after you pick)</h3><ul>
+<li>Export <code>icon.png</code> (1024, full art), <code>adaptive-icon.png</code> (foreground only, art inside the 66dp circle), <code>monochrome-icon.png</code>, and set <code>adaptiveIcon.backgroundColor</code> (now <code>#ffffff</code>) plus <code>monochromeImage</code> in <code>app.config.ts</code>.</li>
+<li>Optionally a different tint for the Dev / Preview builds so they are easy to tell apart on the home screen.</li>
+<li>This is a <b>native change</b>: it bumps the fingerprint, so a new APK builds (~30 min) and older APKs stop getting OTA updates.</li>
+</ul></div>
+</div>
+<script>
+const P=(r,a)=>{const t=(a-90)*Math.PI/180;return[54+r*Math.cos(t),54+r*Math.sin(t)]};
+const f=n=>n.toFixed(2);
+function arc(r,a0,a1){const[x0,y0]=P(r,a0),[x1,y1]=P(r,a1);return `M${f(x0)} ${f(y0)} A${r} ${r} 0 ${a1-a0>180?1:0} 1 ${f(x1)} ${f(y1)}`}
+function wedge(r,a0,a1){const[x0,y0]=P(r,a0),[x1,y1]=P(r,a1);return `M54 54 L${f(x0)} ${f(y0)} A${r} ${r} 0 ${a1-a0>180?1:0} 1 ${f(x1)} ${f(y1)} Z`}
+function arrowHead(r,a,w,len){const[tx,ty]=P(r,a+len),[ix,iy]=P(r-w,a),[ox,oy]=P(r+w,a);return `M${f(ix)} ${f(iy)} L${f(tx)} ${f(ty)} L${f(ox)} ${f(oy)} Z`}
+
+// Each concept: bg (108 layer), fg (color), mono(c) single colour
+const C=[];
+// 1 Habit Loop
+(()=>{const cols=['#60a5fa','#f472b6','#fbbf24','#4ade80'];const r=22,sw=8.5;
+ const seg=(i,c,mono)=>{const a0=i*90+10,a1=i*90+62;return `<path d="${arc(r,a0,a1)}" fill="none" stroke="${mono||c}" stroke-width="${sw}" stroke-linecap="round"/><path d="${arrowHead(r,a1-2,8.5,18)}" fill="${mono||c}" stroke="${mono||c}" stroke-width="2" stroke-linejoin="round"/>`};
+ C.push({name:'1 · Habit Loop',tag:'pick',desc:'Four arrows chase each other in a circle: <b>Cue</b> (blue), <b>Craving</b> (pink), <b>Routine</b> (amber), <b>Reward</b> (green), the Atomic Habits loop the app is built on. Dark app background. <span class="good">Strong meaning, mask-proof, clean monochrome.</span>',
+ bg:`<defs><radialGradient id="g1" cx=".5" cy=".42" r=".7"><stop offset="0" stop-color="#262626"/><stop offset="1" stop-color="#0e0e0e"/></radialGradient></defs><rect width="108" height="108" fill="url(#g1)"/>`,
+ fg:cols.map((c,i)=>seg(i,c)).join('')+`<circle cx="54" cy="54" r="4.5" fill="#fff"/>`,
+ mono:c=>[0,1,2,3].map(i=>seg(i,'',c)).join('')+`<circle cx="54" cy="54" r="4.5" fill="${c}"/>`});})();
+// 2 R Spark
+(()=>{const R=c=>`<path d="M42 77 V33 H57 a12 12 0 0 1 0 24 H42 M53 57 L68 77" fill="none" stroke="${c}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const spark=(c,x,y,s)=>`<path d="M${x} ${y-s} Q${x+s*.18} ${y-s*.18} ${x+s} ${y} Q${x+s*.18} ${y+s*.18} ${x} ${y+s} Q${x-s*.18} ${y+s*.18} ${x-s} ${y} Q${x-s*.18} ${y-s*.18} ${x} ${y-s}Z" fill="${c}"/>`;
+ C.push({name:'2 · R Spark',desc:'A bold rounded <b>R</b> monogram with a level-up spark, on the app\'s amber. <span class="good">Most "brand" feel, readable at any size.</span> <span class="bad">Says nothing about habits on its own.</span>',
+ bg:`<defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs><rect width="108" height="108" fill="url(#g2)"/>`,
+ fg:R('#1a1300')+spark('#fff',74,34,8),mono:c=>R(c)+spark(c,74,34,8)});})();
+// 3 Sunrise
+(()=>{const draw=(sun,line,ray)=>{let s=`<path d="M37 64 A17 17 0 0 1 71 64 Z" fill="${sun}"/>`;
+  [-70,-35,0,35,70].forEach(a=>{const[x0,y0]=[54+23*Math.sin(a*Math.PI/180),64-23*Math.cos(a*Math.PI/180)],[x1,y1]=[54+30*Math.sin(a*Math.PI/180),64-30*Math.cos(a*Math.PI/180)];s+=`<line x1="${f(x0)}" y1="${f(y0)}" x2="${f(x1)}" y2="${f(y1)}" stroke="${ray}" stroke-width="5" stroke-linecap="round"/>`});
+  return s+`<line x1="27" y1="69" x2="81" y2="69" stroke="${line}" stroke-width="5" stroke-linecap="round"/><line x1="38" y1="78" x2="70" y2="78" stroke="${line}" stroke-width="5" stroke-linecap="round" opacity=".7"/>`};
+ C.push({name:'3 · Sunrise',desc:'A sun coming up over the horizon: <b>recovery</b> (recuperar) and the <b>Sunlight</b> tracker. Night-to-dawn gradient. <span class="good">Warm and calm.</span> <span class="bad">Close to many weather / alarm icons.</span>',
+ bg:`<defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2a5a"/><stop offset=".62" stop-color="#7c3a6b"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs><rect width="108" height="108" fill="url(#g3)"/>`,
+ fg:draw('#fbbf24','#fff','#fde68a'),mono:c=>draw(c,c,c)});})();
+// 4 Need Bars
+(()=>{const bars=[[38,.85,'#4ade80'],[54,.55,'#fbbf24'],[70,.25,'#f87171']];
+ const draw=(mono)=>bars.map(([y,p,c])=>`<circle cx="31" cy="${y}" r="5" fill="${mono||c}"/><rect x="40" y="${y-4.5}" width="40" height="9" rx="4.5" fill="${mono?'none':'#2e2e2e'}" ${mono?`stroke="${mono}" stroke-width="2"`:''}/><rect x="40" y="${y-4.5}" width="${Math.max(9,40*p)}" height="9" rx="4.5" fill="${mono||c}"/>`).join('');
+ C.push({name:'4 · Need Bars',desc:'Three <b>Sims-style need meters</b> draining at different rates (full, half, low), like the Needs panel on Cues. <span class="good">Very literal to the app.</span> <span class="bad">Reads as a list / settings icon at small sizes.</span>',
+ bg:`<rect width="108" height="108" fill="#161616"/>`,fg:draw(),mono:c=>draw(c)});})();
+// 5 Sprout Level
+(()=>{const draw=(ring,track,leaf,stem)=>`${track?`<circle cx="54" cy="54" r="27" fill="none" stroke="${track}" stroke-width="6"/>`:''}<path d="${arc(27,0,270)}" fill="none" stroke="${ring}" stroke-width="6" stroke-linecap="round"/>
+ <path d="M54 72 V52" stroke="${stem}" stroke-width="5" stroke-linecap="round"/>
+ <path d="M54 55 C52 44 44 40 35 41 C35 51 42 57 54 55Z" fill="${leaf}"/>
+ <path d="M54 51 C55 39 63 34 73 35 C73 46 65 52 54 51Z" fill="${leaf}"/>`;
+ C.push({name:'5 · Sprout Level',desc:'A sprout growing inside a <b>3/4-full XP ring</b>: habits grow, levels fill. <span class="good">Friendly, explains "growth + progress".</span> <span class="bad">Leaves get fiddly at 24px; plant icons are common.</span>',
+ bg:`<defs><radialGradient id="g5" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#1c3326"/><stop offset="1" stop-color="#0b1510"/></radialGradient></defs><rect width="108" height="108" fill="url(#g5)"/>`,
+ fg:draw('#fbbf24','#24372b','#4ade80','#4ade80'),mono:c=>draw(c,null,c,c)});})();
+// 6 Cooldown Dial
+(()=>{C.push({name:'6 · Cooldown Dial',tag:'alt',desc:'A game-style <b>ability cooldown</b> sweeping back to ready, from the README\'s original idea: "track the cooldowns of everything you do". <span class="good">Boldest silhouette, great at 24px.</span> <span class="bad">Reads more "timer" than "habits".</span>',
+ bg:`<rect width="108" height="108" fill="#121212"/>`,
+ fg:`<circle cx="54" cy="54" r="29" fill="none" stroke="#2f2f2f" stroke-width="4"/><circle cx="54" cy="54" r="24" fill="#2a2a2a"/><path d="${wedge(24,0,270)}" fill="#F9A825"/><line x1="54" y1="54" x2="54" y2="30" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="54" cy="54" r="4" fill="#fff"/>`,
+ mono:c=>`<circle cx="54" cy="54" r="29" fill="none" stroke="${c}" stroke-width="3.5"/><path d="${wedge(24,0,270)}" fill="${c}"/><circle cx="54" cy="54" r="24" fill="none" stroke="${c}" stroke-width="2"/>`});})();
+
+// 7 Battery horizontal + 8 vertical (2026-11-15: one connected outline incl. the terminal; cells fill 80%)
+(()=>{const cols=['#4ade80','#fbbf24','#f87171','#f472b6'];
+ const bg=id=>`<defs><radialGradient id="${id}" cx=".5" cy=".42" r=".7"><stop offset="0" stop-color="#262626"/><stop offset="1" stop-color="#0e0e0e"/></radialGradient></defs><rect width="108" height="108" fill="url(#${id})"/>`;
+ const line=(d,c)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="4" stroke-linejoin="round"/>`;
+ // Horizontal: body x24..80 y39..69, terminal y48..60 to x86; inner x26..78; 4px air gap; cells end at 80% of inner width
+ const hD='M31 39 H73 A7 7 0 0 1 80 46 V48 H84 A2 2 0 0 1 86 50 V58 A2 2 0 0 1 84 60 H80 V62 A7 7 0 0 1 73 69 H31 A7 7 0 0 1 24 62 V46 A7 7 0 0 1 31 39 Z';
+ const hx0=30,hx1=26+52*0.8,g=3,hw=(hx1-hx0-3*g)/4;
+ const hBars=m=>cols.map((c,i)=>`<rect x="${f(hx0+i*(hw+g))}" y="45" width="${f(hw)}" height="18" rx="2" fill="${m||c}"/>`).join('');
+ C.push({name:'7 · Recharge',tag:'new',desc:'A battery at <b>80% charge</b>: one continuous outline including the terminal, four cells in the header Stats icon colours (green, amber, red, pink) that never touch each other or the casing. <span class="good">Says "recovery" instantly.</span> <span class="bad">Battery icons are common.</span>',
+  bg:bg('g7'),fg:line(hD,'#fff')+hBars(),mono:c=>line(hD,c)+hBars(c)});
+ // Vertical: body x39..69 y29..83, terminal x48..60 up to y24; inner y31..81; cells fill bottom 80% of inner height, green at the bottom
+ const vD='M39 36 A7 7 0 0 1 46 29 H48 V26 A2 2 0 0 1 50 24 H58 A2 2 0 0 1 60 26 V29 H62 A7 7 0 0 1 69 36 V76 A7 7 0 0 1 62 83 H46 A7 7 0 0 1 39 76 Z';
+ const vy1=77,vy0=81-50*0.8,vh=(vy1-vy0-3*g)/4;
+ const vBars=m=>cols.map((c,i)=>`<rect x="45" y="${f(vy1-vh-i*(vh+g))}" width="18" height="${f(vh)}" rx="2" fill="${m||c}"/>`).join('');
+ C.push({name:'8 · Recharge (vertical)',tag:'new',desc:'The same battery standing up, like a phone\'s status-bar battery: cells stack from the bottom (green, amber, red, pink) to <b>80%</b>. <span class="good">Fills the round mask better and leaves room above.</span> <span class="bad">Cells are thinner at 24px.</span>',
+  bg:bg('g8'),fg:line(vD,'#fff')+vBars(),mono:c=>line(vD,c)+vBars(c)});
+})();
+
+// 9-11 Plant + battery fusions (2026-11-15 16:46)
+(()=>{const cols=['#4ade80','#fbbf24','#f87171','#f472b6'];
+ const bg=id=>`<defs><radialGradient id="${id}" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#1c3326"/><stop offset="1" stop-color="#0b1510"/></radialGradient></defs><rect width="108" height="108" fill="url(#${id})"/>`;
+ const line=(d,c)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`;
+ const fill=(d,c)=>`<path d="${d}" fill="${c}"/>`;
+ // 9 (v2,  16:51): Planter Battery stood upright: slim body, real + terminal on top, sprout grows from the terminal
+ const aBody='M43 49 A7 7 0 0 1 50 42 V39 A2 2 0 0 1 52 37 H56 A2 2 0 0 1 58 39 V42 A7 7 0 0 1 65 49 V77 A7 7 0 0 1 58 84 H50 A7 7 0 0 1 43 77 Z M54 37 V30';
+ const aLeaves='M54 33 C52 27 47 24 41 25 C41 31 46 34 54 33Z M54 30 C55 24 60 21 66 22 C66 28 61 31 54 30Z';
+ const ag=2.5,ay1=78,ay0=82-38*0.8,ah=(ay1-ay0-3*ag)/4;
+ const aBars=m=>cols.map((c,i)=>`<rect x="49" y="${f(ay1-ah-i*(ah+ag))}" width="10" height="${f(ah)}" rx="1.8" fill="${m||c}"/>`).join('');
+ C.push({name:'9 · Sprout Battery',tag:'new',desc:'The Planter battery <b>stood upright</b>: slim body, a real <b>+ terminal</b> on top, and the sprout growing out of the terminal. Cells at 80%, green at the bottom. <span class="good">Tall, single silhouette.</span> <span class="bad">Cells are thin at 24px.</span>',
+  bg:bg('g9'),fg:`<g transform="translate(54 55.5) scale(.9) translate(-54 -54)">${line(aBody,'#fff')+fill(aLeaves,'#4ade80')+aBars()}</g>`,mono:c=>`<g transform="translate(54 55.5) scale(.9) translate(-54 -54)">${line(aBody,c)+fill(aLeaves,c)+aBars(c)}</g>`});
+ // 10: horizontal battery as a planter, sprout growing from its top edge
+ const bBody='M34 48 H70 A7 7 0 0 1 77 55 V56 H80 A2 2 0 0 1 82 58 V62 A2 2 0 0 1 80 64 H77 V65 A7 7 0 0 1 70 72 H34 A7 7 0 0 1 27 65 V55 A7 7 0 0 1 34 48 Z M52 48 V37';
+ const bLeaves='M52 40 C50 33 44 29 37 30 C37 37 43 41 52 40Z M52 37 C53 30 59 26 67 27 C67 34 61 38 52 37Z';
+ const g=3,bx0=33,bx1=29+46*0.8,bw=(bx1-bx0-3*g)/4;
+ const bBars=m=>cols.map((c,i)=>`<rect x="${f(bx0+i*(bw+g))}" y="54" width="${f(bw)}" height="12" rx="2" fill="${m||c}"/>`).join('');
+ C.push({name:'10 · Planter Battery',tag:'new',desc:'The horizontal battery (80%) with a <b>sprout growing out of its top</b>, like a plant in a pot. One connected outline. <span class="good">Both ideas clear at a glance, chunky cells.</span> <span class="bad">Busiest of the three.</span>',
+  bg:bg('g10'),fg:line(bBody,'#fff')+fill(bLeaves,'#4ade80')+bBars(),mono:c=>line(bBody,c)+fill(bLeaves,c)+bBars(c)});
+ // 11: a leaf IS the battery; its stem is the terminal, cells fill 80% from the bottom, clipped inside a smaller leaf so they never touch the outline
+ const leaf='M54 21 C72 31 76 51 66 67 C62 73 58 75 54 76 C50 75 46 73 42 67 C32 51 36 31 54 21Z';
+ const cBody=leaf+' M54 76 V85';
+ const cg=3,cy1=69,cy0=69-(69-29)*0.8,ch=(cy1-cy0-3*cg)/4;
+ const cBars=(m,id)=>`<defs><clipPath id="${id}"><path d="${leaf}" transform="translate(54 49) scale(.8) translate(-54 -49)"/></clipPath></defs><g clip-path="url(#${id})">`+cols.map((c,i)=>`<rect x="30" y="${f(cy1-ch-i*(ch+cg))}" width="48" height="${f(ch)}" fill="${m||c}"/>`).join('')+'</g>';
+ C.push({name:'11 · Leaf Battery',tag:'new',desc:'A single <b>leaf that is the battery</b>: its stem is the terminal, and the four coloured cells fill it to 80% from the bottom with a gap all round. <span class="good">Most original, one simple shape.</span> <span class="bad">"Battery" is subtler; reads first as a leaf.</span>',
+  bg:bg('g11'),fg:line(cBody,'#fff')+cBars(null,'gclip'),mono:c=>line(cBody,c)+cBars(c,'gclipm')});
+})();
+
+// 12-14 UI-matched minimal set (2026-11-16: battery plant feels silly vs the UI)
+(()=>{const cols=['#4ade80','#fbbf24','#f87171','#f472b6'];
+ const bg=`<rect width="108" height="108" fill="#121212"/>`;
+ // 12: the header StatsIcon itself (bar heights 160/448/256/368 of 512)
+ const fr=[160,448,256,368].map(v=>v/512),bw=8.5,gp=5,x0=54-(4*bw+3*gp)/2,base=73,H=40;
+ const bars=m=>fr.map((v,i)=>`<rect x="${f(x0+i*(bw+gp))}" y="${f(base-H*v)}" width="${bw}" height="${f(H*v)}" rx="${bw/2}" fill="${m||cols[i]}"/>`).join('');
+ C.push({name:'12 · Stats Bars',tag:'new',desc:'The <b>header Stats icon</b> blown up: four rounded bars in the app\'s type colours on the app\'s own #121212. <span class="good">Matches the UI exactly; flat, calm, crisp at 24px.</span> <span class="bad">Generic "analytics" look on its own.</span>',
+  bg,fg:bars(),mono:c=>bars(c)});
+ // 13: R wordmark letter (Google Sans Bold, the title font) with a 4-colour underline
+ const R=c=>`<text x="54" y="69" text-anchor="middle" font-family="GSB,Google Sans,sans-serif" font-weight="700" font-size="44" fill="${c}">R</text>`;
+ const ul=m=>cols.map((c,i)=>`<rect x="${f(37+i*9)}" y="76" width="7" height="4" rx="2" fill="${m||c}"/>`).join('');
+ C.push({name:'13 · R Wordmark',tag:'new',desc:'The <b>R from the "Recupero" title</b> (Google Sans Bold, white) with a short four-colour underline. <span class="good">Ties the icon to the header wordmark; most "brand".</span> <span class="bad">Letter icons say little about the app.</span>',
+  bg,fg:R('#fff')+ul(),mono:c=>R(c)+ul(c)});
+ // 14: four-colour segmented ring, no arrows
+ const ring=m=>cols.map((c,i)=>`<path d="${arc(23,i*90+12,i*90+78)}" fill="none" stroke="${m||c}" stroke-width="8" stroke-linecap="round"/>`).join('');
+ C.push({name:'14 · Four-colour Ring',tag:'new',desc:'A calmer take on the Habit Loop: four <b>flat arc segments</b> (no arrows) in the same colours, like a progress ring split into Cue, Craving, Routine, Reward. <span class="good">Simple, round, fits the dark UI.</span> <span class="bad">Abstract; meaning comes from the app.</span>',
+  bg,fg:ring(),mono:c=>ring(c)});
+})();
+
+// 15-17 Sprout Level + four colours on the 3/4 ring (2026-11-16)
+(()=>{const cols=['#4ade80','#fbbf24','#f87171','#f472b6'];
+ const sproutBg=id=>`<defs><radialGradient id="${id}" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#1c3326"/><stop offset="1" stop-color="#0b1510"/></radialGradient></defs><rect width="108" height="108" fill="url(#${id})"/>`;
+ const darkBg=`<rect width="108" height="108" fill="#121212"/>`;
+ const sprout=(leaf,stem)=>`<path d="M54 72 V52" stroke="${stem}" stroke-width="5" stroke-linecap="round"/><path d="M54 55 C52 44 44 40 35 41 C35 51 42 57 54 55Z" fill="${leaf}"/><path d="M54 51 C55 39 63 34 73 35 C73 46 65 52 54 51Z" fill="${leaf}"/>`;
+ const track=c=>`<circle cx="54" cy="54" r="27" fill="none" stroke="${c}" stroke-width="6"/>`;
+ // segmented: 4 arcs over 0..270deg, 16deg gaps
+ const segs=m=>cols.map((c,i)=>{const a0=i*(270+16)/4,a1=a0+(270+16)/4-16;return `<path d="${arc(27,a0,a1)}" fill="none" stroke="${m||c}" stroke-width="6" stroke-linecap="round"/>`}).join('');
+ // smooth blend through the four colours
+ const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+ const mix=(a,b,t)=>'rgb('+hex(a).map((v,i)=>Math.round(v+(hex(b)[i]-v)*t)).join(',')+')';
+ const colAt=t=>{const x=t*3,i=Math.min(2,Math.floor(x));return mix(cols[i],cols[i+1],x-i)};
+ const blend=()=>{let o='';const n=90;for(let k=0;k<n;k++){o+=`<path d="${arc(27,k*3,k*3+3.4)}" fill="none" stroke="${colAt(k/(n-1))}" stroke-width="6"/>`}
+  const[sx,sy]=P(27,0),[ex,ey]=P(27,270);return o+`<circle cx="${f(sx)}" cy="${f(sy)}" r="3" fill="${cols[0]}"/><circle cx="${f(ex)}" cy="${f(ey)}" r="3" fill="${cols[3]}"/>`};
+ const plain=c=>`<path d="${arc(27,0,270)}" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round"/>`;
+ C.push({name:'15 · Sprout Segments',tag:'new',desc:'Sprout Level with the <b>3/4 ring split into four segments</b>: green, amber, red, pink (the Stats colours), on the green-black background. <span class="good">Keeps the plant; colours tie it to the UI.</span>',
+  bg:sproutBg('g15'),fg:track('#24372b')+segs()+sprout('#4ade80','#4ade80'),mono:c=>segs(c)+sprout(c,c)});
+ C.push({name:'16 · Sprout Segments, app dark',tag:'new',desc:'Same as 15 on the app\'s own <b>#121212</b> background with a neutral grey track. <span class="good">Closest to how the app itself looks.</span>',
+  bg:darkBg,fg:track('#262626')+segs()+sprout('#4ade80','#4ade80'),mono:c=>segs(c)+sprout(c,c)});
+ C.push({name:'17 · Sprout Spectrum',tag:'new',desc:'The ring as one <b>smooth sweep</b> blending green → amber → red → pink, on #121212. <span class="good">Softer, feels like a single level bar.</span> <span class="bad">Middle colours blur a little at 24px.</span>',
+  bg:darkBg,fg:track('#262626')+blend()+sprout('#4ade80','#4ade80'),mono:c=>plain(c)+sprout(c,c)});
+})();
+
+// 18 Sprout Spectrum with the gradient reversed (2026-11-16)
+(()=>{const cols=['#f472b6','#f87171','#fbbf24','#4ade80'];
+ const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+ const mix=(a,b,t)=>'rgb('+hex(a).map((v,i)=>Math.round(v+(hex(b)[i]-v)*t)).join(',')+')';
+ const colAt=t=>{const x=t*3,i=Math.min(2,Math.floor(x));return mix(cols[i],cols[i+1],x-i)};
+ const blend=()=>{let o='';const n=90;for(let k=0;k<n;k++){o+=`<path d="${arc(27,k*3,k*3+3.4)}" fill="none" stroke="${colAt(k/(n-1))}" stroke-width="6"/>`}
+  const[sx,sy]=P(27,0),[ex,ey]=P(27,270);return o+`<circle cx="${f(sx)}" cy="${f(sy)}" r="3" fill="${cols[0]}"/><circle cx="${f(ex)}" cy="${f(ey)}" r="3" fill="${cols[3]}"/>`};
+ const sprout=(leaf,stem)=>`<path d="M54 72 V52" stroke="${stem}" stroke-width="5" stroke-linecap="round"/><path d="M54 55 C52 44 44 40 35 41 C35 51 42 57 54 55Z" fill="${leaf}"/><path d="M54 51 C55 39 63 34 73 35 C73 46 65 52 54 51Z" fill="${leaf}"/>`;
+ C.push({name:'18 · Spectrum reversed',tag:'new',desc:'17 with the sweep <b>reversed</b>: pink at the top, through red and amber, ending <b>green</b> at the end of the ring. <span class="good">Reads as "low → full": the ring ends on green, like a need refilling.</span> Pink at the top also separates the ring from the green leaves better than 17.',
+  bg:`<rect width="108" height="108" fill="#121212"/>`,fg:`<circle cx="54" cy="54" r="27" fill="none" stroke="#262626" stroke-width="6"/>`+blend()+sprout('#4ade80','#4ade80'),
+  mono:c=>`<path d="${arc(27,0,270)}" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round"/>`+sprout(c,c)});
+})();
+
+const masks={circle:'<circle cx="54" cy="54" r="36"/>',squircle:'<path d="M54 18 C80 18 90 28 90 54 C90 80 80 90 54 90 C28 90 18 80 18 54 C18 28 28 18 54 18Z"/>',rounded:'<rect x="18" y="18" width="72" height="72" rx="16"/>',teardrop:'<path d="M54 18 H90 V54 A36 36 0 0 1 54 90 A36 36 0 0 1 18 54 A36 36 0 0 1 54 18Z"/>'};
+let uid=0;
+function icon(c,shape='circle',size){const id='m'+(uid++);return `<svg viewBox="18 18 72 72" ${size?`width="${size}" height="${size}"`:''}><defs><clipPath id="${id}">${masks[shape]}</clipPath></defs><g clip-path="url(#${id})">${c.bg.replace(/id="(g\w+)"/g,`id="$1${id}"`).replace(/url\(#(g\w+)\)/g,`url(#$1${id})`)}${c.fg}</g></svg>`}
+function layer(c){const id='L'+(uid++);return `<svg viewBox="0 0 108 108">${c.bg.replace(/id="(g\w+)"/g,`id="$1${id}"`).replace(/url\(#(g\w+)\)/g,`url(#$1${id})`)}${c.fg}<rect x="18" y="18" width="72" height="72" fill="none" stroke="#fff" stroke-width=".8" stroke-dasharray="2 2" opacity=".8"/><circle cx="54" cy="54" r="33" fill="none" stroke="#0ff" stroke-width=".9" stroke-dasharray="3 2"/></svg>`}
+function monoIcon(c,bg,fg){return `<svg viewBox="18 18 72 72"><circle cx="54" cy="54" r="36" fill="${bg}"/>${c.mono(fg)}</svg>`}
+const neighbours=[['#4285f4','Clock','<circle cx="54" cy="54" r="18" fill="none" stroke="#fff" stroke-width="5"/><path d="M54 42 V54 L62 60" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>'],['#34a853','Notes','<rect x="40" y="36" width="28" height="36" rx="4" fill="#fff"/>'],['#ea4335','Camera','<circle cx="54" cy="56" r="12" fill="#fff"/>'],['#7c4dff','Music','<circle cx="48" cy="64" r="7" fill="#fff"/><path d="M54 64 V38 L66 42" stroke="#fff" stroke-width="5" fill="none"/>'],['#f4b400','Files','<rect x="38" y="42" width="32" height="26" rx="4" fill="#fff"/>'],['#00897b','Maps','<path d="M54 36 a12 12 0 0 1 12 12 c0 10 -12 22 -12 22 s-12 -12 -12 -22 a12 12 0 0 1 12 -12z" fill="#fff"/>'],['#5f6368','Settings','<circle cx="54" cy="54" r="13" fill="none" stroke="#fff" stroke-width="6"/>']];
+const nb=(i)=>{const[c,l,g]=neighbours[i%neighbours.length];return `<div class="app"><svg viewBox="18 18 72 72"><circle cx="54" cy="54" r="36" fill="${c}"/>${g}</svg>${l}</div>`};
+function wall(c,cls,offset){let h='';const slots=8,me=offset%8;for(let i=0;i<slots;i++){h+=i===me?`<div class="app">${icon(c)}Recupero</div>`:nb(i+offset)}return `<div class="wall ${cls}">${h}</div>`}
+document.getElementById('rows').innerHTML=C.map((c,i)=>`<div class="row ${c.tag==='pick'||c.tag==='new'?'rec':''}">
+<div><h2>${c.name}${c.tag==='pick'?'<span class="pick">PICK</span>':c.tag==='alt'?'<span class="alt">RUNNER-UP</span>':c.tag==='new'?'<span class="pick">NEW</span>':''}</h2><div class="desc">${c.desc}</div></div>
+<div class="master">${icon(c,'squircle',120)}<div class="sizes"><div>${icon(c,'circle',48)}<span>48</span></div><div>${icon(c,'circle',32)}<span>32</span></div><div>${icon(c,'circle',24)}<span>24</span></div></div></div>
+${wall(c,'light',i+1)}${wall(c,'dark',i+3)}
+<div class="masks"><div class="m layer">${layer(c)}108dp layer</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">${['circle','squircle','rounded','teardrop'].map(s=>`<div class="m">${icon(c,s)}${s}</div>`).join('')}</div></div>
+<div class="mono"><div class="ml">${monoIcon(c,'#d8e2ff','#1b2c4e')}Light theme</div><div class="md">${monoIcon(c,'#2a3550','#d9e2ff')}Dark theme</div></div>
+</div>`).join('');
+</script></body></html>

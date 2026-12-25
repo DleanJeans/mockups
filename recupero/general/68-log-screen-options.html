@@ -1,0 +1,89 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="mockup-date" content="2026-12-06T16:25:21+07:00"><title>Claude screen with subs</title><style>*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0a0a;color:#ddd;font-family:Roboto,"Noto Sans",system-ui,sans-serif;padding:28px 32px;width:1960px}
+h1{font-size:26px;color:#fff;margin-bottom:6px}.lead{color:#999;font-size:15px;margin-bottom:22px;max-width:1800px}
+.row{display:flex;gap:44px}.col{width:412px}.lab{height:92px;font-size:15px;color:#bbb;line-height:1.45}.lab b{color:#fff;font-size:18px}
+.rec{background:#fbbf24;color:#000;font-size:11px;font-weight:800;border-radius:5px;padding:2px 6px;margin-left:6px;vertical-align:3px}
+.phone{width:412px;height:915px;background:#121212;border-radius:28px;overflow:hidden;position:relative;border:1px solid #333}
+.sb{height:28px;display:flex;justify-content:space-between;padding:6px 22px;font-size:12px;color:#ccc}
+.top{height:54px;display:flex;align-items:center;padding:0 14px 0 22px;gap:14px}.back{font-size:24px;color:#ddd}
+.ai{width:44px;height:44px;border-radius:12px;background:#d97757;color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center}
+.ttl{flex:1;font-size:24px;font-weight:800;color:#fff}
+.sum{margin:6px 18px 10px;background:#1e1e1e;border-radius:18px;padding:10px 12px}
+.pr{display:flex;gap:8px;align-items:center;flex-wrap:nowrap}
+.pill{height:32px;border-radius:12px;background:#2a2a2a;display:flex;align-items:center;gap:8px;padding:0 10px;color:#bbb;font-size:14px;white-space:nowrap}
+.rk{font-weight:800;font-size:13px;border-radius:7px;padding:3px 6px;white-space:nowrap}
+.sss{background:#4a1d1d;color:#f87171}.ra{background:#3b2f1a;color:#fbbf24}.rc{background:#14361f;color:#4ade80}.rt{background:#262626;color:#888}
+.mb{width:46px;height:5px;border-radius:3px;background:#3a3a3a;overflow:hidden}.mb i{display:block;height:100%}
+.dec{background:#3b3416;color:#facc15;font-weight:700}
+.chev{margin-left:auto;color:#aaa;font-size:16px}
+.k{color:#888;font-size:11px;letter-spacing:1.2px;margin:10px 0 4px;font-weight:600}
+.xr{display:flex;align-items:center;gap:8px;white-space:nowrap}.xr .bar{flex:1;height:5px;background:#333;border-radius:3px;overflow:hidden}.xr .bar i{display:block;height:100%}.xr span{color:#999;font-size:12px;min-width:56px;text-align:right}.xr .rk{min-width:0;text-align:center}
+.sec{display:flex;align-items:center;padding:0 22px;height:30px;color:#888;font-size:12px;letter-spacing:1.4px;font-weight:600}
+.subs{display:flex;gap:6px;margin:0 18px 8px}.st{flex:1;min-width:0;background:#1e1e1e;border-radius:14px;padding:9px 8px;border:1.5px solid transparent}
+.st .n{color:#eee;font-weight:700;font-size:12px;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.st .l{display:flex;align-items:center;gap:6px;margin-top:6px}.st .t{color:#888;font-size:11px;margin-top:5px;white-space:nowrap}
+.st .bar{flex:1;height:4px;background:#333;border-radius:2px;overflow:hidden}.st .bar i{display:block;height:100%}
+.st.sel{border-color:#4ade80;background:#17241b}
+.log{margin:0 18px;background:#1e1e1e;border-radius:16px;padding:12px 16px;display:flex;align-items:flex-start;gap:10px}
+.lm{flex:1;min-width:0}.lt{color:#fff;font-size:17px;white-space:nowrap}.lt small{font-size:14px;color:#ddd}.la{color:#888;font-size:14px;margin-top:4px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.xp{color:#4ade80;font-weight:800;font-size:15px;white-space:nowrap}.xp.no{color:#666;font-weight:600}
+.tag{font-size:12px;font-weight:700;border-radius:9px;padding:2px 8px;white-space:nowrap}.g{background:rgba(74,222,128,.14);color:#4ade80}.p{background:rgba(192,132,252,.16);color:#c084fc}.o{background:#2a2a2a;color:#999}.u{border:1px dashed #a3893b;color:#fbbf24}
+.gap{height:34px;display:flex;align-items:center;justify-content:center;color:#666;font-size:12px;position:relative}.gap::before{content:"";position:absolute;left:50%;top:3px;bottom:3px;width:1px;background:#333}.gap span{background:#121212;padding:0 4px;position:relative}
+.bot{position:absolute;left:18px;right:18px;bottom:40px;height:54px;display:flex;gap:8px}.more{width:54px;border-radius:16px;background:#2a2a2a;color:#ccc;display:flex;align-items:center;justify-content:center;font-size:20px}
+.split{flex:1;display:flex;border-radius:18px;overflow:hidden}.stt{flex:1;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;white-space:nowrap}.stt small{font-size:12px;color:#555}.lg{width:76px;background:#e4e4e4;color:#222;display:flex;align-items:center;justify-content:center;font-size:17px}
+.sys{position:absolute;left:0;right:0;bottom:0;height:24px;background:#000}
+.tabs{display:flex;gap:6px;padding:2px 18px 8px;white-space:nowrap;overflow:hidden}.tb{height:34px;border-radius:17px;border:1px solid #333;background:#1a1a1a;color:#999;display:flex;align-items:center;gap:6px;padding:0 11px;font-weight:700;font-size:13px;flex-shrink:0}.tb.on{background:#fff;color:#000;border-color:#fff}
+.tb .rk{font-size:11px;padding:1px 5px}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.6)}.sheet{position:absolute;left:0;right:0;bottom:0;background:#1a1a1a;border-radius:22px 22px 0 0;padding:10px 18px 44px}
+.grab{width:40px;height:4px;background:#444;border-radius:2px;margin:0 auto 14px}.sh{color:#fff;font-weight:800;font-size:18px}.ss{color:#888;font-size:13px;margin:3px 0 12px}
+.opt{height:52px;border-radius:14px;background:#222;border:1px solid #2e2e2e;margin-bottom:7px;display:flex;align-items:center;padding:0 14px;gap:12px}.opt .nm{flex:1;color:#eee;font-weight:700;font-size:15px}.opt .xx{color:#888;font-size:12px;white-space:nowrap}.opt.sel{border-color:#4ade80;background:rgba(74,222,128,.08)}
+.sbar{height:42px;border-radius:12px;display:flex;overflow:hidden;position:relative;margin-top:4px}.sbar div{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;white-space:nowrap}
+.knob{position:absolute;top:0;bottom:0;width:6px;background:#fff;border-radius:3px}
+.axis{display:flex;justify-content:space-between;color:#666;font-size:11px;margin-top:5px}
+.btn{height:46px;border-radius:23px;background:#4ade80;color:#000;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;margin-top:12px}
+.notes{margin-top:26px;max-width:1800px;font-size:16px;line-height:1.55;color:#bbb}.notes p{margin-bottom:10px}.notes b{color:#fff}
+.now img{width:412px;display:block;margin-top:44px}
+
+.logc{margin:0 18px 6px;background:#1e1e1e;border-radius:14px;padding:9px 14px;display:flex;align-items:center;gap:8px;min-height:52px}
+.logc .tr{flex:1;color:#eee;font-size:16px;font-weight:600;white-space:nowrap}
+.rc2{display:flex;flex-direction:column;align-items:flex-end;min-width:58px;flex-shrink:0}.rc2 b{color:#fff;font-size:16px;white-space:nowrap}.rc2 i{font-style:normal;color:#4ade80;font-size:12px;font-weight:700;white-space:nowrap}.rc2 i.no{color:#666;font-weight:500}
+.man{color:#888;font-size:11px;border:1px solid #3a3a3a;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.sech{display:flex;align-items:center;padding:0 22px;height:34px;color:#888;font-size:12px;letter-spacing:1.4px;font-weight:600}.sech .sp{flex:1}
+.gt{display:flex;align-items:center;gap:6px;letter-spacing:0;color:#999;font-weight:500;font-size:12px}
+.tog{width:32px;height:18px;border-radius:9px;background:#3a3a3a;position:relative}.tog::after{content:"";position:absolute;left:3px;top:3px;width:12px;height:12px;border-radius:6px;background:#888}
+.tog.on{background:#4ade80}.tog.on::after{left:auto;right:3px;background:#000}
+.gap2{height:22px;display:flex;align-items:center;justify-content:center;color:#666;font-size:11px;margin:-2px 0 4px}
+.zoom{width:412px}.zb{background:#151515;border:1px solid #2a2a2a;border-radius:14px;padding:16px;font-size:14px;line-height:1.55;color:#bbb;margin-bottom:14px}.zb b{color:#fff}
+
+.wc{margin:6px 18px 0;background:#1e1e1e;border-radius:16px;padding:12px 14px}
+.wr{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.dt{height:36px;border-radius:12px;background:#2a2a2a;display:flex;align-items:center;gap:8px;padding:0 12px;color:#eee;font-size:15px;font-weight:600}
+.dt small{color:#888;font-weight:500;font-size:13px}
+.tbx{flex:1;height:52px;border-radius:12px;background:#2a2a2a;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tbx b{color:#fff;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.5px}.tbx small{color:#888;font-size:10px;letter-spacing:1.2px;font-weight:700}
+.dur{display:flex;flex-direction:column;align-items:center;min-width:56px}.dur b{color:#4ade80;font-size:15px;font-weight:800}.dur i{width:44px;height:2px;background:#4ade80;margin:3px 0;opacity:.6}.dur small{color:#777;font-size:10px}
+.one{height:44px;border-radius:12px;background:#2a2a2a;display:flex;align-items:center;padding:0 12px;color:#fff;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.lbl{color:#888;font-size:12px;letter-spacing:1.4px;font-weight:600;margin:16px 22px 8px}
+.crow{display:flex;align-items:center;gap:8px;margin:0 18px 8px;white-space:nowrap;overflow:hidden}
+.ck{width:46px;color:#888;font-size:12px;font-weight:600;flex-shrink:0}
+.cp{height:36px;border-radius:18px;border:1px solid #333;background:#1a1a1a;color:#ccc;display:flex;align-items:center;gap:6px;padding:0 12px;font-size:14px;flex-shrink:0}
+.cp.on{border-color:#2d6a40;background:#173322;color:#4ade80;font-weight:700}.cp.more{border-color:#2d6a40;color:#4ade80;font-weight:700}
+.cwrap{display:flex;flex-wrap:wrap;gap:8px;margin:0 18px 8px 72px}
+.ph{width:22px;height:22px;border-radius:5px;background:#555;display:inline-block}
+.notes2{margin:0 18px;height:70px;border-radius:14px;background:#1e1e1e;color:#666;font-size:14px;padding:12px 14px}
+.save{position:absolute;left:18px;right:18px;bottom:40px;height:56px;display:flex;gap:8px}.trash{width:56px;border-radius:16px;background:#2a2a2a;color:#f87171;display:flex;align-items:center;justify-content:center;font-size:20px}
+.sv{flex:1;border-radius:18px;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;gap:12px;font-size:18px}.sv span{background:#d1fae5;color:#15803d;font-weight:800;border-radius:9px;padding:3px 9px;font-size:16px}
+.subr{display:flex;gap:6px;margin:0 18px}.subr .cp{flex:1 1 auto;justify-content:center;padding:0 9px;font-size:13px;white-space:nowrap}
+.hint2{color:#666;font-size:11px;text-align:center;margin:-2px 0 6px}
+.now2 img{width:412px;display:block}
+</style></head><body>
+<h1>68 · Log / Edit log screen</h1>
+<div class="lead">Title "Edit log: Claude" ("Log: Claude" for a new log). Info card (rank, Just now, decay) hidden. Date + start/end + duration shrink from about 45% of the screen to one card. New "For" row picks the sub (only shows on behaviours with subs). Cues get one row per type with a "+N ▾" pill like Routines' category pills; selected cues always come first.</div>
+<div class="row">
+<div class="col"><div class="lab"><b>Now</b><br>Your screenshot.</div><div class="phone now2" style="background:#121212"><div style="padding:40px 16px;color:#888;text-align:center">Screenshot left out</div></div></div>
+<div class="col"><div class="lab"><b>A · Two-row time card</b><br>Date + duration on top, Start / End boxes below (tap a box to edit, same wheel as today). About 128 dp instead of about 400.</div><div class="phone"><div class="sb"><span>16:24</span><span>▾ ◉ 82%</span></div><div class="top"><span class="back">‹</span><div class="ai">✳</div><div class="ttl">Edit log: Claude</div></div><div class="wc"><div class="wr"><div class="dt">📅 Dec 6 <small>Today</small></div><span style="flex:1"></span><span style="color:#888;font-size:13px">duration</span><b style="color:#4ade80;font-size:17px">42m</b></div><div class="wr" style="margin-top:10px"><div class="tbx"><small>START</small><b>15:30</b></div><div class="dur"><i></i></div><div class="tbx"><small>END</small><b>16:12</b></div></div></div><div class="lbl">FOR</div><div class="subr"><div class="cp on">🌱 Recupero</div><div class="cp">🎵 Lyricsionary</div><div class="cp">💬 Others</div><div class="cp" style="flex:0 0 44px">✂</div></div><div class="lbl" style="display:flex">CUES<span style="flex:1"></span><span style="letter-spacing:0;font-weight:500;color:#666">swipe down to show all</span></div><div class="crow"><span class="ck">Place</span><div class="cp on">🏠 Home</div><div class="cp"><span class="ph" style="background:#ddd"></span> Gaming Cafe</div><div class="cp more">+9 ▾</div></div><div class="crow"><span class="ck">Mood</span><div class="cp">😄 Great</div><div class="cp">🙂 Good</div><div class="cp more">+4 ▾</div></div><div class="crow"><span class="ck">Body</span><div class="cp">💧 Thirsty</div><div class="cp">🥱 Tired</div><div class="cp more">+4 ▾</div></div><div class="lbl">NOTES</div><div class="notes2">Optional notes...</div><div class="save"><div class="trash">🗑</div><div class="sv">Save <span>+42 XP</span></div></div><div class="sys"></div></div></div>
+<div class="col"><div class="lab"><b>B · One-row time strip</b><span class="rec">RECOMMENDED</span><br>Date · Start · duration · End in a single 64 dp row. Tap any part to edit it. Saves the most room.</div><div class="phone"><div class="sb"><span>16:24</span><span>▾ ◉ 82%</span></div><div class="top"><span class="back">‹</span><div class="ai">✳</div><div class="ttl">Edit log: Claude</div></div><div class="wc" style="padding:10px"><div class="wr"><div class="one" style="font-size:15px;font-weight:600;padding:0 10px">📅 Today</div><div class="one" style="flex:1;justify-content:center">15:30</div><div class="dur" style="min-width:44px"><b>42m</b><i style="width:30px"></i></div><div class="one" style="flex:1;justify-content:center">16:12</div></div></div><div class="lbl">FOR</div><div class="subr"><div class="cp on">🌱 Recupero</div><div class="cp">🎵 Lyricsionary</div><div class="cp">💬 Others</div><div class="cp" style="flex:0 0 44px">✂</div></div><div class="lbl" style="display:flex">CUES<span style="flex:1"></span><span style="letter-spacing:0;font-weight:500;color:#666">swipe down to show all</span></div><div class="crow"><span class="ck">Place</span><div class="cp on">🏠 Home</div><div class="cp"><span class="ph" style="background:#ddd"></span> Gaming Cafe</div><div class="cp more">+9 ▾</div></div><div class="crow"><span class="ck">Mood</span><div class="cp">😄 Great</div><div class="cp">🙂 Good</div><div class="cp more">+4 ▾</div></div><div class="crow"><span class="ck">Body</span><div class="cp">💧 Thirsty</div><div class="cp">🥱 Tired</div><div class="cp more">+4 ▾</div></div><div class="lbl">NOTES</div><div class="notes2">Optional notes...</div><div class="save"><div class="trash">🗑</div><div class="sv">Save <span>+42 XP</span></div></div><div class="sys"></div></div></div>
+<div class="col"><div class="lab"><b>B with Place expanded</b><br>Tap "+9 ▾" or swipe down on the row: it wraps to show every place; "▴" folds it back. Each type opens on its own.</div><div class="phone"><div class="sb"><span>16:24</span><span>▾ ◉ 82%</span></div><div class="top"><span class="back">‹</span><div class="ai">✳</div><div class="ttl">Edit log: Claude</div></div><div class="wc" style="padding:10px"><div class="wr"><div class="one" style="font-size:15px;font-weight:600;padding:0 10px">📅 Today</div><div class="one" style="flex:1;justify-content:center">15:30</div><div class="dur" style="min-width:44px"><b>42m</b><i style="width:30px"></i></div><div class="one" style="flex:1;justify-content:center">16:12</div></div></div><div class="lbl">FOR</div><div class="subr"><div class="cp on">🌱 Recupero</div><div class="cp">🎵 Lyricsionary</div><div class="cp">💬 Others</div><div class="cp" style="flex:0 0 44px">✂</div></div><div class="lbl" style="display:flex">CUES<span style="flex:1"></span><span style="letter-spacing:0;font-weight:500;color:#666">swipe down to show all</span></div><div class="crow"><span class="ck">Place</span><div class="cp on">🏠 Home</div><div class="cp"><span class="ph" style="background:#ddd"></span> Gaming Cafe</div><div class="cp more">▴</div></div><div class="cwrap"><div class="cp"><span class="ph" style="background:#222;border:1px solid #555"></span> Living Room</div><div class="cp"><span class="ph" style="background:#333"></span> Cafe North</div><div class="cp"><span class="ph" style="background:#fff"></span> Cafe East</div><div class="cp"><span class="ph" style="background:#2563eb"></span> Cafe South</div><div class="cp"><span class="ph" style="background:#16a34a"></span> Green Mart</div><div class="cp"><span class="ph" style="background:#1e3a8a"></span> Corner Mart</div><div class="cp"><span class="ph" style="background:#7c2d12"></span> Noodle House</div><div class="cp">🍜 Soup Corner</div><div class="cp"><span class="ph" style="background:#fff"></span> City Clinic</div></div><div class="crow"><span class="ck">Mood</span><div class="cp">😄 Great</div><div class="cp">🙂 Good</div><div class="cp more">+4 ▾</div></div><div class="crow"><span class="ck">Body</span><div class="cp">💧 Thirsty</div><div class="cp">🥱 Tired</div><div class="cp more">+4 ▾</div></div><div class="save"><div class="trash">🗑</div><div class="sv">Save <span>+42 XP</span></div></div><div class="sys"></div></div></div>
+</div>
+<div class="notes"><p><b>My pick: B.</b> One row is enough because you rarely edit all three. Next-day ends show "16:12 +1" in the End box. Single-time logs (no range) show just Date · Time.</p>
+<p><b>Which cues show in the collapsed row:</b> selected first, then the most used for this behaviour, as many as fit; the rest go behind "+N". Metadata and Stack sections (when a behaviour has them) stay between "For" and Cues, unchanged.</p></div>
+</body></html>

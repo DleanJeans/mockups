@@ -1,0 +1,221 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="mockup-date" content="2026-11-23T10:54:42+07:00"><title>Formula metadata</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0b;color:#eee;font-family:Roboto,"Segoe UI",Inter,sans-serif,"Noto Color Emoji";width:1860px;padding:24px 28px}
+h1{font-size:22px;margin-bottom:4px}.sub{font-size:12.5px;color:#999;margin-bottom:18px;line-height:1.55;max-width:1750px}.sub b{color:#ddd}
+.grid{display:grid;grid-template-columns:repeat(4,412px);gap:32px}
+.col h2{font-size:15px;margin:0 0 4px;display:flex;gap:8px;align-items:center}
+.pick{background:#F9A825;color:#000;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px}
+.desc{font-size:11.5px;line-height:1.55;color:#bbb;margin-bottom:10px;min-height:124px}.desc b{color:#fff}
+.phone{width:412px;height:860px;border:2px solid #2a2a2a;border-radius:30px;position:relative;overflow:hidden;background:#111}
+.sbar{height:28px;font-size:12px;color:#ddd;padding:6px 18px;display:flex;justify-content:space-between}
+.hdr{display:flex;align-items:center;gap:14px;padding:8px 16px 12px;font-size:26px;font-weight:700}
+.hdr .bk{font-size:24px;font-weight:400;color:#ddd}
+.scr{padding:0 16px}
+.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* editor rows */
+.row{background:#1c1c1c;border:1px solid #2e2e2e;border-radius:14px;padding:12px 12px 12px 14px;display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.row .nm{font-size:16px;flex:1;min-width:0;white-space:nowrap}.row .nm u{text-decoration:none;color:#888;font-size:14px}
+.tag{font-size:12px;color:#aaa;background:#262626;border-radius:6px;padding:3px 7px;white-space:nowrap}
+.tag.f{color:#4ADE80;background:#4ADE8018}
+.tag.b{color:#111;background:#F9A825}
+.chev{color:#666;font-size:13px;margin-left:2px}
+.exp{background:#1c1c1c;border:1px solid #444;border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.exp .top{display:flex;align-items:center;font-size:16px;margin-bottom:10px}.exp .top span{flex:1}
+.ol{font-size:11px;color:#888;text-transform:uppercase;letter-spacing:.4px;margin:10px 0 6px}
+.pills{display:flex;gap:6px;flex-wrap:nowrap}
+.p{font-size:13px;padding:6px 11px;border-radius:16px;background:#262626;color:#bbb;white-space:nowrap}
+.p.on{background:#4ADE80;color:#062;font-weight:600}
+.inp{display:flex;gap:6px}.in{background:#141414;border:1px solid #333;border-radius:8px;padding:8px 10px;font-size:14px;color:#eee;white-space:nowrap}
+.in.ph{color:#666}
+.fx{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#141414;border:1px solid #2f4d3a;border-radius:10px;padding:8px}
+.fx .eq{color:#4ADE80;font-weight:700;font-size:16px;padding:0 2px}
+.term{display:flex;align-items:center;border-radius:16px;background:#262626;font-size:13px;overflow:hidden}
+.term .sg{background:#333;color:#fff;padding:5px 8px;font-weight:700}.term .fn{padding:5px 10px}
+.add{font-size:13px;color:#4ADE80;border:1px dashed #4ADE8066;border-radius:16px;padding:5px 10px;white-space:nowrap}
+.hint{font-size:11.5px;color:#888;line-height:1.45;margin-top:6px}
+.sw{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13.5px}
+.sw .t{width:36px;height:20px;border-radius:10px;background:#4ADE80;position:relative;flex:none}.sw .t::after{content:"";position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+.sw small{display:block;color:#888;font-size:11px}
+.seg{display:flex;background:#141414;border:1px solid #333;border-radius:8px;overflow:hidden}.seg span{padding:7px 10px;font-size:13px;color:#aaa;white-space:nowrap}.seg .on{background:#2a2a2a;color:#fff}
+.del{color:#f87171;font-size:13px;text-align:center;margin-top:12px}
+/* log form */
+.bh{display:flex;align-items:center;gap:12px;padding:6px 16px 14px}.bh .ic{width:44px;height:44px;border-radius:12px;background:#2a2a2a;display:grid;place-items:center;font-size:24px}
+.bh b{font-size:20px;display:block}.bh small{color:#888;font-size:12px}
+.sl{font-size:12px;color:#888;text-transform:uppercase;letter-spacing:.4px;margin:12px 0 6px}
+.mr{display:flex;align-items:center;gap:8px;background:#1a1a1a;border-radius:10px;padding:10px 12px;margin-bottom:6px}
+.mr .l{flex:1;font-size:15px;white-space:nowrap}.mr .l u{text-decoration:none;color:#888;font-size:13px}
+.mr .v{min-width:86px;text-align:right;font-size:16px;font-variant-numeric:tabular-nums;background:#141414;border:1px solid #333;border-radius:8px;padding:6px 10px;white-space:nowrap}
+.mr .v.foc{border-color:#4ADE80}
+.mr .v.calc{border-color:#2f4d3a;color:#4ADE80;font-weight:700}
+.mr .v.typed{border-color:#F9A825;color:#F9A825;font-weight:700}
+.mr .v.dim{color:#666}
+.mr.amt{background:#1d2620;border:1px solid #2f4d3a}
+.cap{font-size:11.5px;color:#7fc79a;margin:-2px 0 8px 12px;white-space:nowrap}
+.cap.w{color:#F9A825}.cap a{color:#4ADE80;text-decoration:underline}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cg .mr{margin:0;padding:8px 10px}.cg .mr .l{font-size:13.5px}.cg .mr .v{min-width:0;background:none;border:none;padding:0;color:#ddd;font-size:14px}
+.save{position:absolute;left:16px;right:16px;bottom:22px;background:#4ADE80;color:#062;font-weight:700;text-align:center;border-radius:12px;padding:13px;font-size:16px}
+.weigh{display:flex;align-items:center;gap:6px;background:#1d2620;border:1px solid #2f4d3a;border-radius:10px;padding:10px 10px;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.weigh .bx{display:flex;flex-direction:column;align-items:center;gap:2px}
+.weigh .bx small{font-size:10.5px;color:#888;text-transform:uppercase;letter-spacing:.3px}
+.weigh .bx span{background:#141414;border:1px solid #333;border-radius:8px;padding:6px 8px;font-size:16px;min-width:66px;text-align:center;white-space:nowrap}
+.weigh .op{color:#888;font-size:18px;padding-top:14px}
+.weigh .res{flex:1;text-align:right;padding-top:14px;font-size:20px;font-weight:700;color:#4ADE80;white-space:nowrap}
+.inset{position:absolute;left:16px;right:16px;bottom:84px;background:#181818;border:1px dashed #444;border-radius:12px;padding:10px 12px}
+.inset .it{font-size:10.5px;color:#888;text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px}
+.card{background:#1c1c1c;border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px}
+.card .ic{font-size:20px}.card b{font-size:14px}.card small{display:block;font-size:12px;color:#888;white-space:nowrap}
+.card .big{margin-left:auto;font-size:16px;font-weight:700;color:#F9A825;white-space:nowrap}
+/* bottom */
+.bottom{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;margin-top:28px}
+.box{background:#161616;border:1px solid #2a2a2a;border-radius:14px;padding:16px 18px}
+.box h3{font-size:15px;margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:12px;line-height:1.5}td{padding:6px 8px;border-top:1px solid #262626;vertical-align:top;color:#bbb}td:first-child{color:#fff;width:190px}
+.rec{font-size:12.5px;line-height:1.65;color:#bbb}.rec b{color:#fff}.rec ol{padding-left:18px}.rec li{margin-bottom:5px}
+</style></head><body>
+<h1>43 · Formula metadata: Weight / Volume = Before − After</h1>
+<div class="sub">Today a Food field is <b>Manual</b> (typed), <b>Base</b> (the amount; each behaviour picks Weight or Volume) or <b>Calculated</b> (per-amount rates × Base). The ask: Before and After borrow the unit of whichever Base the behaviour uses, and Weight/Volume can be <b>typed or filled by a formula</b> while still being the Base that drives Calories etc. Phones are Galaxy S20 FE width (412 dp). <b>Editor</b>: A or B. <b>Log form</b>: 1 or 2. Any editor works with any log form.</div>
+
+<div class="grid">
+
+<!-- ===== A ===== -->
+<div class="col"><h2>A · Formula is an add-on to Base <span class="pick">PICK</span></h2>
+<div class="desc">Value pills stay <b>Manual / Base / Calculated</b>. Any number field gets an optional <b>Formula</b> row. Empty = typed as today. Set = filled from other fields, still typeable. So Weight stays Base <i>and</i> has a formula, no new exclusive type.<br>Before/After: Unit box gets a <b>Base</b> chip, so they show g or ml per behaviour. Row tag <b>ƒ</b> marks a formula.</div>
+<div class="phone"><div class="sbar"><span>10:45</span><span>▾ ▴ 84%</span></div>
+<div class="hdr"><span class="bk">‹</span>Edit Category</div>
+<div class="scr">
+ <div class="exp">
+  <div class="top"><span>Weight <u style="text-decoration:none;color:#888;font-size:14px">g</u></span><span style="flex:none;color:#666">⌃</span></div>
+  <div class="ol" style="margin-top:0">Holds</div>
+  <div class="pills"><span class="p on">Number</span><span class="p">Task</span><span class="p">Behavior</span><span class="p">Person</span></div>
+  <div class="inp" style="margin-top:10px"><span class="in" style="flex:1">Weight</span><span class="in ph" style="width:96px">Daily goal</span><span class="in" style="width:56px">g</span></div>
+  <div class="ol">Value</div>
+  <div class="pills"><span class="p">Manual</span><span class="p on">Base</span><span class="p">Calculated</span></div>
+  <div class="ol">Formula <span style="text-transform:none;color:#666">· optional</span></div>
+  <div class="fx"><span class="eq">=</span><span class="term"><span class="fn">Before</span></span><span class="term"><span class="sg">−</span><span class="fn">After</span></span><span class="add">+ Field</span></div>
+  <div class="hint">Filled when Before and After both have a value. You can still type over it.</div>
+  <div class="ol">In log list</div>
+  <div class="pills"><span class="p">Big</span><span class="p">Bar</span><span class="p on">Text</span><span class="p">Hidden</span></div>
+  <div class="del">Delete field</div>
+ </div>
+ <div class="row"><span class="nm">Volume <u>ml</u></span><span class="tag">Base</span><span class="tag f">ƒ</span><span class="tag">Text</span><span class="chev">›</span></div>
+ <div class="exp">
+  <div class="top"><span>Before <u style="text-decoration:none;color:#888;font-size:14px">g · ml</u></span><span style="flex:none;color:#666">⌃</span></div>
+  <div class="inp"><span class="in" style="flex:1">Before</span><span class="in ph" style="width:96px">Daily goal</span><span class="in" style="width:72px;color:#4ADE80;border-color:#2f4d3a">Base ✕</span></div>
+  <div class="hint">Unit <b style="color:#ddd">Base</b>: shows g or ml, whichever the behaviour uses. Tap ✕ to type your own.</div>
+  <div class="ol">Value</div>
+  <div class="pills"><span class="p on">Manual</span><span class="p">Base</span><span class="p">Calculated</span></div>
+ </div>
+ <div class="row"><span class="nm">After <u>g · ml</u></span><span class="tag">Manual</span><span class="tag">Hidden</span><span class="chev">›</span></div>
+</div></div></div>
+
+<!-- ===== B ===== -->
+<div class="col"><h2>B · Formula is its own type</h2>
+<div class="desc">Matches your wording: Value gets a 4th pill, <b>Formula</b>. Picking it opens the builder plus an <b>Also Base</b> switch (on = it is the amount that Calculated fields scale from). Typing over is still allowed.<br>Before/After pick <b>Unit from</b>: Own / Base, as its own pill row. Clearer, but one more row and the type list grows.</div>
+<div class="phone"><div class="sbar"><span>10:45</span><span>▾ ▴ 84%</span></div>
+<div class="hdr"><span class="bk">‹</span>Edit Category</div>
+<div class="scr">
+ <div class="exp">
+  <div class="top"><span>Weight <u style="text-decoration:none;color:#888;font-size:14px">g</u></span><span style="flex:none;color:#666">⌃</span></div>
+  <div class="inp"><span class="in" style="flex:1">Weight</span><span class="in ph" style="width:96px">Daily goal</span><span class="in" style="width:56px">g</span></div>
+  <div class="ol">Value</div>
+  <div class="pills"><span class="p">Manual</span><span class="p">Base</span><span class="p">Calculated</span><span class="p on">Formula</span></div>
+  <div class="fx" style="margin-top:10px"><span class="eq">=</span><span class="term"><span class="fn">Before</span></span><span class="term"><span class="sg">−</span><span class="fn">After</span></span><span class="add">+ Field</span></div>
+  <div class="sw"><span class="t"></span><div>Also Base<small>The amount Calculated fields scale from</small></div></div>
+  <div class="hint">Tap a term's sign to flip + / −. Only Manual fields can be terms.</div>
+  <div class="ol">In log list</div>
+  <div class="pills"><span class="p">Big</span><span class="p">Bar</span><span class="p on">Text</span><span class="p">Hidden</span></div>
+  <div class="del">Delete field</div>
+ </div>
+ <div class="row"><span class="nm">Volume <u>ml</u></span><span class="tag f">ƒ Base</span><span class="tag">Text</span><span class="chev">›</span></div>
+ <div class="exp">
+  <div class="top"><span>Before <u style="text-decoration:none;color:#888;font-size:14px">g · ml</u></span><span style="flex:none;color:#666">⌃</span></div>
+  <div class="inp"><span class="in" style="flex:1">Before</span><span class="in ph" style="width:96px">Daily goal</span></div>
+  <div class="ol">Unit from</div>
+  <div class="seg" style="display:inline-flex"><span>Own</span><span class="on">Base</span></div>
+  <div class="ol">Value</div>
+  <div class="pills"><span class="p on">Manual</span><span class="p">Base</span><span class="p">Calculated</span><span class="p">Formula</span></div>
+ </div>
+ <div class="row"><span class="nm">After <u>g · ml</u></span><span class="tag">Manual</span><span class="tag">Hidden</span><span class="chev">›</span></div>
+</div></div></div>
+
+<!-- ===== 1 ===== -->
+<div class="col"><h2>1 · Log form: rows + live result <span class="pick">PICK</span></h2>
+<div class="desc">Before and After are normal rows in <b>the behaviour's unit</b> (ml for a drink). The Base row fills <b style="color:#4ADE80">green</b> with the formula under it. Typing in it turns it <b style="color:#F9A825">amber</b> (typed) with <b>Use formula</b> to go back. Calories etc. follow whatever Weight shows. Works for any formula, not just two terms.</div>
+<div class="phone"><div class="sbar"><span>12:31</span><span>▾ ▴ 80%</span></div>
+<div class="hdr"><span class="bk">‹</span>Log</div>
+<div class="bh"><div class="ic">🍛</div><div><b>Chicken rice</b><small>Food · per 100 g</small></div></div>
+<div class="scr">
+ <div class="sl">Details</div>
+ <div class="mr"><span class="l">Before <u>g</u></span><span class="v">350</span></div>
+ <div class="mr"><span class="l">After <u>g</u></span><span class="v foc">170</span></div>
+ <div class="mr amt"><span class="l">Weight <u>g</u></span><span class="v calc">ƒ 180</span></div>
+ <div class="cap">= Before 350 − After 170</div>
+ <div class="cg">
+  <div class="mr"><span class="l">Calories</span><span class="v">297 kcal</span></div>
+  <div class="mr"><span class="l">Protein</span><span class="v">18 g</span></div>
+  <div class="mr"><span class="l">Carb</span><span class="v">38 g</span></div>
+  <div class="mr"><span class="l">Fat</span><span class="v">8.1 g</span></div>
+ </div>
+</div>
+<div class="inset"><div class="it">Other states of the Weight row</div>
+ <div class="mr amt" style="margin-bottom:2px"><span class="l">Weight <u>g</u></span><span class="v typed">200</span></div>
+ <div class="cap w" style="margin-bottom:10px">Typed · formula says 180 · <a>Use formula</a></div>
+ <div class="mr amt" style="margin-bottom:2px"><span class="l">Weight <u>g</u></span><span class="v dim">ƒ –</span></div>
+ <div class="cap" style="color:#888;margin-bottom:10px">Needs After. Save now, add it later.</div>
+ <div class="mr amt" style="margin-bottom:2px"><span class="l">Weight <u>g</u></span><span class="v dim">ƒ –</span></div>
+ <div class="cap" style="color:#f87171;margin-bottom:0">After is more than Before</div>
+</div>
+<div class="save">Save log</div>
+</div></div>
+
+<!-- ===== 2 ===== -->
+<div class="col"><h2>2 · Log form: one Weigh row</h2>
+<div class="desc">The Base row gets a <b>Type | Weigh</b> switch. Weigh shows Before − After = result on one line, so the form stays short and the remembered mode is per behaviour. Neater for this case, but only fits a two-term formula, so a 3-term formula would still need rows (option 1).<br>Bottom: how a log saved with only Before looks in the list.</div>
+<div class="phone"><div class="sbar"><span>12:31</span><span>▾ ▴ 80%</span></div>
+<div class="hdr"><span class="bk">‹</span>Log</div>
+<div class="bh"><div class="ic">🍛</div><div><b>Chicken rice</b><small>Food · per 100 g</small></div></div>
+<div class="scr">
+ <div class="sl" style="display:flex;align-items:center">Weight <span style="color:#666;margin-left:4px;text-transform:none">g</span><span style="flex:1"></span><span class="seg" style="text-transform:none;letter-spacing:0"><span>Type</span><span class="on">Weigh</span></span></div>
+ <div class="weigh"><div class="bx"><small>Before</small><span>350</span></div><span class="op">−</span><div class="bx"><small>After</small><span style="border-color:#4ADE80">170</span></div><span class="res">= 180 g</span></div>
+ <div class="cg" style="margin-top:8px">
+  <div class="mr"><span class="l">Calories</span><span class="v">297 kcal</span></div>
+  <div class="mr"><span class="l">Protein</span><span class="v">18 g</span></div>
+  <div class="mr"><span class="l">Carb</span><span class="v">38 g</span></div>
+  <div class="mr"><span class="l">Fat</span><span class="v">8.1 g</span></div>
+ </div>
+ <div class="sl" style="margin-top:18px">Type mode</div>
+ <div class="mr amt"><span class="l">Weight <u>g</u></span><span class="v foc">180</span></div>
+</div>
+<div class="inset"><div class="it">Log list · saved with Before only</div>
+ <div class="card"><span class="ic">🍛</span><div><b>Chicken rice</b><small>12:31 · Before 350 g · After pending</small></div><span class="big">⏳</span></div>
+ <div class="hint">Tap to add After when you finish. Calories stay empty until then and don't count in today's totals.</div>
+</div>
+<div class="save">Save log</div>
+</div></div>
+
+</div>
+
+<div class="bottom">
+<div class="box"><h3>Edge cases (same for every option)</h3><table>
+<tr><td>Formula terms</td><td>Only <b>Manual number</b> fields can be terms, + or − each. No ×/÷ or brackets for now. This also makes <b>circular formulas impossible</b>: a formula field can never feed another formula.</td></tr>
+<tr><td>Before or After missing</td><td>No result; Weight stays empty (or typed). A log can be saved with only Before and finished later (pending card).</td></tr>
+<tr><td>Negative result</td><td>Not filled; red "After is more than Before". Zero is allowed (ate nothing).</td></tr>
+<tr><td>Plate / container</td><td>Weigh both with the same plate and it cancels out, so no tare field is needed.</td></tr>
+<tr><td>Typed over</td><td>Kept as typed. Stored as plain numbers; "typed" is just Weight ≠ formula, so no extra data. Editing Before/After later does not overwrite a typed Weight.</td></tr>
+<tr><td>Unit from Base</td><td>Follows the behaviour's selected Base (Weight → g, Volume → ml). Base <b>None</b>: Before/After show no unit and the formula has nowhere to go. Switching a behaviour from g to ml later relabels old Before/After numbers (they're just numbers) — rare, noted not fixed.</td></tr>
+<tr><td>Both Weight and Volume have a formula</td><td>Only the behaviour's selected Base shows in the log form, so only that one fills. Same formula on both is fine.</td></tr>
+<tr><td>Old logs</td><td>Untouched. They have no Before/After, so Weight reads as typed. Changing a formula later does not rewrite past logs.</td></tr>
+<tr><td>Deleting a term field</td><td>Asks "Used in Weight's formula"; on delete the term is dropped from the formula.</td></tr>
+<tr><td>Backup / import</td><td>Formula lives on the category's field (field keys), so it travels with categories; a term pointing at a missing key is ignored.</td></tr>
+<tr><td>Daily totals</td><td>Before/After are measurements, not amounts eaten: set them Hidden in the log list and give them no daily goal. Only Weight (and what it drives) counts.</td></tr>
+</table></div>
+<div class="box"><h3>Recommendation: A + 1</h3><div class="rec"><ol>
+<li><b>A</b> keeps three Value types and treats the formula as "how this field can be filled", which is exactly "both Base and Formula" without a switch to explain. It also lets a plain Manual field have a formula later (e.g. Net = Gross − Fee) for free.</li>
+<li><b>1</b> works for any formula length and reuses the existing rows; the green/amber state shows which source is active. Option 2 is nicer for weighing only, and could be added later as a compact layout for exactly two terms.</li>
+<li>Build both pending-After saving (log with Before only, finish later) and the "Base" unit chip in the same pass.</li>
+<li>Zero-build stopgap that already works today: the Weight box evaluates subtraction, so typing <b>350-170</b> saves 180.</li>
+</ol>
+<p style="margin-top:8px">Data change: <code>MetadataField.formula?: {key, sign}[]</code> and <code>unitFromBase?: true</code>. No change to logs.</p></div></div>
+</div>
+</body></html>

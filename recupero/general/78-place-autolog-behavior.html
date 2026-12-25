@@ -1,0 +1,108 @@
+<meta charset="utf-8"><meta name="mockup-date" content="2026-12-09T03:56:43+07:00"><html><body style="margin:0;background:#0b0c0b;font-family:Roboto,Arial,sans-serif;color:#fff;width:2290px;padding:20px;box-sizing:border-box">
+<style>
+.w{display:flex;gap:24px;align-items:flex-start}.w>div{flex:none}
+.ph{width:412px;height:915px;background:#111;border:2px solid #333;border-radius:26px;padding:18px 14px;box-sizing:border-box;overflow:hidden}
+h2{margin:0 0 6px;font-size:19px}h3{margin:0 0 8px;font-size:15px;white-space:nowrap}
+.s{font-size:12px;color:#aaa;margin:10px 0 0;width:380px;line-height:1.4}
+.t{font-size:18px;font-weight:700;margin-bottom:12px;white-space:nowrap}
+.card{background:#1e1e1e;border-radius:14px;padding:12px;margin-bottom:12px}
+.lb{color:#888;font-size:12px;font-weight:600;white-space:nowrap;margin-bottom:6px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;white-space:nowrap}
+.tg{width:40px;height:22px;border-radius:11px;background:#333;position:relative;flex:none}.tg.on{background:#4ade80}.tg:after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff}.tg.on:after{left:21px}
+.ch{display:inline-block;background:#2a2a2a;border:1px solid #3a3a3a;border-radius:14px;padding:5px 11px;font-size:13px;color:#ccc;white-space:nowrap;margin:0 6px 6px 0}.ch.sel{border-color:#4ade80;color:#4ade80}
+.in{background:#2a2a2a;border-radius:8px;padding:9px 12px;font-size:15px;white-space:nowrap}
+.hint{font-size:12px;color:#777}.g{color:#4ade80}.a{color:#fbbf24}.r{color:#f87171}
+.badge{font-size:11px;background:#183a26;color:#4ade80;border-radius:8px;padding:2px 7px;white-space:nowrap}
+.ico{width:34px;height:34px;border-radius:10px;background:#2a2a2a;display:inline-flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+.bar{height:8px;border-radius:4px;background:#2a2a2a;overflow:hidden}.bar i{display:block;height:100%;background:#4ade80}
+.pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ade80;margin-right:6px;animation:p 1.2s infinite}@keyframes p{50%{opacity:.25}}
+.noti{background:#262626;border-radius:16px;padding:12px;margin-bottom:10px;font-size:13px}.noti b{font-size:13px}.noti .act{color:#8ab4f8;font-weight:600;margin-right:16px}
+.btn{background:#4ade80;color:#06210f;font-weight:700;border-radius:18px;padding:8px 18px;font-size:14px;display:inline-block;white-space:nowrap;cursor:pointer;border:0}
+.btn.o{background:#2a2a2a;color:#ddd;font-weight:600}
+/* demo */
+.demo{background:#161616;border:1px solid #2c2c2c;border-radius:16px;padding:16px;width:1100px;margin-top:26px}
+.track{position:relative;height:74px;background:#1e1e1e;border-radius:10px;margin:10px 0 4px}
+.zone{position:absolute;top:0;height:100%;background:#1c2b22;border-left:1px dashed #2f5a40;border-right:1px dashed #2f5a40}
+.log{position:absolute;top:24px;height:26px;background:#4ade80;border-radius:6px;color:#06210f;font-size:12px;font-weight:700;line-height:26px;padding-left:8px;white-space:nowrap;overflow:hidden;transition:all .6s}
+.pend{position:absolute;top:24px;height:26px;border:2px dashed #fbbf24;border-radius:6px;transition:all .6s}
+.now{position:absolute;top:0;width:2px;height:100%;background:#fff;transition:left .6s}
+.axis{display:flex;font-size:11px;color:#666}.axis span{flex:1}
+.cap{min-height:40px;font-size:14px;margin:10px 0}.sc{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+</style>
+<h2>78 · Auto-log a behavior at a place (Gaming Cafe) · S20 FE 412x915 dp · mockup only, nothing built</h2>
+<div style="font-size:13px;color:#aaa;margin-bottom:16px;width:1500px">Pure JS (reuses the existing geofence task, arrival store and background-location permission), so it ships over OTA, no APK needed. Recommended: the setting lives on the <b>behavior</b> (like Auto-track app), with the place picker allowing several places.</div>
+<div class="w">
+
+<div><h3>1 · Behavior form: new "Auto-log at places" (recommended)</h3><div class="ph">
+<div class="t">Edit behavior</div>
+<div class="card"><div class="row"><div class="row" style="gap:10px"><span class="ico">🎮</span><span style="font-size:17px;font-weight:600">Gaming Cafe</span></div><span class="hint">Leisure</span></div></div>
+<div class="card"><div class="row"><div><div style="font-size:15px;font-weight:600">Auto-log at places</div><div class="hint">Log start-end time when you stay there</div></div><span class="tg on"></span></div>
+<div class="lb" style="margin-top:14px">PLACES (ANY OF)</div>
+<div><span class="ch sel">📍 Gaming Cafe</span><span class="ch sel">📍 Cafe annex</span><span class="ch">Home</span><span class="ch">Work</span><span class="ch">Gym</span><span class="ch">+ New place</span></div>
+<div class="lb" style="margin-top:8px">COUNT AS ARRIVED AFTER</div>
+<div><span class="ch">2 min</span><span class="ch">5 min</span><span class="ch sel">10 min</span><span class="ch">15 min</span><span class="ch">30 min</span></div>
+<div class="hint" style="margin:-2px 0 8px">Log starts at the moment you walked in, not after the wait. Quick pass-bys log nothing.</div>
+<div class="lb">COUNT AS LEFT AFTER</div>
+<div><span class="ch">Right away</span><span class="ch sel">10 min</span><span class="ch">20 min</span><span class="ch">30 min</span></div>
+<div class="hint" style="margin:-2px 0 8px">Log ends at when you left. Stepping out for a smoke and coming back stays one session.</div>
+<div class="row" style="margin-top:6px"><span style="font-size:14px">Ask before logging</span><span class="tg"></span></div>
+<div class="hint">Off: logs silently, notification has Undo. On: a notification asks "Log it?" first.</div>
+</div>
+<div class="card"><div class="row"><span style="font-size:14px">Needs background location</span><span class="badge">Allowed</span></div></div>
+<p class="s">Several places = any of them counts, and walking between them without a gap merges into one session. Place radius floor stays 100 m, so for a small shop a 10 min dwell matters.</p></div></div>
+
+<div><h3>1b · Alternative: setting on the place</h3><div class="ph">
+<div class="t">Gaming Cafe <span class="hint" style="font-weight:400">(place)</span></div>
+<div class="card"><div class="lb">LOCATION</div><div style="height:150px;border-radius:10px;background:linear-gradient(135deg,#1f3326,#18261d);position:relative"><div style="position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px;border-radius:50%;border:2px solid #4ade80;background:#4ade8033"></div></div><div class="hint" style="margin-top:6px">Radius 30 m (alerts use 100 m)</div></div>
+<div class="card"><div class="lb">AUTO-LOG HERE</div>
+<div class="row" style="margin-bottom:8px"><div class="row" style="gap:10px"><span class="ico">🎮</span><span style="font-size:15px">Gaming Cafe</span></div><span class="tg on"></span></div>
+<div class="row" style="margin-bottom:8px"><div class="row" style="gap:10px"><span class="ico">☕</span><span style="font-size:15px">Coffee</span></div><span class="tg"></span></div>
+<div class="hint">Stay 10 min to start, 10 min away to end</div></div>
+<p class="s"><b>Why not recommended:</b> dwell and leave-grace would be per place, so two cafes need duplicate setup; XP, decay and stars all hang off the behavior, and the existing Auto-track app and site settings are already on the behavior. The place card would still show a read-only "Auto-logs: Gaming Cafe" chip for discoverability.</p></div></div>
+
+<div><h3>2 · While you're there (Routines card)</h3><div class="ph">
+<div class="t">Routines</div>
+<div class="card" style="border:1px solid #2f5a40"><div class="row"><div class="row" style="gap:10px"><span class="ico">🎮</span><div><div style="font-size:16px;font-weight:600">Gaming Cafe</div><div class="hint"><span class="pulse"></span><span class="g">At Gaming Cafe since 14:05</span></div></div></div><span style="font-size:20px;font-weight:700">1h 32m</span></div>
+<div class="bar" style="margin-top:10px"><i style="width:62%"></i></div><div class="row hint" style="margin-top:4px"><span>Lv 4 · live XP</span><span>ends when you leave</span></div></div>
+<div class="card"><div class="row"><div class="row" style="gap:10px"><span class="ico">📖</span><span style="font-size:16px">Study</span></div><span class="hint">2h ago</span></div></div>
+<div class="card"><div class="row"><div class="row" style="gap:10px"><span class="ico">🍜</span><span style="font-size:16px">Lunch</span></div><span class="hint">5h ago</span></div></div>
+<div class="noti" style="margin-top:30px"><b>Gaming Cafe started 14:05</b><div class="hint" style="margin:3px 0 8px">You arrived at 14:05 · logging until you leave</div><span class="act">Not here</span><span class="act">Edit start</span></div>
+<p class="s">The running card is the existing live-timer look, so no new UI language. Notification only appears once the dwell has passed. "Not here" deletes the log and blocks the rest of this visit.</p></div></div>
+
+<div><h3>3 · After you leave</h3><div class="ph">
+<div class="noti"><b>Gaming Cafe logged 14:05 - 16:31</b><div class="hint" style="margin:3px 0 8px">2h 26m · ended after you were away 10 min</div><span class="act">Edit</span><span class="act">Undo</span></div>
+<div class="t" style="margin-top:20px">Today</div>
+<div class="card"><div class="row"><div class="row" style="gap:10px"><span class="ico">🎮</span><div><div style="font-size:16px;font-weight:600">Gaming Cafe <span class="badge">📍 auto</span></div><div class="hint">14:05 - 16:31 · 2h 26m</div></div></div><span class="g" style="font-weight:700">+24 XP</span></div></div>
+<div class="card"><div class="row"><div class="row" style="gap:10px"><span class="ico">📖</span><div><div style="font-size:16px">Study</div><div class="hint">09:00 - 11:30 · 2h 30m</div></div></div></div></div>
+<div class="lb" style="margin-top:16px">EDITING AN AUTO LOG (same log editor)</div>
+<div class="card"><div class="row"><span class="hint">Start</span><span class="in">14:05</span><span class="hint">End</span><span class="in">16:31</span></div><div class="hint" style="margin-top:8px">Saving marks it edited, so auto clean-ups never touch it again. Delete works as usual.</div></div>
+<p class="s">End time uses when you actually left (the 10 min grace is only the wait). Timeline and cue log of the place show it too, tagged with the place cue like manual logs.</p></div></div>
+
+</div>
+
+<div class="demo"><h3 style="font-size:16px">4 · What happens when things go wrong (live preview)</h3>
+<div class="sc"><button class="btn" onclick="play('normal')">▶ Play: normal visit</button><button class="btn o" onclick="play('pass')">▶ Passing by</button><button class="btn o" onclick="play('drift')">▶ GPS drift</button><button class="btn o" onclick="play('kill')">▶ App killed / exit missed</button><button class="btn o" onclick="play('late')">▶ Left 3h ago, app closed</button></div>
+<div class="track" id="trk"><div class="zone" id="zone"></div><div class="pend" id="pend" style="display:none"></div><div class="log" id="log" style="display:none"></div><div class="now" id="now" style="left:0"></div></div>
+<div class="axis"><span>13:00</span><span>14:00</span><span>15:00</span><span>16:00</span><span>17:00</span><span>18:00</span></div>
+<div class="cap" id="cap">Pick a scenario and press its Play button. White line = now, green = logged, dashed = waiting.</div>
+<div style="font-size:12px;color:#aaa;line-height:1.6;width:1060px"><b>Rules:</b> start is stored backdated to the real arrival. Exit needs a GPS check (like Sunlight's confirm-exit) so drift near the edge is ignored. Leave grace 10 min merges quick re-entries. Android wakes the headless geofence task even when the app is killed, so a normal exit is still recorded. If the exit event never arrives, the next app open or location event checks GPS: if you are outside, the log ends at the <b>last time we knew you were inside</b> (marked "end guessed", amber), never at "now". Safety cap: no exit confirmed within 12 h ends the log at the last known-inside time too. Phone off or location off: same rule, and the log shows an amber "Check end" chip until you edit or confirm it.</div></div>
+
+<script>
+const X=h=>((h-13)/5*100);
+const S={
+normal:[[13.5,'Walk in 14:05... dwell clock running (dashed)',{p:[14.08,14.25]}],[14.3,'10 min passed: log starts at 14:05, notification "Gaming Cafe started 14:05"',{l:[14.08,14.3]}],[15.5,'Still there, log keeps growing',{l:[14.08,15.5]}],[16.52,'You leave 16:31: exit confirmed by GPS, grace timer starts',{l:[14.08,16.52],p:[16.52,16.7]}],[16.7,'10 min away: log ends at 16:31 (not 16:41). Notification "logged 14:05-16:31"',{l:[14.08,16.52]}]],
+pass:[[14,'Enter 14:00, dwell clock starts',{p:[14,14.17]}],[14.12,'Left after 7 min, under the 10 min dwell',{p:[14,14.12]}],[14.3,'Nothing is logged, no notification, nothing to clean up',{}]],
+drift:[[14.3,'Inside since 14:05, log running',{l:[14.08,14.3]}],[15.1,'GPS jitter reports "exit" at 15:06',{l:[14.08,15.1],p:[15.1,15.27]}],[15.2,'GPS check: fix still inside radius + margin, exit ignored',{l:[14.08,15.2]}],[15.6,'Real drift out and back 4 min later: within the 10 min grace, still one session',{l:[14.08,15.6]}],[16.3,'Final leave 16:20 confirmed: ends at 16:20',{l:[14.08,16.33]}]],
+kill:[[14.3,'Inside, log running, then you swipe the app away',{l:[14.08,14.3]}],[15.5,'Geofence task still fires with the app closed, so a normal exit is recorded',{l:[14.08,15.5]}],[16.5,'But if the exit event is lost (battery saver, reboot): log pauses at last known-inside 15:40 (amber "end guessed")',{l:[14.08,15.67],g:1}],[17.4,'Next app open at 17:24: GPS says outside, log ends at 15:40, amber Check end chip',{l:[14.08,15.67],g:1}]],
+late:[[14.3,'Log running, phone dies or location is turned off at 15:00',{l:[14.08,15]}],[16,'No updates. We never extend past the last known-inside time',{l:[14.08,15],g:1}],[17.5,'Phone back at 17:30, GPS outside: end stays 15:00 with "Check end" chip. Tap to fix in the editor',{l:[14.08,15],g:1}]]
+};
+let timer;
+function draw(st,t,c){const $=id=>document.getElementById(id);$('now').style.left=X(t)+'%';
+const p=$('pend'),l=$('log');
+if(st.p){p.style.display='block';p.style.left=X(st.p[0])+'%';p.style.width=(X(st.p[1])-X(st.p[0]))+'%'}else p.style.display='none';
+if(st.l){l.style.display='block';l.style.left=X(st.l[0])+'%';l.style.width=(X(st.l[1])-X(st.l[0]))+'%';l.style.background=st.g?'#fbbf24':'#4ade80';l.textContent='Gaming Cafe'+(st.g?' · end guessed':'')}else l.style.display='none';
+$('cap').textContent=c}
+function play(k){clearInterval(timer);const steps=S[k];let i=0;document.getElementById('zone').style.display='none';
+const go=()=>{if(i>=steps.length){clearInterval(timer);return}const[t,c,st]=steps[i++];draw(st,t,c)};go();timer=setInterval(go,1700)}
+</script>
+</body></html>
