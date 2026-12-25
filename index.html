@@ -117,7 +117,7 @@ function when(item, page) {
   // Without a ticket code, the day takes its place and the second line is left out.
   item.day = d.toLocaleString('en-US', { month: 'short', day: 'numeric', year })
   if (!item.number && item.lead) item.lead.textContent = item.day
-  item.date = d.toLocaleString('en-US', { month: 'short', day: 'numeric', year, hour: 'numeric', minute: '2-digit' })
+  item.date = item.day
 }
 
 function show() {
