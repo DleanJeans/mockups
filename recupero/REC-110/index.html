@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mark projects done</title>
+<meta name="claude:search" content="Interactive mockup of a dark phone app's skill-tree projects. You can mark a project as done, find it under Archived, and reopen it. A switch compares a one-step flow with a separate archive step.">
+<meta name="mockup-date" content="2026-12-25T16:40:00+07:00"><meta name="mockup-tag" content="Projects">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#262a28;color:#eee;font:15px/1.45 system-ui,sans-serif;padding:14px 8px 40px}
+.top{max-width:430px;margin:0 auto 12px}
+.seg{display:flex;background:#1a1d1b;border-radius:12px;padding:4px;margin:8px 0}
+.seg button{flex:1;min-height:44px;border:0;border-radius:9px;background:none;color:#b4bab6;font:600 14px system-ui;cursor:pointer}
+.seg button[aria-pressed=true]{background:#f3f3f1;color:#121212}
+.top p{margin:6px 0;color:#c9cdc9;font-size:14px}
+.wrap{margin:0 auto;overflow:hidden}
+.scr{width:412px;height:915px;background:#121212;border-radius:30px;border:0;position:relative;overflow:hidden;display:flex;flex-direction:column;transform-origin:top left;color:#fff;line-height:1.3;font-size:14px}
+.sb{height:34px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 24px;font-size:13px;font-weight:600}
+.hd{display:flex;align-items:center;gap:8px;padding:8px 12px 8px}
+.hd h3{flex:1;margin:0;font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+.ib{width:40px;height:40px;border-radius:50%;background:#2a2a2a;font-size:19px;flex:none}
+.body{flex:1;overflow:auto;padding:4px 16px 40px}
+.card{display:block;width:100%;text-align:left;background:#1e1e1e;border:1px solid #333;border-radius:16px;padding:12px;margin-bottom:10px}
+.r{display:flex;align-items:center;gap:11px}
+.em{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:23px;flex:none}
+.nm{flex:1;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct{color:#aaa;font-size:13px;white-space:nowrap;flex:none}
+.trk{height:5px;border-radius:3px;background:#333;margin-top:10px;overflow:hidden}.trk i{display:block;height:100%}
+.sub{display:flex;justify-content:space-between;gap:8px;margin-top:7px;font-size:12px;color:#888;white-space:nowrap}
+.btn{width:100%;min-height:46px;border-radius:12px;background:#2a2a2a;font-weight:700;margin-bottom:10px}
+.pri{background:#fff;color:#000}
+.sm{width:auto;min-height:32px;padding:0 14px;border-radius:9px;margin:0;font-size:13px;flex:none}
+.arch{display:flex;justify-content:space-between;width:100%;padding:14px 2px 10px;color:#888;font-weight:700;font-size:13px}
+.dim{opacity:.62}
+.done{color:#4ade80}
+.tree{display:flex;flex-direction:column;align-items:center;margin-top:18px}
+.node{width:170px;border-radius:14px;border:2px solid #333;background:#1e1e1e;padding:10px;text-align:center;font-weight:700;font-size:13px}
+.node small{display:block;color:#888;font-weight:500}
+.line{width:2px;height:26px;background:#444}
+.fab{position:absolute;right:18px;bottom:30px;background:#fff;color:#000;border-radius:16px;padding:14px 20px;font-weight:700}
+.shade{position:absolute;inset:0;background:#000a;display:flex;align-items:flex-end}
+.sheet{width:100%;background:#1e1e1e;border-radius:22px 22px 0 0;padding:20px 16px 28px}
+.sheet h4{margin:0 0 8px;font-size:18px}.sheet p{margin:0 0 16px;color:#aaa}
+.toast{position:absolute;left:14px;right:14px;bottom:30px;background:#2a2a2a;border:1px solid #444;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+</style></head><body>
+<div class="top">
+<div class="seg"><button data-m="a" aria-pressed="true">A · Done = archived</button><button data-m="b" aria-pressed="false">B · Archive separately</button></div>
+<p id="note"></p>
+<p>Tap a project, then <b>Mark done</b>. <button id="reset" style="text-decoration:underline">Start over</button></p>
+</div>
+<div class="wrap" id="wrap"><div class="scr" id="scr"></div></div>
+<script>
+const seed=()=>[
+{id:1,n:'Get fit',e:'💪',c:'#4ade80',u:4,t:4,next:'Complete 🎉'},
+{id:2,n:'Cook at home',e:'🍳',c:'#fbbf24',u:2,t:6,next:'Next: 20 meals',v:'14/20'},
+{id:3,n:'Read more',e:'📚',c:'#5ab0ff',u:1,t:5,next:'Next: 10 hours',v:'6h/10h'},
+{id:4,n:'Tidy desk',e:'🧹',c:'#c792ea',u:3,t:3,next:'Complete 🎉',done:'12 Dec',arch:true}];
+let P=seed(),mode='a',view='list',cur=null,open=true,sheet=false,toast=null;
+const notes={a:'<b>Recommended.</b> One tap: a done project leaves the list and sits under Archived. Reopen brings it back.',b:'Done stays in the list with a tick until you archive it yourself.'};
+const scr=document.getElementById('scr');
+function card(p){return `<button class="card ${p.arch?'dim':''}" data-open="${p.id}"><div class="r"><div class="em" style="background:${p.c}33">${p.e}</div><div class="nm">${p.n}</div><div class="ct">${p.u}/${p.t}</div></div><div class="trk"><i style="width:${p.u/p.t*100}%;background:${p.c}"></i></div><div class="sub">${p.done?`<span class="done">✓ Done ${p.done}</span>`:`<span>${p.next}</span><span>${p.v||''}</span>`}</div></button>`}
+function render(){
+ let h='<div class="sb"><span>16:45</span><span>▮▮▮ 82%</span></div>';
+ if(view==='list'){
+  const a=P.filter(p=>!p.arch),z=P.filter(p=>p.arch);
+  h+='<div class="hd"><button class="ib">‹</button><h3>Projects</h3><button class="ib">☰</button></div><div class="body">'+a.map(card).join('')+'<button class="btn">+ New project</button>';
+  if(z.length)h+=`<button class="arch" data-a="toggle"><span>Archived · ${z.length}</span><span>${open?'▾':'▸'}</span></button>`+(open?z.map(card).join(''):'');
+  h+='</div>';
+ }else{
+  const p=P.find(x=>x.id===cur),pct=Math.round(p.u/p.t*100);
+  h+=`<div class="hd"><button class="ib" data-a="back">‹</button><span>${p.e}</span><h3>${p.n}</h3><button class="ib">⌥</button><button class="ib">✎</button></div><div class="body"><div class="card"><div class="r"><div style="flex:1;font-size:13px"><b style="color:${p.c}">${p.u}</b> of ${p.t} unlocked</div><span class="ct">${pct}%</span></div><div class="trk"><i style="width:${pct}%;background:${p.c}"></i></div>`;
+  if(p.done){h+=`<div class="r" style="margin-top:12px"><span class="done" style="flex:1;font-weight:700">✓ Done ${p.done}</span>${mode==='b'&&!p.arch?'<button class="btn sm" data-a="archive">Archive</button>':''}<button class="btn sm" data-a="reopen">Reopen</button></div>`}
+  else{h+=`<div class="r" style="margin-top:12px"><span style="flex:1;color:#888;font-size:12px">${p.u===p.t?'Every node unlocked 🎉':p.next}</span><button class="btn sm ${p.u===p.t?'pri':''}" data-a="ask">✓ Mark done</button></div>`}
+  h+='</div><div class="tree">';
+  for(let i=0;i<Math.min(p.t,4);i++){const on=i<p.u;h+=(i?'<div class="line"></div>':'')+`<div class="node" style="${on?`border-color:${p.c};background:${p.c}22`:''}">Step ${i+1}<small>${on?'Unlocked':'Locked'}</small></div>`}
+  h+='</div></div>'+(p.done?'':'<button class="fab">+ Node</button>');
+  if(sheet)h+=`<div class="shade"><div class="sheet"><h4>Mark “${p.n}” as done?</h4><p>${p.u<p.t?`${p.t-p.u} nodes are still locked and will stop unlocking. `:''}${mode==='a'?'It moves to Archived. You can reopen it any time.':'You can reopen it any time.'}</p><button class="btn pri" data-a="done">Mark done</button><button class="btn" data-a="cancel">Cancel</button></div></div>`;
+ }
+ if(toast)h+=`<div class="toast"><span>${toast}</span><button data-a="undo" style="font-weight:700;color:#fbbf24">Undo</button></div>`;
+ scr.innerHTML=h;document.getElementById('note').innerHTML=notes[mode];
+}
+let before=null;
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;
+ if(b.dataset.m){mode=b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));P=seed();view='list';sheet=false;toast=null}
+ else if(b.id==='reset'){P=seed();view='list';sheet=false;toast=null}
+ else if(b.dataset.open){cur=+b.dataset.open;view='tree';toast=null}
+ else if(b.dataset.a){const a=b.dataset.a,p=P.find(x=>x.id===cur);
+  if(a==='back'){view='list';toast=null}else if(a==='toggle')open=!open;else if(a==='ask')sheet=true;else if(a==='cancel')sheet=false;
+  else if(a==='done'){before=structuredClone(P);p.done='25 Dec';sheet=false;if(mode==='a'){p.arch=true;view='list';toast=p.n+' archived'}}
+  else if(a==='archive'){before=structuredClone(P);p.arch=true;view='list';toast=p.n+' archived'}
+  else if(a==='reopen'){delete p.done;delete p.arch;toast=null}
+  else if(a==='undo'){P=before;toast=null}}
+ else return;
+ render();
+});
+function fit(){const s=Math.min(1,(document.body.clientWidth-16)/412);scr.style.transform=`scale(${s})`;const w=document.getElementById('wrap');w.style.width=412*s+'px';w.style.height=915*s+'px'}
+addEventListener('resize',fit);fit();render();
+</script></body></html>
