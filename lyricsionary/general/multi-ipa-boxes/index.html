@@ -1,0 +1,142 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Multi-IPA boxes</title>
+<style>
+:root{--p:#6C5CE7;--pl:#A29BFE;--sec:#00CEC9;--bg:#0F0F1A;--s:#1A1A2E;--sl:#25253D;--t:#fff;--t2:#A0A0B8;--tm:#6C6C80;--b:#2D2D44;--d:#FF6B6B;--seen:#FF6B6B;--rec:#FDCB6E}
+*{box-sizing:border-box}body{margin:0;background:#07070d;font-family:"Google Sans","Roboto",system-ui,sans-serif;color:var(--t);padding:24px}
+.row{display:flex;gap:24px;align-items:flex-start}
+.col{width:360px}
+.tag{font-size:20px;font-weight:700;margin:0 0 4px}.sub{font-size:13px;color:var(--t2);margin:0 0 12px;line-height:1.4;min-height:54px}
+.phone{background:var(--bg);border-radius:18px;padding:18px 16px;border:1px solid #1d1d2d}
+.lbl{font-size:14px;font-weight:600;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
+.lbl small{font-weight:400;color:var(--tm);font-size:12px}
+.box{background:var(--s);border:1px solid var(--b);border-radius:10px;padding:12px 14px;font-size:15px;display:flex;align-items:center;gap:10px}
+.box .v{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.box.focus{border-color:var(--sec)} .caret{display:inline-block;width:2px;height:17px;background:var(--sec);vertical-align:-3px}
+.stack{display:flex;flex-direction:column;gap:8px}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.muted{color:var(--tm)} .x{color:var(--tm)}
+.add{border:1px dashed var(--b);border-radius:10px;padding:11px 14px;color:var(--pl);font-size:14px;font-weight:600;display:flex;gap:8px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:var(--s);border:1px solid var(--b);border-radius:8px;padding:8px 12px;font-size:14px;display:flex;gap:6px;align-items:center}
+.chip .ic{width:14px;height:14px;color:var(--pl)}
+.sugg{font-size:12px;color:var(--tm);margin-top:12px}
+.main{font-size:11px;font-weight:700;color:var(--pl);background:rgba(108,92,231,.18);border-radius:6px;padding:2px 7px;flex:none}
+.star{color:var(--rec)} .staro{color:var(--tm)}
+.token-field{background:var(--s);border:1px solid var(--sec);border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tok{background:var(--sl);border:1px solid var(--b);border-radius:8px;padding:6px 6px 6px 10px;font-size:14px;display:flex;gap:6px;align-items:center}
+.tok.first{border-color:var(--p);background:rgba(108,92,231,.22)}
+.tok .ic{width:14px;height:14px;color:var(--t2)}
+.tok-in{flex:1;min-width:90px;font-size:14px;color:var(--tm);padding:6px 4px}
+.audio{margin-top:14px;display:flex;gap:8px}
+.ab{background:var(--s);border:1px solid var(--b);border-radius:18px;padding:6px 12px;font-size:12px;color:var(--t2);display:flex;gap:6px;align-items:center}
+.ab .ic{width:14px;height:14px;color:var(--pl)}
+.hint{font-size:12px;color:var(--tm);margin-top:8px;line-height:1.4}
+.handle{color:var(--tm)}
+.sec{margin-top:28px}
+h2{font-size:15px;color:var(--t2);font-weight:600;margin:0 0 10px}
+/* display */
+.sheet{background:var(--s);border-radius:18px 18px 0 0;padding:16px;border:1px solid var(--b);border-bottom:none}
+.grab{width:36px;height:4px;border-radius:2px;background:var(--b);margin:0 auto 14px}
+.lv{font-size:11px;font-weight:700;color:var(--bg);background:var(--seen);border-radius:6px;padding:3px 7px}
+.wrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.w{font-size:24px;font-weight:700}
+.ipa-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ipill{border:1px solid var(--b);background:var(--bg);border-radius:8px;padding:4px 9px;font-size:14px;color:var(--t2)}
+.ipill.first{color:var(--t);border-color:var(--p)}
+.mean{margin-top:12px;font-size:15px;color:var(--t2)}
+.inset{height:24px;background:#000;margin:14px -16px -1px;display:flex;justify-content:center;align-items:center;gap:60px;color:#555;font-size:10px}
+.card{background:var(--s);border:1px solid var(--b);border-radius:12px;padding:12px}
+.ctop{display:flex;align-items:center;gap:8px}
+.cw{font-size:17px;font-weight:700}.ci{font-size:13px;color:var(--t2)}
+.more{font-size:11px;color:var(--t2);border:1px solid var(--b);border-radius:6px;padding:1px 6px}
+.ipill.sm{font-size:12px;padding:2px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.cw{white-space:nowrap}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+<symbol id="drag" viewBox="0 0 24 24"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="3"/></symbol>
+<symbol id="vol" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+</defs></svg>
+
+<div class="row">
+<!-- A -->
+<div class="col"><p class="tag">A · One box per IPA</p>
+<p class="sub">Each IPA gets its own input, stacked. X removes it. A dashed "Add IPA" row opens an empty box. Chips below add a new box.</p>
+<div class="phone">
+ <div class="lbl">Pronunciation <small>first one shows above the word</small></div>
+ <div class="stack">
+  <div class="box"><span class="v">/ˈʃtʊndənˌkiːloˌmeːtɐ/</span><svg class="ic x"><use href="#close"/></svg></div>
+  <div class="box focus"><span class="v">[kaːʔɛmˈhaː]<span class="caret"></span></span><svg class="ic x"><use href="#close"/></svg></div>
+  <div class="add"><svg class="ic"><use href="#plus"/></svg>Add IPA</div>
+ </div>
+ <div class="sugg">From Wiktionary</div>
+ <div class="chips" style="margin-top:6px">
+  <div class="chip"><svg class="ic"><use href="#plus"/></svg>[kaː]</div>
+  <div class="chip"><svg class="ic"><use href="#plus"/></svg>[ʔɛm]</div>
+  <div class="chip"><svg class="ic"><use href="#plus"/></svg>[ˈhaː]</div>
+ </div>
+ <div class="audio"><div class="ab"><svg class="ic"><use href="#vol"/></svg>Germany</div><div class="ab"><svg class="ic"><use href="#vol"/></svg>Austria</div></div>
+</div></div>
+
+<!-- B -->
+<div class="col"><p class="tag">B · Boxes with a main IPA</p>
+<p class="sub">Like A, but the first box is marked Main (shown above the word, used in quizzes). Tap the star on another box to make it main; it moves to the top.</p>
+<div class="phone">
+ <div class="lbl">Pronunciation</div>
+ <div class="stack">
+  <div class="box" style="border-color:var(--p)"><svg class="ic star" style="fill:var(--rec)"><use href="#star"/></svg><span class="v">/ˈʃtʊndənˌkiːloˌmeːtɐ/</span><span class="main">Main</span><svg class="ic x"><use href="#close"/></svg></div>
+  <div class="box"><svg class="ic staro"><use href="#star"/></svg><span class="v">[kaːʔɛmˈhaː]</span><svg class="ic x"><use href="#close"/></svg></div>
+  <div class="box focus"><svg class="ic staro"><use href="#star"/></svg><span class="v muted">New IPA<span class="caret"></span></span><svg class="ic x"><use href="#close"/></svg></div>
+ </div>
+ <div class="chips">
+  <div class="chip"><svg class="ic"><use href="#plus"/></svg>[kaː]</div>
+  <div class="chip"><svg class="ic"><use href="#plus"/></svg>[ʔɛm]</div>
+  <div class="chip"><svg class="ic"><use href="#plus"/></svg>[ˈhaː]</div>
+  <div class="chip" style="color:var(--pl);border-style:dashed"><svg class="ic"><use href="#plus"/></svg>Empty box</div>
+ </div>
+ <div class="audio"><div class="ab"><svg class="ic"><use href="#vol"/></svg>Germany</div><div class="ab"><svg class="ic"><use href="#vol"/></svg>Austria</div></div>
+</div></div>
+
+<!-- C -->
+<div class="col"><p class="tag">C · Pills in one field</p>
+<p class="sub">IPAs sit as pills inside one field, like email recipients. Type and press Enter (or comma) to make a pill. Tap a pill to edit it, X to remove. Most compact.</p>
+<div class="phone">
+ <div class="lbl">Pronunciation</div>
+ <div class="token-field">
+  <div class="tok first">/ˈʃtʊndənˌkiːloˌmeːtɐ/<svg class="ic"><use href="#close"/></svg></div>
+  <div class="tok">[kaːʔɛmˈhaː]<svg class="ic"><use href="#close"/></svg></div>
+  <div class="tok-in">Add IPA<span class="caret" style="margin-left:2px"></span></div>
+ </div>
+ <div class="hint">The purple pill shows above the word. Hold and drag a pill to the front to change that.</div>
+ <div class="chips">
+  <div class="chip"><svg class="ic"><use href="#plus"/></svg>[kaː]</div>
+  <div class="chip"><svg class="ic"><use href="#plus"/></svg>[ʔɛm]</div>
+  <div class="chip"><svg class="ic"><use href="#plus"/></svg>[ˈhaː]</div>
+ </div>
+ <div class="audio"><div class="ab"><svg class="ic"><use href="#vol"/></svg>Germany</div><div class="ab"><svg class="ic"><use href="#vol"/></svg>Austria</div></div>
+</div></div>
+</div>
+
+<div class="row sec">
+<div class="col"><h2>Display · Learn word card (any option)</h2>
+<div class="phone" style="padding-bottom:0;overflow:hidden">
+ <div class="sheet">
+  <div class="grab"></div>
+  <div class="wrow"><span class="lv">Seen</span><span class="w">Stundenkilometer</span><svg class="ic" style="color:var(--pl)"><use href="#vol"/></svg></div>
+  <div class="ipa-pills"><span class="ipill first">/ˈʃtʊndənˌkiːloˌmeːtɐ/</span><span class="ipill">[kaːʔɛmˈhaː]</span></div>
+  <div class="mean">kilometres per hour</div>
+  <div class="inset">safe-area inset (system navbar)</div>
+ </div>
+</div></div>
+<div class="col"><h2>Display · Words card</h2>
+<div class="phone">
+ <div class="card"><div class="ctop"><span style="font-size:11px;font-weight:700;color:var(--t2);border:1px solid var(--b);border-radius:4px;padding:1px 4px">DE</span><span class="cw">Stundenkilometer</span><span class="ipill sm first">/ˈʃtʊndənˌkiːloˌmeːtɐ/</span><span class="more">+1</span></div>
+ <div class="hint" style="margin-top:6px">Kept as today: first IPA + "+1" (one line). Tapping +1 could expand the other boxes below.</div></div>
+</div></div>
+<div class="col"><h2>Data (all options)</h2>
+<div class="phone" style="font-size:13px;color:var(--t2);line-height:1.55">
+ Saved the same as now: one string, <code style="color:var(--t)">"/a/, [b]"</code>. Boxes only split it for editing and join it back on save, so old words and backups keep working. Above a word in Learn still shows only the first IPA.
+</div></div>
+</div>
+</body></html>

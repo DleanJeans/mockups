@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>LYR-99 wrong typing answer as a diff</title>
+<style>
+:root{--bg:#0F0F1A;--surf:#1A1A2E;--surfL:#25253D;--text:#fff;--sec:#A0A0B8;--muted:#6C6C80;--border:#2D2D44;--danger:#FF6B6B;--success:#00B894;--warning:#FDCB6E;--pl:#A29BFE}
+body{background:var(--bg);color:var(--text);font-family:'Google Sans','Product Sans',Roboto,system-ui,sans-serif;margin:0;padding:24px}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:var(--sec);font-size:13px;margin-bottom:20px;max-width:1300px}
+.grid{display:grid;grid-template-columns:repeat(4,340px);gap:22px}
+.col h2{font-size:16px;margin:0 0 2px;color:var(--pl)}
+.col p.d{font-size:12px;color:var(--sec);margin:0 0 10px;min-height:48px}
+.case{font-size:11px;color:var(--muted);margin:10px 0 4px;text-transform:uppercase;letter-spacing:.5px}
+.card{background:#33263A;border:1px solid rgba(255,107,107,.55);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.card.close{background:#383A33;border-color:rgba(253,203,110,.55)}
+.top{display:flex;align-items:center;gap:8px}
+.lvl{background:#A3E635;color:var(--bg);font-size:10px;font-weight:800;border-radius:6px;padding:3px 7px}
+.pill{display:flex;align-items:center;gap:4px;border-radius:12px;padding:2px 9px 2px 6px;font-size:13px;font-weight:700;background:rgba(255,107,107,.16);color:var(--danger)}
+.close .pill{background:rgba(253,203,110,.16);color:var(--warning)}
+.aud{margin-left:auto;display:flex;gap:6px}
+.aud span{background:rgba(162,155,254,.14);color:var(--pl);border-radius:14px;height:26px;min-width:26px;padding:0 8px;display:flex;align-items:center;gap:4px;font-size:12px;font-weight:600}
+.wrow{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:10px;row-gap:2px}
+.w{font-size:24px;font-weight:700;letter-spacing:.2px;word-break:break-all}
+.ipa{font-size:15px;color:var(--sec)}
+.mrow{display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.dc{color:var(--pl);font-weight:700;font-size:14px;display:flex;align-items:center;gap:4px}
+.note{font-size:12px;color:var(--sec)}
+.note b{color:var(--danger);font-weight:600}
+/* A inline */
+.A .ins{color:var(--success);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.A .del{color:var(--danger);text-decoration:line-through;text-decoration-thickness:2px;font-size:.72em;opacity:.9}
+.A .acc{color:var(--warning);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.A .swp{color:var(--warning);text-decoration:underline wavy;text-underline-offset:5px}
+/* B tiles */
+.B .w{font-size:24px}
+.B .t{display:inline-block;position:relative;padding:0 2px;margin:0 1px;border-radius:5px;line-height:1.2}
+.B .ins{background:rgba(0,184,148,.2);color:var(--success);box-shadow:inset 0 0 0 1.5px rgba(0,184,148,.75)}
+.B .del{background:rgba(255,107,107,.18);color:var(--danger);text-decoration:line-through;font-size:.8em}
+.B .sub{background:rgba(0,184,148,.2);color:var(--success)}
+.B .acc,.B .swp{background:rgba(253,203,110,.2);color:var(--warning)}
+.B .t i{position:absolute;left:0;right:0;top:-11px;text-align:center;font-style:normal;font-size:11px;line-height:1;text-decoration:line-through}
+.B .sub i{color:var(--danger)}.B .acc i,.B .swp i{color:var(--warning);opacity:.8}
+.B .wrow{margin-top:6px}
+/* C two rows */
+.C .rows{display:grid;grid-template-columns:auto 1fr;column-gap:8px;row-gap:1px;align-items:center}
+.C .lab{font-size:11px;color:var(--muted);text-align:right;display:flex;align-items:center;gap:3px;justify-content:flex-end}
+.C .r{font-family:'JetBrains Mono',Menlo,Consolas,monospace;font-size:19px;font-weight:700;display:flex;flex-wrap:nowrap}
+.C .c{width:12.5px;text-align:center;border-radius:3px}
+.C .you .x{background:rgba(255,107,107,.28);color:var(--danger)}
+.C .ans .x{background:rgba(0,184,148,.28);color:var(--success)}
+.C .x.acc{background:rgba(253,203,110,.25)!important;color:var(--warning)!important}
+.C .gap{color:var(--muted)}
+.C .scroll{overflow-x:auto}
+/* D answer + you typed line */
+.D .ins,.D .sub{background:rgba(0,184,148,.25);color:var(--success);border-radius:3px}
+.D .acc{background:rgba(253,203,110,.25);color:var(--warning);border-radius:3px}
+.D .swp{background:rgba(253,203,110,.25);color:var(--warning);border-radius:3px}
+.D .typed{font-size:13px;color:var(--sec);display:flex;align-items:center;gap:6px}
+.D .typed .tw{font-size:15px;color:var(--text);letter-spacing:.3px}
+.D .typed .x{color:var(--danger);background:rgba(255,107,107,.22);border-radius:3px;text-decoration:line-through}
+.D .typed .gap{color:var(--danger);border-bottom:2px solid var(--danger);display:inline-block;width:7px;margin:0 1px}
+.D .typed .xa{color:var(--warning);background:rgba(253,203,110,.22);border-radius:3px}
+.legend{margin-top:22px;font-size:13px;color:var(--sec);max-width:1300px;line-height:1.6}
+.legend b{color:var(--text)}
+svg{display:block}
+</style></head><body>
+<h1>LYR-99 · Wrong typing answer as one merged word</h1>
+<div class="sub">Same 5 answers in each option: a missing letter (DJ's screenshot), swapped letters, a wrong + extra letter in a long German word, a phrase with a missing word ending, and an accent slip (Close · ½). Colors: <span style="color:#00B894">green = letters you missed</span>, <span style="color:#FF6B6B">red = letters you typed that don't belong</span>, <span style="color:#FDCB6E">yellow = right letter, wrong accent / swapped</span>, white = right. The card is the one Review and Learn Quiz mode both use (Look Up has no answered card, so nothing changes there).</div>
+<div class="grid" id="grid"></div>
+<div class="legend">
+<b>All options:</b> when the typed word is too far off to be a slip (fewer than half its letters line up, e.g. "maison" for "capricieuse"), the card keeps today's look: typed word struck through, then the answer, since a letter diff there is just noise. The "<i>x</i> means …" line for a real word you typed stays.<br>
+<b>A</b> keeps one word at full size and puts tiny struck letters in place: compact, but extras are small on a phone. <b>B</b> is the most "git diff" and easy to scan, a little busier. <b>C</b> is the literal two-line diff (aligned, monospace), very clear but takes an extra row and long phrases scroll sideways. <b>D</b> shows the answer with what you missed highlighted, and what you typed in small under it with the bad letters marked.<br>
+<b>My pick: B</b> (one row, each change readable at a glance, swaps and accents shown without extra rows).
+</div>
+<script>
+const strip=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+// Optimal string alignment (Damerau) between typed a and answer b -> ops
+function diff(a,b){const A=[...a],B=[...b],n=A.length,m=B.length;const d=[...Array(n+1)].map(()=>Array(m+1).fill(0));
+for(let i=0;i<=n;i++)d[i][0]=i;for(let j=0;j<=m;j++)d[0][j]=j;
+const cost=(x,y)=>x===y?0:strip(x)===strip(y)?0.4:1;
+for(let i=1;i<=n;i++)for(let j=1;j<=m;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+cost(A[i-1],B[j-1]));
+if(i>1&&j>1&&A[i-1]===B[j-2]&&A[i-2]===B[j-1]&&A[i-1]!==A[i-2])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);}
+const ops=[];let i=n,j=m;while(i>0||j>0){
+if(i>1&&j>1&&A[i-1]===B[j-2]&&A[i-2]===B[j-1]&&A[i-1]!==A[i-2]&&d[i][j]===d[i-2][j-2]+1){ops.push({t:'swp',a:A[i-2]+A[i-1],b:B[j-2]+B[j-1]});i-=2;j-=2;continue}
+if(i>0&&j>0&&d[i][j]===d[i-1][j-1]+cost(A[i-1],B[j-1])){const c=cost(A[i-1],B[j-1]);ops.push({t:c===0?'eq':c<1?'acc':'sub',a:A[i-1],b:B[j-1]});i--;j--;continue}
+if(j>0&&d[i][j]===d[i][j-1]+1){ops.push({t:'ins',b:B[j-1]});j--;continue}
+ops.push({t:'del',a:A[i-1]});i--;}
+return ops.reverse()}
+const esc=s=>s.replace(/ /g,'&nbsp;');
+function renderA(o){return o.map(x=>x.t==='eq'?esc(x.b):x.t==='ins'?`<span class=ins>${esc(x.b)}</span>`:x.t==='del'?`<span class=del>${x.a}</span>`:x.t==='sub'?`<span class=del>${x.a}</span><span class=ins>${x.b}</span>`:x.t==='acc'?`<span class=acc>${x.b}</span>`:`<span class=swp>${x.b}</span>`).join('')}
+function renderB(o){return o.map(x=>{if(x.t==='eq')return esc(x.b);if(x.t==='ins')return `<span class="t ins">${x.b===' '?'␣':x.b}</span>`;if(x.t==='del')return `<span class="t del">${x.a===' '?'␣':x.a}</span>`;if(x.t==='sub')return `<span class="t sub"><i>${x.a}</i>${x.b}</span>`;if(x.t==='acc')return `<span class="t acc"><i>${x.a}</i>${x.b}</span>`;return `<span class="t swp"><i>${x.a}</i>${x.b}</span>`}).join('')}
+const youIcon='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#6C6C80" stroke-width="2.4"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>';
+const ansIcon='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#6C6C80" stroke-width="2.6"><path d="M5 12l5 5L20 7"/></svg>';
+function renderC(o){let y='',a='';for(const x of o){const pair=(p,q,cls)=>{y+=`<span class="c ${cls}">${p}</span>`;a+=`<span class="c ${cls}">${q}</span>`};
+if(x.t==='eq')pair(esc(x.b),esc(x.b),'');else if(x.t==='ins')pair('<span class=gap>·</span>',x.b===' '?'␣':x.b,'x');else if(x.t==='del')pair(x.a===' '?'␣':x.a,'<span class=gap>·</span>','x');else if(x.t==='sub')pair(x.a,x.b,'x');else if(x.t==='acc')pair(x.a,x.b,'x acc');else{pair(x.a[0],x.b[0],'x acc');pair(x.a[1],x.b[1],'x acc')}}
+return `<div class=scroll><div class=rows><span class=lab>${youIcon}</span><div class="r you">${y}</div><span class=lab>${ansIcon}</span><div class="r ans">${a}</div></div></div>`}
+function renderD(o){let w='',t='';for(const x of o){if(x.t==='eq'){w+=esc(x.b);t+=esc(x.a)}else if(x.t==='ins'){w+=`<span class=ins>${esc(x.b)}</span>`;t+='<span class=gap></span>'}else if(x.t==='del'){t+=`<span class=x>${x.a}</span>`}else if(x.t==='sub'){w+=`<span class=sub>${x.b}</span>`;t+=`<span class=x>${x.a}</span>`}else if(x.t==='acc'){w+=`<span class=acc>${x.b}</span>`;t+=`<span class=xa>${x.a}</span>`}else{w+=`<span class=swp>${x.b}</span>`;t+=`<span class=xa>${x.a}</span>`}}
+return [w,`<div class=typed>${youIcon}<span class=tw>${t}</span></div>`]}
+const cases=[
+ {label:'Missing letter',typed:'capriceuse',word:'capricieuse',ipa:'/ka.pʁi.sjøz/',meaning:'capricious',lvl:'58%',flag:'FR'},
+ {label:'Swapped letters',typed:'capricuese',word:'capricieuse',ipa:'/ka.pʁi.sjøz/',meaning:'capricious',lvl:'58%',flag:'FR'},
+ {label:'Long word: wrong + extra letter',typed:'Geschwindichkeitssbegrenzung',word:'Geschwindigkeitsbegrenzung',ipa:'/ɡəˈʃvɪndɪçkaɪ̯tsbəˌɡʁɛnt͡sʊŋ/',meaning:'speed limit',lvl:'25%',flag:'DE'},
+ {label:'Phrase with a space',typed:'ich hab Angst',word:'ich habe Angst',ipa:'/ɪç ˈhaːbə aŋst/',meaning:"I'm afraid",lvl:'40%',flag:'DE'},
+ {label:'Accent slip (Close · ½)',typed:'deja vu',word:'déjà vu',ipa:'/de.ʒa vy/',meaning:'already seen',lvl:'75%',flag:'FR',close:true},
+];
+const speaker='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A29BFE" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 010 7"/></svg>';
+const flagI='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A29BFE" stroke-width="2"><path d="M4 22V4h13l-2 4 2 4H4"/></svg>';
+const undo='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A29BFE" stroke-width="2.2"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-2"/></svg>';
+const xI='<svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const okI='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5L20 7"/></svg>';
+function card(k,c){const o=diff(c.typed,c.word);let body;
+if(k==='A')body=`<div class=wrow><span class=w>${renderA(o)}</span><span class=ipa>${c.ipa}</span></div>`;
+if(k==='B')body=`<div class=wrow><span class=w>${renderB(o)}</span><span class=ipa>${c.ipa}</span></div>`;
+if(k==='C')body=`${renderC(o)}<div class=wrow><span class=ipa>${c.ipa}</span></div>`;
+if(k==='D'){const [w,t]=renderD(o);body=`<div class=wrow><span class=w>${w}</span><span class=ipa>${c.ipa}</span></div>${t}`}
+return `<div class="case">${c.label}</div><div class="card ${c.close?'close':''}"><div class=top><span class=lvl>${c.lvl}</span><span class=pill>${c.close?okI:xI}${c.close?'Close · ½':'Wrong'}</span><div class=aud><span>${speaker}${c.flag}</span><span>${flagI}</span></div></div>${body}<div class=mrow><span>${c.meaning}</span><span class=dc>${undo}Don't count</span></div></div>`}
+const opts=[['A','A · Inline marks','The answer at full size. Missed letters green + underlined, typed extras tiny red struck letters where they were, accents/swaps yellow.'],
+['B','B · Letter tiles','Each changed letter gets a small box: green dashed = missed, red struck = extra, green with your letter tiny above = wrong letter, yellow = accent or swap.'],
+['C','C · Two-line diff','Literally a git diff: your typing on top, the answer below, letters aligned, a dot where a letter is missing.'],
+['D','D · Answer + what you typed','The answer with what you got wrong highlighted, and under it the word you typed, small, with its bad letters marked.']];
+document.getElementById('grid').innerHTML=opts.map(([k,t,d])=>`<div class="col ${k}"><h2>${t}</h2><p class=d>${d}</p>${cases.map(c=>card(k,c)).join('')}</div>`).join('');
+</script></body></html>

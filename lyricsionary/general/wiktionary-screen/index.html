@@ -1,0 +1,99 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--p:#6C5CE7;--pl:#A29BFE;--bg:#0F0F1A;--s:#1A1A2E;--sl:#25253D;--t:#fff;--t2:#A0A0B8;--tm:#6C6C80;--b:#2D2D44;--seen:#FF6B6B;--ok:#00B894;
+/* Wikimedia night palette */--wbg:#101418;--wtx:#eaecf0;--wlk:#88a3e8;--wbd:#54595d;--wsub:#a2a9b1}
+*{box-sizing:border-box;margin:0;padding:0}body{background:#05050b;font-family:Roboto,Arial,sans-serif;color:var(--t);padding:24px}
+h1{font-size:22px;margin-bottom:4px}.sub{color:var(--t2);font-size:13px;margin-bottom:20px}
+.row{display:flex;gap:28px;align-items:flex-start}
+.col{width:340px}.lbl{font-weight:700;font-size:16px;margin-bottom:4px}.lbl span{color:var(--pl)}.desc{color:var(--t2);font-size:12px;line-height:1.4;height:92px}
+.ph{width:340px;height:720px;background:var(--bg);border-radius:28px;border:6px solid #2a2a38;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.sb{height:22px;font-size:11px;color:var(--t2);padding:4px 16px;display:flex;justify-content:space-between}
+.hdr{display:flex;align-items:center;gap:10px;padding:8px 14px;font-size:17px;font-weight:700}.ic{color:var(--t2);font-size:16px}
+.card{background:var(--s);border-radius:12px;margin:6px 12px;padding:10px 12px;font-size:13px}
+.ipa{color:var(--t2);font-size:13px}.chip{display:inline-block;padding:4px 10px;border-radius:14px;background:var(--sl);font-size:11px;color:var(--t);margin-right:4px}
+.chip.on{background:var(--p)}.seg{display:flex;margin:8px 12px;gap:6px}.seg div{flex:1;text-align:center;padding:8px;border-radius:10px;background:var(--s);font-size:13px}.seg .on{background:var(--p)}
+.wv{flex:1;margin:0 12px 10px;border-radius:12px;overflow:hidden;border:1px solid var(--b);display:flex;flex-direction:column}
+.wvh{background:var(--s);font-size:11px;color:var(--t2);padding:6px 10px;display:flex;gap:6px;align-items:center}
+.wk{background:var(--wbg);color:var(--wtx);flex:1;padding:10px 12px;font-family:Georgia,serif;font-size:13px;line-height:1.45;overflow:hidden}
+.wk h2{font-family:Georgia,serif;font-weight:400;font-size:19px;border-bottom:1px solid var(--wbd);margin:4px 0 6px}
+.wk h3{font-family:Arial;font-size:13px;font-weight:700;margin:8px 0 3px}.wk a{color:var(--wlk);text-decoration:none}
+.wk ol{padding-left:18px}.wk li{margin:3px 0}.wk .q{color:var(--wsub);font-style:italic;font-size:12px}
+.fold{font-family:Arial;font-size:12px;color:var(--wsub);border-top:1px solid var(--wbd);padding:5px 0;display:flex;justify-content:space-between}
+.use{font-family:Arial;font-size:10px;background:var(--p);color:#fff;border-radius:9px;padding:1px 7px;margin-left:4px;vertical-align:1px}
+.mbar{background:#1b1f24;color:var(--wtx);font-family:Arial;font-size:13px;padding:7px 10px;display:flex;justify-content:space-between}
+.tab{height:50px;background:var(--s);border-top:1px solid var(--b);display:flex;justify-content:space-around;align-items:center;font-size:10px;color:var(--tm)}.tab .on{color:var(--pl)}
+.srch{margin:4px 12px;background:var(--sl);border-radius:10px;padding:9px 12px;font-size:13px;color:var(--t)}
+.wl{margin:2px 12px;padding:9px 4px;border-bottom:1px solid var(--b);font-size:13px;display:flex;justify-content:space-between}
+.hint{margin:10px 12px;padding:10px 12px;border:1px dashed var(--p);border-radius:12px;font-size:13px;color:var(--pl)}
+.sec{margin:8px 12px 2px;font-size:11px;color:var(--tm);text-transform:uppercase;letter-spacing:.5px}
+.def{margin:3px 12px;background:var(--s);border-radius:10px;padding:8px 10px;font-size:13px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.def .n{color:var(--tm);margin-right:6px}.add{flex:none;background:var(--sl);color:var(--pl);border-radius:8px;padding:2px 8px;font-size:12px}
+.pos{display:inline-block;font-size:10px;color:var(--t2);border:1px solid var(--b);border-radius:6px;padding:0 5px;margin-left:6px}
+.tbl{margin:3px 12px;font-size:11px;color:var(--t2);background:var(--s);border-radius:10px;padding:8px 10px}
+.tbl table{width:100%;border-collapse:collapse}.tbl td{padding:2px 4px;border-bottom:1px solid var(--b);color:var(--t)}.tbl td:first-child{color:var(--t2)}
+.addr{background:var(--sl);margin:4px 12px;border-radius:10px;padding:7px 10px;font-size:12px;color:var(--t2);display:flex;gap:6px}
+.sites{display:flex;gap:6px;margin:4px 12px 6px}
+.fab{position:absolute;right:20px;bottom:72px;background:var(--p);border-radius:22px;padding:10px 16px;font-size:13px;font-weight:700;box-shadow:0 4px 14px #0008}
+.rec{background:var(--ok);color:#002;font-size:10px;font-weight:700;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:2px}
+</style></head><body>
+<h1>Wiktionary screen: options</h1><div class="sub">All three show Herz (German). Wiktionary content is drawn the way it looks with Wikimedia's own night theme.</div>
+<div class="row">
+
+<div class="col"><div class="lbl">A. Dark, focused Wiktionary tab in Look Up<span class="rec">RECOMMENDED</span></div>
+<div class="desc">Keep the Wiktionary / Google tabs on Look Up. Load the mobile site in night mode, fold every other language away, and put a "+ Use" chip on each definition that fills a context. Words search gets a "Look up on Wiktionary" row.</div>
+<div class="ph"><div class="sb"><span>9:41</span><span>▮▮ 82%</span></div>
+<div class="hdr"><span class="ic">←</span>Herz<span class="ipa">/hɛʁt͡s/</span><span style="margin-left:auto" class="chip">German ▾</span></div>
+<div class="card"><b>❤️ heart</b> <span class="pos">noun</span><div class="ipa" style="margin-top:3px">Mein Herz brennt · Rammstein</div></div>
+<div class="seg"><div class="on">📖 Wiktionary</div><div>G Google</div></div>
+<div class="wv"><div class="wvh">W&nbsp; Herz – Wiktionary, the free dictionary</div>
+<div class="wk"><h2>German</h2>
+<h3>Pronunciation</h3><div>IPA: <a>/hɛʁt͡s/</a> &nbsp;🔊</div>
+<h3>Etymology</h3><div>From Middle High German <i>herze</i>, from Old High German <i>herza</i>…</div>
+<h3>Noun</h3><div><b>Herz</b> <i>n</i> (<i>genitive</i> <a>Herzens</a>, <i>plural</i> <a>Herzen</a>)</div>
+<ol><li><a>heart</a> (organ) <span class="use">+ Use</span></li><li>heart (seat of emotions) <span class="use">+ Use</span><div class="q">Mein Herz gehört dir.</div></li><li>(card games) hearts <span class="use">+ Use</span></li></ol>
+<div class="fold"><span>▸ Declension</span><span>▸ Derived terms</span></div>
+<div class="fold"><span>▸ Other languages (Luxembourgish, Yiddish)</span></div>
+</div></div></div></div>
+
+<div class="col"><div class="lbl">B. Native Dictionary screen</div>
+<div class="desc">Our own UI built from the Wiktionary API, opened from a book icon on Words for any word. Fully dark and on-brand, Save per definition, but tables, links and odd entries need a lot of work, with "Open on Wiktionary" as the escape hatch.</div>
+<div class="ph"><div class="sb"><span>9:41</span><span>▮▮ 82%</span></div>
+<div class="hdr"><span class="ic">←</span>Dictionary</div>
+<div class="srch">🔍 Herz</div>
+<div class="sites" style="margin-top:6px"><span class="chip on">German</span><span class="chip">Luxembourgish</span><span class="chip">Yiddish</span></div>
+<div class="card" style="display:flex;justify-content:space-between;align-items:center"><div><b style="font-size:20px">Herz</b> <span class="pos">noun · n</span><div class="ipa">/hɛʁt͡s/ · Herzens · Herzen</div></div><span style="font-size:20px">🔊</span></div>
+<div class="sec">Meanings</div>
+<div class="def"><div><span class="n">1</span>heart (organ)</div><span class="add">+ Save</span></div>
+<div class="def"><div><span class="n">2</span>heart, seat of emotions<div class="ipa" style="font-style:italic;font-size:12px">Mein Herz gehört dir.</div></div><span class="add">+ Save</span></div>
+<div class="def"><div><span class="n">3</span>hearts (card suit)</div><span class="add">+ Save</span></div>
+<div class="sec">Declension</div>
+<div class="tbl"><table><tr><td></td><td>singular</td><td>plural</td></tr><tr><td>nom.</td><td>das Herz</td><td>die Herzen</td></tr><tr><td>gen.</td><td>des Herzens</td><td>der Herzen</td></tr><tr><td>dat.</td><td>dem Herzen</td><td>den Herzen</td></tr></table></div>
+<div class="sec">Etymology</div><div class="tbl" style="color:var(--t)">Middle High German herze, from Old High German herza…</div>
+<div class="hint" style="text-align:center">Open full page on Wiktionary ↗</div>
+<div style="flex:1"></div><div class="tab"><span>Editor</span><span>Web</span><span>Learn</span><span>Songs</span><span class="on">Words</span></div></div></div>
+
+<div class="col"><div class="lbl">C. Wiktionary as a site in the Web screen</div>
+<div class="desc">Web gets quick site chips (Genius, DeepL, Wiktionary). Wiktionary opens in night mode and a "Save Herz" bubble appears on any entry page, like the lyrics bubble. Good for browsing, but it's a step away from Look Up and the song's context.</div>
+<div class="ph"><div class="sb"><span>9:41</span><span>▮▮ 82%</span></div>
+<div class="addr">🔒 en.m.wiktionary.org/wiki/Herz</div>
+<div class="sites"><span class="chip">Genius</span><span class="chip">DeepL</span><span class="chip on">Wiktionary</span></div>
+<div class="wv" style="margin-bottom:0;border-radius:0;border:0"><div class="mbar"><span>☰ &nbsp;Wiktionary</span><span>🔍</span></div>
+<div class="wk"><h2 style="font-size:24px;border:0">Herz</h2>
+<div class="fold"><span>▾ German</span><span></span></div>
+<h3>Pronunciation</h3><div>IPA: <a>/hɛʁt͡s/</a> 🔊</div>
+<h3>Noun</h3><div><b>Herz</b> <i>n</i> (<i>genitive</i> <a>Herzens</a>, <i>plural</i> <a>Herzen</a>)</div>
+<ol><li><a>heart</a> (organ)</li><li>heart (seat of emotions)<div class="q">Mein Herz gehört dir.</div></li><li>(card games) hearts</li></ol>
+<div class="fold"><span>▸ Declension</span></div><div class="fold"><span>▸ Luxembourgish</span></div><div class="fold"><span>▸ Yiddish</span></div>
+</div></div>
+<div class="fab">＋ Save Herz</div>
+<div class="tab"><span>Editor</span><span class="on">Web</span><span>Learn</span><span>Songs</span><span>Words</span></div></div></div>
+
+<div class="col"><div class="lbl">A, entry point: Words search</div>
+<div class="desc">Searching Words for a word you haven't saved shows a row that opens Look Up on its Wiktionary page, so any word can be looked up without a song. Works with A or B.</div>
+<div class="ph"><div class="sb"><span>9:41</span><span>▮▮ 82%</span></div>
+<div class="hdr">Words<span style="margin-left:auto" class="ic">✕</span></div>
+<div class="srch">🔍 Schmerz</div>
+<div class="sec">Saved</div>
+<div class="wl"><span>Schmerzen <span class="ipa">/ˈʃmɛʁt͡sn̩/</span></span><span style="color:var(--seen)">● Seen</span></div>
+<div class="hint">📖 Look up “Schmerz” on Wiktionary<div class="ipa" style="margin-top:4px">German ▾ · not saved yet</div></div>
+<div style="flex:1"></div><div class="tab"><span>Editor</span><span>Web</span><span>Learn</span><span>Songs</span><span class="on">Words</span></div></div></div>
+</div></body></html>

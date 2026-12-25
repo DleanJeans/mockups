@@ -1,0 +1,59 @@
+<!doctype html><meta charset="utf-8"><title>Web site pills</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<style>
+
+:root{--primary:#6C5CE7;--pl:#A29BFE;--bg:#0F0F1A;--surf:#1A1A2E;--sl:#25253D;--tx:#fff;--ts:#A0A0B8;--tm:#6C6C80;--bd:#2D2D44}
+*{box-sizing:border-box}body{margin:0;background:#07070e;font-family:GS,system-ui,sans-serif;color:var(--tx);padding:24px;display:flex;gap:24px;flex-wrap:wrap}
+.col{display:flex;flex-direction:column;gap:10px}.cap{font-size:15px;font-weight:700;width:360px}.cap small{display:block;font-weight:400;color:var(--ts);font-size:12px;margin-top:2px}
+.phone{width:360px;height:700px;background:var(--bg);border-radius:22px;border:1px solid var(--bd);position:relative;overflow:hidden;margin-bottom:6px}
+.bar{background:var(--surf);height:44px;display:flex;align-items:center;gap:10px;padding:0 12px;border-bottom:1px solid var(--sl);font-size:14px}
+.bar .t{flex:1;display:flex;align-items:center;gap:8px}.fav{width:16px;height:16px;border-radius:3px;background:#4285f4}
+.g{padding:14px;color:#c8c8d8;font-size:12px}.g .sb{background:#25253D;border-radius:20px;padding:9px 14px;margin-bottom:14px;font-size:13px;color:#fff}
+.res{margin-bottom:14px}.res b{display:block;color:#8ab4f8;font-size:15px;font-weight:400}.res i{font-style:normal;color:#8d8da3;font-size:11px}.res p{margin:3px 0;color:#a9a9bd}
+.sheet{position:absolute;left:10px;right:10px;bottom:12px;background:var(--sl);border:1px solid var(--bd);border-radius:14px;padding:12px}
+.sheet h4{margin:0 0 4px;font-size:14px}.sheet .s{color:var(--ts);font-size:12px;margin-bottom:10px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--surf);border:1px solid var(--primary);color:#fff;border-radius:999px;padding:7px 13px 7px 8px;font-size:13px;white-space:nowrap}
+.ic{display:grid;place-items:center;font-weight:700;color:#000}
+.pill .ic{width:20px;height:20px;border-radius:50%;font-size:11px}
+.row{display:flex;align-items:center;gap:12px;background:var(--surf);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-top:8px}
+.row .ic{width:34px;height:34px;border-radius:9px;font-size:15px}
+.row .m{flex:1}.row .m b{font-size:14px;display:block}.row .m span{font-size:11px;color:var(--ts)}
+.toast{position:absolute;left:10px;right:10px;bottom:12px;background:var(--sl);border:1px solid var(--bd);border-radius:12px;padding:12px 16px;font-size:14px;display:flex;gap:10px;align-items:center}
+.top{position:absolute;left:0;right:0;top:44px;background:var(--surf);border-bottom:1px solid var(--sl);padding:8px 10px;display:flex;gap:8px;align-items:center}
+.top .lab{font-size:12px;color:var(--ts);white-space:nowrap;display:flex;gap:5px;align-items:center}
+.top .pills{flex-wrap:nowrap;overflow:hidden}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pill.sm{padding:5px 11px 5px 6px;font-size:12px}
+.empty{text-align:center;color:var(--ts);font-size:13px}.empty svg{width:34px;height:34px;color:var(--tm)}
+</style><body><svg style="display:none"><defs>
+<symbol id="back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+<symbol id="off" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 8l6 6M14 8l-6 6"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="musical" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+</defs></svg><div class="col"><div class="cap">A · Pill tray at the bottom<small>Replaces the toast in the same spot; wraps to rows</small></div><div class="phone"><div class="bar"><svg><use href="#back"/></svg><div class="t"><span class="fav"></span>Wiegenlied Lyrics - Google</div></div>
+<div class="g"><div class="sb">Wiegenlied Udo West lyrics</div>
+<div class="res"><i>genius.com › Udo-west-wiegenlied-lyrics</i><b>Udo West – Wiegenlied Lyrics</b><p>Wiegenlied lyrics: Schlaf, Kindlein, schlaf…</p></div>
+<div class="res"><i>musixmatch.com › Udo-West</i><b>Wiegenlied – Udo West | Musixmatch</b><p>Songtext von Udo West…</p></div>
+<div class="res"><i>youtube.com</i><b>Udo West - Wiegenlied (Official)</b></div>
+<div class="res"><i>songlyrics.com</i><b>Udo West - Wiegenlied Lyrics</b></div></div><div class="sheet"><h4>No lyrics on Google</h4><div class="s">Found these lyrics sites in the results. Tap one to open it.</div><div class="pills"><span class="pill "><span class="ic" style="background:#FFFF64">G</span>genius.com</span><span class="pill "><span class="ic" style="background:#FF6050">m</span>musixmatch.com</span><span class="pill "><span class="ic" style="background:#7fd1ff">S</span>songlyrics.com</span></div></div></div></div><div class="col"><div class="cap">B · Pill strip under the address bar<small>Always visible, scrolls sideways, page stays usable</small></div><div class="phone"><div class="bar"><svg><use href="#back"/></svg><div class="t"><span class="fav"></span>Wiegenlied Lyrics - Google</div></div>
+<div class="g"><div class="sb">Wiegenlied Udo West lyrics</div>
+<div class="res"><i>genius.com › Udo-west-wiegenlied-lyrics</i><b>Udo West – Wiegenlied Lyrics</b><p>Wiegenlied lyrics: Schlaf, Kindlein, schlaf…</p></div>
+<div class="res"><i>musixmatch.com › Udo-West</i><b>Wiegenlied – Udo West | Musixmatch</b><p>Songtext von Udo West…</p></div>
+<div class="res"><i>youtube.com</i><b>Udo West - Wiegenlied (Official)</b></div>
+<div class="res"><i>songlyrics.com</i><b>Udo West - Wiegenlied Lyrics</b></div></div><div class="top"><span class="lab"><svg style="width:16px;height:16px"><use href="#musical"/></svg>Open lyrics from</span><div class="pills"><span class="pill sm"><span class="ic" style="background:#FFFF64">G</span>genius.com</span><span class="pill sm"><span class="ic" style="background:#FF6050">m</span>musixmatch.com</span><span class="pill sm" style="padding-left:11px">+1</span></div></div></div></div><div class="col"><div class="cap">C · Bottom sheet with site rows<small>Biggest targets; shows the result title Google gave</small></div><div class="phone"><div class="bar"><svg><use href="#back"/></svg><div class="t"><span class="fav"></span>Wiegenlied Lyrics - Google</div></div>
+<div class="g"><div class="sb">Wiegenlied Udo West lyrics</div>
+<div class="res"><i>genius.com › Udo-west-wiegenlied-lyrics</i><b>Udo West – Wiegenlied Lyrics</b><p>Wiegenlied lyrics: Schlaf, Kindlein, schlaf…</p></div>
+<div class="res"><i>musixmatch.com › Udo-West</i><b>Wiegenlied – Udo West | Musixmatch</b><p>Songtext von Udo West…</p></div>
+<div class="res"><i>youtube.com</i><b>Udo West - Wiegenlied (Official)</b></div>
+<div class="res"><i>songlyrics.com</i><b>Udo West - Wiegenlied Lyrics</b></div></div><div class="sheet" style="bottom:0;left:0;right:0;border-radius:18px 18px 0 0;padding-bottom:16px"><h4>Google has no lyrics panel</h4><div class="s">Pick a site to open it, then tap Get Lyrics</div><div class="row"><span class="ic" style="background:#FFFF64">G</span><div class="m"><b>genius.com</b><span>Udo West – Wiegenlied Lyrics</span></div><svg style="color:var(--pl)"><use href="#chev"/></svg></div><div class="row"><span class="ic" style="background:#FF6050">m</span><div class="m"><b>musixmatch.com</b><span>Wiegenlied – Udo West | Musixmatch</span></div><svg style="color:var(--pl)"><use href="#chev"/></svg></div><div class="row"><span class="ic" style="background:#7fd1ff">S</span><div class="m"><b>songlyrics.com</b><span>Udo West - Wiegenlied Lyrics</span></div><svg style="color:var(--pl)"><use href="#chev"/></svg></div></div></div></div><div class="col"><div class="cap">Fallback · no sites either (as today)<small>Same toast, bottom of the screen</small></div><div class="phone"><div class="bar"><svg><use href="#back"/></svg><div class="t"><span class="fav"></span>Wiegenlied Lyrics - Google</div></div>
+<div class="g"><div class="sb">Wiegenlied Udo West lyrics</div>
+<div class="res"><i>genius.com › Udo-west-wiegenlied-lyrics</i><b>Udo West – Wiegenlied Lyrics</b><p>Wiegenlied lyrics: Schlaf, Kindlein, schlaf…</p></div>
+<div class="res"><i>musixmatch.com › Udo-West</i><b>Wiegenlied – Udo West | Musixmatch</b><p>Songtext von Udo West…</p></div>
+<div class="res"><i>youtube.com</i><b>Udo West - Wiegenlied (Official)</b></div>
+<div class="res"><i>songlyrics.com</i><b>Udo West - Wiegenlied Lyrics</b></div></div><div class="toast"><svg style="color:var(--ts)"><use href="#info"/></svg>No lyrics found for this song</div></div></div><div class="col"><div class="cap">Fallback · empty state (alternative)<small>Centered message in the same tray</small></div><div class="phone"><div class="bar"><svg><use href="#back"/></svg><div class="t"><span class="fav"></span>Wiegenlied Lyrics - Google</div></div>
+<div class="g"><div class="sb">Wiegenlied Udo West lyrics</div>
+<div class="res"><i>genius.com › Udo-west-wiegenlied-lyrics</i><b>Udo West – Wiegenlied Lyrics</b><p>Wiegenlied lyrics: Schlaf, Kindlein, schlaf…</p></div>
+<div class="res"><i>musixmatch.com › Udo-West</i><b>Wiegenlied – Udo West | Musixmatch</b><p>Songtext von Udo West…</p></div>
+<div class="res"><i>youtube.com</i><b>Udo West - Wiegenlied (Official)</b></div>
+<div class="res"><i>songlyrics.com</i><b>Udo West - Wiegenlied Lyrics</b></div></div><div class="sheet" style="text-align:center;padding:18px"><div class="empty"><svg><use href="#off"/></svg><div style="color:#fff;font-size:14px;margin:6px 0 2px">No lyrics found</div>Google and the supported lyrics sites have none.<br>Try another search above.</div></div></div></div></body>

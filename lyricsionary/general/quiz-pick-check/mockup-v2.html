@@ -1,0 +1,82 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--p:#6C5CE7;--pl:#A29BFE;--bg:#0F0F1A;--s:#1A1A2E;--sl:#25253D;--t:#fff;--t2:#A0A0B8;--tm:#6C6C80;--b:#2D2D44;--ok:#00B894;--bad:#FF6B6B;--y:#FDCB6E}
+*{box-sizing:border-box}body{margin:0;background:#08080f;color:var(--t);font-family:"Google Sans",Roboto,Arial,sans-serif;padding:24px;width:1680px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:18px;margin:30px 0 4px;color:var(--pl)}p.d{margin:0 0 14px;color:var(--t2);font-size:13px;max-width:1300px}
+.row{display:flex;gap:22px;align-items:flex-start}
+.col{width:300px}.cap{font-size:12px;color:var(--t2);margin:0 0 6px;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+.screen{background:var(--bg);border-radius:18px;height:560px;display:flex;flex-direction:column;overflow:hidden;border:1px solid #1d1d30}
+.body{padding:14px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.hdr{font-size:12px;color:var(--t2);display:flex;gap:8px;align-items:center}.hdr b{color:#C8C8DA;letter-spacing:.6px}.easy{color:var(--ok);font-weight:700}
+.bar{height:4px;border-radius:2px;background:#2a2a44}
+.prompt{font-size:15px;color:#D0D0E0;display:flex;gap:8px;align-items:center}.prompt b{color:#fff}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.o{border:1px solid var(--b);border-radius:10px;padding:10px 12px;font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:42px}
+.o.sel{border:2px solid var(--p);background:rgba(108,92,231,.18);padding:9px 11px;font-weight:600}
+.o.fill{background:var(--p);border-color:var(--p);font-weight:600}
+.o.dim{opacity:.45}
+.dock{padding:8px 14px 0;display:flex;gap:10px}
+.btn{flex:1;height:46px;border-radius:12px;background:var(--p);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px}
+.btn.off{background:#2b2850;color:#77749a}
+.btn.ol{flex:0 0 auto;padding:0 14px;background:transparent;border:1px solid var(--p);color:var(--pl)}
+.btn.ol.off{border-color:#3a3760;color:#5d5a80}
+.build{padding:0 14px 4px;font-size:11px;color:var(--tm);text-align:center}.build .bar{margin-top:5px}.build .bar i{display:block;height:4px;width:30%;background:var(--p);border-radius:2px}
+.nav{height:58px;margin-top:10px;background:var(--s);border-top:1px solid var(--b);display:flex;justify-content:space-around;align-items:center;color:var(--tm);font-size:10px}
+.sys{height:30px;background:#000;display:flex;justify-content:center;gap:56px;align-items:center}.sys i{width:12px;height:12px;border:2px solid #777;border-radius:3px;display:block}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:r .8s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+.radio{width:16px;height:16px;border-radius:50%;border:2px solid #4a4a68;flex-shrink:0}
+.sel .radio{border-color:var(--pl);background:radial-gradient(var(--pl) 0 4px,transparent 5px)}
+svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;width:18px;height:18px}
+.labels{display:flex;gap:12px;flex-wrap:wrap}
+.lab{width:250px}.lab .btn{flex:none;width:100%}.lab p{font-size:12px;color:var(--t2);margin:6px 2px 0;line-height:1.4}
+.tag{font-size:10px;font-weight:800;color:var(--bg);background:var(--y);padding:2px 6px;border-radius:5px;margin-left:6px;vertical-align:middle}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+<symbol id="send" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .6-1.5 1.2-1.5 2.2M12 17h.01"/></symbol>
+<symbol id="srch" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></symbol>
+</defs></svg>
+<h1>Pick quizzes: select, then Check (v2)</h1>
+<p class="d">The Check button sits exactly where Next will be after answering, under the Building quizzes bar, above the Android navbar, so your thumb stays in one place: tap an option, tap Check, tap Next. Tapping another option just moves the selection. Checking shows the spinner at once, before any work, so a slow result never looks like a missed tap.</p>
+<div id="root"></div>
+<script>
+const I=(id)=>`<svg><use href="#${id}"/></svg>`;
+const opts=['street','sky','then','garden'];
+const screen=({sel=-1,mode='radio',dock,dim=false})=>{
+  const o=opts.map((t,i)=>{const s=i===sel;const cls=['o',s?(mode==='fill'?'fill':'sel'):'',dim&&!s?'dim':''].join(' ');
+    return `<div class="${cls}">${mode==='radio'?`<span style="display:flex;gap:9px;align-items:center"><span class="radio"></span>${t}</span>`:t}${s&&mode==='fill'?I('ck'):''}</div>`}).join('');
+  return `<div class="screen"><div class="body"><div class="hdr"><b>REVIEW 3 OF 10</b> Pick the meaning <span class="easy">Easy</span></div><div class="bar"></div>
+  <div class="prompt">🇩🇪 What does <b>dann</b> mean?</div><div class="opts">${o}</div></div>
+  <div class="build">Building quizzes 3/10<div class="bar"><i></i></div></div><div class="dock">${dock}</div>
+  <div class="nav"><span>Editor</span><span>Web</span><span style="color:var(--pl)">Learn</span><span>Songs</span><span>Words</span></div><div class="sys"><i></i><i style="border-radius:50%"></i><i style="border:none;border-left:2px solid #777;border-bottom:2px solid #777;transform:rotate(45deg);width:9px;height:9px"></i></div></div>`};
+const A=[
+ ['1 · Nothing picked',screen({dock:`<div class="btn off">${I('ck')}Check</div>`})],
+ ['2 · Picked "then"',screen({sel:2,dock:`<div class="btn">${I('ck')}Check</div>`})],
+ ['3 · Check tapped',screen({sel:2,dim:true,dock:`<div class="btn" style="opacity:.85"><span class="spin"></span>Checking…</div>`})],
+];
+const B=[
+ ['1 · Nothing picked',screen({dock:`<div class="btn ol">${I('help')}Not sure</div><div class="btn off">${I('ck')}Check</div>`})],
+ ['2 · Picked "then"',screen({sel:2,dock:`<div class="btn ol">${I('help')}Not sure</div><div class="btn">${I('ck')}Check</div>`})],
+ ['3 · Check tapped',screen({sel:2,dim:true,dock:`<div class="btn ol off">${I('help')}Not sure</div><div class="btn" style="opacity:.85"><span class="spin"></span>Checking…</div>`})],
+];
+const C=[
+ ['Selected style: filled',screen({sel:2,mode:'fill',dock:`<div class="btn">${I('ck')}Check</div>`})],
+ ['Selected style: plain outline',screen({sel:2,mode:'plain',dock:`<div class="btn">${I('ck')}Check</div>`})],
+];
+const col=([c,x])=>`<div class="col"><div class="cap">${c}</div>${x}</div>`;
+const labs=[
+ ['ck','Check','Short, matches the typed quizzes\' Check button already in the app.',true],
+ ['lock','Lock in','Feels deliberate, good against mistaps. Spinner: "Locking in…"'],
+ ['ck','Confirm','Plain and clear, a little formal. Spinner: "Confirming…"'],
+ ['send','Answer','Says what it does. Spinner: "Answering…"'],
+ ['ck','Submit','Familiar from forms, less playful.'],
+];
+const ans=`<div class="screen"><div class="body"><div class="hdr"><b>REVIEW 3 OF 10</b> Pick the meaning <span class="easy">Easy</span></div><div class="bar"></div>
+<div style="border:1px solid rgba(0,184,148,.55);background:rgba(0,184,148,.08);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px"><div style="display:flex;gap:8px;align-items:center"><span style="background:var(--y);color:var(--bg);font-size:10px;font-weight:800;padding:3px 7px;border-radius:6px">47%</span><span style="color:var(--ok);font-size:13px;font-weight:700;background:rgba(0,184,148,.16);padding:3px 9px;border-radius:12px">Correct</span></div><div style="font-size:24px;font-weight:700">dann <span style="font-size:15px;color:var(--t2);font-weight:400">/dan/</span></div><div style="font-size:15px">then</div></div></div>
+<div class="build">Building quizzes 4/10<div class="bar"><i style="width:40%"></i></div></div><div class="dock"><div class="btn ol">${I('srch')}Look up</div><div class="btn">Next 3/10</div></div>
+<div class="nav"><span>Editor</span><span>Web</span><span style="color:var(--pl)">Learn</span><span>Songs</span><span>Words</span></div><div class="sys"></div></div>`;
+let h='<h2>A, Building quizzes above the button</h2><p class="d">The building bar sits right above the buttons in every state, Next included, so the button row never moves between Check and Next.</p><div class="row">'+[...A,['4 · Answered',ans]].map(col).join('')+'</div>';
+document.getElementById('root').innerHTML=h;
+</script></body></html>

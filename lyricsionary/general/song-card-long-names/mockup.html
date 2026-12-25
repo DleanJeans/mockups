@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<style>
+
+
+:root{--p:#6C5CE7;--pl:#A29BFE;--bg:#0F0F1A;--s:#1A1A2E;--sl:#25253D;--t:#fff;--t2:#A0A0B8;--tm:#6C6C80;--b:#2D2D44;--ok:#00B894;--warn:#FDCB6E}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:GS,sans-serif;color:var(--t);padding:20px;display:flex;gap:28px}
+.col{width:380px}.h{font-size:20px;font-weight:700;margin:0 0 4px}.sub{font-size:13px;color:var(--t2);margin:0 0 14px;line-height:1.35;min-height:54px}
+.card{background:var(--s);border:1px solid var(--b);border-radius:14px;padding:16px;margin-bottom:10px}
+.top{display:flex;gap:14px;align-items:center}.top.start{align-items:flex-start}
+.ring{width:54px;height:54px;flex:none;position:relative}.ring svg{display:block}.ring .pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.info{flex:1;min-width:0}
+.title{font-size:17px;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.artist{font-size:14px;color:var(--t2);margin-top:2px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.artist.two{-webkit-line-clamp:2}
+.meta{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:12px;color:var(--tm);flex-wrap:wrap}
+.fav{width:14px;height:14px;border-radius:2px;flex:none}
+.flags{display:flex;gap:4px;align-items:center;font-size:14px;flex:none}.arrow{color:var(--tm);font-size:13px}
+.pill{display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:8px;background:rgba(0,184,148,.15);color:var(--ok);font-size:11px;font-weight:700;flex:none}
+.pill.m{background:rgba(253,203,110,.15);color:var(--warn)}
+.bar{display:flex;gap:2px;height:4px;margin-top:12px;border-radius:2px;overflow:hidden}.bar i{display:block;height:100%}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.actions{display:flex;gap:10px;margin:12px -16px 0;padding:12px 16px 0;border-top:1px solid var(--b)}
+.btn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:36px;border-radius:10px;border:1px solid var(--b);color:var(--pl);font-weight:600;font-size:14px}
+.chk{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:10px;background:var(--s);display:flex;align-items:center;justify-content:center}
+.small{font-size:12px;color:var(--tm)}
+.langchip{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:8px;background:var(--sl);font-size:13px}
+</style></head><body>
+<script>
+const ic={
+ check:(c,s=12)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="${c}"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#1A1A2E" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ trophy:(c,s=12)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}"><path d="M6 3h12v3h3v2a5 5 0 0 1-4.6 5A6 6 0 0 1 13 16.9V19h4v2H7v-2h4v-2.1A6 6 0 0 1 7.6 13 5 5 0 0 1 3 8V6h3zm0 5V8H5a3 3 0 0 0 1 2.2zm12 0v2.2A3 3 0 0 0 19 8z"/></svg>`,
+ flash:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6C5CE7" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>`,
+ edit:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6C5CE7" stroke-width="1.8" stroke-linecap="round"><path d="M20 13v7H4V4h7"/><path d="M18 3l3 3-9 9H9v-3z"/></svg>`,
+};
+const google=`<svg class="fav" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#fff"/><text x="12" y="17" text-anchor="middle" font-size="15" font-weight="700" fill="#4285F4" font-family="Arial">G</text></svg>`;
+const smile=`<svg class="fav" viewBox="0 0 24 24"><rect width="24" height="24" rx="4" fill="#FFE600"/><path d="M7 13c2 4 8 4 10 0" stroke="#111" stroke-width="2" fill="none"/><circle cx="9" cy="9" r="1.4" fill="#111"/><circle cx="15" cy="9" r="1.4" fill="#111"/></svg>`;
+function ring(p){const r=24,c=2*Math.PI*r;return `<svg width="54" height="54"><circle cx="27" cy="27" r="${r}" stroke="#2D2D44" stroke-width="5" fill="none"/><circle cx="27" cy="27" r="${r}" stroke="#00B894" stroke-width="5" fill="none" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 27 27)" stroke-linecap="round"/></svg><div class="pct">${p}%</div>`}
+function bar(a){const col=['#FF6B6B','#FDCB6E','#A3E635','#00B894'];return `<div class="bar">${a.map((w,i)=>`<i style="flex:${w};background:${col[i]}"></i>`).join('')}</div>`}
+const songs=[
+ {t:'Mit dir kann ich alles sein (Akustik Version)',a:'JEREMIAS',o:['🇩🇪'],tr:['🇬🇧'],p:100,fav:google,stats:'252/252 words · 18/96 recalled',bar:[60,20,3,9],complete:'Complete',rv:59,fi:16},
+ {t:'saudade',a:'Oscar Anton, Ana Moura & Clementine',o:['🇵🇹','🇫🇷','🇬🇧'],tr:['🇬🇧'],p:99,fav:smile,stats:'215/216 words · 37/85 recalled',bar:[38,18,4,38],rv:46,fi:16},
+];
+const flags=s=>`<span class="flags">${s.o.join('')}<span class="arrow">→</span>${s.tr.join('')}</span>`;
+const pill=s=>s.complete?`<span class="pill">${ic.check('#00B894')}${s.complete}</span>`:'';
+const actions=s=>`<div class="actions"><div class="btn">${ic.flash}Review ${s.rv}</div><div class="btn">${ic.edit}Fill in ${s.fi}</div></div>`;
+const opts=[
+ ['A · Badge on the ring','Complete becomes a check (trophy for Mastered) on the ring. Flags join the stats line. Title gets 2 lines, artist the full width.',
+  s=>`<div class="card"><div class="top"><div class="ring">${ring(s.p)}${s.complete?`<div class="chk">${ic.check('#00B894',18)}</div>`:''}</div><div class="info"><div class="title">${s.t}</div><div class="artist">${s.a}</div><div class="meta">${s.fav}${flags(s)}<span style="margin-left:4px">${s.stats}</span></div></div></div>${bar(s.bar)}${actions(s)}</div>`],
+ ['B · Row under the bar','Flags and the Complete pill share a row under the level bar. Title and artist each get 2 lines and the full width.',
+  s=>`<div class="card"><div class="top"><div class="ring">${ring(s.p)}</div><div class="info"><div class="title">${s.t}</div><div class="artist two">${s.a}</div><div class="meta">${s.fav}<span>${s.stats}</span></div></div></div>${bar(s.bar)}<div class="row"><div class="meta" style="margin:0">${flags(s)}</div>${pill(s)}</div>${actions(s)}</div>`],
+ ['C · Text across the card','Title and artist span the whole card on top. Below, the ring sits beside flags, stats and the Complete pill.',
+  s=>`<div class="card"><div class="title">${s.t}</div><div class="artist two">${s.a}</div><div class="top" style="margin-top:12px"><div class="ring">${ring(s.p)}</div><div class="info"><div class="meta" style="margin:0">${flags(s)}${pill(s)}</div><div class="meta">${s.fav}<span>${s.stats}</span></div></div></div>${bar(s.bar)}${actions(s)}</div>`],
+];
+for(const [h,sub,f] of opts){document.write(`<div class="col"><p class="h">${h}</p><p class="sub">${sub}</p>${songs.map(f).join('')}</div>`)}
+</script></body></html>

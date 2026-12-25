@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Ion;src:url(Ionicons.ttf)}
+.i{font-family:Ion;font-style:normal;line-height:1}
+body{margin:0;background:#0b0b14;font-family:Inter,Roboto,system-ui,sans-serif;color:#fff;display:flex;gap:28px;padding:24px;align-items:flex-start}
+.col{width:280px}.cap{font-size:15px;font-weight:700;color:#A29BFE;margin-bottom:10px}.sub{font-size:12px;color:#A0A0B8;margin-bottom:12px;min-height:64px}
+.side{background:#1A1A2E;border:1px solid #2D2D44;border-radius:12px;padding:16px 12px}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.title{font-size:13px;font-weight:700;color:#A0A0B8;letter-spacing:.5px;text-transform:uppercase}
+.row{margin-bottom:14px;cursor:pointer}.top{display:flex;align-items:center;gap:6px;font-size:13px;margin-bottom:6px}
+.name{flex:1}.days{font-weight:700;font-size:13px}.dim{color:#A0A0B8}
+.need{font-size:11px;color:#A0A0B8;margin-top:5px}.need b{color:#fff;font-weight:600}.done{color:#00B894}
+.segs{display:flex;gap:3px;align-items:center}.seg{flex:1;height:8px;border-radius:2px;background:#25253D;overflow:hidden}.seg.on{background:#E17055}
+.seg.today{flex:3;position:relative}.seg.today .f{height:100%;background:#6C5CE7}.seg.today .f.ok{background:linear-gradient(90deg,#E17055,#FDCB6E)}
+.lbls{display:flex;gap:3px;margin-top:3px}.lbls span{flex:1;text-align:center;font-size:9px;color:#6C6C80}.lbls span.t{flex:3}
+.flag{font-size:14px;width:18px}
+.dlg{width:380px;background:#1A1A2E;border:1px solid #2D2D44;border-radius:16px;padding:16px}
+.tabs{display:flex;gap:6px;margin-bottom:14px}.tab{display:flex;gap:5px;align-items:center;padding:4px 10px;border-radius:999px;background:#25253D;font-size:12px;color:#A0A0B8}.tab.a{background:#6C5CE7;color:#fff}
+.hero{display:flex;align-items:center;gap:14px;padding:12px;border-radius:12px;background:linear-gradient(135deg,#E1705533,#FDCB6E22);margin-bottom:14px}
+.big{font-size:34px;font-weight:800;line-height:1}.hs{font-size:12px;color:#A0A0B8;margin-top:3px}
+.mon{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:14px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:6px}.wd{text-align:center;font-size:11px;color:#6C6C80;margin-bottom:2px}
+.c{height:34px;display:flex;align-items:center;justify-content:center;position:relative;font-size:12px;color:#A0A0B8}
+.c.run{background:#E1705540}.c.rs{border-radius:17px 0 0 17px}.c.re{border-radius:0 17px 17px 0}.c.rs.re{border-radius:17px}
+.c .d{width:28px;height:28px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.c.met .d{background:linear-gradient(135deg,#E17055,#FDCB6E);color:#1A1A2E;font-weight:700}
+.c.part .d{border:2px solid #6C5CE7;color:#fff}.c.today .d{outline:2px dashed #FDCB6E;outline-offset:1px}.c.fut{color:#3d3d55}
+.stats{display:flex;gap:8px;margin-top:14px}.st{flex:1;background:#25253D;border-radius:10px;padding:8px 10px}.st b{font-size:16px;display:flex;align-items:center;gap:5px}.st span{font-size:11px;color:#A0A0B8}
+.leg{display:flex;gap:12px;font-size:11px;color:#A0A0B8;margin-top:10px}.leg i{display:inline-block;width:10px;height:10px;border-radius:5px;margin-right:4px;vertical-align:-1px}
+</style></head><body>
+<script>
+const G={flame:62227,'flame-outline':62228,opt:62603,check:61982,l:61993,r:62011,trophy:62977,cal:61910};
+const I=(n,c,s=14)=>`<span class="i" style="color:${c};font-size:${s}px">${String.fromCodePoint(G[n])}</span>`;
+// [name,flag,streak,todayWords,goal,last6 days met]
+const L=[['German','🇩🇪',12,10,10,[1,1,1,1,1,1]],['French','🇫🇷',3,4,10,[0,0,0,1,1,1]],['Spanish','🇪🇸',1,0,5,[0,1,0,0,0,1]]];
+const row=([n,f,d,w,g,p])=>{const ok=w>=g;return `<div class="row"><div class="top"><span class="flag">${f}</span><span class="name">${n}</span>${I(ok?'flame':'flame-outline',ok?'#FDCB6E':'#6C6C80')}<span class="days ${ok?'':'dim'}">${d}</span></div><div class="segs">${p.map(o=>`<div class="seg ${o?'on':''}"></div>`).join('')}<div class="seg today"><div class="f ${ok?'ok':''}" style="width:${w/g*100}%"></div></div></div><div class="need">${ok?`<span class="done">${I('check','#00B894',11)} ${w} words, today's done</span>`:`<b>${w} / ${g} words</b> · ${g-w} more to keep the ${d}-day streak`}</div></div>`};
+const side=`<div class="side"><div class="head"><span class="title">Streaks</span>${I('opt','#A0A0B8',16)}</div>${L.map(row).join('')}<div class="lbls">${'TFSSMT'.split('').map(x=>`<span>${x}</span>`).join('')}<span class="t">Today</span></div></div>`;
+// calendar: Dec 2026 starts Tuesday. Mon-first grid.
+const met=new Set([1,2,3,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30].filter(x=>x<=8||false));
+const metDays=[1,2,3,  ...[]]; 
+// German: streak 12 ending today (Dec 9) -> Nov 28..Dec 9; earlier Nov days partial
+const M=new Set([1,2,3,4,5,6,7,8,9]);const part=new Set([]);
+let cells='';const first=1;// Tue => offset 1 in Mon-first
+for(let i=0;i<first;i++)cells+=`<div class="c run rs" style="background:#E1705540"><div class="d" style="background:linear-gradient(135deg,#E17055,#FDCB6E);color:#1A1A2E;font-weight:700;opacity:.55">30</div></div>`;
+for(let d=1;d<=31;d++){const m=M.has(d);const col=(first+d-1)%7;let cls='c';if(m){cls+=' run met';const pm=M.has(d-1)||d==1,nm=M.has(d+1);if(!pm||col==0)cls+=' rs';if(!nm||col==6)cls+=' re';}else if(part.has(d))cls+=' part';if(d==9)cls+=' today';if(d>9)cls+=' fut';cells+=`<div class="${cls}"><div class="d">${d}</div></div>`;}
+const dlg=`<div class="dlg"><div style="display:flex;align-items:center;margin-bottom:12px"><span style="flex:1;font-weight:700;font-size:16px">Streak calendar</span><span class="i" style="color:#A0A0B8;font-size:20px">${String.fromCodePoint(62026)}</span></div>
+<div class="tabs"><span class="tab a">🇩🇪 German</span><span class="tab">🇫🇷 French</span><span class="tab">🇪🇸 Spanish</span></div>
+<div class="hero">${I('flame','#FDCB6E',40)}<div><div class="big">12</div><div class="hs">day streak · today's 10 words done</div></div></div>
+<div class="mon">${I('l','#A0A0B8',18)}<span>December 2026</span>${I('r','#3d3d55',18)}</div>
+<div class="grid">${'MTWTFSS'.split('').map(x=>`<div class="wd">${x}</div>`).join('')}${cells}</div>
+<div class="leg"><span><i style="background:linear-gradient(135deg,#E17055,#FDCB6E)"></i>Goal met</span><span><i style="border:2px solid #6C5CE7;width:6px;height:6px"></i>Some words</span><span><i style="outline:2px dashed #FDCB6E;background:none;width:8px;height:8px"></i>Today</span></div>
+<div class="stats"><div class="st"><b>${I('trophy','#FDCB6E',15)} 21</b><span>Longest streak</span></div><div class="st"><b>${I('cal','#A29BFE',15)} 9</b><span>Goal days this month</span></div></div></div>`;
+document.body.innerHTML=`<div class="col"><div class="cap">Sidebar (bars + C)</div><div class="sub">Each language: 6 past days as small segments (orange = goal met), then today as a wide bar filling toward the goal. Tap a language for its calendar.</div>${side}</div><div><div class="cap">Calendar popup</div><div class="sub" style="width:380px">Opens from a language row. Language tabs, the streak, the month with goal days joined into runs, partly done days ringed. Arrows go back by month.</div>${dlg}</div>`;
+</script></body></html>

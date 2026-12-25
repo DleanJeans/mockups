@@ -1,0 +1,108 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--p:#6C5CE7;--pl:#A29BFE;--bg:#0F0F1A;--s:#1A1A2E;--sl:#25253D;--t:#fff;--t2:#A0A0B8;--tm:#6C6C80;--b:#2D2D44;--ok:#00B894;--bad:#FF6B6B;--y:#FDCB6E;--g:#1DB954}
+*{box-sizing:border-box}body{margin:0;background:#08080f;color:var(--t);font-family:"Google Sans",Roboto,Arial,sans-serif;padding:24px;width:1060px}
+h1{font-size:22px;margin:0 0 4px}p.d{margin:0 0 18px;color:var(--t2);font-size:13px;max-width:1500px;line-height:1.5}
+.row{display:flex;gap:22px;align-items:flex-start}
+.col{width:310px}.cap{font-size:13px;color:var(--pl);margin:0 0 4px;font-weight:800}.sub{font-size:12px;color:var(--t2);margin:0 0 8px;min-height:32px;line-height:1.35}
+.screen{position:relative;background:var(--bg);border-radius:18px;height:600px;display:flex;flex-direction:column;overflow:hidden;border:1px solid #1d1d30}
+.body{padding:14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.hdr{font-size:12px;color:var(--t2);display:flex;gap:8px;align-items:center}.hdr b{color:#C8C8DA;letter-spacing:.6px}
+.bar{height:4px;border-radius:2px;background:#2a2a44}
+.word{font-size:26px;text-align:center;margin:8px 0 2px;font-weight:600}.ipa{text-align:center;color:var(--t2);font-size:14px}
+.ctx{background:var(--s);border:1px solid var(--b);border-radius:12px;padding:10px 12px;font-size:13px;color:#D0D0E0;line-height:1.45}
+.ctx .src{font-size:11px;color:var(--tm);display:flex;gap:6px;align-items:center;margin-bottom:4px}.ctx u{text-decoration:none;color:var(--pl);font-weight:700}
+.prompt{font-size:14px;color:#D0D0E0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.o{border:1px solid var(--b);border-radius:10px;padding:10px 12px;font-size:14px;min-height:40px}
+.dock{padding:8px 14px 0;display:flex;gap:10px}
+.btn{flex:1;height:46px;border-radius:12px;background:#2b2850;color:#77749a;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px}
+.nav{height:56px;margin-top:10px;background:var(--s);border-top:1px solid var(--b);display:flex;justify-content:space-around;align-items:center;color:var(--tm);font-size:10px}
+.nav .on{color:var(--pl)}
+.sys{height:30px;background:#000;display:flex;justify-content:center;gap:56px;align-items:center}.sys i{width:12px;height:12px;border:2px solid #777;border-radius:3px;display:block}
+svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;width:18px;height:18px;flex-shrink:0}
+.gbtn{background:var(--g);color:#06140b;border-radius:22px;font-weight:800;font-size:13px;display:inline-flex;align-items:center;gap:6px;padding:8px 13px;white-space:nowrap}
+.gbtn.big{border-radius:12px;height:46px;justify-content:center;font-size:15px;width:100%}
+.ghost{color:var(--t2);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;height:40px;gap:6px}
+.x{color:var(--tm)}
+/* A */
+.banner{border:1px solid rgba(29,185,84,.45);background:rgba(29,185,84,.09);border-radius:12px;padding:9px 10px;display:flex;gap:9px;align-items:center}
+.banner .tx{flex:1;font-size:12px;color:var(--t2);line-height:1.35}.banner .tx b{display:block;color:#fff;font-size:13px}
+.gi{width:30px;height:30px;border-radius:50%;background:rgba(29,185,84,.18);color:var(--g);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+/* B */
+.snack{margin:0 14px 8px;background:var(--sl);border:1px solid #3a3a58;border-radius:14px;padding:10px;display:flex;gap:10px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.art{width:40px;height:40px;border-radius:6px;background:linear-gradient(135deg,#8e44ad,#e17055);flex-shrink:0;position:relative}
+.art .badge{position:absolute;right:-5px;bottom:-5px;width:18px;height:18px;border-radius:50%;background:var(--bad);color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid var(--sl)}
+.art .badge svg{width:10px;height:10px;stroke-width:3}
+.snack .tx{flex:1;min-width:0;font-size:12px;color:var(--t2);line-height:1.35}.snack .tx b{display:block;color:#fff;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* C */
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--s);border-radius:20px 20px 0 0;border-top:1px solid var(--b);padding:10px 16px 0}
+.grab{width:38px;height:4px;border-radius:2px;background:#44445e;margin:0 auto 14px}
+.sheet h3{margin:0;font-size:17px;display:flex;gap:8px;align-items:center}.sheet p{margin:6px 0 12px;color:var(--t2);font-size:13px;line-height:1.45}
+.track{display:flex;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--b);border-radius:12px;padding:8px;margin-bottom:12px}
+.track .tx{font-size:12px;color:var(--t2)}.track .tx b{display:block;color:#fff;font-size:14px}
+.why{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--y);margin-bottom:12px}
+.chk{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--t2);justify-content:center;margin:4px 0}
+.sheetpad{height:30px} /* system navbar */
+/* D */
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:14px;padding:4px 9px;font-size:11px;font-weight:800}
+.pill.off{background:rgba(255,107,107,.14);color:var(--bad);border:1px solid rgba(255,107,107,.4)}
+.pill.ok{background:rgba(29,185,84,.14);color:var(--g);border:1px solid rgba(29,185,84,.4)}
+.pop{position:absolute;right:12px;top:40px;width:250px;background:var(--sl);border:1px solid #3a3a58;border-radius:14px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.6);z-index:2}
+.pop .tx{font-size:12px;color:var(--t2);line-height:1.4;margin:6px 0 10px}.pop b{font-size:13px}
+.pop:before{content:"";position:absolute;top:-7px;right:28px;width:12px;height:12px;background:var(--sl);border-left:1px solid #3a3a58;border-top:1px solid #3a3a58;transform:rotate(45deg)}
+.states{display:flex;gap:16px;margin-top:22px}
+.st{width:410px;background:var(--bg);border:1px solid #1d1d30;border-radius:14px;padding:12px}
+.st .cap{margin-bottom:8px}
+.note{font-size:12px;color:var(--t2);margin-top:8px;line-height:1.4}
+.toast{margin:0 14px 8px;background:rgba(29,185,84,.14);border:1px solid rgba(29,185,84,.45);border-radius:14px;padding:10px;display:flex;gap:10px;align-items:center;font-size:13px}
+.spin{width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(6,20,11,.3);border-top-color:#06140b;animation:r .8s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+</style><style>.sw{display:inline-flex;align-self:flex-start;border:1px solid var(--b);border-radius:22px;padding:3px;gap:2px;font-size:14px;color:var(--t2)}.sw span{display:flex;gap:5px;align-items:center;padding:5px 11px;border-radius:18px}.sw .on{background:var(--p);color:#fff}.sw i{font-style:normal;background:rgba(255,255,255,.2);border-radius:9px;padding:0 6px;font-size:12px;font-weight:800}
+.sh{display:flex;align-items:center;gap:10px}.sh>div{flex:1;min-width:0}.tt{font-size:19px;font-weight:800}.ar{font-size:15px;color:var(--t2)}
+.lvl{height:3px;background:linear-gradient(90deg,var(--bad) 0 3%,var(--y) 3% 6%,var(--ok) 6% 95%,#2a2a44 95%)}
+.fl{border:1px solid var(--b);border-radius:14px;padding:3px 10px;font-size:12px;font-weight:700}.fl.sel{border-color:var(--p)}
+.pop:before{right:40px}</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="note" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+<symbol id="noteoff" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M2 2l20 20" stroke="#FF6B6B"/></symbol>
+<symbol id="ext" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14L21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h0"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+<symbol id="sp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="M7 9.5c3.5-1 7.5-.6 10.5 1M7.6 12.6c2.9-.8 6.1-.4 8.6.9M8.3 15.5c2.3-.6 4.7-.3 6.6.7" stroke="#06140b" stroke-width="1.6"/></symbol>
+</defs></svg>
+
+<h1>D, remocked: No song pill at the right end of the song header</h1>
+<p class="d">Left: the pill sits on the song name/artist row. Right: tapping it opens the popover under it. After "Open Spotify &amp; play" the pill shows a spinner ("Opening"), then turns green ("Playing") for a moment and goes away. Not found: popover button is "Search on Spotify". No Premium: popover text only.</p>
+<div class="row"><div class="col"><div class="cap">Pill</div><div class="screen" style="height:640px"><div class="body" style="flex:none;padding-bottom:12px">
+<div class="sw"><span><svg style="width:14px;height:14px"><use href="#note"/></svg>Song</span><span class="on">Quiz <i>24</i></span></div>
+<div class="sh"><div><div class="tt">Ghost story</div><div class="ar">James Baker</div></div><span class="pill off" style="font-size:12px;padding:6px 10px"><svg style="width:14px;height:14px"><use href="#noteoff"/></svg>No song</span></div>
+</div><div class="lvl"></div><div class="body" style="padding-top:12px">
+<div style="display:flex;gap:8px;justify-content:center"><span class="fl sel">FR 1/7</span><span class="fl">DE 1/19</span></div>
+<div class="hdr"><b>REVIEW 3 OF 26</b> Fill in the blank <span style="color:var(--bad);font-weight:700">Hard</span></div><div class="bar"></div>
+<div style="font-size:20px;line-height:1.3">La _____ que tu kiffes elle te met des ghosts</div>
+<div class="prompt">Which word goes in the gap?</div>
+<div class="opts"><div class="o">gars</div><div class="o">meuf</div><div class="o">moyens</div><div class="o">valeurs</div></div>
+<div style="flex:1"></div></div>
+<div class="dock"><div class="btn">Check</div></div>
+<div class="nav"><span>Editor</span><span>Web</span><span class="on">Learn</span><span>Songs</span><span>Words</span></div><div class="sys"><i></i><i></i><i></i></div></div></div><div class="col"><div class="cap">Tapped</div><div class="screen" style="height:640px"><div class="body" style="flex:none;padding-bottom:12px">
+<div class="sw"><span><svg style="width:14px;height:14px"><use href="#note"/></svg>Song</span><span class="on">Quiz <i>24</i></span></div>
+<div class="sh"><div><div class="tt">Ghost story</div><div class="ar">James Baker</div></div><span class="pill off" style="font-size:12px;padding:6px 10px"><svg style="width:14px;height:14px"><use href="#noteoff"/></svg>No song</span></div>
+</div><div class="lvl"></div><div class="pop" style="top:112px"><b>Ghost story can't play</b><div class="tx">Spotify isn't open on any device. Open it and Lyricsionary starts the song when you come back.</div><span class="gbtn big" style="height:40px;font-size:14px"><svg><use href="#play"/></svg>Open Spotify &amp; play</span><div class="ghost" style="height:34px">Quiz without the song</div></div><div class="body" style="padding-top:12px">
+<div style="display:flex;gap:8px;justify-content:center"><span class="fl sel">FR 1/7</span><span class="fl">DE 1/19</span></div>
+<div class="hdr"><b>REVIEW 3 OF 26</b> Fill in the blank <span style="color:var(--bad);font-weight:700">Hard</span></div><div class="bar"></div>
+<div style="font-size:20px;line-height:1.3">La _____ que tu kiffes elle te met des ghosts</div>
+<div class="prompt">Which word goes in the gap?</div>
+<div class="opts"><div class="o">gars</div><div class="o">meuf</div><div class="o">moyens</div><div class="o">valeurs</div></div>
+<div style="flex:1"></div></div>
+<div class="dock"><div class="btn">Check</div></div>
+<div class="nav"><span>Editor</span><span>Web</span><span class="on">Learn</span><span>Songs</span><span>Words</span></div><div class="sys"><i></i><i></i><i></i></div></div></div>
+<div class="col"><div class="cap">Pill states</div><div class="st" style="width:310px;display:flex;flex-direction:column;gap:12px">
+<div><span class="pill off" style="font-size:12px;padding:6px 10px"><svg style="width:14px;height:14px"><use href="#noteoff"/></svg>No song</span> <span class="note">can't play</span></div>
+<div><span class="pill off" style="font-size:12px;padding:6px 10px;color:var(--y);border-color:rgba(253,203,110,.4);background:rgba(253,203,110,.12)"><span class="spin" style="border-color:rgba(253,203,110,.3);border-top-color:var(--y);width:12px;height:12px;border-width:2px"></span>Opening</span> <span class="note">waiting for Spotify</span></div>
+<div><span class="pill ok" style="font-size:12px;padding:6px 10px"><svg style="width:14px;height:14px"><use href="#note"/></svg>Playing</span> <span class="note">fades out after 2 s</span></div>
+</div></div></div></body></html>

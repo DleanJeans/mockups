@@ -1,0 +1,82 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+:root{--primary:#6C5CE7;--primaryLight:#A29BFE;--bg:#0F0F1A;--surface:#1A1A2E;--surfaceLight:#25253D;--text:#fff;--text2:#A0A0B8;--muted:#6C6C80;--border:#2D2D44;--success:#00B894}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Inter,sans-serif;color:var(--text);padding:16px;width:392px}
+h2{font-size:15px;margin:4px 0 10px;color:var(--primaryLight);font-weight:700}
+.sub{font-size:12px;color:var(--text2);margin:-6px 0 12px;line-height:1.4}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px;position:relative}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.title{display:flex;flex-direction:column;gap:4px;align-items:flex-start;flex:1}
+.badge{background:var(--success);border-radius:4px;padding:2px 6px;font-size:10px;font-weight:700}
+.word{font-size:24px;font-weight:700}
+.ipa{color:var(--text2);font-size:15px}
+.comp{color:var(--text2);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--primary);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600;color:var(--primary)}
+.chip.sec{border-color:var(--border);color:var(--text2)}
+.chip.plain{border-color:var(--border);color:var(--text);font-weight:400}
+.chip.fill{background:var(--primary);border-color:var(--primary);color:#fff}
+.chip.ghost{border-color:transparent;background:var(--surfaceLight);color:var(--text)}
+.icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;color:var(--text2)}
+.icon.b{border:1px solid var(--border)}
+svg{width:16px;height:16px;flex:none}
+.big svg{width:20px;height:20px}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--primaryLight);background:rgba(108,92,231,.15);border-radius:999px;padding:3px 9px 3px 7px}
+.ipaline{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.label{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.sep{height:1px;background:var(--border);margin:14px -16px 0}
+.spacer{flex:1}
+.grow{flex:1;justify-content:center}
+.links{font-size:14px;color:var(--text2);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.links a{color:var(--primaryLight);text-decoration:underline;text-decoration-color:rgba(162,155,254,.4);text-underline-offset:3px}
+.menu{position:absolute;right:16px;bottom:62px;background:var(--surfaceLight);border:1px solid var(--border);border-radius:10px;padding:4px;width:170px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.menu div{display:flex;gap:10px;align-items:center;padding:10px;font-size:14px;color:var(--text)}
+.menu svg{color:var(--text2)}
+</style></head>
+<body><div id="root"></div>
+<script>
+const I={
+search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>',
+star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>',
+eyeoff:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg>',
+cut:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5L20 18M8.5 15.5L20 6"/></svg>',
+vol:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 010 6M19 6.5a7.5 7.5 0 010 11"/></svg>',
+close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+more:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
+};
+const W=[
+ {word:'Kater',ipa:'/ˈkaː.tɐ/',audio:['Germany (Berlin)'],forms:['kater'],parts:null},
+ {word:'Liebesbrief',ipa:'/ˈliːbəsˌbʁiːf/',audio:['Germany','Austria'],forms:['liebesbrief'],parts:['Liebe','Brief'],comp:'Liebes · brief'},
+];
+const head=(w,extra='')=>`<div class="head"><div class="title"><span class="badge">NEW</span><span class="word">${w.word}</span>${extra}</div>`;
+const lookups=w=>[...w.forms,...(w.parts||[])];
+const O={
+current:{t:'Current',s:'Five kinds of button, all outlined the same, each on its own row.',r:w=>`
+ ${head(w,`<span class="ipa">${w.ipa}</span>${w.comp?`<span class="comp">${w.comp}</span>`:''}`)}<span class="icon">${I.close}</span></div>
+ <div class="row"><span class="chip">${I.search}Look up</span><span class="chip">${I.star}Save</span><span class="chip sec">${I.eyeoff}</span>${w.parts?`<span class="chip sec">${I.cut}Split</span>`:''}</div>
+ <div class="row" style="margin-top:8px">${w.audio.map(a=>`<span class="chip plain"><span style="color:var(--primary);display:flex">${I.vol}</span>${a}</span>`).join('')}</div>
+ <div class="row">${lookups(w).map(f=>`<span class="chip">${I.search}${f}</span>`).join('')}</div>`},
+
+A:{t:'A · Tools up top, two big actions',s:'Ignore and Split become small icons next to ✕. Audio sits on the IPA line. Look up and Save are the only real buttons. Other forms are a quiet "Also look up" row.',r:w=>`
+ ${head(w,`<div class="ipaline"><span class="ipa">${w.ipa}</span>${w.audio.map(a=>`<span class="pill">${I.vol}${a}</span>`).join('')}</div>${w.comp?`<span class="comp">${w.comp}</span>`:''}`)}
+ <div style="display:flex;gap:2px;margin:-6px -8px 0 0">${w.parts?`<span class="icon">${I.cut}</span>`:''}<span class="icon">${I.eyeoff}</span><span class="icon">${I.close}</span></div></div>
+ <div class="row"><span class="chip fill grow">${I.search}Look up</span><span class="chip grow">${I.star}Save${I.down}</span></div>
+ <div class="row" style="margin-top:10px"><span class="label">Also look up</span>${lookups(w).map(f=>`<span class="chip ghost" style="padding:5px 10px;font-weight:500">${f}</span>`).join('')}</div>`},
+
+B:{t:'B · Grouped by purpose',s:'All lookups in one row (the word itself first, then lowercase and compound parts). A footer holds Save plus Split and Ignore as icons. Audio sits on the IPA line.',r:w=>`
+ ${head(w,`<div class="ipaline"><span class="ipa">${w.ipa}</span>${w.audio.map(a=>`<span class="pill">${I.vol}${a}</span>`).join('')}</div>${w.comp?`<span class="comp">${w.comp}</span>`:''}`)}<span class="icon" style="margin:-6px -8px 0 0">${I.close}</span></div>
+ <div class="row"><span class="chip fill">${I.search}${w.word}</span>${lookups(w).map(f=>`<span class="chip">${I.search}${f}</span>`).join('')}</div>
+ <div class="sep"></div>
+ <div class="row"><span class="chip">${I.star}Save${I.down}</span><span class="spacer"></span>${w.parts?`<span class="icon b">${I.cut}</span>`:''}<span class="icon b">${I.eyeoff}</span></div>`},
+
+C:{t:'C · Minimal, overflow menu',s:'One action bar: Look up · Save · ⋯. Split and Ignore move into the ⋯ menu (shown open on the second card). Other forms become text links under the IPA.',r:(w,i)=>`
+ ${head(w,`<div class="ipaline"><span class="ipa">${w.ipa}</span>${w.audio.map(a=>`<span class="pill">${I.vol}${a}</span>`).join('')}</div>${w.comp?`<span class="comp">${w.comp}</span>`:''}<div class="links" style="margin-top:4px">Also: ${lookups(w).map(f=>`<a>${f}</a>`).join('')}</div>`)}<span class="icon" style="margin:-6px -8px 0 0">${I.close}</span></div>
+ <div class="row"><span class="chip fill grow">${I.search}Look up</span><span class="chip grow">${I.star}Save${I.down}</span><span class="icon b" style="width:38px;height:38px">${I.more}</span></div>
+ ${i==1?`<div class="menu">${w.parts?`<div>${I.cut}Split word</div>`:''}<div>${I.eyeoff}Ignore word</div></div>`:''}`},
+};
+const k=location.hash.slice(1)||'current';const o=O[k];
+document.getElementById('root').innerHTML=`<h2>${o.t}</h2><div class="sub">${o.s}</div>`+W.map((w,i)=>`<div class="card">${o.r(w,i)}</div>`).join('');
+</script></body></html>

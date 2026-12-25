@@ -1,0 +1,69 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--p:#6C5CE7;--pl:#A29BFE;--bg:#0F0F1A;--s:#1A1A2E;--sl:#25253D;--t:#fff;--t2:#A0A0B8;--tm:#6C6C80;--b:#2D2D44;--ok:#00B894;--bad:#FF6B6B;--y:#FDCB6E}
+*{box-sizing:border-box}body{margin:0;background:#08080f;color:var(--t);font-family:"Google Sans",Roboto,Arial,sans-serif;padding:24px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:18px;margin:28px 0 4px;color:var(--pl)}p.d{margin:0 0 12px;color:var(--t2);font-size:13px;max-width:1150px}
+.row{display:flex;gap:22px;align-items:flex-start}
+.col{width:372px}.cap{font-size:12px;color:var(--t2);margin:0 0 6px;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+.screen{background:var(--bg);padding:12px 16px;border-radius:14px;display:flex;flex-direction:column;gap:10px}
+.verdict{display:flex;align-items:center;gap:10px;border-radius:12px;border:1px solid;padding:10px 12px;font-size:15px}
+.vok{background:rgba(0,184,148,.1);border-color:rgba(0,184,148,.35)}.vbad{background:rgba(255,107,107,.1);border-color:rgba(255,107,107,.35)}
+.card{background:var(--sl);border:1px solid var(--b);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.cok{border-color:rgba(0,184,148,.55);background:linear-gradient(rgba(0,184,148,.07),rgba(0,184,148,.07)),var(--sl)}
+.cbad{border-color:rgba(255,107,107,.55);background:linear-gradient(rgba(255,107,107,.07),rgba(255,107,107,.07)),var(--sl)}
+.top{display:flex;align-items:center;gap:8px;min-height:26px}
+.chip{border-radius:6px;padding:3px 7px;font-size:10px;font-weight:800;letter-spacing:.4px;color:var(--bg);background:var(--y)}
+.btns{margin-left:auto;display:flex;gap:6px}
+.ib{width:30px;height:26px;border-radius:13px;background:#34305a;display:flex;align-items:center;justify-content:center}
+.ib svg{width:15px;height:15px;stroke:var(--pl)}
+.word{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.w{font-size:24px;font-weight:700}.ipa{font-size:15px;color:var(--t2)}
+.m{font-size:15px}.undo{color:var(--pl);font-size:14px;font-weight:600}
+.note{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--t2)}
+.strike{color:var(--bad);text-decoration:line-through}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+svg{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.line{background:var(--bg);border:1px solid var(--b);border-radius:12px;padding:12px;font-size:16px;line-height:22px}
+.line i{display:block;font-size:13px;color:var(--t2);margin-top:6px}
+.lw{color:var(--y);font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:3px 9px 3px 6px;border-radius:12px}
+.pok{background:rgba(0,184,148,.16);color:var(--ok)}.pbad{background:rgba(255,107,107,.16);color:var(--bad)}
+.sub{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t2)}
+.h{font-size:11px;color:var(--tm);margin-top:4px}
+.mark{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:13px;align-self:center}
+.mok{background:var(--ok)}.mbad{background:var(--bad)}
+.mark svg{stroke:#0F0F1A;stroke-width:3;width:15px;height:15px}
+.given{font-size:13px;color:var(--t2)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l3 3 5-6"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
+<symbol id="ck2" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="x2" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+<symbol id="vol" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4h12l-2 4 2 4H5"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="rf" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></symbol>
+<symbol id="und" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-4"/></symbol>
+</defs></svg>
+<h1>A2: Correct / Wrong pill after the score</h1>
+<p class="d">Same as A, with the verdict pill moved after the % chip. Right now the app shows the undo link on wrong answers too (it only says "Again at the end" once undo is gone), so both are shown here with the suggested labels.</p>
+<div id="root"></div>
+<script>
+const ic=(id)=>`<svg width="16" height="16" style="stroke:currentColor;flex-shrink:0"><use href="#${id}"/></svg>`;
+const btns=`<div class="btns"><div class="ib"><svg><use href="#vol"/></svg></div><div class="ib"><svg><use href="#flag"/></svg></div><div class="ib"><svg><use href="#chev"/></svg></div></div>`;
+const line=`<div class="line">Und <span class="lw">dann</span> tanzen wir die ganze Nacht<i>And then we dance all night</i></div>`;
+const ok=(lbl)=>`<div class="card cok"><div class="top"><span class="chip">47%</span><span class="pill pok">${ic('ck2')}Correct</span>${btns}</div><div class="word"><span class="w">dann</span><span class="ipa">/dan/</span></div><div class="top" style="min-height:0"><span class="m" style="flex:1">then</span>${lbl}</div></div>`;
+const bad=(lbl,given,mean)=>`<div class="card cbad"><div class="top"><span class="chip">41%</span><span class="pill pbad">${ic('x2')}Wrong</span>${btns}</div><div class="word"><span class="w">dann</span><span class="ipa">/dan/</span></div>${mean}<div class="sub"><span style="flex:1">You picked <span class="strike">${given}</span></span>${lbl}</div></div>`;
+const L=(t,i)=>`<span class="undo" style="display:inline-flex;align-items:center;gap:4px;font-size:13px">${ic(i)}${t}</span>`;
+const sets=[
+ ['1. "Don\'t count" (same on both)', L("Don't count",'und'), L("Don't count",'und')],
+ ['2. Says why: "Lucky guess" / "Mistapped"', L('Lucky guess','und'), L('Mistapped','und')],
+ ['3. Says what it does: "Back to 41%" / "Back to 47%" (score before this answer)', L('Back to 41%','und'), L('Back to 47%','und')],
+];
+let h='';
+for(const [t,r,w] of sets){h+=`<h2>${t}</h2><div class="row">`;
+ h+=`<div class="col"><div class="cap">Right</div><div class="screen">${ok(r)}${line}</div></div>`;
+ h+=`<div class="col"><div class="cap">Wrong · word quiz</div><div class="screen">${bad(w,'denn','<div class="m">then</div>')}${line}</div></div>`;
+ h+=`<div class="col"><div class="cap">Wrong · meaning quiz</div><div class="screen">${bad(w,'because','<div class="m"><b class="ok">then</b></div>')}${line}</div></div></div>`;}
+h+=`<h2>After tapping it</h2><p class="d">The link turns into a grey note, and a wrong answer still comes back at the end.</p><div class="row"><div class="col"><div class="screen">${ok('<span class="note">Not counted</span>')}</div></div><div class="col"><div class="screen">${bad('<span class="note">Not counted · '+ic('rf')+'Again at the end</span>','denn','<div class="m">then</div>')}</div></div></div>`;
+document.getElementById('root').innerHTML=h;
+</script></body></html>

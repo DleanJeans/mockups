@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Ion;src:url(Ionicons.ttf)}
+.i{font-family:Ion;font-style:normal;line-height:1}
+body{margin:0;background:#0b0b14;font-family:Inter,Roboto,system-ui,sans-serif;color:#fff;display:flex;gap:28px;padding:24px;align-items:flex-start}
+.col{width:280px}.cap{font-size:15px;font-weight:700;color:#A29BFE;margin-bottom:10px}.sub{font-size:12px;color:#A0A0B8;margin-bottom:12px;min-height:64px}
+.side{background:#1A1A2E;border:1px solid #2D2D44;border-radius:12px;padding:16px 12px}
+.head{display:flex;align-items:center;gap:6px;margin-bottom:12px}
+.title{flex:1;font-size:13px;font-weight:700;color:#A0A0B8;letter-spacing:.5px;text-transform:uppercase}
+.flag{font-size:14px;width:18px}
+.chips{display:flex;gap:8px}
+.ring{position:relative;width:52px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.ring svg{display:block}.ring .in{position:absolute;top:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:17px}
+.ring .n{font-size:12px;font-weight:700;display:flex;gap:2px;align-items:center}
+.line{display:flex;align-items:center;gap:7px;font-size:12px;margin-bottom:9px}
+.track{flex:1;height:6px;border-radius:3px;background:#25253D;overflow:hidden}.fill{height:100%;background:#6C5CE7}.fill.ok{background:linear-gradient(90deg,#E17055,#FDCB6E)}
+.cnt{width:34px;text-align:right;color:#A0A0B8;font-size:11px}.d{width:30px;display:flex;gap:2px;align-items:center;justify-content:flex-end;font-weight:700}
+</style></head><body>
+<script>
+const G={flame:62227,'flame-outline':62228,opt:62603,down:62000,fwd:62011,check:61982};
+const I=(n,c,s=14)=>`<span class="i" style="color:${c};font-size:${s}px">${String.fromCodePoint(G[n])}</span>`;
+const L=[['German','🇩🇪',12,10,10],['French','🇫🇷',3,4,10],['Spanish','🇪🇸',1,0,5]];
+const hd=(t)=>`<div class="head"><span class="i" style="color:#A0A0B8;font-size:14px">${String.fromCodePoint(G.fwd)}</span><span class="title">Streaks</span>${t||''}${I('opt','#A0A0B8',16)}</div>`;
+const ring=([n,f,d,w,g])=>{const ok=w>=g,r=19,c=2*Math.PI*r,p=Math.min(w/g,1);return `<div class="ring"><svg width="44" height="44"><circle cx="22" cy="22" r="${r}" stroke="#25253D" stroke-width="4" fill="none"/><circle cx="22" cy="22" r="${r}" stroke="${ok?'#FDCB6E':'#6C5CE7'}" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 22 22)"/></svg><div class="in">${f}</div><div class="n">${I(ok?'flame':'flame-outline',ok?'#FDCB6E':'#6C6C80',12)}<span style="color:${ok?'#fff':'#A0A0B8'}">${d}</span></div></div>`};
+const A=`<div class="side">${hd()}<div class="chips">${L.map(ring).join('')}</div></div>`;
+const line=([n,f,d,w,g])=>{const ok=w>=g;return `<div class="line"><span class="flag">${f}</span><div class="track"><div class="fill ${ok?'ok':''}" style="width:${w/g*100}%"></div></div><span class="cnt">${ok?I('check','#00B894',12):`${w}/${g}`}</span><span class="d">${I(ok?'flame':'flame-outline',ok?'#FDCB6E':'#6C6C80',12)}<span style="color:${ok?'#fff':'#A0A0B8'}">${d}</span></span></div>`};
+const B=`<div class="side">${hd()}${L.map(line).join('')}</div>`;
+const C=`<div class="side" style="padding:12px">${`<div class="head" style="margin:0"><span class="i" style="color:#A0A0B8;font-size:14px">${String.fromCodePoint(G.fwd)}</span><span class="title">Streaks</span>${L.map(([n,f,d,w,g])=>{const ok=w>=g;return `<span style="display:flex;align-items:center;gap:2px;font-size:12px;margin-left:6px"><span style="font-size:13px">${f}</span>${I(ok?'flame':'flame-outline',ok?'#FDCB6E':'#6C6C80',12)}<b style="color:${ok?'#fff':'#A0A0B8'}">${d}</b></span>`}).join('')}</div>`}</div>`;
+document.body.innerHTML=[['A. Rings','Each language is a ring around its flag that fills toward today\'s goal, with the streak under it.',A],['B. Thin bars','One line per language: today\'s bar, words left (4/10, or a check when done) and the streak.',B],['C. One line','Just the header with each flag and its streak; the flame lights up once today\'s goal is met.',C]].map(([h,s,i])=>`<div class="col"><div class="cap">${h}</div><div class="sub">${s}</div>${i}</div>`).join('');
+</script></body></html>

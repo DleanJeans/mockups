@@ -1,0 +1,64 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#08080f;font-family:Inter,Roboto,"Noto Sans",sans-serif;color:#fff;padding:24px;display:flex;gap:28px;align-items:flex-start}
+.col{width:360px}
+.lab{font-size:18px;font-weight:800;margin-bottom:4px}
+.note{font-size:12.5px;color:#A0A0B8;line-height:1.45;margin-bottom:10px;height:92px}
+.phone{width:360px;height:720px;background:#0F0F1A;border-radius:20px;border:1px solid #2D2D44;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.status{height:28px}
+.title{font-size:13px;letter-spacing:1.4px;font-weight:700;color:#A0A0B8;padding:6px 16px 8px}
+.list{flex:1 1 auto;overflow:hidden;padding:0 16px;display:flex;flex-direction:column;gap:8px;position:relative}
+.tabs{height:62px;border-top:1px solid #2D2D44;background:#1A1A2E;display:flex;justify-content:space-around;align-items:center;flex:none}
+.tabs div{width:40px;height:22px;border-radius:6px;background:#2D2D44}
+.tabs div.on{background:#6C5CE7}
+.flag{font-family:"Noto Color Emoji";}
+.pill{font-size:10.5px;font-weight:700;color:#fff;border:1px solid #8a8a94;background:#8a8a94;border-radius:8px;padding:0 5px;line-height:15px}
+.pill.c1{color:#fff;border-color:#d9498a;background:#d9498a}
+.track{height:4px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden}
+.fill{height:100%;background:#d4a373}
+.fill.c2{background:#fbbf24}
+.muted{color:#6C6C80;font-size:12px}
+.sec{white-space:nowrap;color:#A0A0B8;font-size:13px}
+.box{width:22px;height:22px;border-radius:5px;flex:none;display:flex;align-items:center;justify-content:center}
+.box.on{background:#6C5CE7}
+.box.off{border:2px solid #6C6C80}
+.dock{flex:none;padding:8px 16px 10px;display:flex;flex-direction:column;gap:8px}
+.btn{background:#6C5CE7;border-radius:10px;height:44px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+.seg{display:flex;gap:6px}
+.seg div{flex:1;height:34px;border:1.5px solid #6C5CE7;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#A29BFE;font-size:15px}
+.seg div.on{background:#6C5CE7;color:#fff}
+.slider{height:24px;position:relative;margin:0 10px}
+.slider .t{position:absolute;left:0;right:0;top:10px;height:4px;border-radius:2px;background:#2D2D44}
+.slider .f{position:absolute;left:0;top:10px;height:4px;border-radius:2px;background:#6C5CE7;width:24%}
+.slider .h{position:absolute;left:24%;top:2px;margin-left:-10px;width:20px;height:20px;border-radius:10px;background:#6C5CE7;border:3px solid #fff}
+.share{white-space:nowrap;font-size:11px;font-weight:700;color:#A29BFE;background:#6C5CE72e;border-radius:8px;padding:0 6px;line-height:16px}
+.fold{position:absolute;left:0;right:0;border-top:2px dashed #ff6b6b}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="chk" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#6C6C80" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="#6C6C80" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</defs></svg>
+<div id="root" style="display:contents"></div>
+<script>
+const L=[
+ {f:'🇫🇷',n:'French',lv:'C1',c:'c1',due:2034,frac:.7,to:'2,410 to C2',known:'13,590',on:false,col:'#d9498a'},
+ {f:'🇩🇪',n:'German',lv:'A0',due:777,frac:.13,to:'563 to A1',known:'87',on:true,col:'#8a8a94'},
+ {f:'🇵🇹',n:'Portuguese',lv:'A0',due:126,frac:.02,to:'490 to A1',known:'10',on:true,col:'#8a8a94'},
+ {f:'🇮🇹',n:'Italian',lv:'A0',due:56,frac:.02,to:'491 to A1',known:'9',on:true,col:'#8a8a94'},
+];
+const box=o=>o?'<div class="box on"><svg width="16" height="16"><use href="#chk"/></svg></div>':'<div class="box off"></div>';
+const tabs='<div class="tabs"><div></div><div></div><div class="on"></div><div></div><div></div></div>';
+const slider='<div class="slider"><div class="t"></div><div class="f"></div><div class="h"></div></div>';
+const ring=l=>`<div style="position:relative;width:38px;height:38px;flex:none"><svg width="38" height="38" style="position:absolute"><circle cx="19" cy="19" r="16" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3"/><circle cx="19" cy="19" r="16" fill="none" stroke="${l.col}" stroke-width="3" stroke-dasharray="${2*Math.PI*16*l.frac} 999" transform="rotate(-90 19 19)" stroke-linecap="round"/></svg><span class="flag" style="position:absolute;left:9px;top:7px;font-size:17px">${l.f}</span><span class="pill ${l.c||''}" style="position:absolute;right:-8px;bottom:-3px;font-size:9px;line-height:12px;">${l.lv}</span></div>`;
+const tallbar=l=>`<div style="position:relative;height:17px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden"><div style="position:absolute;left:0;top:0;bottom:0;width:${Math.max(l.frac*100,4)}%;background:${l.col};opacity:1;border-radius:9px"></div><div style="position:absolute;left:8px;right:8px;top:0;line-height:17px;font-size:10.5px;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);white-space:nowrap;overflow:hidden">${l.known} known · ${l.to}</div></div>`;
+const dockF=(ON1,ON2)=>`<div style="display:flex;justify-content:space-between;align-items:baseline"><span class="sec">Each language</span><span style="font-weight:700;color:#A29BFE">5 · 15 words</span></div>${slider}<div style="display:flex;justify-content:space-between;margin:-4px 2px 0">${['1','3','5','10','20','777'].map(x=>`<span style="font-size:12px;font-weight:700;padding:2px 8px;border-radius:8px;${x==='5'?'background:#6C5CE7;color:#fff':'color:#A29BFE'}">${x}</span>`).join('')}</div><div style="display:flex;gap:8px">${[["Most missed first",ON1],["Most seen first",ON2]].map(([t,o])=>`<div style="flex:1;display:flex;align-items:center;gap:8px;border:1px solid ${o?"#6C5CE7":"#2D2D44"};border-radius:10px;padding:7px 10px"><div class="box ${o?"on":"off"}" style="width:18px;height:18px;border-radius:4px">${o?"<svg width=13 height=13><use href=#chk /></svg>":""}</div><span style="font-size:13px">${t}</span></div>`).join("")}</div>${ON1||ON2?"":"<div class=muted style=\"text-align:center;margin-top:-2px\">Both off: words asked least come first, newest saved before older</div>"}<div class="btn">Start reviewing</div>`;
+function phone(list,a=true,b=true){const dock=dockF(a,b);return `<div class="phone"><div class="status"></div><div class="title">CHOOSE LANGUAGES TO REVIEW</div><div class="list">${list}</div><div class="dock">${dock}</div>${tabs}</div>`}
+function col(lab,note,p){return `<div class="col"><div class="lab">${lab}</div><div class="note">${note}</div>${p}</div>`}
+const row=(l,i,withRing)=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 12px;${i?'border-top:1px solid #2D2D44;':''}${l.on?'':'opacity:.55'}">${withRing?ring(l):`<span class="flag" style="font-size:20px">${l.f}</span>`}<div style="flex:1;min-width:0;margin-left:${withRing?4:0}px;display:flex;flex-direction:column;gap:5px"><div style="display:flex;align-items:center;gap:6px"><span style="font-size:15px;white-space:nowrap">${l.n}</span>${withRing?'':`<span class="pill ${l.c||''}">${l.lv}</span>`}<span style="margin-left:auto" class="sec">${l.due.toLocaleString('en-US')} due</span>${l.on?'<span class="share">+5 to review</span>':''}</div>${tallbar(l)}</div>${box(l.on)}</div>`;
+let out='';
+out+=col('C2 · bar with text, ring kept','Name and due on the top line, "+5 to review" = words this language adds. Under it a 17 dp bar in the level pill color with "87 known · 563 to A1" inside. The flag keeps its level ring and pill badge.',phone('<div style="background:#25253D;border-radius:12px;overflow:hidden">'+L.map((l,i)=>row(l,i,true)).join('')+'</div>'));
+out+=col('C3 · bar with text, plain flag','Same, but the bar already shows the progress, so the flag drops its ring and the level pill moves beside the name (like now). Slightly lighter look.',phone('<div style="background:#25253D;border-radius:12px;overflow:hidden">'+L.map((l,i)=>row(l,i,false)).join('')+'</div>'));
+out+=col('C4 · no bar','Original C: flag with its level ring + pill, "87 known · 563 to A1" as a small grey line under the name, due and "+5 to review" on the right. Shown with both order boxes off.',phone('<div style="background:#25253D;border-radius:12px;overflow:hidden">'+L.map((l,i)=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 12px;${i?'border-top:1px solid #2D2D44;':''}${l.on?'':'opacity:.55'}">${ring(l)}<div style="flex:1;min-width:0;margin-left:4px"><div style="font-size:15px">${l.n}</div><div class="muted" style="font-size:11px">${l.known} known · ${l.to}</div></div><div style="text-align:right"><div class="sec">${l.due.toLocaleString('en-US')} due</div>${l.on?'<div style="font-size:11px;color:#A29BFE;font-weight:700">+5 to review</div>':''}</div>${box(l.on)}</div>`).join('')+'</div>',false,false));
+document.getElementById('root').innerHTML=out;
+</script></body></html>

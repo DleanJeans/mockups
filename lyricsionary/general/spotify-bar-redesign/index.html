@@ -1,0 +1,89 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--bg:#0F0F1A;--s:#1A1A2E;--s2:#25253D;--p:#6C5CE7;--pl:#A29BFE;--t:#fff;--t2:#A0A0B8;--tm:#6C6C80;--b:#2D2D44;--g:#1DB954}
+*{box-sizing:border-box;margin:0}
+body{background:#07070d;color:var(--t);font-family:system-ui,sans-serif;padding:28px;width:1480px}
+h1{font-size:22px;margin-bottom:4px}.sub{color:var(--t2);font-size:14px;margin-bottom:22px}
+.cols{display:flex;gap:24px}.col{width:460px}
+.col h2{font-size:17px;margin-bottom:2px}.col .d{font-size:12.5px;color:var(--t2);margin-bottom:12px;min-height:50px}
+.rec{background:var(--g);color:#000;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:2px}
+.phone{background:var(--bg);border:1px solid var(--b);border-radius:20px;padding:12px 0 0;margin-bottom:12px;overflow:hidden}
+.lbl{font-size:10.5px;color:var(--tm);padding:0 16px 4px;text-transform:uppercase;letter-spacing:.06em}
+.lyr{padding:6px 18px;font-size:15px;color:var(--tm)}.lyr.cur{color:#fff;font-weight:600}.lyr.sel{color:var(--pl)}
+.nav{height:22px;display:flex;justify-content:center;align-items:center;margin-top:8px}.nav i{width:110px;height:4px;border-radius:2px;background:#555}
+svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.f{fill:currentColor}
+.bar{margin:6px 16px 0;background:var(--s);border:1px solid var(--b);border-radius:14px}
+.row{display:flex;align-items:center}
+.cap{font-size:10px;color:var(--t2);margin-top:3px;text-align:center}
+.btn{display:flex;flex-direction:column;align-items:center;color:var(--t);width:56px;padding:4px 0;border-radius:10px}
+.btn.on{color:var(--g)}.btn.on .cap{color:var(--g)}
+.pill{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;border-radius:999px;padding:5px 10px;border:1px solid var(--b);color:var(--t)}
+.pill svg{width:14px;height:14px}.pill.on{background:var(--g);border-color:var(--g);color:#000}
+.pill.pur{background:var(--p);border-color:var(--p)}
+.big{width:44px;height:44px;border-radius:50%;background:var(--g);color:#000;display:flex;align-items:center;justify-content:center}
+.big svg{width:22px;height:22px}
+.prog{height:4px;background:var(--s2);border-radius:2px;position:relative;margin:0}.prog i{position:absolute;left:0;top:0;bottom:0;background:var(--g);border-radius:2px}
+.st{font-size:12px;color:var(--t2)}.st b{color:#fff}
+.tip{font-size:11px;color:var(--t2);display:flex;gap:6px;align-items:center;padding:7px 12px;border-top:1px solid var(--b)}
+.tip svg{width:13px;height:13px}
+.g{color:var(--g)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="repeat" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></symbol>
+<symbol id="replay" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><polygon class="x" points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></symbol>
+<symbol id="fwd" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+<symbol id="locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><line x1="12" y1="1" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="1" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="23" y2="12"/></symbol>
+<symbol id="note" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></symbol>
+</defs></svg>
+<script>
+const I=(n,c='')=>`<svg class="${c}"><use href="#${n}"/></svg>`;
+const F=(n)=>I(n,'f');
+const lyr=(sel)=>`<div class="lyr">Ich geh allein durch die Nacht</div><div class="lyr cur">Und ich denk an dich zurück</div><div class="lyr ${sel?'sel':''}">Kein Licht, nur der Mond über mir</div><div class="lyr">Ich bleib hier, bis der Morgen kommt</div>`;
+const phone=(label,bar,sel)=>`<div class="phone"><div class="lbl">${label}</div>${lyr(sel)}${bar}<div style="height:8px"></div><div class="nav"><i></i></div></div>`;
+const T=(n,c,cap,on)=>`<div class="btn ${on?'on':''}">${n}<div class="cap">${cap}</div></div>`;
+
+// A: current bar, with captions under every icon, two zones
+const A=(o)=>`<div class="bar" style="padding:10px 6px 8px">
+ <div class="row" style="justify-content:space-between;padding:0 8px 8px"><div class="row st" style="gap:6px"><span class="g">${I('note')}</span>${o.status}</div>
+  <div class="pill ${o.follow?'on':''}">${I('locate')}Follow</div></div>
+ <div class="row" style="justify-content:space-around;border-top:1px solid var(--b);padding-top:8px">
+  ${T(I('repeat'),0,'Loop line',o.loop)}${T(F('back'),0,'Prev line')}${T(I('replay'),0,'Restart line')}${T(F(o.play?'pause':'play'),0,o.play?'Pause':'Play')}${T(F('fwd'),0,'Next line')}
+ </div></div>`;
+// B: line progress + big play + labeled toggles
+const B=(o)=>`<div class="bar" style="padding:10px 12px">
+ <div class="row st" style="justify-content:space-between;margin-bottom:8px"><span class="row" style="gap:6px"><span class="g">${I('note')}</span>${o.status}</span><span>${o.right||''}</span></div>
+ <div class="prog"><i style="width:${o.pct}%"></i></div>
+ <div class="row" style="justify-content:center;gap:22px;margin:10px 0">
+  <div class="btn" style="width:auto">${F('back')}<div class="cap">Prev line</div></div>
+  <div class="btn" style="width:auto">${I('replay')}<div class="cap">Restart line</div></div>
+  <div class="big">${F(o.play?'pause':'play')}</div>
+  <div class="btn" style="width:auto">${F('fwd')}<div class="cap">Next line</div></div>
+ </div>
+ <div class="row" style="gap:8px;justify-content:center">
+  <div class="pill ${o.loop?'on':''}">${I('repeat')}Loop line${o.loop?' · 3':''}</div>
+  <div class="pill ${o.follow?'on':''}">${I('locate')}Auto-scroll</div>
+  ${o.sel?`<div class="pill pur">${I('pen')}Dictate</div>`:''}
+ </div></div>`;
+// C: compact single row, labeled pills at ends, line badge
+const C=(o)=>`<div class="bar"><div class="row" style="padding:8px 10px;gap:6px;justify-content:space-between">
+  <div class="pill ${o.loop?'on':''}">${I('repeat')}Loop</div>
+  <div class="row" style="gap:6px"><div style="color:var(--t);padding:6px">${F('back')}</div><div style="padding:6px">${I('replay')}</div><div class="big" style="width:40px;height:40px">${F(o.play?'pause':'play')}</div><div style="padding:6px">${F('fwd')}</div></div>
+  <div class="pill ${o.follow?'on':''}">${I('locate')}Follow</div></div>
+  <div class="tip">${I('info')}${o.tip}</div></div>`;
+const col=(t,d,rec,st)=>`<div class="col"><h2>${t}${rec?'<span class="rec">RECOMMENDED</span>':''}</h2><div class="d">${d}</div>${st}</div>`;
+const pl='<b>Line 2</b> · Playing';
+document.write(`<h1>Learn Spotify bar: 3 redesigns</h1><div class="sub">Dark theme, icons only (no emoji), bottom padding for the Android gesture bar. Every control gets a text label. States: playing, line looping, line selected, and not playing.</div><div class="cols">`+
+col('A · Captions under icons','Same buttons, but each icon has a caption and Follow becomes a labeled pill. Smallest change.',0,
+ phone('Playing, following',A({status:pl,follow:1,play:1}))+phone('Looping line, paused',A({status:'<b>Line 2</b> · Looping ×3',loop:1,follow:0,play:0}))+phone('Not playing',`<div class="bar row" style="padding:8px 10px;gap:8px"><span class="g">${I('note')}</span><span class="st" style="flex:1">Not playing on Spotify</span><div class="pill">${I('list')}Queue</div><div class="pill on">${I('play')}Play</div></div>`))+
+col('B · Progress + big Play','Line progress bar, large Play button in the middle, and a row of labeled toggles underneath. Shows what is on and adds Dictate when a line is tapped.',1,
+ phone('Playing, following',B({status:'<b>Line 2</b> of 24',right:'Playing',pct:45,follow:1,play:1}))+phone('Looping line + word tapped',B({status:'<b>Line 3</b> of 24',right:'Looping ×3',pct:70,loop:1,follow:1,play:1,sel:1}),1)+phone('Not playing',`<div class="bar row" style="padding:8px 10px;gap:8px"><span class="g">${I('note')}</span><span class="st" style="flex:1">Not playing on Spotify</span><div class="pill">${I('list')}Queue</div><div class="pill on">${I('play')}Play</div></div>`))+
+col('C · One compact row','Smallest height: Loop and Follow as labeled pills at the ends, transport in the middle, and a one-line hint underneath that changes with the state.',0,
+ phone('Playing, following',C({follow:1,play:1,tip:'Prev / Restart / Next move by <b>line</b>, not song'}))+phone('Looping line',C({loop:1,follow:0,play:1,tip:'Looping line 2 · tap Loop to stop'}))+phone('Word tapped',C({follow:1,play:0,tip:'Tap <b>Play line</b> to hear the tapped word\'s line'}),1))+
+`</div>`);
+</script></body></html>

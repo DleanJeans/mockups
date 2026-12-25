@@ -1,0 +1,95 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--bg:#0F0F1A;--sf:#1A1A2E;--sl:#25253D;--bd:#2D2D44;--tx:#fff;--t2:#A0A0B8;--tm:#6C6C80;--pr:#6C5CE7;--pl:#A29BFE;--bad:#FF6B6B;--ok:#00B894;--mid:#FDCB6E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#05050a;font-family:"Google Sans",Roboto,Arial,sans-serif;color:var(--tx);padding:24px;display:flex;gap:28px;width:max-content}
+.col{display:flex;flex-direction:column;gap:12px;width:360px}
+.cap{font-size:15px;font-weight:700}.cap small{display:block;font-weight:400;color:var(--t2);font-size:12.5px;margin-top:4px;line-height:1.4}
+.ph{width:360px;height:760px;background:var(--bg);border-radius:28px;overflow:hidden;position:relative;border:1px solid #222238;display:flex;flex-direction:column}
+.status{height:28px;flex:none}
+.hdr{display:flex;align-items:center;gap:10px;padding:8px 16px 12px;font-size:17px;font-weight:700}
+.hdr .sp{flex:1}.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.flag{width:22px;height:15px;border-radius:3px;background:linear-gradient(90deg,#1f4bb8 33%,#fff 33% 66%,#e23b3b 66%)}
+.body{flex:1;padding:0 16px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:14px}
+.t2{color:var(--t2);font-size:13px;line-height:1.45}
+.prog{display:flex;justify-content:space-between;font-size:12.5px;color:var(--t2)}
+.track{height:6px;background:var(--sl);border-radius:3px;overflow:hidden;margin-top:6px}.track i{display:block;height:100%;background:var(--pr);border-radius:3px}
+.word{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.word b{font-size:40px;font-weight:700;letter-spacing:.3px}
+.pill{font-size:12px;border-radius:10px;padding:3px 9px;background:var(--sl);color:var(--t2);display:inline-flex;gap:5px;align-items:center}
+.btns{display:flex;gap:10px;padding:12px 16px}
+.b{flex:1;border-radius:14px;padding:15px 0;text-align:center;font-weight:700;font-size:16px;display:flex;justify-content:center;align-items:center;gap:8px}
+.no{background:rgba(255,107,107,.14);border:1px solid var(--bad);color:var(--bad)}.yes{background:rgba(0,184,148,.16);border:1px solid var(--ok);color:var(--ok)}
+.pri{background:var(--pr);color:#fff}.ghost{border:1px solid var(--bd);color:var(--t2);font-weight:500;font-size:14px}
+.sys{height:22px;display:flex;justify-content:center;align-items:center;flex:none}.sys i{width:110px;height:4px;border-radius:2px;background:#666}
+.dots{display:flex;gap:4px;justify-content:center}.dots i{width:8px;height:8px;border-radius:4px;background:var(--sl)}.dots .k{background:var(--ok)}.dots .n{background:var(--bad)}.dots .c{background:var(--pl)}
+.big{font-size:34px;font-weight:700}.big small{font-size:15px;color:var(--t2);font-weight:400}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;padding:7px 0;border-top:1px solid var(--bd)}.row:first-child{border-top:0}
+.row span:last-child{font-weight:700}
+.tog{width:36px;height:20px;border-radius:10px;background:var(--sl);position:relative}.tog::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:7px;background:var(--tm)}
+.lvls{display:flex;gap:4px}.lvls i{flex:1;font-style:normal;text-align:center;font-size:11px;padding:4px 0;border-radius:6px;background:var(--sl);color:var(--tm)}.lvls .on{background:var(--pr);color:#fff;font-weight:700}
+.note{font-size:12px;color:var(--tm);line-height:1.4}
+.warn{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--mid);line-height:1.4}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.it{display:flex;align-items:center;gap:8px;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:12px 10px;font-size:16px;font-weight:600;min-width:0}
+.it.on{border-color:var(--ok);background:rgba(0,184,148,.12)}
+.cb{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--tm);display:flex;align-items:center;justify-content:center;flex:none;color:#fff}
+.it.on .cb{background:var(--ok);border-color:var(--ok)}
+</style></head><body>
+
+<!-- 1. intro -->
+<div class="col"><div class="cap">1. Start<small>Opened from the sidebar's Vocabulary level section (or the CEFR sheet) per language.</small></div>
+<div class="ph"><div class="status"></div>
+<div class="hdr"><svg class="ic" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg><div class="flag"></div>Vocabulary test<div class="sp"></div></div>
+<div class="body">
+<div class="card"><div style="font-weight:700;font-size:16px;margin-bottom:6px">How many French words do you know?</div>
+<div class="t2">You'll see pages of 10 words, each page 500 words further down the list of most common words. Tap the ones you could say the meaning of. Some words are made up; picking them lowers your score.</div></div>
+<div class="card"><div class="row"><span class="t2">Words shown</span><span>10 per page, ~15–30 pages</span></div>
+<div class="row"><span class="t2">Time</span><span>about 3 minutes</span></div>
+<div class="row"><span class="t2">Stops when</span><span>a page drops under 50%</span></div></div>
+<div class="note">Words from FrequencyWords (OpenSubtitles) and made-up words from the French Lexicon Project, both CC BY-SA 4.0.</div>
+</div>
+<div class="btns"><div class="b pri">Start the test</div></div><div class="sys"><i></i></div></div></div>
+
+<!-- 2. test -->
+<div class="col"><div class="cap">2. Test (10 words a page)<small>Tap every word you could give the meaning of, then Next. One or two words a page are made up. Each page moves 500 words further. Stops when a page falls under 50% known (after the made-up-word correction).</small></div>
+<div class="ph"><div class="status"></div>
+<div class="hdr"><svg class="ic" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg><div class="flag"></div>Vocabulary test<div class="sp"></div><span class="pill">Finish</span></div>
+<div class="body">
+<div><div class="prog"><span>Words 9,001–9,500</span><span>Page 19 · last page 78% known</span></div><div class="track"><i style="width:60%"></i></div></div>
+<div class="t2">Tap the words you know</div>
+<div class="list"><div class="it on"><span class="cb"><svg class=ic viewBox='0 0 24 24' style='width:14px;height:14px'><path d='M5 12l5 5L20 7'/></svg></span>volées</div><div class="it on"><span class="cb"><svg class=ic viewBox='0 0 24 24' style='width:14px;height:14px'><path d='M5 12l5 5L20 7'/></svg></span>triche</div><div class="it on"><span class="cb"><svg class=ic viewBox='0 0 24 24' style='width:14px;height:14px'><path d='M5 12l5 5L20 7'/></svg></span>inattendu</div><div class="it"><span class="cb"></span>réseste</div><div class="it on"><span class="cb"><svg class=ic viewBox='0 0 24 24' style='width:14px;height:14px'><path d='M5 12l5 5L20 7'/></svg></span>bancaire</div><div class="it"><span class="cb"></span>fondu</div><div class="it on"><span class="cb"><svg class=ic viewBox='0 0 24 24' style='width:14px;height:14px'><path d='M5 12l5 5L20 7'/></svg></span>cogne</div><div class="it on"><span class="cb"><svg class=ic viewBox='0 0 24 24' style='width:14px;height:14px'><path d='M5 12l5 5L20 7'/></svg></span>rancune</div><div class="it on"><span class="cb"><svg class=ic viewBox='0 0 24 24' style='width:14px;height:14px'><path d='M5 12l5 5L20 7'/></svg></span>sorcellerie</div><div class="it"><span class="cb"></span>malchance</div></div>
+<div class="t2" style="text-align:center">7 of 10 picked</div>
+</div>
+<div class="btns"><div class="b ghost" style="flex:1"><svg class="ic" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>Back</div><div class="b pri" style="flex:2">Next</div></div>
+<div class="sys"><i></i></div></div></div>
+
+<!-- 3. result -->
+<div class="col"><div class="cap">3. Result and import<small>Curve: share known per page, corrected for made-up words. Pages at 90%+ are marked as whole 500-word bands; later pages only the words picked. Words already saved are skipped unless the switch is on.</small></div>
+<div class="ph"><div class="status"></div>
+<div class="hdr"><svg class="ic" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg><div class="flag"></div>Your French vocabulary<div class="sp"></div></div>
+<div class="body" style="gap:10px">
+<div class="card"><div class="big">≈ 9,300 <small>words, ±600</small></div>
+<svg viewBox="0 0 300 92" style="width:100%;margin-top:8px">
+<line x1="0" y1="10" x2="300" y2="10" stroke="#2D2D44"/><line x1="0" y1="80" x2="300" y2="80" stroke="#2D2D44"/>
+<line x1="0" y1="17" x2="300" y2="17" stroke="#00B894" stroke-dasharray="3 3" opacity=".6"/>
+<text x="300" y="14" fill="#6C6C80" font-size="8" text-anchor="end">90%</text>
+<path d="M0 10 L20 10 L40 10 L60 10 L80 10 L100 12 L120 10 L140 15 L160 17 L180 24 L200 38 L220 45 L240 59 L260 66 L280 73 L300 76 L300 80 L0 80Z" fill="#6C5CE7" opacity=".25"/>
+<path d="M0 10 L20 10 L40 10 L60 10 L80 10 L100 12 L120 10 L140 15 L160 17 L180 24 L200 38 L220 45 L240 59 L260 66 L280 73 L300 76" fill="none" stroke="#A29BFE" stroke-width="2"/>
+<line x1="160" y1="6" x2="160" y2="80" stroke="#00B894"/>
+<text x="0" y="90" fill="#6C6C80" font-size="8">1</text><text x="160" y="90" fill="#00B894" font-size="8" text-anchor="middle">8,000</text><text x="300" y="90" fill="#6C6C80" font-size="8" text-anchor="end">15,000</text></svg>
+<div class="lvls" style="margin-top:8px"><i>A1</i><i>A2</i><i>B1</i><i>B2</i><i>C1</i><i class="on">C2</i></div>
+</div>
+<div class="card" style="padding:8px 14px">
+<div class="row"><span class="t2">Words 1–8,000, all</span><span>8,000</span></div>
+<div class="row"><span class="t2">Words you picked after 8,000</span><span>43</span></div>
+<div class="row"><span class="t2">Already saved, skipped</span><span>−1,912</span></div>
+<div class="row"><span>Mark as known (100%)</span><span style="color:var(--ok)">6,131</span></div>
+<div class="row"><span class="t2">Raise my saved words to 100% too</span><span class="tog"></span></div>
+</div>
+<div class="warn"><svg class="ic" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>You picked 2 of 24 made-up words, so the estimate was lowered by 8%.</div>
+<div class="note">Marked words stay out of Review; their refresh quizzes are spread over 6 months. Undo from the toast, or later with Remove this batch in the sidebar.</div>
+</div>
+<div class="btns"><div class="b ghost">Not now</div><div class="b pri" style="flex:2">Mark 6,131 words known</div></div>
+<div class="sys"><i></i></div></div></div>
+</body></html>

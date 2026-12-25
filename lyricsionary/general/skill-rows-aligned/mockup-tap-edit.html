@@ -1,0 +1,119 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--bg:#0F0F1A;--sf:#1A1A2E;--sl:#25253D;--bd:#2D2D44;--tx:#fff;--t2:#A0A0B8;--tm:#6C6C80;--red:#FF6B6B;--yel:#FDCB6E;--lime:#A3E635;--grn:#00B894}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#05050a;font-family:"Google Sans",Roboto,Arial,sans-serif;color:var(--tx);padding:24px;display:grid;grid-template-columns:repeat(3,380px);gap:28px;width:max-content}
+.col{display:flex;flex-direction:column;gap:10px}
+.cap{font-size:16px;font-weight:700}.cap small{display:block;font-weight:400;color:var(--t2);font-size:12.5px;margin-top:4px;line-height:1.45}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:18px 18px 20px}
+svg{display:block;flex:none}
+/* level track */
+.track{position:relative;height:46px;margin:0 6px}
+.tb{position:absolute;left:8px;right:8px;top:8px;height:6px;border-radius:3px;background:var(--sl)}
+.tf{position:absolute;left:0;top:0;bottom:0;width:39%;border-radius:3px;background:linear-gradient(to right,var(--red),var(--yel) 85%,var(--lime))}
+.dot{position:absolute;top:3px;width:16px;height:16px;border-radius:50%;border:2px solid #3a3a55;background:var(--sl);transform:translateX(-50%)}
+.dot.on{background:var(--red);border-color:var(--red)}.dot.cur{width:22px;height:22px;top:0;background:var(--yel);border-color:var(--yel)}
+.lb{position:absolute;top:26px;font-size:12px;color:var(--tm);transform:translateX(-50%)}.lb.cur{color:var(--yel);font-weight:700}
+.g{color:var(--grn)}.t2{color:var(--t2)}.tm{color:var(--tm)}
+.num{font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:3px;background:var(--sl);position:relative;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;left:0;background:#2f7f6d}.bar b{position:absolute;top:0;bottom:0;background:var(--grn)}
+.bar.tot i{background:#5a5a72}.bar.tot b{background:var(--t2)}
+.hr{height:1px;background:var(--bd);margin:10px 0}
+.before{opacity:.95}
+/* A */
+.A{display:grid;grid-template-columns:18px 1fr auto;column-gap:8px;row-gap:4px;margin-top:12px;font-size:14px;align-items:center}
+.A .bar{grid-column:2 / 4;margin-bottom:8px}
+/* B */
+.B{display:grid;grid-template-columns:auto 1fr auto auto;column-gap:10px;row-gap:12px;margin-top:14px;font-size:14px;align-items:center}
+.B .nm{display:flex;gap:6px;align-items:center}
+/* C */
+.C{display:flex;gap:8px;margin-top:14px}
+.C .tile{flex:1;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px 10px 12px;display:flex;flex-direction:column;gap:6px}
+.C .h{display:flex;gap:5px;align-items:center;font-size:12px}
+.C .big{font-size:20px;font-weight:700}.C .big small{font-size:12px;font-weight:400;color:var(--tm)}
+.C .d{font-size:12px}
+/* D */
+.D{width:250px;margin:12px auto 0;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.D .r{display:flex;gap:8px;align-items:center}
+.D .r span.v{margin-left:auto}
+/* E */
+.E{margin-top:14px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.E .r{display:grid;grid-template-columns:18px 76px 1fr 44px;gap:8px;align-items:center}
+.E .seg{display:flex;gap:3px}.E .seg u{flex:1;height:8px;border-radius:4px;background:var(--sl)}.E .seg u.f{background:#2f7f6d}.E .seg u.n{background:var(--grn)}
+.E .seg.tot u.f{background:#5a5a72}.E .seg.tot u.n{background:var(--t2)}
+.gbar{height:8px;border-radius:4px;position:relative;overflow:hidden;background:linear-gradient(to right,#FF6B6B 0%,#FDCB6E 25%,#A3E635 50%,#00B894 100%)}.gbar u{position:absolute;top:0;bottom:0;right:0;background:var(--sl)}.E .seg u{position:relative;overflow:hidden}.E .seg u s{position:absolute;top:0;bottom:0}
+.setrow{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;color:var(--t2);margin-top:-2px}.chip{border:1px solid #6C5CE7;border-radius:8px;padding:5px 12px;font-weight:600;color:#A29BFE}.chip.on{background:#6C5CE7;color:#fff}.tapped{background:rgba(108,92,231,.12);border-radius:8px;margin:-4px -6px;padding:4px 6px}.hint{font-size:11px;color:var(--tm);text-align:center}
+.plus{font-size:12px;font-weight:700;border-radius:8px;padding:2px 6px;background:rgba(0,184,148,.15);color:var(--grn);text-align:center}
+.plus.gr{background:rgba(160,160,184,.12);color:var(--t2)}
+</style></head><body>
+<script>
+const ic={
+book:c=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg>`,
+ear:c=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9a5 5 0 1 1 10 0c0 3-2.5 4-3 6.5-.4 2-1.6 4-4 4-1.6 0-2.8-1-3-2.5"/><path d="M10 9.5a2 2 0 1 1 4 0c0 1.2-1 1.6-1.5 2.4"/></svg>`,
+star:c=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>`,
+arrow:`<span class="tm">→</span>`};
+const G='#00B894',T='#A0A0B8';
+const track=`<div class="track"><div class="tb"><div class="tf"></div></div>
+<div class="dot on" style="left:8px"></div><div class="dot cur" style="left:calc(8px + (100% - 16px)*.25)"></div><div class="dot" style="left:calc(8px + (100% - 16px)*.5)"></div><div class="dot" style="left:calc(100% - 8px)"></div>
+<div class="lb" style="left:8px">0%</div><div class="lb cur" style="left:calc(8px + (100% - 16px)*.25)">25%</div><div class="lb" style="left:calc(8px + (100% - 16px)*.5)">50%</div><div class="lb" style="left:calc(100% - 8px)">100%</div></div>`;
+const bar=(a,b,tot)=>`<div class="bar${tot?' tot':''}"><i style="width:${a}%"></i><b style="left:${a}%;width:${b-a}%"></b></div>`;
+const seg=(a,b,tot)=>{let s='';for(let k=1;k<=4;k++){const v=k*25;s+=`<u class="${v<=a?'f':v<=b?'n':''}"></u>`}return `<div class="seg${tot?' tot':''}">${s}</div>`};
+const sg=(a,b)=>{let s='';const up=b>=a;for(let k=0;k<4;k++){const w=Math.max(0,Math.min(1,(a-k*25)/25)),n=Math.max(0,Math.min(1,(b-k*25)/25)),lo=Math.min(w,n);s+=`<u><s style="left:0;width:${lo*100}%;background:rgba(0,184,148,.45)"></s><s style="left:${lo*100}%;width:${Math.abs(n-w)*100}%;background:${up?'#00B894':'#FF6B6B'}"></s></u>`}return `<div class="seg">${s}</div>`};
+const gb=v=>`<div class="gbar"><u style="width:${100-v}%"></u></div>`;
+const R='#FF6B6B';
+const e2=(rows,sc,cap)=>`<div class="E" style="margin-top:0">${rows.map(([i,n,a,b])=>{const c=b>=a?G:R;return `<div class="r" style="color:${c}">${ic[i](c)}<span>${n}</span>${sg(a,b)}<span class="plus" style="${b<a?'background:rgba(255,107,107,.15);color:#FF6B6B':''}">${b>=a?'+':'−'}${Math.abs(b-a)}</span></div>`}).join('')}<div class="hr" style="margin:0"></div><div class="r t2">${ic.star(T)}<span>Score</span>${gb(sc[1])}<span class="plus gr">${sc[1]>=sc[0]?'+':'−'}${Math.abs(sc[1]-sc[0])}%</span></div><div class="tm" style="font-size:12px;text-align:right;margin-top:-4px">${cap}</div></div>`;
+const opts=[
+['Now','Rows centered on their own widths, so the icons and words drift. Total hangs off the Listening row.',
+`<div style="text-align:center;font-size:14px;margin-top:10px;line-height:1.9"><div class="g">${ic.book(G).replace('<svg','<svg style="display:inline;vertical-align:-3px"')} Meaning 25 → 50/100 (+25)</div><div><span class="g">${ic.ear(G).replace('<svg','<svg style="display:inline;vertical-align:-3px"')} Listening 0 → 25/100 (+25)</span> &nbsp;<span class="t2">25% → 31%</span></div></div>`],
+['A · Rows with a bar under each','Left-aligned grid: icon, name + change, points on the right. A thin bar under each row shows before (dim) and this gain (bright). Total gets its own gray row and bar under a divider.',
+`<div class="A">
+<span>${ic.book(G)}</span><span class="g">Meaning <span class="num">25 → 50</span></span><span class="g num">50/100 <b>+25</b></span>${bar(25,50)}
+<span>${ic.ear(G)}</span><span class="g">Listening <span class="num">0 → 25</span></span><span class="g num">25/100 <b>+25</b></span>${bar(0,25)}
+<span>${ic.star(T)}</span><span class="t2">Word score <span class="num">25% → 31%</span></span><span class="t2 num">31% <b>+6</b></span>${bar(25,31,1)}
+</div>`],
+['B · Table with inline bars','One line per row: name, bar, points, +gain chip. All columns line up, so it reads like a small table. Shortest in height.',
+`<div class="B">
+<span class="nm g">${ic.book(G)}Meaning</span>${bar(25,50)}<span class="g num">50/100</span><span class="plus">+25</span>
+<span class="nm g">${ic.ear(G)}Listening</span>${bar(0,25)}<span class="g num">25/100</span><span class="plus">+25</span>
+<span class="nm t2">${ic.star(T)}Score</span>${bar(25,31,1)}<span class="t2 num">31%</span><span class="plus gr">+6%</span>
+</div>`],
+['C · Three tiles','Side-by-side tiles, each with its icon, the new value big, the change small and its bar at the bottom. Total is the gray third tile.',
+`<div class="C">
+<div class="tile"><div class="h g">${ic.book(G)}Meaning</div><div class="big g num">50<small>/100</small></div><div class="d g num">25 → 50 (+25)</div>${bar(25,50)}</div>
+<div class="tile"><div class="h g">${ic.ear(G)}Listening</div><div class="big g num">25<small>/100</small></div><div class="d g num">0 → 25 (+25)</div>${bar(0,25)}</div>
+<div class="tile"><div class="h t2">${ic.star(T)}Score</div><div class="big t2 num">31<small>%</small></div><div class="d t2 num">25% → 31%</div>${bar(25,31,1)}</div>
+</div>`],
+['D · Same text, one centered block','Closest to now: keeps "Meaning 25 → 50/100 (+25)" wording, but the rows sit in one fixed-width block that is centered as a whole, so icons and words start at the same x. Bar under each line; total on its own gray line.',
+`<div class="D">
+<div class="r g">${ic.book(G)}<span>Meaning</span><span class="v num">25 → 50/100 (+25)</span></div>${bar(25,50)}
+<div class="r g" style="margin-top:6px">${ic.ear(G)}<span>Listening</span><span class="v num">0 → 25/100 (+25)</span></div>${bar(0,25)}
+<div class="r t2" style="margin-top:6px">${ic.star(T)}<span>Score</span><span class="v num">25% → 31%</span></div>${bar(25,31,1)}
+</div>`],
+['E · Step bars (4 quarters)','Like D but each bar is split into 4 steps of 25 points, which is how quizzes fill a skill (easy 0-50, hard 50-100). The newly filled step glows; the +chip sits on the right.',
+`<div class="E">
+<div class="r g">${ic.book(G)}<span>Meaning</span>${seg(25,50)}<span class="plus">+25</span></div>
+<div class="r g">${ic.ear(G)}<span>Listening</span>${seg(0,25)}<span class="plus">+25</span></div>
+<div class="hr" style="margin:0"></div>
+<div class="r t2">${ic.star(T)}<span>Score</span>${bar(25,31,1)}<span class="plus gr">+6%</span></div>
+<div class="tm" style="font-size:12px;text-align:right;margin-top:-4px" class="num">Meaning 50/100 · Listening 25/100 · 25% → 31%</div>
+</div>`],
+];
+const setr=v=>`<div class="setrow">Set to ${[0,50,100].map(x=>`<span class="chip${x===v?' on':''}">${x}%</span>`).join('')}</div>`;
+const mark=(h,n)=>{const parts=h.split('<div class="r"');parts[n]=' style="" '+parts[n];return parts.join('<div class="r"')};
+const e3=(rows,sc,cap,open,openVal,hint)=>{let h=e2(rows,sc,cap);if(open!=null){const idx=h.split('<div class="r"',open+2).join('<div class="r"').length;h=h.slice(0,idx).replace(/<div class="r" style="([^"]*)"([^<]*)$/,'')+h.slice(idx)}
+const p=h.split('<div class="r"');
+if(open!=null){p[open+1]=p[open+1].replace(/^ style="/,' class="r tapped" style="');p[open+1]=p[open+1].replace(/<\/div>$/,'')+'';}
+h=p.join('<div class="r"').replace('<div class="r" class="r tapped"','<div class="r tapped"');
+if(open!=null){const rowEnd=nthRowEnd(h,open);h=h.slice(0,rowEnd)+setr(openVal)+h.slice(rowEnd)}
+if(hint)h=h.replace(/(<div class="tm"[^>]*>)/,'<div class="hint" style="margin-top:-6px">Tap a skill to set it</div>$1');return h};
+function nthRowEnd(h,n){let i=-1;for(let k=0;k<=n;k++){i=h.indexOf('<span class="plus"',i+1)}return h.indexOf('</div>',i)+6}
+document.body.innerHTML=[
+['1 · Answered','Same as now, plus a small "Tap a skill to set it" line like on the Word screen.',e3([['book','Meaning',25,50],['ear','Listening',0,25]],[25,31],'Meaning 25 → 50/100 · Listening 0 → 25/100 · 25% → 31%',null,null,true)],
+['2 · Tapped Meaning','The row highlights and the Word screen\'s Set to 0% / 50% / 100% buttons open under it. The current value is filled when it matches.',
+`<div class="E" style="margin-top:0"><div class="r tapped" style="color:${G}">${ic.book(G)}<span>Meaning</span>${sg(25,50)}<span class="plus">+25</span></div>${setr(50)}
+<div class="r" style="color:${G}">${ic.ear(G)}<span>Listening</span>${sg(0,25)}<span class="plus">+25</span></div>
+<div class="hr" style="margin:0"></div><div class="r t2">${ic.star(T)}<span>Score</span>${gb(31)}<span class="plus gr">+6%</span></div>
+<div class="tm" style="font-size:12px;text-align:right;margin-top:-4px">Meaning 25 → 50/100 · Listening 0 → 25/100 · 25% → 31%</div></div>`],
+['3 · Set Meaning to 100%','The buttons close and the row, chip, score bar and summary update from before the quiz (25 → 100, +75). A skill you set stays listed even if it lands back on its old value.',e3([['book','Meaning',25,100],['ear','Listening',0,25]],[25,63],'Meaning 25 → 100/100 · Listening 0 → 25/100 · 25% → 63%',null,null,true)],
+].map(([t,s,h])=>`<div class="col"><div class="cap">${t}<small>${s}</small></div><div class="card">${h}</div></div>`).join('');
+</script></body></html>

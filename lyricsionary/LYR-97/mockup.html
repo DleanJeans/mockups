@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Say the word quiz: redesign options</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#0F0F1A;--surface:#1A1A2E;--surface2:#25253D;--primary:#6C5CE7;--pl:#A29BFE;--text:#fff;--t2:#A0A0B8;--dim:#5c5c74}
+*{box-sizing:border-box}
+body{margin:0;background:#07070d;color:var(--text);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:24px}
+h1{font-size:22px;margin:0 0 6px}
+.lead{color:var(--t2);max-width:900px;margin:0 0 24px}
+.opt{margin:0 0 40px}
+.opt h2{font-size:18px;margin:0 0 4px}
+.opt p{color:var(--t2);margin:0 0 14px;max-width:900px}
+.row{display:flex;gap:24px;flex-wrap:wrap}
+.frame{width:380px}
+.cap{font-size:12px;color:var(--t2);text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px}
+.screen{background:var(--bg);border:1px solid #23233a;border-radius:20px;padding:20px 18px 28px;min-height:520px;display:flex;flex-direction:column;gap:16px}
+.c{align-items:center;text-align:center}
+.l{align-items:flex-start;text-align:left}
+.line{font-size:19px}
+.line b{font-weight:700}
+.ipa{font-size:30px;letter-spacing:.5px}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--pl);color:var(--pl);border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px}
+.prompt{display:flex;align-items:center;gap:8px;color:var(--t2);font-size:16px}
+.prompt b{color:var(--text)}
+.flag{width:22px;height:15px;border-radius:2px;background:linear-gradient(90deg,#009246 33%,#fff 33% 66%,#ce2b37 66%)}
+.mic{width:68px;height:68px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mic.off{background:var(--surface2)}
+.status{color:var(--t2);font-size:14px}
+.link{color:var(--t2);font-size:14px;text-decoration:underline}
+.switch{display:inline-flex;align-items:center;gap:6px;color:var(--t2);font-weight:600;font-size:13px}
+.switch.full{border:1px solid #34344f;border-radius:12px;padding:10px 14px;line-height:1.35}
+.primary{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--primary);color:#fff;border-radius:12px;padding:12px 16px;font-weight:600;font-size:14px;width:100%}
+.microw{display:flex;align-items:center;gap:14px}
+.sep{flex:1}
+.bottom{display:flex;flex-direction:column;gap:12px;width:100%}
+.c .bottom{align-items:center}
+.l .bottom{align-items:flex-start}
+.note{font-size:12px;color:var(--dim);margin-top:6px}
+svg{flex-shrink:0}
+.fixes{background:var(--surface);border-radius:12px;padding:14px 18px;max-width:900px;margin:0 0 28px;color:var(--t2)}
+.fixes b{color:var(--text)}
+.fixes li{margin:4px 0}
+</style></head><body>
+<h1>Say the word quiz: redesign (LYR-97)</h1>
+<p class="lead">Web shown at phone width; wide web uses the same column, max 560px, centered. Each option has the normal state and the state where the browser or phone can't recognize speech. "device" on web, "phone" on Android.</p>
+<div class="fixes"><b>Fixes in every option</b><ul>
+<li><b>No mic prompt:</b> your browser has no speech recognition (the Web Speech API), so the app stopped before asking for the mic. On web, voice quizzes will only be asked when the browser has it, so this screen should rarely show the "can't" state on web. Chrome and Edge have it; Firefox and some Chromium forks (e.g. Brave) don't.</li>
+<li>Where speech recognition exists, tapping the mic makes the browser ask for the mic. If you block it: "Allow the microphone for this site in your browser."</li>
+<li>The "can't recognize speech" sentence is no longer printed under the mic; it becomes the Try another quiz button.</li>
+</ul></div>
+
+<!-- icon defs -->
+<svg width="0" height="0" style="position:absolute">
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="micoff" viewBox="0 0 24 24"><path d="M9 9V6a3 3 0 0 1 6 0v5M15 13.5A3 3 0 0 1 9 11M6 11a6 6 0 0 0 9.5 4.9M18 11a6 6 0 0 1-.4 2.1M12 17v4M9 21h6M4 4l16 16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="vol" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="flagi" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- A -->
+<div class="opt"><h2>A. One centered column</h2>
+<p>Everything centered, including the lyric line and the Hint pill. When speech can't be recognized, the mic turns grey with a crossed-out icon and the switch button says the full sentence.</p>
+<div class="row">
+<div class="frame"><div class="cap">Mic works</div><div class="screen c">
+<div class="line">Amati anche <b>senza</b> di me</div>
+<div class="ipa">/ˈsɛn.t͡sa/</div>
+<span class="pill"><svg width="16" height="16"><use href="#vol"/></svg>Hint · hear it · won't count</span>
+<div class="prompt"><span class="flag"></span><svg width="16" height="16" style="color:var(--pl)"><use href="#flagi"/></svg>Say <b>senza</b> out loud</div>
+<div class="mic"><svg width="28" height="28" style="color:#fff"><use href="#mic"/></svg></div>
+<div class="status">Tap the mic and say it</div>
+<div class="bottom"><span class="link">I can't say it</span>
+<span class="switch"><svg width="14" height="14"><use href="#swap"/></svg>Can't use the mic? Try another quiz</span></div>
+</div></div>
+<div class="frame"><div class="cap">Can't recognize speech (web)</div><div class="screen c">
+<div class="line">Amati anche <b>senza</b> di me</div>
+<div class="ipa">/ˈsɛn.t͡sa/</div>
+<span class="pill"><svg width="16" height="16"><use href="#vol"/></svg>Hint · hear it · won't count</span>
+<div class="prompt"><span class="flag"></span><svg width="16" height="16" style="color:var(--pl)"><use href="#flagi"/></svg>Say <b>senza</b> out loud</div>
+<div class="mic off"><svg width="28" height="28" style="color:var(--dim)"><use href="#micoff"/></svg></div>
+<div class="bottom"><span class="link">I can't say it</span>
+<span class="switch"><svg width="14" height="14"><use href="#swap"/></svg>This device can't recognize speech here. Try another quiz.</span></div>
+</div></div>
+</div></div>
+
+<!-- B -->
+<div class="opt"><h2>B. Everything left-aligned</h2>
+<p>Matches the lyric line and typed quizzes. The mic sits in a row with its status beside it; I can't say it and the switch button line up on the left.</p>
+<div class="row">
+<div class="frame"><div class="cap">Mic works</div><div class="screen l">
+<div class="line">Amati anche <b>senza</b> di me</div>
+<div class="ipa">/ˈsɛn.t͡sa/</div>
+<span class="pill"><svg width="16" height="16"><use href="#vol"/></svg>Hint · hear it · won't count</span>
+<div class="prompt"><span class="flag"></span><svg width="16" height="16" style="color:var(--pl)"><use href="#flagi"/></svg>Say <b>senza</b> out loud</div>
+<div class="microw"><div class="mic"><svg width="28" height="28" style="color:#fff"><use href="#mic"/></svg></div><div class="status">Tap the mic and say it</div></div>
+<div class="bottom"><span class="link">I can't say it</span>
+<span class="switch"><svg width="14" height="14"><use href="#swap"/></svg>Can't use the mic? Try another quiz</span></div>
+</div></div>
+<div class="frame"><div class="cap">Can't recognize speech (web)</div><div class="screen l">
+<div class="line">Amati anche <b>senza</b> di me</div>
+<div class="ipa">/ˈsɛn.t͡sa/</div>
+<span class="pill"><svg width="16" height="16"><use href="#vol"/></svg>Hint · hear it · won't count</span>
+<div class="prompt"><span class="flag"></span><svg width="16" height="16" style="color:var(--pl)"><use href="#flagi"/></svg>Say <b>senza</b> out loud</div>
+<div class="microw"><div class="mic off"><svg width="28" height="28" style="color:var(--dim)"><use href="#micoff"/></svg></div>
+<span class="switch full"><svg width="14" height="14"><use href="#swap"/></svg>This device can't recognize speech here. Try another quiz.</span></div>
+<div class="bottom"><span class="link">I can't say it</span></div>
+</div></div>
+</div></div>
+
+<!-- C -->
+<div class="opt"><h2>C. Centered, and the switch becomes the main button when the mic can't work (recommended)</h2>
+<p>Like A when the mic works. When speech can't be recognized, the mic is hidden and a full-width button takes its place, since switching is the only useful action left.</p>
+<div class="row">
+<div class="frame"><div class="cap">Mic works</div><div class="screen c">
+<div class="line">Amati anche <b>senza</b> di me</div>
+<div class="ipa">/ˈsɛn.t͡sa/</div>
+<span class="pill"><svg width="16" height="16"><use href="#vol"/></svg>Hint · hear it · won't count</span>
+<div class="prompt"><span class="flag"></span><svg width="16" height="16" style="color:var(--pl)"><use href="#flagi"/></svg>Say <b>senza</b> out loud</div>
+<div class="mic"><svg width="28" height="28" style="color:#fff"><use href="#mic"/></svg></div>
+<div class="status">Tap the mic and say it</div>
+<div class="bottom"><span class="link">I can't say it</span>
+<span class="switch"><svg width="14" height="14"><use href="#swap"/></svg>Can't use the mic? Try another quiz</span></div>
+</div></div>
+<div class="frame"><div class="cap">Can't recognize speech (web)</div><div class="screen c">
+<div class="line">Amati anche <b>senza</b> di me</div>
+<div class="ipa">/ˈsɛn.t͡sa/</div>
+<span class="pill"><svg width="16" height="16"><use href="#vol"/></svg>Hint · hear it · won't count</span>
+<div class="prompt"><span class="flag"></span><svg width="16" height="16" style="color:var(--pl)"><use href="#flagi"/></svg>Say <b>senza</b> out loud</div>
+<div class="primary"><svg width="16" height="16"><use href="#swap"/></svg>This device can't recognize speech here. Try another quiz.</div>
+<div class="bottom"><span class="link">I can't say it</span></div>
+</div></div>
+</div></div>
+<p class="note">Nothing on this screen is pinned to the bottom, so the bottom safe-area inset is unchanged (the quiz scroll already pads for it).</p>
+</body></html>

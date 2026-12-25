@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#1c1c24;font-family:Roboto,Arial,sans-serif;color:#e8e8f0;padding:20px}
+.grid{display:flex;flex-wrap:wrap;gap:22px}
+.opt{width:360px}
+.opt h2{font-size:17px;margin:0 0 4px}
+.opt p{font-size:12px;color:#a0a0b0;margin:0 0 8px;min-height:32px}
+.phone{background:#0f0f17;border-radius:14px;overflow:hidden;border:1px solid #2a2a36}
+.sum{padding:14px 16px;color:#a0a0b0;font-size:13px}
+.box{height:26px;border-radius:8px;background:#1d1d2a;margin:6px 0}
+.dock{padding:8px 16px 0;display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:8px}
+.b{height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:5px;font-weight:700;font-size:15px;box-sizing:border-box;white-space:nowrap}
+.p{background:#6c5ce7;color:#fff}
+.o{border:1px solid #6c5ce7;color:#7f71ee}
+.f{flex:1}
+.dock>.b{flex:none}
+.sq{width:42px}
+.tile{height:48px;flex-direction:column;gap:1px;font-size:11px;width:72px}
+.pill{height:32px;border-radius:16px;font-size:13px;padding:0 12px}
+.nav{height:48px;display:flex;justify-content:center;align-items:center;gap:60px;margin-top:8px;border-top:1px solid #1d1d2a}
+.nav i{width:14px;height:14px;border:2px solid #555;border-radius:3px;display:block}
+.h{font-size:11px;color:#6c6c80;text-align:right;padding:4px 16px 0}
+svg{width:18px;height:18px;flex:none}
+.tile svg{width:20px;height:20px}
+</style></head><body><div class="grid" id="g"></div>
+<script>
+const I={
+add:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+opt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="15" cy="6" r="2" fill="#0f0f17"/><circle cx="8" cy="12" r="2" fill="#0f0f17"/><circle cx="12" cy="18" r="2" fill="#0f0f17"/></svg>',
+sch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>'};
+const P=`<div class="b p f">${I.add}10 more words</div>`;
+const opts=[
+['Now','3 full-width buttons, about 142 dp.',`${P}<div class="b o f">${I.opt}Choose again</div><div class="b o f">${I.sch}Line by line</div>`],
+['A · One row, icon squares','Primary keeps its label; the other two become 42 dp icon-only squares (long-press shows the name). About 42 dp.',`<div class="row">${P}<div class="b o sq">${I.opt}</div><div class="b o sq">${I.sch}</div></div>`],
+['B · Primary, then a split row','Primary full width; Choose again and Line by line side by side, half width each. About 92 dp.',`${P}<div class="row"><div class="b o f">${I.opt}Choose again</div><div class="b o f">${I.sch}Line by line</div></div>`],
+['C · One row, short labels','All three in one row with shorter labels: "+10 more", "Choose", "Lines". About 42 dp.',`<div class="row"><div class="b p f" style="flex:1.3">${I.add}10 more</div><div class="b o f">${I.opt}Choose</div><div class="b o f">${I.sch}Lines</div></div>`],
+['D · One row, icon tiles','Primary wide; the other two are small outline tiles with the icon over a tiny label. About 48 dp.',`<div class="row"><div class="b p f" style="height:48px">${I.add}10 more words</div><div class="b o tile">${I.opt}Choose</div><div class="b o tile">${I.sch}Line by line</div></div>`],
+['E · Primary + small pills','Primary full width; under it two small outline pills (like the Learn toolbar), centered. About 82 dp.',`${P}<div class="row" style="justify-content:center"><div class="b o pill">${I.opt}Choose again</div><div class="b o pill">${I.sch}Line by line</div></div>`],
+];
+g.innerHTML=opts.map(([t,d,h])=>`<div class="opt"><h2>${t}</h2><p>${d}</p><div class="phone"><div class="sum">12 / 15 right · 4 leveled up · 30 due left<div class="box"></div><div class="box"></div><div class="box"></div></div><div class="dock">${h}</div><div class="nav"><i></i><i></i><i></i></div></div></div>`).join('');
+</script></body></html>

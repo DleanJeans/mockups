@@ -1,0 +1,87 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--p:#6C5CE7;--pl:#A29BFE;--bg:#0F0F1A;--s:#1A1A2E;--sl:#25253D;--t:#fff;--t2:#A0A0B8;--tm:#6C6C80;--b:#2D2D44;--ok:#00B894;--bad:#FF6B6B;--y:#FDCB6E}
+*{box-sizing:border-box}body{margin:0;background:#08080f;color:var(--t);font-family:"Google Sans",Roboto,Arial,sans-serif;padding:24px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:18px;margin:28px 0 4px;color:var(--pl)}p.d{margin:0 0 12px;color:var(--t2);font-size:13px;max-width:1150px}
+.row{display:flex;gap:22px;align-items:flex-start}
+.col{width:372px}.cap{font-size:12px;color:var(--t2);margin:0 0 6px;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+.screen{background:var(--bg);padding:12px 16px;border-radius:14px;display:flex;flex-direction:column;gap:10px}
+.verdict{display:flex;align-items:center;gap:10px;border-radius:12px;border:1px solid;padding:10px 12px;font-size:15px}
+.vok{background:rgba(0,184,148,.1);border-color:rgba(0,184,148,.35)}.vbad{background:rgba(255,107,107,.1);border-color:rgba(255,107,107,.35)}
+.card{background:var(--sl);border:1px solid var(--b);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.cok{border-color:rgba(0,184,148,.55);background:linear-gradient(rgba(0,184,148,.07),rgba(0,184,148,.07)),var(--sl)}
+.cbad{border-color:rgba(255,107,107,.55);background:linear-gradient(rgba(255,107,107,.07),rgba(255,107,107,.07)),var(--sl)}
+.top{display:flex;align-items:center;gap:8px;min-height:26px}
+.chip{border-radius:6px;padding:3px 7px;font-size:10px;font-weight:800;letter-spacing:.4px;color:var(--bg);background:var(--y)}
+.btns{margin-left:auto;display:flex;gap:6px}
+.ib{width:30px;height:26px;border-radius:13px;background:#34305a;display:flex;align-items:center;justify-content:center}
+.ib svg{width:15px;height:15px;stroke:var(--pl)}
+.word{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.w{font-size:24px;font-weight:700}.ipa{font-size:15px;color:var(--t2)}
+.m{font-size:15px}.undo{color:var(--pl);font-size:14px;font-weight:600}
+.note{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--t2)}
+.strike{color:var(--bad);text-decoration:line-through}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+svg{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.line{background:var(--bg);border:1px solid var(--b);border-radius:12px;padding:12px;font-size:16px;line-height:22px}
+.line i{display:block;font-size:13px;color:var(--t2);margin-top:6px}
+.lw{color:var(--y);font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:3px 9px 3px 6px;border-radius:12px}
+.pok{background:rgba(0,184,148,.16);color:var(--ok)}.pbad{background:rgba(255,107,107,.16);color:var(--bad)}
+.sub{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t2)}
+.h{font-size:11px;color:var(--tm);margin-top:4px}
+.mark{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:13px;align-self:center}
+.mok{background:var(--ok)}.mbad{background:var(--bad)}
+.mark svg{stroke:#0F0F1A;stroke-width:3;width:15px;height:15px}
+.given{font-size:13px;color:var(--t2)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l3 3 5-6"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
+<symbol id="ck2" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="x2" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+<symbol id="vol" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4h12l-2 4 2 4H5"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="rf" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></symbol>
+<symbol id="und" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-4"/></symbol>
+</defs></svg>
+<h1>Merged quiz result: the word shows once</h1>
+<p class="d">Each option has 3 states: right answer, wrong pick in a word quiz (picked "denn"), and wrong pick in a meaning quiz (picked "because", the answer is the meaning). The lyric line under the card is unchanged. Heights are of the result block above the line.</p>
+<div id="root"></div>
+<script>
+const ic=(id,c='')=>`<svg class="${c}" width="20" height="20" style="stroke:currentColor;flex-shrink:0"><use href="#${id}"/></svg>`;
+const btns=`<div class="btns"><div class="ib"><svg><use href="#vol"/></svg></div><div class="ib"><svg><use href="#flag"/></svg></div><div class="ib"><svg><use href="#chev"/></svg></div></div>`;
+const line=`<div class="line">Und <span class="lw">dann</span> tanzen wir die ganze Nacht<i>And then we dance all night</i></div>`;
+const S={ok:{},w:{},m:{}};
+const opts=[
+['Current','What the app shows now: verdict row, then the word again in the card.',{
+ok:`<div class="blk"><div class="verdict vok"><span class="ok">${ic('ck')}</span><b style="flex:1">dann</b><span class="undo">Undo</span></div>
+<div class="card"><div class="top"><span class="chip">47%</span>${btns}</div><div class="word"><span class="w">dann</span><span class="ipa">/dan/</span></div><div class="m">then</div></div></div>`,
+w:`<div class="blk"><div class="verdict vbad"><span class="bad">${ic('x')}</span><span style="flex:1"><span class="strike">denn</span>&nbsp; it's <b>dann</b></span><span class="note">${ic('rf')}Again at the end</span></div>
+<div class="card"><div class="top"><span class="chip">41%</span>${btns}</div><div class="word"><span class="w">dann</span><span class="ipa">/dan/</span></div><div class="m">then</div></div></div>`,
+m:`<div class="blk"><div class="verdict vbad"><span class="bad">${ic('x')}</span><span style="flex:1"><span class="strike">because</span>&nbsp; it's <b>then</b></span><span class="note">${ic('rf')}Again at the end</span></div>
+<div class="card"><div class="top"><span class="chip">41%</span>${btns}</div><div class="word"><span class="w">dann</span><span class="ipa">/dan/</span></div><div class="m">then</div></div></div>`}],
+['A. Verdict pill in the card\'s top row','The card turns green or red. The top row starts with a Correct / Wrong pill beside the score chip; Undo (or "Again at the end") sits there too. A wrong pick shows under the meaning, struck through.',{
+ok:`<div class="blk"><div class="card cok"><div class="top"><span class="pill pok">${ic('ck2')}Correct</span><span class="chip">47%</span><span class="undo" style="margin-left:auto">Undo</span>${btns.replace('margin-left:auto','')}</div><div class="word"><span class="w">dann</span><span class="ipa">/dan/</span></div><div class="m">then</div></div></div>`,
+w:`<div class="blk"><div class="card cbad"><div class="top"><span class="pill pbad ">${ic('x2')}Wrong</span><span class="chip">41%</span>${btns}</div><div class="word"><span class="w">dann</span><span class="ipa">/dan/</span></div><div class="m">then</div><div class="sub"><span style="flex:1">You picked <span class="strike">denn</span></span><span class="note">${ic('rf')}Again at the end</span></div></div></div>`,
+m:`<div class="blk"><div class="card cbad"><div class="top"><span class="pill pbad ">${ic('x2')}Wrong</span><span class="chip">41%</span>${btns}</div><div class="word"><span class="w">dann</span><span class="ipa">/dan/</span></div><div class="m"><b class="ok">then</b></div><div class="sub"><span style="flex:1">You picked <span class="strike">because</span></span><span class="note">${ic('rf')}Again at the end</span></div></div></div>`}],
+['B. Two rows: mark before the word (most compact)','No top row. Row 1: round check / cross, the word, IPA, then the buttons. Row 2: meaning, then score chip and Undo on the right. A wrong pick adds one small row.',{
+ok:`<div class="blk"><div class="card cok"><div class="word" style="align-items:center"><span class="mark mok"><svg><use href="#ck2"/></svg></span><span class="w">dann</span><span class="ipa">/dan/</span>${btns}</div>
+<div class="top" style="min-height:0"><span class="m" style="flex:1">then</span><span class="chip">47%</span><span class="undo">Undo</span></div></div></div>`,
+w:`<div class="blk"><div class="card cbad"><div class="word" style="align-items:center"><span class="mark mbad"><svg><use href="#x2"/></svg></span><span class="w">dann</span><span class="ipa">/dan/</span>${btns}</div>
+<div class="top" style="min-height:0"><span class="m" style="flex:1">then</span><span class="chip">41%</span></div>
+<div class="sub"><span style="flex:1">You picked <span class="strike">denn</span></span><span class="note">${ic('rf')}Again at the end</span></div></div></div>`,
+m:`<div class="blk"><div class="card cbad"><div class="word" style="align-items:center"><span class="mark mbad"><svg><use href="#x2"/></svg></span><span class="w">dann</span><span class="ipa">/dan/</span>${btns}</div>
+<div class="top" style="min-height:0"><span class="m" style="flex:1"><b class="ok">then</b> &nbsp;<span class="strike" style="font-size:15px">because</span></span><span class="chip">41%</span></div>
+<div class="sub"><span style="flex:1"></span><span class="note">${ic('rf')}Again at the end</span></div></div></div>`}],
+['C. Wrong pick struck right beside the answer','Like the current card with the verdict folded into its top row: check / cross icon, score chip, Undo, buttons. A wrong pick sits struck through right after what it should have been (word or meaning), no extra row.',{
+ok:`<div class="blk"><div class="card cok"><div class="top"><span class="ok">${ic('ck')}</span><span class="chip">47%</span><span class="undo" style="margin-left:6px">Undo</span>${btns}</div><div class="word"><span class="w">dann</span><span class="ipa">/dan/</span></div><div class="m">then</div></div></div>`,
+w:`<div class="blk"><div class="card cbad"><div class="top"><span class="bad">${ic('x')}</span><span class="chip">41%</span><span class="note" style="margin-left:6px">${ic('rf')}Again at the end</span>${btns}</div><div class="word"><span class="w">dann</span><span class="ipa">/dan/</span><span class="strike" style="font-size:17px">denn</span></div><div class="m">then</div></div></div>`,
+m:`<div class="blk"><div class="card cbad"><div class="top"><span class="bad">${ic('x')}</span><span class="chip">41%</span><span class="note" style="margin-left:6px">${ic('rf')}Again at the end</span>${btns}</div><div class="word"><span class="w">dann</span><span class="ipa">/dan/</span></div><div class="m"><b class="ok">then</b> &nbsp;<span class="strike">because</span></div></div></div>`}],
+];
+let h='';
+for(const [t,d,s] of opts){h+=`<h2>${t}</h2><p class="d">${d}</p><div class="row">`;
+for(const [k,c] of [['ok','Right'],['w','Wrong · word quiz'],['m','Wrong · meaning quiz']])h+=`<div class="col"><div class="cap">${c} <span class="hh"></span></div><div class="screen">${s[k]}${line}</div></div>`;
+h+='</div>';}
+document.getElementById('root').innerHTML=h;
+document.querySelectorAll('.col').forEach(c=>{c.querySelector('.hh').textContent='· '+Math.round(c.querySelector('.blk').getBoundingClientRect().height)+' px'});
+</script></body></html>

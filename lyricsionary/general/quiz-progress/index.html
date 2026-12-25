@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#0F0F1A;font-family:Roboto,Arial,sans-serif;color:#fff;padding:16px;width:420px}
+h3{font-size:13px;color:#A29BFE;margin:18px 0 6px;letter-spacing:.5px;text-transform:uppercase}
+.card{background:#1A1A2E;border:1px solid #2D2D44;border-radius:12px;padding:14px;margin-bottom:6px}
+.p{color:#A0A0B8;font-size:14px;margin-bottom:8px}.p b{color:#fff}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.o{flex:1 1 40%;border:1px solid #2D2D44;border-radius:10px;padding:9px 12px;font-size:14px;background:#0F0F1A}
+.r{border-color:#00B894;background:rgba(0,184,148,.12);font-weight:600}.d{opacity:.5}
+.row{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:#A0A0B8}
+.seg{display:flex;gap:4px;flex:1}.seg i{flex:1;height:6px;border-radius:3px;background:#2D2D44}
+.lv{font-weight:700}.y{color:#FDCB6E}.rd{color:#FF6B6B}
+.track{position:relative;margin:14px 6px 18px;height:4px;background:#2D2D44;border-radius:2px}
+.track .f{position:absolute;left:0;top:0;height:4px;border-radius:2px;background:linear-gradient(90deg,#FF6B6B,#FDCB6E)}
+.dot{position:absolute;top:-5px;width:14px;height:14px;border-radius:7px;margin-left:-7px;border:2px solid #1A1A2E}
+.lab{position:absolute;top:14px;font-size:10px;color:#6C6C80;transform:translateX(-50%);white-space:nowrap}
+.pill{display:flex;gap:3px}.pill i{width:18px;height:8px;border-radius:4px;background:#2D2D44}
+.chip{font-size:11px;font-weight:700;color:#FDCB6E;border:1px solid #FDCB6E;border-radius:6px;padding:1px 6px}
+.note{font-size:11px;color:#6C6C80;margin:2px 2px 0}
+</style></head><body>
+<div class="card"><div class="p">What does <b>Herz</b> mean here?</div>
+<div class="opts"><div class="o r">heart ✓</div><div class="o d">pain</div><div class="o d">night</div><div class="o d">light</div></div>
+<div class="note" style="margin-top:8px">(the answered quiz; each design below replaces the result line under it)</div></div>
+
+<h3>A · Steps to the next level</h3>
+<div class="card" style="padding:10px 14px">
+<div class="row" style="margin:0"><span style="color:#00B894;font-weight:700">Right!</span>
+<div class="seg"><i style="background:#FDCB6E"></i><i style="background:#2D2D44"></i><i></i></div><span class="lv y">Recognized</span></div></div>
+<div class="note">One segment per right answer needed, filled in the next level's color. A wrong answer empties them, shaking once in red.</div>
+
+<h3>B · Level track</h3>
+<div class="card" style="padding:10px 14px 22px">
+<div class="row" style="margin:0"><span style="color:#00B894;font-weight:700">Right!</span><span>1 of 3 to Recognized</span></div>
+<div class="track"><div class="f" style="width:11%"></div>
+<div class="dot" style="left:0;background:#FF6B6B"></div><div class="dot" style="left:33.3%;background:#2D2D44"></div><div class="dot" style="left:66.6%;background:#2D2D44"></div><div class="dot" style="left:100%;background:#2D2D44"></div>
+<div class="lab" style="left:0;color:#FF6B6B">Seen</div><div class="lab" style="left:33.3%">Recognized</div><div class="lab" style="left:66.6%">Recalled</div><div class="lab" style="left:100%">Known</div></div></div>
+<div class="note">The whole journey Seen to Known, with the bar creeping toward the next stop. Shows where the word is overall, takes more room.</div>
+
+<h3>C · Compact pill</h3>
+<div class="card" style="padding:10px 14px">
+<div class="row" style="margin:0;justify-content:space-between"><span style="color:#00B894;font-weight:700">Right!</span>
+<span style="display:flex;gap:8px;align-items:center"><span class="pill"><i style="background:#FDCB6E"></i><i></i><i></i></span><span class="chip">Recognized</span></span></div></div>
+<div class="note">Small dots on the right with the level as a chip, so the line stays short. Least room, least explicit.</div>
+
+<h3>Level up (all designs)</h3>
+<div class="card" style="padding:10px 14px">
+<div class="row" style="margin:0"><span style="color:#00B894;font-weight:700">Right!</span>
+<div class="seg"><i style="background:#FDCB6E"></i><i style="background:#FDCB6E"></i><i style="background:#FDCB6E"></i></div><span class="lv y">Recognized ↑</span><span style="color:#6C5CE7;font-weight:600">Undo</span></div></div>
+<div class="note">The last segment fills, then the level name pops. Recalled to Known (14 days without a quiz) shows days waited as the bar instead.</div>
+</body></html>

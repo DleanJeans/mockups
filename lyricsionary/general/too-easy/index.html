@@ -1,0 +1,160 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}
+body{margin:0;background:#07070d;font-family:Roboto,-apple-system,sans-serif;color:#fff;padding:24px}
+.grid{display:grid;grid-template-columns:repeat(var(--n,2),360px);gap:22px;align-items:start}
+h2{font-size:16px;margin:0 0 4px}.sub{font-size:12px;color:#9a9ab0;margin:0 0 10px;line-height:1.4;min-height:66px}
+.rowlabel{grid-column:1/-1;font-size:13px;color:#A29BFE;text-transform:uppercase;letter-spacing:.6px;margin:10px 0 -8px;font-weight:700}
+.screen{background:#0b0b14;border-radius:18px;padding:22px 12px 40px;border:1px solid #1d1d2c}
+.card{background:#1A1A2E;border:1px solid #2D2D44;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.hd{display:flex;justify-content:space-between;align-items:center}
+.hd b{font-size:13px;color:#A0A0B8;letter-spacing:.5px}
+.pb{height:4px;border-radius:2px;background:#25253D}.pb i{display:block;width:10%;height:100%;background:#6C5CE7;border-radius:2px}
+.line{font-size:18px;line-height:1.35}.line .w{font-weight:700;color:#00B894}.line .wm{font-weight:700}
+.meta{font-size:12px;color:#6C6C80;display:flex;align-items:center;gap:8px}
+.ipa{font-size:26px;text-align:center;padding:6px 0}
+.hint{font-size:14px;color:#A0A0B8;font-style:italic}
+.prompt{display:flex;gap:8px;align-items:center;font-size:14px;color:#A0A0B8}
+.lang{font-size:10px;font-weight:700;color:#A0A0B8;border:1px solid #3a3a55;border-radius:4px;padding:1px 4px;letter-spacing:.4px}
+.input{border:1px solid #FF6B6B;background:#3a2233;border-radius:10px;padding:11px 14px;font-size:16px}
+.opt{border-radius:10px;padding:11px 12px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.opt.r{background:#14302c;border:1px solid #00B894}.opt.x{background:#2a1a24;border:1px solid #FF6B6B}
+.res{font-size:14px;color:#A0A0B8}.res b{color:#fff}
+.abtns{display:flex;gap:8px}.ab{border:1px solid #2D2D44;border-radius:10px;padding:8px 12px;display:flex;gap:6px;align-items:center;color:#A29BFE;font-size:14px}.ab span{color:#fff}
+.link{color:#6C5CE7;font-size:14px;display:flex;align-items:center;gap:6px}
+.track{position:relative;margin:4px 14px 0;height:34px}
+.track .bar{position:absolute;top:5px;left:0;right:0;height:3px;background:#2D2D44}
+.track .fill{position:absolute;top:5px;left:0;height:3px}
+.stops{position:absolute;left:-30px;right:-30px;top:0;display:flex;justify-content:space-between}
+.stop{width:60px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:#6C6C80}
+.dot{width:12px;height:12px;border-radius:50%;border:2px solid #3a3a55;background:#1A1A2E}
+.actions{display:flex;gap:10px;margin-top:4px}
+.btn{border-radius:10px;padding:11px 0;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn.o{border:1px solid #6C5CE7;color:#6C5CE7;padding:11px 16px}.btn.n{flex:1;background:#6C5CE7}
+svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pur{color:#A29BFE}.muted{color:#6C6C80}.green{color:#00B894}.red{color:#FF6B6B}.yel{color:#FDCB6E}
+/* A */
+.verdict{display:flex;align-items:center;gap:10px;border-radius:12px;padding:10px 12px;font-size:15px}
+.verdict.bad{background:#2a1a24;border:1px solid #5a2a35}.verdict.good{background:#12291f;border:1px solid #1f5a49}
+.verdict s{color:#FF6B6B;text-decoration-thickness:1.5px}.verdict .sm{font-size:12px;color:#A0A0B8;margin-left:auto;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.wordrow{display:flex;align-items:baseline;gap:10px}
+.wordrow .wd{font-size:26px;font-weight:700}.wordrow .ip{font-size:16px;color:#A0A0B8}
+.play{margin-left:auto;align-self:center;display:flex;align-items:center;border:1px solid #2D2D44;border-radius:18px;overflow:hidden;font-size:13px;color:#A29BFE}
+.play>div{padding:6px 10px;display:flex;align-items:center;gap:5px}.play>div+div{border-left:1px solid #2D2D44;padding:6px 7px}
+.mean{font-size:15px;color:#d8d8e6;margin-top:-6px}
+.ctx{background:#14142a;border:1px solid #2D2D44;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.ctx .line{font-size:16px}
+.ctx .tr{font-size:13px;color:#A0A0B8;font-style:italic}
+.ctxfoot{display:flex;align-items:center;gap:8px;font-size:12px;color:#6C6C80}
+.ib{margin-left:auto;display:flex;gap:6px}.ib div{width:32px;height:32px;border-radius:9px;border:1px solid #2D2D44;display:flex;align-items:center;justify-content:center;color:#A29BFE}
+.ib div.lab{width:auto;padding:0 9px;gap:5px;font-size:12px;font-weight:600}
+.prog{display:flex;align-items:center;gap:10px;font-size:12px;color:#A0A0B8}
+.seg{display:flex;gap:3px}.seg i{width:26px;height:5px;border-radius:3px;background:#2D2D44;display:block}
+.prog .r{white-space:nowrap;margin-left:auto;color:#6C5CE7;display:flex;align-items:center;gap:4px;font-size:13px}
+.hr{height:1px;background:#2D2D44;margin:2px -16px}
+/* B */
+.qline{display:flex;align-items:center;gap:8px;font-size:13px;color:#A0A0B8;background:#14142a;border-radius:10px;padding:8px 10px}
+.qline s{color:#FF6B6B}.qline b{color:#fff}
+.wc{border:1px solid #2D2D44;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;background:#20203a}
+.chip{font-size:10px;font-weight:800;letter-spacing:.4px;padding:3px 7px;border-radius:6px;color:#1a1408}
+.wc .top{display:flex;align-items:center;gap:8px}
+.wc .wd{font-size:24px;font-weight:700}.wc .ip{color:#A0A0B8;font-size:15px}
+/* C */
+.sec{font-size:11px;font-weight:700;color:#6C6C80;letter-spacing:.6px;text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.ch{display:flex;align-items:center;gap:5px;border:1px solid #2D2D44;border-radius:16px;padding:6px 10px;font-size:13px;color:#A29BFE}
+/* D */
+.tabs{display:flex;gap:4px;background:#14142a;border-radius:10px;padding:3px}.tabs div{flex:1;text-align:center;font-size:12px;padding:6px 0;border-radius:8px;color:#A0A0B8}.tabs div.on{background:#25253D;color:#fff;font-weight:600}
+.ann{font-size:11px;color:#FDCB6E;margin-top:8px;line-height:1.4}
+</style></head><body>
+<div class="grid" id="g"></div>
+<script>
+const P={vol:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6"/><path d="M19 6.5a8 8 0 0 1 0 11"/>',
+open:'<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+bm:'<path d="M6 4h12v16l-6-4-6 4z"/>',bmadd:'<path d="M6 4h12v16l-6-4-6 4z"/><path d="M12 8v5M9.5 10.5h5"/>',
+stats:'<path d="M5 20v-6M10 20V6M15 20v-9M20 20V9"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ok:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',no:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
+search:'<circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+chev:'<path d="M9 6l6 6-6 6"/>',down:'<path d="M6 9l6 6 6-6"/>',undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',
+up:'<path d="M12 19V5M6 11l6-6 6 6"/>'};
+const I=(n,s)=>`<svg class="i" viewBox="0 0 24 24" ${s?`style="width:${s}px;height:${s}px"`:''}>${P[n]}</svg>`;
+const LV=['Seen','Recognized','Recalled','Known'],LC=['#FF6B6B','#FDCB6E','#A3E635','#00B894'];
+const head=`<div class="hd"><b>REVIEW 1 OF 10</b><span class="muted">${I('x',20)}</span></div><div class="pb"><i></i></div>`;
+const actions=`<div class="actions"><div class="btn o">${I('search')}Look up</div><div class="btn n">Next</div></div>`;
+const track=(lv,fill)=>{const w=(lv+fill)/3*100;return `<div class="track"><div class="bar"></div><div class="fill" style="width:${w}%;background:linear-gradient(90deg,${LC[0]},${LC[lv]})"></div><div class="stops">${LV.map((n,i)=>`<div class="stop"><div class="dot" style="${i<=lv?`background:${LC[i]};border-color:${LC[i]}`:''}${i==lv?';transform:scale(1.5)':''}"></div><span style="${i==lv?`color:${LC[i]};font-weight:700`:''}">${n}</span></div>`).join('')}</div></div>`};
+const seg=(lv,col)=>`<div class="seg">${LV.map((_,i)=>`<i style="${i<=lv?`background:${LC[i]}`:''}"></i>`).join('')}</div>`;
+// cases
+const C1={line:'Und ich weiß auch nicht mehr wie <span class="w">das</span> geht, wie das geht',song:'Otra noche más · Isaíni',unsaved:true,word:'das',ipa:'/das/',mean:'the',tr:'And I no longer know how it works',lv:1,typed:'dass'};
+const C2={line:'Ich bleib nachts wach, weil der <span class="w">Rauch</span> nicht geht',song:'Bleib nachts wach · Udo West',word:'Rauch',ipa:'/ʁaʊ̯x/',mean:'smoke',tr:'I stay awake at night because the smoke won\'t leave',lv:1,levelUp:'Recognized',picked:'smoke',wrongOpt:null};
+function now(c){
+ const verdict=c.typed?`<div class="prompt"><span class="lang">DE</span>Spell the word pronounced like this</div><div class="input">${c.typed}</div><div class="res">It's <b>${c.word}</b></div>`
+ :`<div class="prompt"><span class="lang">DE</span>What does <b style="color:#fff">${c.word}</b> mean here?</div><div class="opt r">${c.picked}<span class="green">${I('ok')}</span></div><div class="res">${c.word} is now <b class="yel">Recognized</b> <span class="pur">Undo</span></div>`;
+ return `${head}<div class="line">${c.line}</div><div class="meta">${c.song}${c.unsaved?' · not saved here yet':''}<span class="pur">${I('open',18)}</span></div>
+ ${c.typed?`<div class="ipa">${c.ipa}</div><div class="hint">${c.mean}</div>`:`<div class="hint">${c.tr}</div>`}
+ ${verdict}<div class="abtns"><div class="ab">${I('vol')}</div><div class="ab">${I('vol')}<span>DE</span></div><div class="ab">${I('vol')}</div></div>
+ <div class="link">${I('stats')}In 17 songs · 48 sentences ${I('chev')}</div>${track(c.lv,.0)}
+ ${c.unsaved?`<div class="link">${I('bm')}Save this line to ${c.word}</div>`:''}${actions}`;
+}
+const verdictA=c=>c.typed?`<div class="verdict bad"><span class="red">${I('no',20)}</span><span><s>${c.typed}</s>&nbsp; it's <b>${c.word}</b></span><span class="sm">${I('undo',13)}Again at the end</span></div>`
+ :`<div class="verdict good"><span class="green">${I('ok',20)}</span><span>Right, <b>${c.picked}</b></span><span class="sm" style="color:#FDCB6E">${I('up',13)}Recognized <span class="pur" style="margin-left:6px">Undo</span></span></div>`;
+const playPill=`<div class="play"><div>${I('vol')}DE</div><div>${I('down',14)}</div></div>`;
+function A(c){
+ return `${head}${verdictA(c)}
+ <div class="wordrow"><span class="wd">${c.word}</span><span class="ip">${c.ipa}</span>${playPill}</div>
+ <div class="mean">${c.mean}</div>
+ <div class="ctx"><div class="line">${c.line}</div>${c.typed?'':`<div class="tr">${c.tr}</div>`}
+  <div class="ctxfoot"><span>${c.song}</span><div class="ib">${c.unsaved?`<div class="lab">${I('bmadd',15)}Save</div>`:''}<div>${I('open',15)}</div></div></div></div>
+ <div class="prog">${seg(c.lv)}<span style="color:${LC[c.lv]};font-weight:700">${LV[c.lv]}</span><span class="r">${I('stats',14)}17 songs · 48 ${I('chev',14)}</span></div>
+ ${actions}`;
+}
+function B(c){
+ const q=c.typed?`<div class="qline"><span class="lang">DE</span>Spell ${c.ipa} <span style="margin-left:auto">you typed <s>${c.typed}</s></span><span class="red">${I('no')}</span></div>`
+ :`<div class="qline"><span class="lang">DE</span>Meaning of <b>${c.word}</b><span style="margin-left:auto">picked <b class="green">${c.picked}</b></span><span class="green">${I('ok')}</span></div>`;
+ return `${head}${q}
+ <div class="wc"><div class="top"><span class="chip" style="background:${LC[c.lv]}">${LV[c.lv].toUpperCase()}</span>${c.levelUp?`<span class="yel" style="font-size:12px;display:flex;gap:3px;align-items:center">${I('up',12)}up</span><span class="pur" style="font-size:12px">Undo</span>`:''}<span style="margin-left:auto;font-size:12px" class="muted">${c.levelUp?'':'Again at the end'}</span></div>
+  <div class="wordrow"><span class="wd">${c.word}</span><span class="ip">${c.ipa}</span>${playPill}</div>
+  <div class="mean" style="margin-top:-4px">${c.mean}</div>
+  <div style="display:flex;align-items:center;gap:8px">${seg(c.lv)}<span class="r link" style="margin-left:auto;font-size:13px;white-space:nowrap">${I('stats',14)}17 songs · 48${I('chev',14)}</span></div></div>
+ <div class="line" style="font-size:16px">${c.line}</div>${c.typed?'':`<div class="hint" style="font-size:13px;margin-top:-4px">${c.tr}</div>`}
+ <div class="ctxfoot"><span>${c.song}${c.unsaved?' · not saved here yet':''}</span><div class="ib">${c.unsaved?`<div class="lab">${I('bmadd',15)}Save</div>`:''}<div>${I('open',15)}</div></div></div>
+ ${actions}`;
+}
+function Cc(c){
+ return `${head}<div class="line">${c.line}</div><div class="ctxfoot" style="margin-top:-4px"><span>${c.song}</span><div class="ib">${c.unsaved?`<div class="lab">${I('bmadd',15)}Save line</div>`:''}<div>${I('open',15)}</div></div></div>
+ ${c.typed?'':`<div class="hint" style="font-size:13px">${c.tr}</div>`}
+ <div class="hr"></div>
+ ${verdictA(c)}
+ <div class="wordrow"><span class="wd">${c.word}</span><span class="ip">${c.ipa}</span><span class="mean" style="margin:0 0 0 4px">· ${c.mean}</span></div>
+ <div class="chips"><div class="ch">${I('vol')}DE</div><div class="ch">${I('vol')}AT</div><div class="ch">${I('vol')}US</div><div class="ch">${I('stats',14)}17 songs · 48</div></div>
+ ${track(c.lv,0)}
+ ${actions}`;
+}
+function D(c){
+ return `${head}${verdictA(c)}
+ <div class="wordrow"><span class="wd">${c.word}</span><span class="ip">${c.ipa}</span>${playPill}</div><div class="mean">${c.mean}</div>
+ <div class="tabs"><div class="on">This line</div><div>17 songs · 48</div><div>Progress</div></div>
+ <div class="line" style="font-size:16px">${c.line}</div>${c.typed?'':`<div class="hint" style="font-size:13px;margin-top:-4px">${c.tr}</div>`}
+ <div class="ctxfoot"><span>${c.song}</span><div class="ib">${c.unsaved?`<div class="lab">${I('bmadd',15)}Save</div>`:''}<div>${I('open',15)}</div></div></div>
+ ${actions}`;
+}
+function E(c){
+ return `${head}${verdictA(c)}
+ <div class="wc"><div class="top"><span class="chip" style="background:${LC[c.lv]}">${LV[c.lv].toUpperCase()}</span><span class="lang" style="margin-left:2px">DE</span>${playPill.replace('class="play"','class="play" style="margin-left:auto"')}</div>
+  <div class="wordrow" style="margin-top:-2px"><span class="wd">${c.word}</span><span class="ip">${c.ipa}</span></div>
+  <div class="mean" style="margin-top:-4px">${c.mean}</div></div>
+ <div class="ctx"><div class="line">${c.line}</div>${c.typed?'':`<div class="tr">${c.tr}</div>`}
+  <div class="ctxfoot"><span>${c.song}</span><div class="ib">${c.unsaved?`<div class="lab">${I('bmadd',15)}Save</div>`:''}<div>${I('open',15)}</div></div></div></div>
+ <div style="display:flex;gap:8px;align-items:center"><div class="ch" style="display:inline-flex;white-space:nowrap">${I('stats',14)}17 songs · 48 sentences</div><span style="flex:1"></span>${c.lv<3?`<div class="ch" style="white-space:nowrap;flex:none;color:#00b894;border-color:#00b89477">${I('ok',14)}Too easy</div>`:''}</div>
+ ${track(c.lv,0)}
+ ${actions}`;
+}
+const cols=[
+ ['Now','Prompt, answer, result, 3 audio buttons, sentences link, track and Save line each get their own row. Song and "not saved here yet" sit far from Save this line.',now],
+ ['E. Word card + line card','E plus a green Too easy chip right of the songs/sentences pill. Tap: word goes straight to Known, a toast says: Known, Undo. Hidden for Known words. Bulk Mark Known already exists in Words > Select.',E]
+];
+let h='';
+h+=cols.map(([t,s])=>`<div><h2>${t}</h2><p class="sub">${s}</p></div>`).join('');
+h+=`<div class="rowlabel">Spell from IPA, wrong, line from another song</div>`;
+h+=cols.map(([,,f])=>`<div class="screen"><div class="card">${f(C1)}</div></div>`).join('');
+h+=`<div class="rowlabel">Meaning pick, right, level up, saved line</div>`;
+h+=cols.map(([,,f])=>`<div class="screen"><div class="card">${f(C2)}</div></div>`).join('');
+document.getElementById('g').innerHTML=h;
+</script></body></html>

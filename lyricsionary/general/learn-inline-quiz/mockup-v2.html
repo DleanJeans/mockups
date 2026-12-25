@@ -1,0 +1,176 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--bg:#0F0F1A;--sf:#1A1A2E;--sl:#25253D;--bd:#2D2D44;--tx:#fff;--t2:#A0A0B8;--tm:#6C6C80;--red:#FF6B6B;--yel:#FDCB6E;--lime:#A3E635;--grn:#00B894;--pri:#6C5CE7;--pl:#A29BFE}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#05050a;font-family:"Google Sans",Roboto,Arial,sans-serif;color:var(--tx);padding:24px;width:max-content}
+h1{font-size:20px;margin:6px 0 4px}h1 small{font-weight:400;color:var(--t2);font-size:13px;margin-left:8px}
+.lead{font-size:13px;color:var(--t2);margin:0 0 14px;max-width:1240px;line-height:1.5}
+.row{display:grid;grid-template-columns:repeat(3,360px);gap:28px;margin-bottom:38px}
+.col{display:flex;flex-direction:column;gap:10px}
+.cap{font-size:15px;font-weight:700}.cap small{display:block;font-weight:400;color:var(--t2);font-size:12.5px;margin-top:4px;line-height:1.45;min-height:54px}
+svg{display:inline-block;vertical-align:-3px;flex:none}
+.ph{width:360px;height:760px;background:var(--bg);border:1px solid var(--bd);border-radius:26px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.stat{height:26px}
+.hdr{padding:6px 16px 0}
+.ttl{font-size:17px;font-weight:700}.art{font-size:14px;color:var(--t2);margin-top:2px}
+.r1{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:13.5px;color:var(--t2)}
+.ib{width:38px;height:30px;border:1px solid var(--bd);border-radius:15px;display:flex;align-items:center;justify-content:center}
+.pills{display:flex;gap:6px;margin-top:9px;align-items:center;flex-wrap:nowrap}
+.pill{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px;border:1px solid var(--bd);border-radius:15px;font-size:13px;color:var(--pl);font-weight:600;white-space:nowrap}
+.pill.aa{background:var(--sf);color:var(--t2);font-weight:400}.pill.aa b{color:#fff}
+.seg2{display:flex;background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:2px;height:32px}
+.seg2>span{display:flex;align-items:center;gap:5px;padding:0 11px;border-radius:13px;font-size:13px;font-weight:600;color:var(--t2)}
+.seg2>span.on{background:var(--pri);color:#fff}
+.badge{font-size:11px;font-weight:700;background:rgba(255,255,255,.18);border-radius:8px;padding:0 5px;line-height:16px}
+.seg2>span:not(.on) .badge{background:rgba(162,155,254,.18);color:var(--pl)}
+.lvl{display:flex;height:4px;margin-top:10px}.lvl i{display:block;height:100%}
+.tabs{display:flex;margin-top:10px;border-bottom:1px solid var(--bd)}
+.tabs>span{flex:1;text-align:center;padding:9px 0 8px;font-size:14px;font-weight:600;color:var(--t2);display:flex;align-items:center;justify-content:center;gap:6px}
+.tabs>span.on{color:#fff;box-shadow:inset 0 -2px 0 var(--pri)}
+.body{flex:1;overflow:hidden;padding:10px 12px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.verse{border:1px solid var(--bd);border-radius:14px;padding:14px 12px;font-size:18px;line-height:1.7}
+.vtag{font-size:11.5px;color:var(--t2);border:1px solid var(--bd);border-radius:9px;padding:1px 7px;display:inline-block;margin:-26px 0 2px;background:var(--bg)}
+.blur{height:22px;width:60%;border-radius:6px;background:#2a2a48;filter:blur(1px);margin:2px 0 8px}
+.c1{color:var(--red)}.c2{color:var(--yel)}.c3{color:var(--lime)}.c4{color:var(--grn)}.cw{color:#fff}
+.tab{height:58px;border-top:1px solid var(--bd);display:flex;background:var(--sf)}
+.tab span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10.5px;color:var(--tm);gap:2px}
+.tab span.on{color:var(--pl)}
+.nav{height:30px;background:#000;display:flex;justify-content:center;gap:60px;align-items:center;color:#777;font-size:12px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.hd{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;letter-spacing:.06em;font-weight:700;color:var(--t2)}
+.pb{height:4px;border-radius:2px;background:var(--sl)}.pb i{display:block;height:100%;background:var(--pri);border-radius:2px}
+.line{font-size:17px;line-height:1.5}.line b{color:var(--pl)}
+.hint{font-size:13px;color:var(--tm);font-style:italic}
+.q{font-size:14px;color:var(--t2)}.q b{color:#fff}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px;font-size:15px}
+.opt.g{border-color:var(--grn);background:rgba(0,184,148,.12);color:var(--grn)}
+.btns{display:flex;gap:8px}.btn{flex:1;text-align:center;padding:11px;border-radius:12px;font-weight:700;background:var(--pri);font-size:15px}
+.btn.o{flex:0 0 auto;padding:11px 12px;background:none;border:1.5px solid var(--pri);color:var(--pl);font-weight:500;display:flex;gap:6px;align-items:center}
+.btn.gh{background:none;border:1px solid var(--bd);color:var(--t2);font-weight:500}
+.dock{padding:8px 12px 10px;border-top:1px solid var(--bd);background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.sk{display:grid;grid-template-columns:16px 70px 1fr auto;gap:6px;align-items:center;font-size:12.5px}
+.seg{display:flex;gap:2px;width:70px}.seg u{flex:1;height:7px;border-radius:3px;background:var(--sl);position:relative;overflow:hidden}.seg u s{position:absolute;top:0;bottom:0}
+.plus{font-size:11.5px;font-weight:700;border-radius:8px;padding:2px 6px;background:rgba(0,184,148,.15);color:var(--grn)}
+.plus.gr{background:rgba(160,160,184,.12);color:var(--t2)}
+.gbar{height:7px;border-radius:4px;position:relative;overflow:hidden;background:linear-gradient(to right,#FF6B6B 0%,#FDCB6E 25%,#A3E635 50%,#00B894 100%)}.gbar u{position:absolute;top:0;bottom:0;right:0;background:var(--sl)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:12px;font-size:12.5px;background:rgba(108,92,231,.16);color:var(--pl)}
+.ban{display:flex;align-items:center;gap:8px;border-radius:12px;padding:9px 11px;font-size:14px;background:rgba(0,184,148,.1);border:1px solid rgba(0,184,148,.35)}
+.sp{display:flex;align-items:center;gap:8px;margin:0 12px;padding:6px 10px;border:1px solid var(--bd);border-radius:12px;font-size:12.5px;color:var(--t2);background:var(--sf)}
+.sp .pp{width:24px;height:24px;border-radius:50%;background:#1DB954;display:flex;align-items:center;justify-content:center}
+.tm{color:var(--tm)}.t2{color:var(--t2)}.g{color:var(--grn)}
+.done{align-items:center;text-align:center;gap:12px;padding:22px 16px}
+.big{width:54px;height:54px;border-radius:50%;background:rgba(0,184,148,.14);display:flex;align-items:center;justify-content:center}
+.fab{position:absolute;left:50%;transform:translateX(-50%);bottom:100px}
+.note{font-size:12.5px;color:var(--t2);line-height:1.5;max-width:1140px;margin:-22px 0 30px}
+</style></head><body>
+<script>
+const G='#00B894',R='#FF6B6B',T='#A0A0B8',P='#A29BFE',W='#fff',M='#6C6C80';
+const sv=(p,c,s=16,f='none')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${f}" stroke="${c}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const ic={
+book:(c,s)=>sv('<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/>',c,s),
+ear:c=>sv('<path d="M7 9a5 5 0 1 1 10 0c0 3-2.5 4-3 6.5-.4 2-1.6 4-4 4-1.6 0-2.8-1-3-2.5"/><path d="M10 9.5a2 2 0 1 1 4 0c0 1.2-1 1.6-1.5 2.4"/>',c),
+bars:c=>sv('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',c),
+check:(c,s)=>sv('<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/>',c,s),
+close:c=>sv('<path d="M6 6l12 12M18 6L6 18"/>',c,18),
+search:c=>sv('<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',c),
+checks:c=>sv('<path d="M2 13l4 4 8-9M10 16l1 1 10-11"/>',c),
+gear:c=>sv('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',c),
+flag:c=>sv('<path d="M5 21V4h11l-2 4 2 4H5"/>',c,14),
+doc:c=>sv('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',c,14),
+music:(c,s=14)=>sv('<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',c,s),
+cap:(c,s=14)=>sv('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',c,s),
+bolt:c=>sv('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',c,14),
+play:(c,s=12)=>sv('<path d="M8 5l11 7-11 7z"/>',c,s,c),
+graph:c=>sv('<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',c,13),
+lines:c=>sv('<path d="M4 6h16M4 12h16M4 18h10"/>',c,13),
+edit:c=>sv('<path d="M4 20h4L19 9l-4-4L4 16z"/>',c,20),glob:c=>sv('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',c,20),
+arrow:c=>sv('<path d="M5 12h14M13 6l6 6-6 6"/>',c,14),
+};
+const de='<span style="font-size:13px">🇩🇪</span>';
+const lvl=`<div class="lvl"><i style="width:18%;background:#FF6B6B"></i><i style="width:16%;background:#FDCB6E"></i><i style="width:26%;background:#A3E635"></i><i style="width:19%;background:#00B894"></i><i style="flex:1;background:#2D2D44"></i></div>`;
+const topH=(pillsHtml,extra='')=>`<div class="stat"></div><div class="hdr"><div class="ttl">Bleib nachts wach</div><div class="art">Udo West</div>
+<div class="r1">${de}<span>41/52 words</span><span style="flex:1"></span><span class="ib">${ic.search(P)}</span><span class="ib">${ic.checks(P)}</span><span class="ib">${ic.gear(P)}</span></div>
+${pillsHtml}</div>${extra}${lvl}`;
+const tabbar=`<div class="tab"><span>${ic.edit(M)}Editor</span><span>${ic.glob(M)}Web</span><span class="on">${ic.cap(P,20)}Learn</span><span>${ic.music(M,20)}Songs</span><span>${ic.book(M,20)}Words</span></div><div class="nav"><span>◁</span><span>○</span><span>□</span></div>`;
+const songBody=`<div class="body"><div style="height:8px"></div><div class="verse"><span class="vtag">Verse 1</span><br>
+<span class="c4">Ich</span> <span class="c3">bleib</span> <span class="c1">nachts</span> <span class="c4">wach</span>, <span class="c2">weil</span> <span class="c4">der</span> <span class="cw">Rauch</span> <span class="c4">nicht</span> <span class="c3">geht</span><div class="blur"></div>
+<span class="c2">Die</span> <span class="c4">Stadt</span> <span class="c1">flackert</span> <span class="c3">leise</span>, <span class="cw">irgendwo</span> <span class="c4">ein</span> <span class="c2">Licht</span><div class="blur"></div>
+<span class="c4">Und</span> <span class="c3">du</span> <span class="c2">schreibst</span> <span class="c4">mir</span> <span class="c1">wieder</span>, <span class="c4">dass</span> <span class="c3">du</span> <span class="c4">schläfst</span><div class="blur"></div></div></div>`;
+const seg=(a,b)=>{let s='';for(let k=0;k<4;k++){const w=Math.max(0,Math.min(1,(a-k*25)/25)),n=Math.max(0,Math.min(1,(b-k*25)/25)),lo=Math.min(w,n);s+=`<u><s style="left:0;width:${lo*100}%;background:rgba(0,184,148,.45)"></s><s style="left:${lo*100}%;width:${Math.abs(n-w)*100}%;background:${G}"></s></u>`}return `<div class="seg">${s}</div>`};
+const askCard=(label,pct)=>`<div class="card"><div class="hd"><span>${label}</span><span class="t2" style="letter-spacing:0;font-weight:500;display:flex;gap:4px;align-items:center">${ic.play(P)} Play line</span></div><div class="pb"><i style="width:${pct}%"></i></div>
+<div class="line">Ich bleib <b>nachts</b> wach, weil der Rauch nicht geht</div>
+<div class="hint">I stay awake ___ because the smoke won't leave</div>
+<div class="q">What does <b>nachts</b> mean here?</div>
+<div class="opts"><div class="opt">in the morning</div><div class="opt">at night</div><div class="opt">tonight only</div><div class="opt">lately</div></div></div>`;
+const askDock=`<div class="dock"><div class="btns"><div class="btn gh">Skip</div></div></div>`;
+const spot=`<div style="height:8px"></div><div class="sp"><span class="pp">${ic.play('#000',11)}</span><span>Playing · 1:12 / 3:40</span><span style="flex:1"></span>${ic.music(T)}</div>`;
+const answered=`<div class="body"><div class="card"><div class="hd"><span>DUE WORDS · 2 OF 5</span></div><div class="pb"><i style="width:40%"></i></div>
+<div class="ban">${ic.check(G)}<span><b>at night</b> is right</span><span style="margin-left:auto" class="t2" style="font-size:12px">next in 6 days</span></div>
+<div class="line">Ich bleib <b style="color:var(--grn)">nachts</b> wach, weil der Rauch nicht geht</div>
+<div class="hint">I stay awake <b style="color:var(--grn);font-style:normal">at night</b> because the smoke won't leave</div>
+<div class="chips"><span class="chip">${ic.graph(P)} Top #312 ${de} word</span><span class="chip">${ic.lines(P)} In 3 songs · 5 sentences</span></div>
+<div class="sk" style="color:${G}">${ic.book(G)}<span>Meaning</span>${seg(50,75)}<span>50→75/100 <span class="plus">+25</span></span></div>
+<div class="sk t2">${ic.ear(T)}<span>Listening</span>${seg(25,25)}<span>25/100</span></div>
+<div class="sk t2">${ic.bars(T)}<span>Score</span><div class="gbar"><u style="width:62%"></u></div><span>31→38% <span class="plus gr">+7%</span></span></div>
+</div></div><div class="dock"><div class="btns"><div class="btn o">${ic.search(P)} Look up</div><div class="btn">Next</div></div></div>`;
+const doneBody=`<div class="body"><div class="card done"><div class="big">${ic.check(G,28)}</div><div style="font-size:17px;font-weight:700">All 5 due words done</div>
+<div class="t2" style="font-size:13.5px;line-height:1.5">4 right, 1 again later. Next due word from this song: tomorrow.</div>
+<div class="chips" style="justify-content:center"><span class="chip">${ic.bars(P)} Avg score 31% → 37%</span></div></div>
+<div class="card" style="gap:6px"><div style="font-weight:700;font-size:14.5px;display:flex;gap:6px;align-items:center">${ic.cap(P,16)} Keep going line by line</div><div class="t2" style="font-size:13px;line-height:1.45">Quizzes a saved word on each line, following Spotify when it plays this song.</div></div></div>
+<div class="dock"><div class="btns"><div class="btn o">${ic.music(P)} Back to song</div><div class="btn">Line by line</div></div></div>`;
+
+const pillsA=(mode)=>`<div class="pills"><div class="seg2"><span class="${mode=='s'?'on':''}">${ic.music(mode=='s'?W:T)} Song</span><span class="${mode=='q'?'on':''}">${ic.cap(mode=='q'?W:T)} Quiz <span class="badge">5</span></span></div>${mode=='s'?`<span class="pill aa">Aa <b>18</b></span><span class="pill">${ic.doc(P)} 1 by 1</span>`:''}</div>`;
+const pillsB=(mode)=>`<div class="pills"><span class="pill aa">Aa <b>18</b></span>${mode=='s'?`<span class="pill">${ic.flag(P)} Next</span><span class="pill">${ic.doc(P)} 1 by 1</span>`:''}</div>`;
+const tabsB=(mode)=>`<div class="tabs"><span class="${mode=='s'?'on':''}">${ic.music(mode=='s'?W:T)} Song</span><span class="${mode=='q'?'on':''}">${ic.cap(mode=='q'?W:T)} Quiz <span class="badge" style="background:rgba(162,155,254,.2);color:var(--pl)">5</span></span></div>`;
+const pillsC=`<div class="pills"><span class="pill aa">Aa <b>18</b></span><span class="pill">${ic.flag(P)} Next</span><span class="pill">${ic.doc(P)} 1 by 1</span></div>`;
+const fabC=(mode)=>`<div class="fab"><div class="seg2" style="height:40px;border-radius:20px;box-shadow:0 6px 18px rgba(0,0,0,.5)"><span class="${mode=='s'?'on':''}" style="border-radius:17px;padding:0 16px">${ic.music(mode=='s'?W:T)} Song</span><span class="${mode=='q'?'on':''}" style="border-radius:17px;padding:0 16px">${ic.cap(mode=='q'?W:T)} Quiz <span class="badge">5</span></span></div></div>`;
+
+const ph=(h)=>`<div class="ph">${h}</div>`;
+const col=(t,s,h)=>`<div class="col"><div class="cap">${t}<small>${s}</small></div>${h}</div>`;
+const quizBody=(l,p)=>`<div class="body">${askCard(l,p)}</div>${askDock}`;
+
+const css2=`<style>
+.rv{display:flex;align-items:center;gap:8px;margin:8px 12px 0;padding:8px 10px;border-radius:12px;background:rgba(108,92,231,.13);border:1px solid rgba(108,92,231,.35);font-size:12.5px;color:var(--pl)}
+.rv b{color:#fff}
+.lang{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);font-size:14.5px}
+.lang.on{border-color:var(--pri);background:rgba(108,92,231,.12)}
+.lang .n{margin-left:auto;color:var(--t2);font-size:13px}
+.cnt{display:flex;gap:8px}.cnt span{flex:1;text-align:center;padding:9px 0;border:1px solid var(--bd);border-radius:10px;font-size:14px}
+.cnt span.on{border-color:var(--pri);background:var(--pri);font-weight:700}
+.hl{background:rgba(108,92,231,.18);border-radius:8px;box-shadow:0 0 0 1px rgba(108,92,231,.5)}
+.small{font-size:12px;color:var(--t2)}
+</style>`;
+const sw=(mode,badge='20')=>`<div class="pills"><div class="seg2"><span class="${mode=='s'?'on':''}">${ic.music(mode=='s'?W:T)} Song</span><span class="${mode=='q'?'on':''}">${ic.cap(mode=='q'?W:T)} Quiz <span class="badge">${badge}</span></span></div>${mode=='s'?`<span class="pill aa">Aa <b>18</b></span><span class="pill">${ic.doc(P)} 1 by 1</span>`:''}</div>`;
+const rvBar=(t)=>`<div class="rv">${ic.bolt(P)}<span>${t}</span><span style="flex:1"></span>${ic.close(T)}</div>`;
+const card2=(label,pct,song)=>`<div class="card"><div class="hd"><span>${label}</span><span class="t2" style="letter-spacing:0;font-weight:500;display:flex;gap:4px;align-items:center">${ic.play(P)} Play line</span></div><div class="pb"><i style="width:${pct}%"></i></div>
+<div class="line">Ich bleib <b>nachts</b> wach, weil der Rauch nicht geht</div>
+<div class="hint">I stay awake ___ because the smoke won't leave</div>${song?`<div class="meta small">${song}</div>`:''}
+<div class="q">What does <b>nachts</b> mean here?</div>
+<div class="opts"><div class="opt">in the morning</div><div class="opt">at night</div><div class="opt">tonight only</div><div class="opt">lately</div></div></div>`;
+const picker=`<div class="body"><div class="card"><div class="hd"><span>REVIEW · 34 DUE</span></div>
+<div class="small" style="line-height:1.45">Words you missed and the ones you see most come first</div>
+<div class="lang on">${de} German<span class="n">22 due</span></div>
+<div class="lang"><span style="font-size:13px">🇫🇷</span> French<span class="n">9 due</span></div>
+<div class="lang"><span style="font-size:13px">🇯🇵</span> Japanese<span class="n">3 due</span></div>
+<div class="lang">${ic.music(T)} Random<span class="n">34 due</span></div>
+<div class="small" style="margin-top:4px">How many?</div>
+<div class="cnt"><span>5</span><span>10</span><span class="on">20</span><span>All</span></div></div></div>
+<div class="dock"><div class="btns"><div class="btn">Start 20 German words</div></div></div>`;
+const blankTop=`<div class="stat"></div><div class="hdr"><div class="ttl">Review</div><div class="art">34 words due today</div>${sw('q','34')}</div>`;
+const songX=`<div class="body"><div class="verse"><span class="vtag">Chorus</span><br>
+<span class="c2">Die</span> <span class="c4">Stadt</span> <span class="c1">flackert</span> <span class="c3">leise</span><div class="blur"></div>
+<div class="hl" style="padding:0 4px"><span class="c4">Ich</span> <span class="c3">bleib</span> <span class="c1" style="text-decoration:underline">nachts</span> <span class="c4">wach</span>, <span class="c2">weil</span> <span class="c4">der</span> <span class="cw">Rauch</span> <span class="c4">nicht</span> <span class="c3">geht</span></div><div class="blur"></div>
+<span class="c4">Und</span> <span class="c3">du</span> <span class="c2">schreibst</span> <span class="c4">mir</span> <span class="c1">wieder</span><div class="blur"></div></div></div>`;
+const yTop=`<div class="stat"></div><div class="hdr"><div class="ttl">Review · ${de} German</div><div class="art">20 words from 9 songs</div>${sw('q','17')}</div>`;
+let out=css2+`<h1>All reviews in Learn's Quiz mode <small>Launch review, Words ⚡, Songs and Learn's Review all open here. No review dialogs left.</small></h1>
+<p class="lead">Starting a review (at app launch, the ⚡ on Words, the Review button on Songs or Learn) switches to the Learn tab in Quiz mode. The language and how-many picker shows inline first. Song | Quiz is the switch from option A (you can still pick B or C). The question here is what Learn's header shows while a review jumps between songs. The Look Up "Try a quiz" preview stays a small dialog on the Look Up page.</p>`;
+out+=`<div class="row">`+
+col('Start: picker inline','Launch review and Words ⚡ land here. Language list with due counts, then how many (never a silent 10).',ph(blankTop+lvl+picker+tabbar))+
+col('X · Learn follows the quizzed song','Header becomes the song of the word being asked. A slim Review strip shows progress and closes the review.',ph(topH(sw('q','17'),rvBar('<b>Review 3 of 20</b> · German'))+`<div class="body">${card2('MEANING',15)}</div>`+askDock+tabbar))+
+col('X · tap Song mid-review','Shows that song\'s lyrics at the quizzed line. Tap Quiz to go back. Replaces "open in song" and the Back to quiz pill.',ph(topH(sw('s','17'),rvBar('<b>Review 3 of 20</b> · Quiz to go back'))+songX+tabbar))+`</div>`;
+out+=`<div class="row">`+
+col('Y · Review header','The header says Review and the language for the whole run. Each card names its song. Song mode goes back to the song you had open.',ph(yTop+lvl+`<div class="body">${card2('REVIEW 3 OF 20',15,'Bleib nachts wach · Udo West')}</div>`+askDock+tabbar))+
+col('Answered (both)','Same card as the song quiz: skill rows, score bar, Top #n and In N songs pills.',ph(topH(sw('q','17'),rvBar('<b>Review 3 of 20</b> · German'))+answered.replace('DUE WORDS · 2 OF 5','MEANING')+tabbar))+
+col('Review done (both)','Summary inline. Quiz mode then carries on with the open song\'s line by line quiz.',ph(topH(sw('q','0'),'')+doneBody.replace('All 5 due words done','Review done: 20 words').replace('4 right, 1 again later. Next due word from this song: tomorrow.','17 right, 3 again later. 14 more German words are due.')+tabbar))+`</div>`;
+document.write(out);
+</script></body></html>

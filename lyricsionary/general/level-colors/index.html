@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#0F0F1A;color:#fff;font-family:"Google Sans",Roboto,Helvetica,Arial,sans-serif;padding:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;width:1560px}
+.card{background:#0F0F1A;border:1px solid #2D2D44;border-radius:14px;padding:18px}
+h2{margin:0 0 4px;font-size:20px}.sub{color:#A0A0B8;font-size:13px;margin-bottom:14px;min-height:34px}
+.lyr{font-size:25px;line-height:1.7}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}.chip{font-size:13px;padding:4px 10px;border-radius:12px;border:1.5px solid;font-weight:600}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;margin-top:6px}.lbl{font-size:12px;color:#A0A0B8;margin-top:12px}
+.rec{outline:3px solid #6C5CE7}
+.tag{display:inline-block;background:#6C5CE7;font-size:11px;padding:2px 8px;border-radius:8px;margin-left:6px;vertical-align:middle}
+</style></head><body>
+<script>
+const opts=[
+ ['Now','current colors',['#FF6B6B','#FDCB6E','#55EFC4','#00B894']],
+ ['A: Green → Blue','Recalled takes today\'s Known green, Known becomes sky blue',['#FF6B6B','#FDCB6E','#00B894','#74B9FF'],1],
+ ['B: Green → Purple','Known uses the app\'s own purple, like a "mastered" badge',['#FF6B6B','#FDCB6E','#00B894','#A29BFE']],
+ ['C: Lime → Green','traffic light order: red, yellow, lime, green',['#FF6B6B','#FDCB6E','#A3E635','#00B894']],
+];
+const words=[['Wir',3],['machen',2],['einen',2],['Kurztrip',0],['<br>',0],['Baby,',3],['kommst',2],['du',3],['kurz',0],['mit',2],['<br>',0],['Für',3],['zwei',3],['Nächte',1],['auf',0],['der',-1],['Fahrt',0],['hörn\'',-1],['wir',3],['nur',3],['Hits',-1]];
+const names=['Seen','Recognized','Recalled','Known'], share=[18,14,22,46];
+for(const [t,s,c,rec] of opts){
+ document.write(`<div class="card ${rec?'rec':''}"><h2>${t}${rec?'<span class="tag">recommended</span>':''}</h2><div class="sub">${s}</div><div class="lyr">`+
+  words.map(([w,l])=>w=='<br>'?'<br>':`<span style="color:${l<0?'#fff':c[l]}">${w}</span>`).join(' ')+
+  `</div><div class="chips">`+names.map((n,i)=>`<span class="chip" style="color:${c[i]};border-color:${c[i]}">${n}</span>`).join('')+
+  `</div><div class="lbl">Song level bar</div><div class="bar">`+share.map((p,i)=>`<div style="width:${p}%;background:${c[i]}"></div>`).join('')+`</div></div>`);
+}
+</script></body></html>

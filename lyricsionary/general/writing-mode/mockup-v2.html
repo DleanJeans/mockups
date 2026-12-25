@@ -1,0 +1,220 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--bg:#0F0F1A;--sf:#1A1A2E;--sl:#25253D;--bd:#2D2D44;--tx:#fff;--t2:#A0A0B8;--tm:#6C6C80;--red:#FF6B6B;--yel:#FDCB6E;--lime:#A3E635;--grn:#00B894;--pri:#6C5CE7;--pl:#A29BFE}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#05050a;font-family:"Google Sans",Roboto,Arial,sans-serif;color:var(--tx);padding:24px;width:max-content}
+h1{font-size:20px;margin:6px 0 4px}h1 small{font-weight:400;color:var(--t2);font-size:13px;margin-left:8px}
+.lead{font-size:13px;color:var(--t2);margin:0 0 14px;max-width:1240px;line-height:1.5}
+.row{display:grid;grid-template-columns:repeat(3,360px);gap:28px;margin-bottom:38px}
+.col{display:flex;flex-direction:column;gap:10px}
+.cap{font-size:15px;font-weight:700}.cap small{display:block;font-weight:400;color:var(--t2);font-size:12.5px;margin-top:4px;line-height:1.45;min-height:54px}
+svg{display:inline-block;vertical-align:-3px;flex:none}
+.ph{width:360px;height:760px;background:var(--bg);border:1px solid var(--bd);border-radius:26px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.stat{height:26px}
+.hdr{padding:6px 16px 0}
+.ttl{font-size:17px;font-weight:700}.art{font-size:14px;color:var(--t2);margin-top:2px}
+.r1{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:13.5px;color:var(--t2)}
+.ib{width:38px;height:30px;border:1px solid var(--bd);border-radius:15px;display:flex;align-items:center;justify-content:center}
+.pills{display:flex;gap:6px;margin-top:9px;align-items:center;flex-wrap:nowrap}
+.pill{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px;border:1px solid var(--bd);border-radius:15px;font-size:13px;color:var(--pl);font-weight:600;white-space:nowrap}
+.pill.aa{background:var(--sf);color:var(--t2);font-weight:400}.pill.aa b{color:#fff}
+.seg2{display:flex;background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:2px;height:32px}
+.seg2>span{display:flex;align-items:center;gap:5px;padding:0 11px;border-radius:13px;font-size:13px;font-weight:600;color:var(--t2)}
+.seg2>span.on{background:var(--pri);color:#fff}
+.badge{font-size:11px;font-weight:700;background:rgba(255,255,255,.18);border-radius:8px;padding:0 5px;line-height:16px}
+.seg2>span:not(.on) .badge{background:rgba(162,155,254,.18);color:var(--pl)}
+.lvl{display:flex;height:4px;margin-top:10px}.lvl i{display:block;height:100%}
+.tabs{display:flex;margin-top:10px;border-bottom:1px solid var(--bd)}
+.tabs>span{flex:1;text-align:center;padding:9px 0 8px;font-size:14px;font-weight:600;color:var(--t2);display:flex;align-items:center;justify-content:center;gap:6px}
+.tabs>span.on{color:#fff;box-shadow:inset 0 -2px 0 var(--pri)}
+.body{flex:1;overflow:hidden;padding:10px 12px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.verse{border:1px solid var(--bd);border-radius:14px;padding:14px 12px;font-size:18px;line-height:1.7}
+.vtag{font-size:11.5px;color:var(--t2);border:1px solid var(--bd);border-radius:9px;padding:1px 7px;display:inline-block;margin:-26px 0 2px;background:var(--bg)}
+.blur{height:22px;width:60%;border-radius:6px;background:#2a2a48;filter:blur(1px);margin:2px 0 8px}
+.c1{color:var(--red)}.c2{color:var(--yel)}.c3{color:var(--lime)}.c4{color:var(--grn)}.cw{color:#fff}
+.tab{height:58px;border-top:1px solid var(--bd);display:flex;background:var(--sf)}
+.tab span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10.5px;color:var(--tm);gap:2px}
+.tab span.on{color:var(--pl)}
+.nav{height:30px;background:#000;display:flex;justify-content:center;gap:60px;align-items:center;color:#777;font-size:12px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.hd{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;letter-spacing:.06em;font-weight:700;color:var(--t2)}
+.pb{height:4px;border-radius:2px;background:var(--sl)}.pb i{display:block;height:100%;background:var(--pri);border-radius:2px}
+.line{font-size:17px;line-height:1.5}.line b{color:var(--pl)}
+.hint{font-size:13px;color:var(--tm);font-style:italic}
+.q{font-size:14px;color:var(--t2)}.q b{color:#fff}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px;font-size:15px}
+.opt.g{border-color:var(--grn);background:rgba(0,184,148,.12);color:var(--grn)}
+.btns{display:flex;gap:8px}.btn{flex:1;text-align:center;padding:11px;border-radius:12px;font-weight:700;background:var(--pri);font-size:15px}
+.btn.o{flex:0 0 auto;padding:11px 12px;background:none;border:1.5px solid var(--pri);color:var(--pl);font-weight:500;display:flex;gap:6px;align-items:center}
+.btn.gh{background:none;border:1px solid var(--bd);color:var(--t2);font-weight:500}
+.dock{padding:8px 12px 10px;border-top:1px solid var(--bd);background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.sk{display:grid;grid-template-columns:16px 70px 1fr auto;gap:6px;align-items:center;font-size:12.5px}
+.seg{display:flex;gap:2px;width:70px}.seg u{flex:1;height:7px;border-radius:3px;background:var(--sl);position:relative;overflow:hidden}.seg u s{position:absolute;top:0;bottom:0}
+.plus{font-size:11.5px;font-weight:700;border-radius:8px;padding:2px 6px;background:rgba(0,184,148,.15);color:var(--grn)}
+.plus.gr{background:rgba(160,160,184,.12);color:var(--t2)}
+.gbar{height:7px;border-radius:4px;position:relative;overflow:hidden;background:linear-gradient(to right,#FF6B6B 0%,#FDCB6E 25%,#A3E635 50%,#00B894 100%)}.gbar u{position:absolute;top:0;bottom:0;right:0;background:var(--sl)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:12px;font-size:12.5px;background:rgba(108,92,231,.16);color:var(--pl)}
+.ban{display:flex;align-items:center;gap:8px;border-radius:12px;padding:9px 11px;font-size:14px;background:rgba(0,184,148,.1);border:1px solid rgba(0,184,148,.35)}
+.sp{display:flex;align-items:center;gap:8px;margin:0 12px;padding:6px 10px;border:1px solid var(--bd);border-radius:12px;font-size:12.5px;color:var(--t2);background:var(--sf)}
+.sp .pp{width:24px;height:24px;border-radius:50%;background:#1DB954;display:flex;align-items:center;justify-content:center}
+.tm{color:var(--tm)}.t2{color:var(--t2)}.g{color:var(--grn)}
+.done{align-items:center;text-align:center;gap:12px;padding:22px 16px}
+.big{width:54px;height:54px;border-radius:50%;background:rgba(0,184,148,.14);display:flex;align-items:center;justify-content:center}
+.fab{position:absolute;left:50%;transform:translateX(-50%);bottom:100px}
+.note{font-size:12.5px;color:var(--t2);line-height:1.5;max-width:1140px;margin:-22px 0 30px}
+.seg3{display:flex;background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:2px;height:32px;margin-top:10px;width:max-content}
+.seg3>span{display:flex;align-items:center;gap:5px;padding:0 11px;border-radius:13px;font-size:13px;font-weight:600;color:var(--t2)}
+.seg3>span.on{background:var(--pri);color:#fff}
+.lang{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13.5px;color:var(--t2)}
+.lp{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border:1px solid var(--bd);border-radius:15px;background:var(--sf);color:#fff;font-size:13px}
+.box{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:11px 12px;display:flex;flex-direction:column;gap:6px}
+.box.f{border-color:var(--pri);box-shadow:0 0 0 1px var(--pri) inset}
+.lab{display:flex;align-items:center;gap:6px;font-size:11.5px;letter-spacing:.06em;font-weight:700;color:var(--t2)}
+.lab .sp2{flex:1}
+.txt{font-size:16px;line-height:1.5}.ph2{color:var(--tm)}
+.caret{display:inline-block;width:2px;height:18px;background:var(--pl);vertical-align:-3px;margin-left:1px}
+.blurw{filter:blur(5px);color:#cfd0ff;user-select:none}
+.hid{position:relative}
+.hid .ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--pl);font-weight:600}
+.wg{color:var(--grn);background:rgba(0,184,148,.13);border-radius:5px;padding:0 3px}
+.wr{color:var(--red);background:rgba(255,107,107,.13);border-radius:5px;padding:0 3px;text-decoration:underline wavy rgba(255,107,107,.6);text-underline-offset:4px}
+.wy{color:var(--yel);background:rgba(253,203,110,.13);border-radius:5px;padding:0 3px}
+.wm{color:var(--red);background:rgba(255,107,107,.13);border-radius:5px;padding:0 3px;border-bottom:1.5px dashed var(--red)}
+.words{font-size:16px;line-height:1.9}
+.score{display:flex;align-items:center;gap:10px}
+.sbig{font-size:26px;font-weight:700}
+.sbar i{display:block;height:100%}.sbar{width:100%;display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--sl);gap:2px}
+.leg{display:flex;gap:10px;font-size:12px;color:var(--t2)}.leg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
+.tip{font-size:12.5px;color:var(--t2);line-height:1.45}
+.ent{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:11px 12px;display:flex;flex-direction:column;gap:5px}
+.ent .en{font-size:13px;color:var(--t2)}
+.ent .de{font-size:15px;line-height:1.55}
+.ent .mt{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--tm)}
+.sc{font-size:11.5px;font-weight:700;border-radius:8px;padding:2px 7px;background:rgba(0,184,148,.15);color:var(--grn)}
+.sc.y{background:rgba(253,203,110,.15);color:var(--yel)}
+.wtabs{display:flex;margin-top:12px;border-bottom:1px solid var(--bd)}
+.wtabs>span{flex:1;text-align:center;padding:9px 0 8px;font-size:13.5px;font-weight:600;color:var(--t2);display:flex;align-items:center;justify-content:center;gap:5px}
+.wtabs>span.on{color:#fff;box-shadow:inset 0 -2px 0 var(--pri)}
+.new{font-size:10px;font-weight:700;background:var(--pri);color:#fff;border-radius:6px;padding:0 5px;line-height:15px}
+.songc{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center}
+.ring{width:46px;height:46px;border-radius:50%;border:4px solid var(--sl);display:flex;align-items:center;justify-content:center;flex:none}
+.names{display:flex;flex-direction:column;gap:6px;margin:4px 0 26px}
+.nm{display:flex;gap:10px;font-size:13.5px;color:var(--t2);align-items:baseline}.nm b{color:#fff;font-size:15px;min-width:76px}
+.nm.rec b{color:var(--pl)}
+.okchip{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--t2);background:var(--sl);border-radius:10px;padding:2px 8px}
+</style></head><body><script>
+
+const G='#00B894',R='#FF6B6B',T='#A0A0B8',P='#A29BFE',W='#fff',M='#6C6C80';
+const sv=(p,c,s=16,f='none')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${f}" stroke="${c}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const ic={
+book:(c,s)=>sv('<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/>',c,s),
+ear:c=>sv('<path d="M7 9a5 5 0 1 1 10 0c0 3-2.5 4-3 6.5-.4 2-1.6 4-4 4-1.6 0-2.8-1-3-2.5"/><path d="M10 9.5a2 2 0 1 1 4 0c0 1.2-1 1.6-1.5 2.4"/>',c),
+bars:c=>sv('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',c),
+check:(c,s)=>sv('<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/>',c,s),
+close:c=>sv('<path d="M6 6l12 12M18 6L6 18"/>',c,18),
+search:c=>sv('<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',c),
+checks:c=>sv('<path d="M2 13l4 4 8-9M10 16l1 1 10-11"/>',c),
+gear:c=>sv('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',c),
+flag:c=>sv('<path d="M5 21V4h11l-2 4 2 4H5"/>',c,14),
+doc:c=>sv('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',c,14),
+music:(c,s=14)=>sv('<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',c,s),
+cap:(c,s=14)=>sv('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',c,s),
+bolt:c=>sv('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',c,14),
+play:(c,s=12)=>sv('<path d="M8 5l11 7-11 7z"/>',c,s,c),
+graph:c=>sv('<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',c,13),
+lines:c=>sv('<path d="M4 6h16M4 12h16M4 18h10"/>',c,13),
+edit:c=>sv('<path d="M4 20h4L19 9l-4-4L4 16z"/>',c,20),glob:c=>sv('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',c,20),
+arrow:c=>sv('<path d="M5 12h14M13 6l6 6-6 6"/>',c,14),
+};
+const fl=f=>`<span style="font-size:13px">${f}</span>`;
+const DE=fl('🇩🇪'),GB=fl('🇬🇧'),FR=fl('🇫🇷');
+const ic2={
+pen:(c,s=14)=>sv('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',c,s),
+eyeoff:(c,s=15)=>sv('<path d="M3 3l18 18"/><path d="M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-3 3.4M6.6 7.6C4.2 9.2 3 12 3 12s4 6 9 6c1.5 0 2.9-.4 4.1-1"/><path d="M9.9 10a3 3 0 0 0 4.1 4.1"/>',c,s),
+chev:(c,s=12)=>sv('<path d="M6 9l6 6 6-6"/>',c,s),
+swap:(c,s=14)=>sv('<path d="M4 8h14l-4-4M20 16H6l4 4"/>',c,s),
+mark:(c,s=16)=>sv('<path d="M6 3h12v18l-6-4-6 4z"/>',c,s),
+markf:(c,s=16)=>sv('<path d="M6 3h12v18l-6-4-6 4z"/>',c,s,c),
+refresh:(c,s=15)=>sv('<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',c,s),
+bulb:(c,s=15)=>sv('<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',c,s),
+spin:(c,s=14)=>sv('<path d="M12 3a9 9 0 1 0 9 9"/>',c,s),
+star:(c,s=14)=>sv('<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',c,s),
+note:(c,s=22)=>sv('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',c,s),
+plus:(c,s=14)=>sv('<path d="M12 5v14M5 12h14"/>',c,s),
+};
+const seg3=(on,badge=17)=>`<div class="seg3"><span class="${on=='song'?'on':''}">${ic.music(on=='song'?W:T)}Song</span><span class="${on=='quiz'?'on':''}">${ic.cap(on=='quiz'?W:T)}Quiz <span class="badge">${badge}</span></span><span class="${on=='write'?'on':''}">${ic2.pen(on=='write'?W:T)}Write</span></div>`;
+const writeHdr=(sub='Today: 0 points')=>`<div class="stat"></div><div class="hdr"><div class="ttl">Write in German</div><div class="art">${sub}</div>
+<div class="lang"><span class="lp">${GB} English ${ic2.chev(T)}</span>${ic.arrow(T)}<span class="lp">${DE} German ${ic2.chev(T)}</span></div>
+${seg3('write')}</div><div class="wtabs" style="margin:10px 0 0"><span class="on">${ic2.plus(W)}New</span><span>${ic2.mark(T,14)}Saved <span class="new">12</span></span></div>`;
+const tabbarW=on=>`<div class="tab"><span>${ic.edit(M)}Editor</span><span>${ic.glob(M)}Web</span><span class="${on=='learn'?'on':''}">${ic.cap(on=='learn'?P:M,20)}Learn</span><span class="${on=='songs'?'on':''}">${ic.music(on=='songs'?P:M,20)}Songs</span><span class="${on=='words'?'on':''}">${ic.book(on=='words'?P:M,20)}Words</span></div><div class="nav"><span>◁</span><span>○</span><span>□</span></div>`;
+const EN='I couldn\'t sleep last night because the neighbors were so loud.';
+const DL='Ich konnte letzte Nacht nicht schlafen, weil die Nachbarn so laut waren.';
+
+// 1 write
+const s1=`<div class="ph">${writeHdr()}<div class="body">
+<div class="box f"><div class="lab">${GB} WHAT'S ON YOUR MIND<span class="sp2"></span><span style="font-weight:400;letter-spacing:0;color:var(--tm)">any language you know</span></div>
+<div class="txt">${EN}<span class="caret"></span></div></div>
+<div class="box hid"><div class="lab">${DE} DEEPL<span class="sp2"></span>${ic2.spin(P)}</div><div class="txt blurw">${DL}</div><div class="ov">${ic2.eyeoff(P)} Translating, kept hidden</div></div>
+<div class="tip">DeepL translates in the background as you type. It stays blurred until you check your try.</div>
+<div style="flex:1"></div>
+<div class="tip" style="display:flex;gap:8px;align-items:flex-start">${ic2.bulb(T)}<span>Stuck for ideas? <b style="color:var(--pl)">Give me a prompt</b> (e.g. "What did you do last weekend?")</span></div>
+</div><div class="dock"><div class="btns"><div class="btn">Next: try it in German</div></div></div>${tabbarW('learn')}</div>`;
+
+// 2 guess
+const s2=`<div class="ph">${writeHdr()}<div class="body">
+<div class="box"><div class="lab">${GB} YOU WROTE<span class="sp2"></span>${ic.edit(T).replace(/20/g,'14')}</div><div class="txt t2" style="font-size:15px">${EN}</div></div>
+<div class="box hid"><div class="lab">${DE} DEEPL<span class="sp2"></span>${ic.check(G,14)}<span style="color:var(--grn);letter-spacing:0;font-weight:600">ready</span></div><div class="txt blurw">${DL}</div><div class="ov">${ic2.eyeoff(P)} Hidden until you check</div></div>
+<div class="box f"><div class="lab">${DE} MY TRANSLATION</div>
+<div class="txt">Ich kann nicht schlafen letzte Nacht weil die Nachbarn sind so laut<span class="caret"></span></div></div>
+<div style="flex:1"></div>
+</div><div class="dock"><div class="btns"><div class="btn o">${ic2.bulb(P)} Hint</div><div class="btn">Check</div></div><div class="tip" style="text-align:center;font-size:11.5px">Hint shows the next missing word (that word earns no points)</div></div>${tabbarW('learn')}</div>`;
+
+// 3 result
+const g=w=>`<span class="wg">${w}</span>`,r=w=>`<span class="wr">${w}</span>`,y=w=>`<span class="wy">${w}</span>`,m=w=>`<span class="wm">${w}</span>`;
+const s3=`<div class="ph">${writeHdr('Today: 11 points · 1 sentence')}<div class="body" style="gap:9px">
+<div class="card" style="gap:8px;padding:12px"><div class="score"><span class="sbig g">+11</span><div style="flex:1;display:flex;flex-direction:column;gap:6px"><div class="sbar"><i style="width:83%;background:var(--grn)"></i><i style="width:8%;background:var(--yel)"></i><i style="flex:1;background:var(--red)"></i></div>
+<div class="leg"><span><i style="background:var(--grn)"></i>10 right</span><span><i style="background:var(--yel)"></i>1 close</span><span><i style="background:var(--red)"></i>1 missed</span></div></div></div><div class="hint" style="font-size:12.5px">${GB} ${EN}</div></div>
+<div class="box"><div class="lab">${DE} DEEPL</div><div class="words">${g('Ich')} ${y('konnte')} ${g('letzte')} ${g('Nacht')} ${g('nicht')} ${g('schlafen')}, ${g('weil')} ${g('die')} ${g('Nachbarn')} ${g('so')} ${g('laut')} ${m('waren')}.</div>
+<div class="okchip" style="display:block;line-height:1.5">${ic2.swap(T,12)} Order differs: <b style="color:#fff">nicht</b> goes after Nacht; verb goes last after weil</div></div>
+<div class="box"><div class="lab">${DE} MY TRANSLATION</div><div class="words">${g('Ich')} ${y('kann')} ${g('nicht')} ${g('schlafen')} ${g('letzte')} ${g('Nacht')} ${g('weil')} ${g('die')} ${g('Nachbarn')} ${r('sind')} ${g('so')} ${g('laut')}</div></div>
+<div class="tip">Tap any word to look it up or save it.</div>
+</div><div class="dock"><div class="btns"><div class="btn o">${ic2.mark(P)} Save</div><div class="btn o">${ic2.refresh(P)}</div><div class="btn">Write another</div></div></div>${tabbarW('learn')}</div>`;
+
+// A words tab
+const ent=(en,de,sc,meta,yl)=>`<div class="ent"><div class="en">${en}</div><div class="de">${de}</div><div class="mt"><span class="sc ${yl?'y':''}">${sc}</span><span>${meta}</span><span style="flex:1"></span>${ic2.markf(P,13)}</div></div>`;
+const entries=ent(EN,`${g('Ich')} ${y('konnte')} ${g('letzte')} ${g('Nacht')} ${g('nicht')} ${g('schlafen')}, ${g('weil')} ${g('die')} ${g('Nachbarn')} ${g('so')} ${g('laut')} ${m('waren')}.`,'11/12','Today')
++ent('I\'m looking forward to the weekend.',`${g('Ich')} ${m('freue')} ${m('mich')} ${m('auf')} ${g('das')} ${g('Wochenende')}.`,'3/6','Yesterday',1)
++ent('Can you recommend a good song?',`${g('Kannst')} ${g('du')} ${g('mir')} ${g('einen')} ${g('guten')} ${g('Song')} ${y('empfehlen')}?`,'7/7','Dec 4')
++ent('It is raining again.',`${g('Es')} ${g('regnet')} ${m('schon')} ${g('wieder')}.`,'3/4','Dec 3');
+const sA=`<div class="ph"><div class="stat"></div><div class="hdr"><div style="display:flex;align-items:center;gap:8px"><div class="ttl" style="font-size:20px;flex:1">Words</div><span class="lp">${DE} ${ic2.chev(T)}</span><span class="ib">${ic.search(P)}</span></div>
+<div class="wtabs"><span>Saved</span><span>Top</span><span>Unsaved</span><span class="on">${ic2.pen(W,13)}Sentences <span class="new">12</span></span></div></div>
+<div class="body">${entries}</div>${tabbarW('words')}</div>`;
+
+// B inside Write
+const sB=`<div class="ph"><div class="stat"></div><div class="hdr"><div class="ttl">Write in German</div><div class="art">Today: 11 points · 1 sentence</div>
+<div class="lang"><span class="lp">${GB} English ${ic2.chev(T)}</span>${ic.arrow(T)}<span class="lp">${DE} German ${ic2.chev(T)}</span></div>${seg3('write')}</div>
+<div class="wtabs" style="margin:10px 0 0"><span>${ic2.plus(T)}New</span><span class="on">${ic2.mark(W,14)}Saved <span class="new">12</span></span></div>
+<div class="body">${entries}</div>${tabbarW('learn')}</div>`;
+
+// C notebook song
+const songc=(t,a,stat,ring,icon)=>`<div class="songc"><div class="ring" style="border-color:${ring}">${icon}</div><div style="flex:1;min-width:0"><div style="font-weight:700;font-size:15px">${t}</div><div class="t2" style="font-size:13px">${a}</div><div class="tm" style="font-size:12px;margin-top:3px">${stat}</div></div></div>`;
+const sC=`<div class="ph"><div class="stat"></div><div class="hdr"><div class="ttl" style="font-size:20px">Songs</div></div><div class="body">
+${songc('My German sentences','12 saved · written by you',DE+' 48 words · 9 saved','var(--pri)',ic2.note(P))}
+<div class="tip" style="margin:-2px 2px 4px">Opens in Learn like a song: DeepL lines are the lyrics, your English is the translation. Tap words to save them, and they get quizzed with this sentence as context.</div>
+${songc('Bleib nachts wach','Udo West',DE+' 41/52 words','#A3E635',ic.music(T,18))}
+${songc('Dernière danse','Indila',FR+' 30/44 words','#FDCB6E',ic.music(T,18))}
+${songc('Lemon','Kenshi Yonezu',fl('🇯🇵')+' 22/70 words','#FF6B6B',ic.music(T,18))}
+</div>${tabbarW('songs')}</div>`;
+
+document.body.innerHTML=`
+<h1>Write <small>v2: DeepL card in the middle, My translation under it, Saved list inside Write (B)</small></h1>
+<div class="lead">Learn's switch is Song | Quiz | Write. Under the header a New | Saved switch. While you type your try, DeepL's blurred card sits between your English and your translation; after Check the colours show on both, in the same order.</div>
+<div class="row">
+<div class="col"><div class="cap">1 · Write anything<small>From defaults to English, To to the open song's language. DeepL works while you type, under a blur.</small></div>${s1}</div>
+<div class="col"><div class="cap">2 · Try it yourself<small>Your English on top, DeepL (blurred) in the middle, My translation under it. Hint fills in the next missing word.</small></div>${s2}</div>
+<div class="col"><div class="cap">3 · Compare and score<small>Same order: DeepL, then My translation. Green right, yellow close (half a point), red wrong or missing. No penalty.</small></div>${s3}</div>
+</div>
+<div class="row" style="grid-template-columns:360px 720px">
+<div class="col"><div class="cap">Saved (B)<small>Saved tab inside Write, for the language picked at the top. Tap an entry to open it in the result view and retry it.</small></div>${sB}</div>
+<div></div></div>`;
+</script></body></html>

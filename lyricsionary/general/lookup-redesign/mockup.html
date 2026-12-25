@@ -1,0 +1,72 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--p:#6C5CE7;--pl:#A29BFE;--bg:#0F0F1A;--s:#1A1A2E;--sl:#25253D;--t:#fff;--t2:#A0A0B8;--tm:#6C6C80;--b:#2D2D44;--seen:#FF6B6B;--danger:#FF6B6B;--wbg:#101418;--wtx:#eaecf0;--wlk:#88a3e8;--wbd:#54595d;--wsub:#a2a9b1}
+*{box-sizing:border-box;margin:0;padding:0}body{background:#05050b;font-family:Roboto,Arial,sans-serif;color:var(--t);padding:24px;width:1540px}
+h1{font-size:22px;margin-bottom:4px}.sub{color:var(--t2);font-size:13px;margin-bottom:18px;line-height:1.4}
+.opt{margin-bottom:30px}.olbl{font-weight:700;font-size:17px;margin-bottom:4px}.olbl .rec{background:#00B894;color:#002;font-size:10px;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:2px}
+.odesc{color:var(--t2);font-size:13px;line-height:1.45;margin-bottom:12px;max-width:1450px}
+.row{display:flex;gap:26px;align-items:flex-start}.cap{font-size:12px;color:var(--pl);margin-bottom:6px;font-weight:700}
+.ph{width:330px;height:690px;background:var(--bg);border-radius:26px;border:6px solid #2a2a38;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.hdr{display:flex;align-items:center;gap:10px;padding:12px 14px;font-size:17px;font-weight:700;border-bottom:1px solid var(--b);flex:none}
+.hdr .w{flex:1;text-align:center}.ic{color:var(--t);font-size:18px;width:22px;text-align:center}
+.body{flex:1;overflow:hidden;padding:0 14px;position:relative}
+.l{font-size:12px;color:var(--t);margin:10px 0 5px}.box{background:var(--s);border:1px solid var(--b);border-radius:10px;padding:8px 10px;font-size:13px}
+.lv{display:flex;gap:5px}.lv div{flex:1;text-align:center;border:1px solid var(--b);border-radius:8px;padding:6px 0;font-size:11px;background:var(--s)}.lv .on{background:var(--seen);border-color:var(--seen)}
+.ctx{background:var(--s);border:1px solid var(--b);border-radius:12px;padding:8px 10px;font-size:12px}.ctx i{display:block;margin:4px 0 2px}.ctx .tr{color:var(--t2);font-style:italic}
+.seg{display:flex;gap:6px}.seg div{flex:1;text-align:center;padding:7px;border-radius:9px;background:var(--s);border:1px solid var(--b);font-size:12px}.seg .on{background:var(--p);border-color:var(--p)}
+.segs div{padding:5px}
+.wv{border:1px solid var(--b);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.wvh{background:var(--s);font-size:10px;color:var(--t2);padding:5px 9px;display:flex;gap:6px;align-items:center}
+.wk{background:var(--wbg);color:var(--wtx);padding:8px 11px;font-family:Georgia,serif;font-size:12.5px;line-height:1.45;flex:1;overflow:hidden}
+.wk h2{font-weight:400;font-size:18px;border-bottom:1px solid var(--wbd);margin:2px 0 5px}.wk h3{font-family:Arial;font-size:12.5px;margin:7px 0 2px}.wk a{color:var(--wlk)}
+.wk ol{padding-left:17px}.use{font-family:Arial;font-size:9.5px;background:var(--p);color:#fff;border-radius:8px;padding:1px 6px;margin-left:3px}
+.fold{font-family:Arial;font-size:11px;color:var(--wsub);border-top:1px solid var(--wbd);padding:4px 0}
+.savebar{flex:none;padding:8px 14px 10px;background:var(--bg);border-top:1px solid var(--b);display:flex;gap:8px;align-items:center}
+.savebtn{flex:1;background:var(--p);border-radius:12px;text-align:center;padding:11px;font-weight:700;font-size:14px}
+.ghost{background:var(--s);border:1px solid var(--b);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--t2)}
+.fab{position:absolute;right:16px;bottom:16px;background:var(--p);border-radius:24px;padding:11px 18px;font-weight:700;font-size:14px;box-shadow:0 4px 16px #000a}
+.menu{position:absolute;right:10px;top:46px;background:var(--sl);border:1px solid var(--b);border-radius:12px;padding:4px 0;font-size:13px;box-shadow:0 6px 20px #000a;z-index:5;width:190px}
+.menu div{padding:9px 14px}.menu .d{color:var(--danger)}
+.lock{position:absolute;left:0;right:0;display:flex;justify-content:center;font-size:10px;color:var(--t2)}
+.lock span{background:var(--sl);border:1px solid var(--b);border-radius:10px;padding:3px 9px}
+.arrow{color:var(--pl);font-size:11px;text-align:center;margin:6px 0}
+.peek{flex:none;background:var(--s);border-top:1px solid var(--b);border-radius:16px 16px 0 0;padding:6px 12px 10px}
+.handle{width:36px;height:4px;border-radius:2px;background:var(--tm);margin:0 auto 7px}
+.pill{display:inline-block;background:var(--sl);border-radius:8px;padding:1px 7px;font-size:10px;color:var(--t2)}
+.check{width:38px;height:30px;border-radius:9px;background:var(--p);display:flex;align-items:center;justify-content:center;font-size:16px}
+.dim{opacity:.35}
+</style></head><body>
+<h1>Look Up redesign: options</h1>
+<div class="sub">All three: Delete moves into a ⋮ menu in the header. Scrolling to the bottom snaps the browser to fill the screen and locks it there, so scrolling inside it scrolls the page, not Look Up. The Wiktionary / Google tabs stay visible, and a back arrow (or Android back) returns to the details at the same spot.<br>Wiktionary is drawn in night mode, focused on the word's language (plan A from earlier).</div>
+<div id="out"></div>
+<script>
+const head=(left,right,word='scheißkalt')=>`<div class="hdr"><span class="ic">${left}</span><span class="w">${word}</span>${right}</div>`;
+const details=(extra='')=>`
+<div class="l">Language</div><div class="box">🇩🇪 German <span style="float:right;color:var(--t2)">⌄</span></div>
+<div class="l">Pronunciation</div><div class="box">/ˈʃaɪ̯sˌkalt/ &nbsp;<span class="pill">🔊 Berlin</span> <span class="pill">🔊 Berlin</span></div>
+<div class="l">Level</div><div class="lv"><div class="on">Seen</div><div>Recognized</div><div>Recalled</div><div>Known</div></div>
+<div class="l">Note</div><div class="box" style="color:var(--tm)">A mnemonic, a grammar tip…</div>
+<div class="l">Contexts</div><div class="ctx">🎵 amore abgrundtief · <span style="color:var(--t2)">Tiavo</span><i>so eiskalt, so <u>scheißkalt</u></i><span class="tr">So ice-cold, so damn cold</span><div class="box" style="margin-top:6px">🥶 damn cold</div></div>
+<div style="color:var(--pl);font-size:13px;margin:9px 0">⊕ Add context</div>${extra}`;
+const wiki=(short)=>`<div class="wk"><h2>German</h2><h3>Etymology</h3><div><a>scheiß-</a> + <a>kalt</a></div>
+<h3>Pronunciation</h3><div>IPA: <a>/ˈʃaɪ̯sˌkalt/</a> 🔊</div><h3>Adjective</h3><div><b>scheißkalt</b> (<i>strong nom. masc. sg.</i> <a>scheißkalter</a>, not comparable)</div>
+<ol><li><a>damn cold</a> <span class="use">+ Use</span></li></ol>${short?'':`<div style="font-family:Arial;font-size:11px;color:var(--wsub);margin:2px 0 6px 17px">Synonym: <a>arschkalt</a></div>
+<h3>Declension</h3><div class="fold">▸ Positive forms of scheißkalt</div><div class="fold">▸ Comparative forms</div><h3>Further reading</h3><div>“scheißkalt” in <i>Duden online</i></div>`}</div>`;
+const wvh=`<div class="wvh">W&nbsp; scheißkalt – Wiktionary</div>`;
+const tabs=(cls='')=>`<div class="seg ${cls}"><div class="on">📖 Wiktionary</div><div>G Google</div></div>`;
+const ph=(cap,inner)=>`<div><div class="cap">${cap}</div><div class="ph">${inner}</div></div>`;
+const opts=[
+{t:'1. Snap-to-browser with a bottom Save bar',rec:1,d:'Save is a full-width bar pinned to the bottom of the screen, always in reach of your thumb and never greyed out in a corner. When you scroll past “Add context”, the browser snaps up and takes over everything between the header and the Save bar. The header turns into ← word + tabs, so you always know which word you are saving.',
+s:[ph('Details',head('←','<span class="ic">⋮</span>')+`<div class="body">${details(tabs()+'<div style="height:8px"></div><div class="wv">'+wvh+wiki(true)+'</div>')}</div><div class="savebar"><div class="savebtn">Save word</div></div>`),
+ph('Scrolled to the bottom: browser locked full screen',`<div class="hdr" style="gap:8px"><span class="ic">←</span><span style="font-size:14px">scheißkalt</span><div class="seg segs" style="flex:1;margin-left:4px">${'<div class="on">📖</div><div>G</div>'}</div><span class="ic">⋮</span></div><div class="wv" style="flex:1;border-radius:0;border:0">${wvh}${wiki(false)}</div><div class="savebar"><div class="savebtn">Save word</div></div>`),
+ph('⋮ menu',head('←','<span class="ic">⋮</span>')+`<div class="menu"><div>↗ Open in Web tab</div><div>⧉ Copy word</div><div class="d">🗑 Delete word</div></div><div class="body dim">${details(tabs())}</div><div class="savebar dim"><div class="savebtn">Save word</div></div>`)]},
+{t:'2. Browser as a pull-up sheet, Save as a floating button',d:'The browser lives in a sheet whose tab row always peeks at the bottom of the screen. Tap a tab or keep scrolling past the details and the sheet slides up to fill the screen; drag its handle down (or press ←) to go back. Save is a floating “✓ Save” pill above the sheet.',
+s:[ph('Details (sheet peeking)',head('←','<span class="ic">⋮</span>')+`<div class="body">${details()}<div class="fab" style="bottom:12px">✓ Save</div></div><div class="peek"><div class="handle"></div>${tabs()}</div>`),
+ph('Sheet pulled up: browser full screen',`<div class="hdr dim" style="padding:8px 14px;font-size:14px"><span class="ic">←</span><span class="w">scheißkalt</span><span class="ic">⋮</span></div><div class="peek" style="flex:1;display:flex;flex-direction:column;padding-bottom:0"><div class="handle"></div><div style="display:flex;gap:6px;align-items:center;margin-bottom:6px"><span class="ic" style="font-size:16px">⌄</span><div class="seg" style="flex:1">${'<div class="on">📖 Wiktionary</div><div>G Google</div>'}</div></div><div class="wv" style="flex:1;margin:0 -12px;border-radius:0;border:0">${wvh}${wiki(false)}</div></div><div class="fab" style="bottom:16px">✓ Save</div>`),
+ph('⋮ menu',head('←','<span class="ic">⋮</span>')+`<div class="menu"><div>↗ Open in Web tab</div><div>⧉ Copy word</div><div class="d">🗑 Delete word</div></div><div class="body dim">${details()}</div><div class="peek dim"><div class="handle"></div>${tabs()}</div>`)]},
+{t:'3. Save as a check in the header, browser takes over below it',d:'Save becomes a bright ✓ button on the right of the header (filled purple, labelled “Save” until you have saved, then a check), with ⋮ next to it. Scrolling to the bottom snaps the tabs under the header and the browser fills the rest of the screen, with no bottom bar at all, so the browser gets the most room.',
+s:[ph('Details',head('←','<div class="check" style="width:auto;padding:0 10px;font-size:13px;font-weight:700">✓ Save</div><span class="ic">⋮</span>')+`<div class="body">${details(tabs()+'<div style="height:8px"></div><div class="wv">'+wvh+wiki(true)+'</div>')}</div>`),
+ph('Scrolled to the bottom: browser locked full screen',head('←','<div class="check" style="width:auto;padding:0 10px;font-size:13px;font-weight:700">✓ Save</div><span class="ic">⋮</span>')+`<div style="padding:8px 14px;flex:none">${tabs()}</div><div class="wv" style="flex:1;border-radius:0;border:0;border-top:1px solid var(--b)">${wvh}${wiki(false)}</div>`),
+ph('⋮ menu',head('←','<div class="check" style="width:auto;padding:0 10px;font-size:13px;font-weight:700">✓ Save</div><span class="ic">⋮</span>')+`<div class="menu"><div>↗ Open in Web tab</div><div>⧉ Copy word</div><div class="d">🗑 Delete word</div></div><div class="body dim">${details(tabs())}</div>`)]},
+];
+document.getElementById('out').innerHTML=opts.map(o=>`<div class="opt"><div class="olbl">${o.t}${o.rec?'<span class="rec">RECOMMENDED</span>':''}</div><div class="odesc">${o.d}</div><div class="row">${o.s.join('')}</div></div>`).join('');
+</script></body></html>

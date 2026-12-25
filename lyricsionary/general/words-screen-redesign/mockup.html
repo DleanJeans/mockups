@@ -1,0 +1,212 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+:root{--p:#6C5CE7;--pl:#A29BFE;--bg:#0F0F1A;--s:#1A1A2E;--sl:#25253D;--t:#fff;--t2:#A0A0B8;--tm:#6C6C80;--b:#2D2D44;--d:#FF6B6B;--seen:#FF6B6B;--rec:#FDCB6E;--rcl:#A3E635;--kn:#00B894}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#07070d;font-family:Inter,'Noto Color Emoji',sans-serif;color:var(--t);padding:28px}
+h1{font-size:26px;margin-bottom:6px}
+.sub{color:var(--t2);font-size:14px;margin-bottom:22px;max-width:1500px;line-height:1.45}
+.row{display:flex;gap:28px;align-items:flex-start}
+.col{width:360px}
+.col h2{font-size:18px;margin-bottom:4px}
+.col p.note{font-size:12.5px;color:var(--t2);line-height:1.45;margin-top:10px}
+.col p.tag{font-size:12px;color:var(--pl);margin-bottom:10px;height:32px}
+.phone{width:360px;height:760px;background:var(--bg);border-radius:28px;border:1px solid #2a2a3e;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.status{height:22px}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:4px 16px 8px}
+.ico{width:32px;height:32px;display:flex;align-items:center;justify-content:center;color:var(--t2);font-size:18px}
+.seg{display:flex;background:var(--s);border:1px solid var(--b);border-radius:12px;padding:3px}
+.seg span{padding:5px 16px;border-radius:9px;font-size:14px;font-weight:700;color:var(--t2)}
+.seg span.on{background:var(--p);color:#fff}
+.chips{display:flex;gap:6px;padding:0 12px 8px;overflow:hidden;white-space:nowrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border-radius:14px;background:var(--s);border:1px solid var(--b);font-size:13px;color:var(--t2);flex-shrink:0}
+.chip b{font-weight:500;color:var(--tm);font-size:12px}
+.chip.on{background:var(--p);border-color:var(--p);color:#fff}
+.chip.on b{color:#e4e0ff}
+.chip.fill{background:var(--p);border-color:var(--p);color:#fff;font-weight:700}
+.dot{width:8px;height:8px;border-radius:4px;display:inline-block;flex-shrink:0}
+.sep{width:1px;height:18px;background:var(--b);flex-shrink:0}
+.list{flex:1;overflow:hidden;padding:0 12px}
+.tabs{height:62px;border-top:1px solid var(--b);display:flex;justify-content:space-around;align-items:center;font-size:10.5px;color:var(--tm);background:#121222}
+.tabs div{text-align:center}.tabs div.on{color:var(--pl)}
+.tabs i{display:block;font-style:normal;font-size:18px;margin-bottom:2px}
+/* A rows */
+.ra{display:flex;align-items:stretch;background:var(--s);border:1px solid var(--b);border-radius:12px;margin-bottom:6px;overflow:hidden;position:relative}
+.ra .bar{width:4px;flex-shrink:0}
+.ra .in{flex:1;padding:8px 12px 8px 10px;min-width:0}
+.l1{display:flex;align-items:baseline;gap:8px}
+.w{font-size:17px;font-weight:600}
+.ipa{font-size:13px;color:var(--t2)}
+.more{font-size:10.5px;color:var(--pl);background:#6c5ce72a;border-radius:6px;padding:1px 5px;margin-left:-2px}
+.due{margin-left:auto;font-size:11.5px;color:var(--tm);white-space:nowrap}
+.due.now{color:var(--rec);font-weight:600}
+.l2{display:flex;gap:8px;margin-top:3px;font-size:13.5px;color:#d9d9e8;align-items:baseline}
+.l2 .m{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pos{color:var(--tm);font-size:12px;font-style:italic;flex-shrink:0}
+.song{margin-left:auto;color:var(--tm);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px;flex-shrink:0}
+.revbar{margin:0 12px 8px;height:36px;border-radius:10px;background:var(--p);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:14px}
+/* B */
+.dd{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px;border-radius:10px;background:var(--s);border:1px solid var(--b);font-size:13px;color:#e6e6f2;flex-shrink:0}
+.dd .car{color:var(--tm);font-size:10px}
+.rv{margin-left:auto;display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 12px;border-radius:10px;background:var(--p);font-weight:700;font-size:13px;flex-shrink:0}
+.dist{margin:2px 12px 10px}
+.dist .track{display:flex;height:6px;border-radius:3px;overflow:hidden;gap:2px}
+.dist .lab{display:flex;justify-content:space-between;font-size:11px;color:var(--t2);margin-top:5px}
+.dist .lab span{display:flex;align-items:center;gap:4px}
+.cb{background:var(--s);border:1px solid var(--b);border-radius:14px;padding:10px 12px;margin-bottom:8px;position:relative;overflow:hidden}
+.cb .top{display:flex;align-items:center;gap:8px}
+.cb .em{font-size:18px}
+.lv{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--t2);background:var(--sl);border-radius:8px;padding:2px 7px}
+.ctx{margin-top:7px;font-size:12.5px;color:var(--t2);border-left:2px solid var(--b);padding-left:8px;line-height:1.35}
+.ctx mark{background:none;color:var(--pl);font-weight:600}
+.ctx .sn{color:var(--tm);font-size:11px;display:block;margin-top:1px}
+/* C */
+.flagbtn{display:flex;align-items:center;gap:3px;font-size:20px;color:var(--t2)}
+.flagbtn small{font-size:10px}
+.lvbar{display:flex;gap:4px;padding:0 12px 8px}
+.lvbar div{flex:1;border-radius:10px;background:var(--s);border:1px solid var(--b);padding:6px 6px 7px;text-align:center;position:relative;overflow:hidden}
+.lvbar div .n{font-size:15px;font-weight:700}
+.lvbar div .k{font-size:10.5px;color:var(--t2)}
+.lvbar div .u{position:absolute;left:0;right:0;bottom:0;height:3px}
+.lvbar div.on{border-color:var(--pl);background:#26214a}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tile{background:var(--s);border:1px solid var(--b);border-radius:12px;padding:8px 10px;min-width:0;position:relative}
+.tile .w{font-size:16px}
+.tile .ipa{display:block;font-size:12px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .m{font-size:12.5px;color:#d9d9e8;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .f{display:flex;align-items:center;gap:5px;margin-top:5px;font-size:11px;color:var(--tm)}
+.tile .f .due{margin-left:auto}
+.minirev{display:flex;align-items:center;justify-content:space-between;margin:0 12px 8px;padding:0 4px 0 12px;height:38px;border-radius:12px;background:#6c5ce722;border:1px solid #6c5ce766;font-size:13px;color:#e4e0ff}
+.minirev .go{background:var(--p);border-radius:9px;padding:6px 12px;font-weight:700;color:#fff}
+/* hold */
+.hold-row{display:flex;gap:28px;margin-top:42px;align-items:flex-start}
+.hcard{width:360px}
+.hcard h3{font-size:16px;margin-bottom:4px}
+.hcard p{font-size:12.5px;color:var(--t2);line-height:1.45;margin-bottom:10px}
+.stage{background:var(--bg);border-radius:18px;border:1px solid #2a2a3e;padding:14px 12px}
+.stage .cap{font-size:11px;color:var(--tm);margin:2px 2px 6px}
+.swipewrap{position:relative;border-radius:12px;overflow:hidden;margin-bottom:12px;background:#2a1418}
+.swipewrap .ra{margin:0;transform:translateX(-92px)}
+.holdbtn{position:absolute;right:0;top:0;bottom:0;width:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;font-weight:700;color:#fff;background:#3a1a20;overflow:hidden}
+.holdbtn .fill{position:absolute;left:0;bottom:0;right:0;background:var(--d)}
+.holdbtn span,.holdbtn i{position:relative;font-style:normal}
+.ring{width:30px;height:30px;position:relative}
+.pressfill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#ff6b6b55,#ff6b6b88);z-index:0}
+.ra .in{position:relative;z-index:1}
+.hint{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:11.5px;color:#ffd0d0;font-weight:600;z-index:2}
+.toast{display:flex;align-items:center;justify-content:space-between;background:#2b2b44;border-radius:10px;padding:9px 12px;font-size:13px}
+.toast b{color:var(--pl)}
+.lkbtn{display:flex;align-items:center;justify-content:center;gap:8px;height:42px;border-radius:10px;border:1px solid #ff6b6b66;color:var(--d);font-weight:700;font-size:14px;position:relative;overflow:hidden}
+.lkbtn .fill{position:absolute;left:0;top:0;bottom:0;background:#ff6b6b33}
+.lkbtn span{position:relative}
+.cur img{width:360px;border-radius:28px;border:1px solid #2a2a3e;height:760px;object-fit:cover;object-position:top}
+</style></head><body>
+<h1>Words screen: redesign options</h1>
+<div class="sub">Same data in every phone: German, 412 saved words, 379 due. Each option fixes the three asks: filters take one or two slim rows instead of two big ones, each word shows meaning, word type, level, due time and song, and deleting takes a hold (bottom row). Multiple IPAs show as the first IPA plus a small “+1”. The filter toggle stays on the left and search on the right, as on main now.</div>
+<div class="row">
+
+<!-- CURRENT -->
+<div class="col cur"><h2>Now</h2><p class="tag">2 rows of big pills + a big Review button; 5 words visible, word + IPA only</p>
+<img src="current.jpg"></div>
+
+<!-- A -->
+<div class="col"><h2>A · Slim chips, two-line rows</h2><p class="tag">Smallest change. Two slim chip rows, slim Review bar, 2-line rows.</p>
+<div class="phone"><div class="status"></div>
+<div class="hdr"><div class="ico">⚙︎</div><div class="seg"><span class="on">Saved</span><span>Top</span></div><div class="ico">⌕</div></div>
+<div class="chips">
+ <span class="chip on">🇩🇪 German <b>412</b></span><span class="chip">🇫🇷 <b>93</b></span><span class="chip">🇮🇹 <b>21</b></span><span class="chip">🇯🇵 <b>8</b></span><span class="sep"></span><span class="chip">♫ Song</span>
+</div>
+<div class="chips">
+ <span class="chip"><span class="dot" style="background:var(--seen)"></span>352</span><span class="chip"><span class="dot" style="background:var(--rec)"></span>38</span><span class="chip"><span class="dot" style="background:var(--rcl)"></span>17</span><span class="chip"><span class="dot" style="background:var(--kn)"></span>5</span><span class="sep"></span><span class="chip">This week <b>12</b></span><span class="chip">Tricky <b>9</b></span>
+</div>
+<div class="revbar">⚡ Review 379 due words</div>
+<div class="list">
+ <div class="ra"><div class="bar" style="background:var(--seen)"></div><div class="in"><div class="l1"><span class="w">scheißkalt</span><span class="ipa">/ˈʃaɪ̯sˌkalt/</span><span class="due now">Due</span></div><div class="l2"><span class="m">freezing cold</span><span class="pos">adj</span><span class="song">♫ Bleib nachts wach</span></div></div></div>
+ <div class="ra"><div class="bar" style="background:var(--rec)"></div><div class="in"><div class="l1"><span class="w">hoch</span><span class="ipa">/hoːx/</span><span class="due">in 2 days</span></div><div class="l2"><span class="m">high, up</span><span class="pos">adv</span><span class="song">♫ Atemlos</span></div></div></div>
+ <div class="ra"><div class="bar" style="background:var(--seen)"></div><div class="in"><div class="l1"><span class="w">jag</span><span class="ipa">/jaːk/</span><span class="due now">Due</span></div><div class="l2"><span class="m">chase (jagen)</span><span class="pos">verb</span><span class="song">♫ Bleib nachts wach</span></div></div></div>
+ <div class="ra"><div class="bar" style="background:var(--rcl)"></div><div class="in"><div class="l1"><span class="w">Komma</span><span class="ipa">/ˈkɔma/</span><span class="due">in 9 days</span></div><div class="l2"><span class="m">comma</span><span class="pos">noun</span><span class="song">♫ Punkt</span></div></div></div>
+ <div class="ra"><div class="bar" style="background:var(--seen)"></div><div class="in"><div class="l1"><span class="w">Karten</span><span class="ipa">/ˈkaʁtn̩/</span><span class="more">+1</span><span class="due now">Due</span></div><div class="l2"><span class="m">cards (Karte)</span><span class="pos">noun</span><span class="song">♫ Spiel</span></div></div></div>
+ <div class="ra"><div class="bar" style="background:var(--kn)"></div><div class="in"><div class="l1"><span class="w">nachts</span><span class="ipa">/naxt͡s/</span><span class="due">Known</span></div><div class="l2"><span class="m">at night</span><span class="pos">adv</span><span class="song">♫ Bleib nachts wach</span></div></div></div>
+ <div class="ra"><div class="bar" style="background:var(--rec)"></div><div class="in"><div class="l1"><span class="w">wach</span><span class="ipa">/vax/</span><span class="due">tomorrow</span></div><div class="l2"><span class="m">awake</span><span class="pos">adj</span><span class="song">♫ Bleib nachts wach</span></div></div></div>
+ <div class="ra"><div class="bar" style="background:var(--rcl)"></div><div class="in"><div class="l1"><span class="w">Herz</span><span class="ipa">/hɛʁt͡s/</span><span class="due">in 5 days</span></div><div class="l2"><span class="m">heart</span><span class="pos">noun</span><span class="song">♫ Herzbeben</span></div></div></div>
+</div>
+<div class="tabs"><div><i>✎</i>Editor</div><div><i>◍</i>Web</div><div><i>🎓︎</i>Learn</div><div><i>♫</i>Songs</div><div class="on"><i>▤</i>Words</div></div>
+</div>
+<p class="note">Only the selected language shows its name; others are flag + count. Levels are dot + count. Header area drops from ~330 px to ~150 px, so <b>8 words</b> fit instead of 5. Left color bar = level.</p></div>
+
+<!-- B -->
+<div class="col"><h2>B · Dropdown filters, rich cards</h2><p class="tag">One row of dropdowns + level bar. Cards show the lyric line the word came from.</p>
+<div class="phone"><div class="status"></div>
+<div class="hdr"><div class="ico">⚙︎</div><div class="seg"><span class="on">Saved</span><span>Top</span></div><div class="ico">⌕</div></div>
+<div class="chips"><span class="dd">🇩🇪 German <span class="car">▼</span></span><span class="dd">All levels <span class="car">▼</span></span><span class="dd">♫ <span class="car">▼</span></span><span class="rv">⚡ 379</span></div>
+<div class="dist"><div class="track"><div style="flex:352;background:var(--seen)"></div><div style="flex:38;background:var(--rec)"></div><div style="flex:17;background:var(--rcl)"></div><div style="flex:5;background:var(--kn)"></div></div>
+<div class="lab"><span><span class="dot" style="background:var(--seen)"></span>Seen 352</span><span><span class="dot" style="background:var(--rec)"></span>Recog. 38</span><span><span class="dot" style="background:var(--rcl)"></span>Recalled 17</span><span><span class="dot" style="background:var(--kn)"></span>Known 5</span></div></div>
+<div class="list">
+ <div class="cb"><div class="top"><span class="em">🥶</span><span class="w">scheißkalt</span><span class="ipa">/ˈʃaɪ̯sˌkalt/</span><span class="due now">Due</span></div>
+  <div class="l2"><span class="lv"><span class="dot" style="background:var(--seen)"></span>Seen</span><span class="m">freezing cold</span><span class="pos">adj</span></div>
+  <div class="ctx">Draußen ist es <mark>scheißkalt</mark>, drinnen brennt das Licht<span class="sn">♫ Bleib nachts wach · Udo West</span></div></div>
+ <div class="cb"><div class="top"><span class="em">⬆️</span><span class="w">hoch</span><span class="ipa">/hoːx/</span><span class="due">in 2 days</span></div>
+  <div class="l2"><span class="lv"><span class="dot" style="background:var(--rec)"></span>Recognized</span><span class="m">high, up</span><span class="pos">adv</span></div>
+  <div class="ctx">Und wir fliegen <mark>hoch</mark> über die Stadt<span class="sn">♫ Atemlos</span></div></div>
+ <div class="cb"><div class="top"><span class="em">🏃</span><span class="w">jag</span><span class="ipa">/jaːk/</span><span class="due now">Due</span></div>
+  <div class="l2"><span class="lv"><span class="dot" style="background:var(--seen)"></span>Seen</span><span class="m">chase (jagen)</span><span class="pos">verb</span></div>
+  <div class="ctx">Ich <mark>jag</mark> die Schatten durch die Nacht<span class="sn">♫ Bleib nachts wach · Udo West</span></div></div>
+ <div class="cb"><div class="top"><span class="em">🃏</span><span class="w">Karten</span><span class="ipa">/ˈkaʁtn̩/</span><span class="more">+1</span><span class="due now">Due</span></div>
+  <div class="l2"><span class="lv"><span class="dot" style="background:var(--seen)"></span>Seen</span><span class="m">cards (Karte)</span><span class="pos">noun</span></div>
+  <div class="ctx">Leg die <mark>Karten</mark> auf den Tisch<span class="sn">♫ Spiel</span></div></div>
+</div>
+<div class="tabs"><div><i>✎</i>Editor</div><div><i>◍</i>Web</div><div><i>🎓︎</i>Learn</div><div><i>♫</i>Songs</div><div class="on"><i>▤</i>Words</div></div>
+</div>
+<p class="note">Each dropdown opens a small sheet with today's chips (languages, levels, songs, This week, Tricky, Select). The bar shows how far along the language is; tapping a segment filters that level. Cards are as tall as now but carry the most info. ~4.5 words fit.</p></div>
+
+<!-- C -->
+<div class="col"><h2>C · Level tiles, 2-column grid</h2><p class="tag">Most dense. Flag button picks the language; levels are tap-to-filter tiles.</p>
+<div class="phone"><div class="status"></div>
+<div class="hdr"><div class="flagbtn">🇩🇪<small>▼</small></div><div class="seg"><span class="on">Saved</span><span>Top</span></div><div class="ico">⌕</div></div>
+<div class="lvbar">
+ <div><span class="n">352</span><br><span class="k">Seen</span><span class="u" style="background:var(--seen)"></span></div>
+ <div><span class="n">38</span><br><span class="k">Recognized</span><span class="u" style="background:var(--rec)"></span></div>
+ <div><span class="n">17</span><br><span class="k">Recalled</span><span class="u" style="background:var(--rcl)"></span></div>
+ <div><span class="n">5</span><br><span class="k">Known</span><span class="u" style="background:var(--kn)"></span></div>
+</div>
+<div class="minirev"><span>⚡ 379 words due</span><span class="go">Review</span></div>
+<div class="list"><div class="grid">
+ <div class="tile"><span class="w">scheißkalt</span><span class="ipa">/ˈʃaɪ̯sˌkalt/</span><div class="m">freezing cold</div><div class="f"><span class="dot" style="background:var(--seen)"></span>adj<span class="due now">Due</span></div></div>
+ <div class="tile"><span class="w">hoch</span><span class="ipa">/hoːx/</span><div class="m">high, up</div><div class="f"><span class="dot" style="background:var(--rec)"></span>adv<span class="due">2d</span></div></div>
+ <div class="tile"><span class="w">jag</span><span class="ipa">/jaːk/</span><div class="m">chase (jagen)</div><div class="f"><span class="dot" style="background:var(--seen)"></span>verb<span class="due now">Due</span></div></div>
+ <div class="tile"><span class="w">Komma</span><span class="ipa">/ˈkɔma/</span><div class="m">comma</div><div class="f"><span class="dot" style="background:var(--rcl)"></span>noun<span class="due">9d</span></div></div>
+ <div class="tile"><span class="w">Karten</span><span class="ipa">/ˈkaʁtn̩/ <span class="more">+1</span></span><div class="m">cards (Karte)</div><div class="f"><span class="dot" style="background:var(--seen)"></span>noun<span class="due now">Due</span></div></div>
+ <div class="tile"><span class="w">nachts</span><span class="ipa">/naxt͡s/</span><div class="m">at night</div><div class="f"><span class="dot" style="background:var(--kn)"></span>adv<span class="due">Known</span></div></div>
+ <div class="tile"><span class="w">wach</span><span class="ipa">/vax/</span><div class="m">awake</div><div class="f"><span class="dot" style="background:var(--rec)"></span>adj<span class="due">1d</span></div></div>
+ <div class="tile"><span class="w">Herz</span><span class="ipa">/hɛʁt͡s/</span><div class="m">heart</div><div class="f"><span class="dot" style="background:var(--rcl)"></span>noun<span class="due">5d</span></div></div>
+ <div class="tile"><span class="w">Licht</span><span class="ipa">/lɪçt/</span><div class="m">light</div><div class="f"><span class="dot" style="background:var(--seen)"></span>noun<span class="due now">Due</span></div></div>
+ <div class="tile"><span class="w">Schatten</span><span class="ipa">/ˈʃatn̩/</span><div class="m">shadow</div><div class="f"><span class="dot" style="background:var(--rec)"></span>noun<span class="due">3d</span></div></div>
+ <div class="tile"><span class="w">brennt</span><span class="ipa">/bʁɛnt/</span><div class="m">burns (brennen)</div><div class="f"><span class="dot" style="background:var(--seen)"></span>verb<span class="due now">Due</span></div></div>
+ <div class="tile"><span class="w">Stadt</span><span class="ipa">/ʃtat/</span><div class="m">city, town</div><div class="f"><span class="dot" style="background:var(--rcl)"></span>noun<span class="due">6d</span></div></div>
+</div></div>
+<div class="tabs"><div><i>✎</i>Editor</div><div><i>◍</i>Web</div><div><i>🎓︎</i>Learn</div><div><i>♫</i>Songs</div><div class="on"><i>▤</i>Words</div></div>
+</div>
+<p class="note">The flag button replaces the filter toggle and opens languages + song + extra filters. Level tiles double as stats. ~12 words fit; song name moves to Look Up. On a tablet the grid goes to 3–4 columns.</p></div>
+</div>
+
+<!-- HOLD TO DELETE -->
+<div class="hold-row">
+<div class="hcard"><h3>Delete 1 · Swipe, then hold the button <span style="color:var(--pl);font-size:12px">(recommended)</span></h3>
+<p>Swipe left as now; the red button says “Hold” and fills up from the bottom over ~0.8 s with a buzz at the end. A tap only shakes it and shows “Hold to delete”. Undo toast stays.</p>
+<div class="stage"><div class="cap">holding, 60%</div>
+<div class="swipewrap"><div class="ra"><div class="bar" style="background:var(--seen)"></div><div class="in"><div class="l1"><span class="w">scheißkalt</span><span class="ipa">/ˈʃaɪ̯sˌkalt/</span></div><div class="l2"><span class="m">freezing cold</span><span class="pos">adj</span></div></div></div>
+<div class="holdbtn"><div class="fill" style="height:60%"></div><i>🗑</i><span>Hold</span></div></div>
+<div class="toast"><span>Deleted “hoch”</span><b>UNDO</b></div></div></div>
+
+<div class="hcard"><h3>Delete 2 · Hold the card itself</h3>
+<p>Press and hold any card: red fills it left to right (~1 s), release early to cancel. No swipe needed, but a long press can't be used for anything else later (e.g. starting Select).</p>
+<div class="stage"><div class="cap">holding, 70%</div>
+<div class="ra" style="margin-bottom:12px"><div class="pressfill" style="width:70%"></div><div class="bar" style="background:var(--seen);position:relative;z-index:1"></div><div class="in"><div class="l1"><span class="w">scheißkalt</span><span class="ipa">/ˈʃaɪ̯sˌkalt/</span></div><div class="l2"><span class="m">freezing cold</span><span class="pos">adj</span></div></div><span class="hint">Keep holding to delete</span></div>
+<div class="toast"><span>Deleted “hoch”</span><b>UNDO</b></div></div></div>
+
+<div class="hcard"><h3>Delete 3 · Hold button in Look Up</h3>
+<p>Swipe-to-delete goes away; the word's Look Up page gets a “Hold to delete” button at the bottom. Safest, but deleting takes a page open. Bulk delete in Select would use the same hold button.</p>
+<div class="stage"><div class="cap">Look Up page, bottom, holding 45%</div>
+<div class="lkbtn"><div class="fill" style="width:45%"></div><span>🗑 Hold to delete word</span></div></div></div>
+</div>
+</body></html>

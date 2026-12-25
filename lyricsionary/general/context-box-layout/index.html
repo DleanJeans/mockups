@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--bg:#0F0F1A;--s:#1A1A2E;--sl:#25253D;--t:#fff;--t2:#A0A0B8;--tm:#6C6C80;--b:#2D2D44;--p:#6C5CE7;--pl:#A29BFE}
+body{background:var(--bg);color:var(--t);font-family:Roboto,system-ui,sans-serif;margin:0;padding:16px;display:flex;gap:20px}
+.col{width:340px}
+h2{font-size:15px;margin:0 0 4px;color:var(--pl)} p.d{font-size:12px;color:var(--t2);margin:0 0 10px;min-height:46px}
+.lbl{font-size:15px;margin:10px 0 8px}
+.ctx{background:var(--s);border:1px solid var(--b);border-radius:10px;padding:12px 14px;margin-bottom:6px}
+.ctx .o{font-style:italic;font-size:15px}.ctx .o u{font-style:italic}
+.ctx .tr{font-style:italic;color:var(--t2);font-size:13px;margin-top:4px}.ctx .tr span{background:#3a2f7a;color:#fff;border-radius:4px;padding:0 3px}
+.row{display:flex;gap:8px;align-items:stretch}
+.f{background:var(--s);border:1px solid var(--b);border-radius:10px;height:44px;box-sizing:border-box;display:flex;align-items:center;padding:0 10px;font-size:15px;white-space:nowrap;overflow:hidden}
+.ph{color:var(--tm)} .emoji{width:44px;justify-content:center;padding:0;flex:none}
+.ipa{flex:1}.def{flex:1.5}
+.chip{display:inline-flex;gap:3px;align-items:center;border:1px solid var(--b);background:var(--s);border-radius:10px;padding:3px 8px;font-size:12px;color:var(--t2);margin-top:6px}
+.state{font-size:11px;color:var(--tm);margin:12px 0 2px}
+/* B */
+.fl{display:flex;flex-direction:column}.fl small{font-size:11px;color:var(--tm);margin:0 0 3px 2px}
+/* C */
+.seg{display:flex;background:var(--s);border:1px solid var(--b);border-radius:10px;height:44px;overflow:hidden}
+.seg>div{display:flex;align-items:center;padding:0 10px;font-size:15px;white-space:nowrap;overflow:hidden}
+.seg .e{width:44px;justify-content:center;padding:0;border-right:1px solid var(--b)}
+.seg .i{flex:1;border-right:1px solid var(--b)}.seg .m{flex:1.5}
+/* D */
+.drow{display:flex;gap:8px}.drow .def{flex:1}
+.ipa2{font-size:13px;color:var(--t2);margin-top:6px;display:flex;gap:6px;align-items:center}
+.ipa2 .pill{border:1px dashed var(--b);border-radius:10px;padding:3px 8px;color:var(--tm)}
+.ipa2 .pill.set{border-style:solid;color:var(--t2)}
+</style></head><body>
+<script>
+const ctx=`<div class="lbl">Contexts</div><div class="ctx"><div class="o">Il faut des rires, il faut des <u>pleurs</u></div><div class="tr">We need laughter, we need <span>tears</span></div></div>`;
+const chip=`<span class="chip">noun ⌄</span>`;
+const opts=[
+['A · Same height, short placeholder','Smallest fix. All three boxes 44 tall, IPA placeholder becomes "IPA" (or the looked-up IPA), single line.',
+ (ipa,e)=>`<div class="row"><div class="f emoji">${e||'<span class=ph>☺</span>'}</div><div class="f ipa">${ipa||'<span class=ph>IPA</span>'}</div><div class="f def">tears</div></div>${chip}`],
+['B · Tiny labels above','Like A, plus small Emoji / IPA / Meaning labels, so the placeholder can stay an example.',
+ (ipa,e)=>`<div class="row"><div class="fl" style="flex:none"><small>Emoji</small><div class="f emoji">${e||'<span class=ph>☺</span>'}</div></div><div class="fl ipa"><small>IPA</small><div class="f">${ipa||'<span class=ph>/…/</span>'}</div></div><div class="fl def"><small>Meaning</small><div class="f">tears</div></div></div>${chip}`],
+['C · One joined bar','The three fields become one box split by dividers, so they can never be different heights.',
+ (ipa,e)=>`<div class="seg"><div class="e">${e||'<span class=ph>☺</span>'}</div><div class="i">${ipa||'<span class=ph>IPA</span>'}</div><div class="m">tears</div></div>${chip}`],
+['D · Meaning gets the room, IPA moves down','Emoji + meaning on the row; IPA becomes a small pill next to the word-type chip.',
+ (ipa,e)=>`<div class="drow"><div class="f emoji">${e||'<span class=ph>☺</span>'}</div><div class="f def">tears</div></div><div class="ipa2">${chip.replace('chip"','chip" style="margin:0"')}<span class="pill ${ipa?'set':''}">${ipa||'+ IPA'}</span></div>`],
+];
+document.write(opts.map(([t,d,f])=>`<div class="col"><h2>${t}</h2><p class="d">${d}</p><div class="state">No IPA, no emoji</div>${ctx}${f('','')}<div class="state">Filled</div>${ctx}${f('/plœʁ/','😢')}</div>`).join(''));
+</script></body></html>

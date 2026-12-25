@@ -1,0 +1,136 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--bg:#0F0F1A;--sf:#1A1A2E;--sl:#25253D;--bd:#2D2D44;--tx:#fff;--t2:#A0A0B8;--tm:#6C6C80;--pr:#6C5CE7;--pl:#A29BFE;--seen:#FF6B6B;--rec:#FDCB6E;--rcl:#A3E635;--kn:#00B894}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#05050a;font-family:"Google Sans","Product Sans",Roboto,Arial,sans-serif;color:var(--tx);padding:24px;display:flex;gap:28px;flex-wrap:wrap;width:max-content}
+.col{display:flex;flex-direction:column;gap:12px;width:360px}
+.cap{font-size:15px;font-weight:700}.cap small{display:block;font-weight:400;color:var(--t2);font-size:12.5px;margin-top:4px;line-height:1.4}
+.ph{width:360px;height:760px;background:var(--bg);border-radius:28px;overflow:hidden;position:relative;border:1px solid #222238}
+.status{height:28px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:8px 16px}
+.flagbtn{display:flex;align-items:center;gap:4px;font-size:22px}
+.seg{display:flex;background:var(--sf);border-radius:20px;padding:3px}.seg span{padding:6px 16px;border-radius:16px;font-size:14px;color:var(--t2)}.seg .on{background:var(--pr);color:#fff;font-weight:700}
+svg{display:block}
+.lb{padding:6px 16px 0}.track{display:flex;gap:2px;height:8px;border-radius:4px;overflow:hidden}.labels{display:flex;justify-content:space-between;font-size:12px;color:var(--t2);margin-top:7px}.labels b{color:#fff;font-weight:400}.dot{display:inline-block;width:7px;height:7px;border-radius:4px;margin-right:4px}
+.tb{display:flex;gap:8px;padding:12px 16px}.chip{border:1px solid var(--bd);border-radius:10px;padding:7px 10px;font-size:13px;color:#fff;display:flex;gap:6px;align-items:center}.bolt{margin-left:auto;background:var(--pr);border-radius:10px;padding:7px 12px;font-size:13px;font-weight:700}
+.card{margin:0 16px 10px;background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:11px 14px}.card .w{font-size:17px;font-weight:700}.card .ipa{color:var(--t2);font-size:13px;margin-left:6px;font-weight:400}.card .m{font-size:13.5px;margin-top:5px;display:flex;gap:8px;align-items:center}.pill{font-size:11px;border-radius:8px;padding:2px 7px;background:var(--sl);color:var(--t2)}.card .l{font-size:13px;color:#ddd;margin-top:6px}.card .l b{color:var(--pl)}
+.nav{position:absolute;left:0;right:0;bottom:0;background:var(--sf);border-top:1px solid var(--bd)}.navrow{display:flex;justify-content:space-around;padding:8px 0 6px;font-size:10.5px;color:var(--tm)}.navrow div{display:flex;flex-direction:column;align-items:center;gap:3px}.navrow .on{color:var(--pl)}
+.sys{height:22px;display:flex;justify-content:center;align-items:center}.sys i{width:110px;height:4px;border-radius:2px;background:#666}
+.lvl{display:inline-flex;align-items:center;gap:4px;background:rgba(108,92,231,.18);border:1px solid var(--pr);color:var(--pl);font-weight:700;border-radius:10px;padding:3px 8px;font-size:13px}
+.strip{margin:10px 16px 0;padding:10px 12px;background:var(--sf);border:1px solid var(--bd);border-radius:12px}
+.srow{display:flex;justify-content:space-between;font-size:12.5px;color:var(--t2)}.srow b{color:#fff}
+.bar{height:6px;background:var(--sl);border-radius:3px;margin-top:8px;overflow:hidden;display:flex}
+.ladder{display:flex;gap:3px;margin-top:9px}.ladder div{flex:1;text-align:center;font-size:11px;color:var(--tm)}.ladder .s{height:22px;border-radius:6px;background:var(--sl);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--tm);position:relative;overflow:hidden}
+.ladder .done .s{background:var(--pr);color:#fff}.ladder .cur .s{background:var(--sl);color:#fff;outline:1.5px solid var(--pl)}
+.ring{position:relative;width:40px;height:40px}.ring .f{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px}.ring .badge{position:absolute;right:-8px;bottom:-4px;background:var(--pr);color:#fff;font-size:10px;font-weight:700;border-radius:7px;padding:1px 5px;border:2px solid var(--bg)}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--sf);border-radius:20px 20px 0 0;border-top:1px solid var(--bd);padding:10px 18px 0}
+.grab{width:36px;height:4px;border-radius:2px;background:var(--bd);margin:0 auto 12px}
+.h{display:flex;align-items:center;justify-content:space-between}.h .t{font-size:18px;font-weight:700;display:flex;gap:8px;align-items:center}
+.big{display:flex;align-items:baseline;gap:10px;margin-top:14px}.big .L{font-size:40px;font-weight:700;color:var(--pl)}.big .d{font-size:13px;color:var(--t2);line-height:1.4}
+.rung{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--bd);font-size:14px}.rung:last-child{border:0}.rung .k{width:30px;font-weight:700}.rung .n{margin-left:auto;color:var(--t2);font-size:13px}.rung.reached .k{color:var(--pl)}.rung.future{color:var(--tm)}.rung.future .k{color:var(--tm)}
+.note{font-size:12px;color:var(--t2);line-height:1.45;margin-top:10px;display:flex;gap:6px}
+.modal{position:absolute;left:0;right:0;bottom:0;background:var(--sf);border-radius:20px 20px 0 0;padding:16px 18px 0}
+.lrow{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--bd)}.lrow:last-of-type{border:0}.lrow .fl{font-size:24px}.lrow .nm{font-size:15px;font-weight:700}.lrow .sub{font-size:12px;color:var(--t2);margin-top:3px;display:flex;gap:6px;align-items:center}.lrow .due{margin-left:auto;font-size:13px;color:var(--t2)}
+.mini{width:70px;height:4px;background:var(--sl);border-radius:2px;overflow:hidden;display:inline-block}.mini i{display:block;height:100%;background:var(--pl)}
+.sidebar{position:absolute;inset:0 60px 0 0;background:var(--sf);padding:44px 18px 0;border-right:1px solid var(--bd)}
+.sec{font-size:11px;letter-spacing:.8px;color:var(--tm);margin:18px 0 6px;text-transform:uppercase}
+</style></head><body>
+<!-- ICONS -->
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="#A0A0B8" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="chevr" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="#6C6C80" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#A0A0B8" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="#A0A0B8" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="note" viewBox="0 0 24 24"><path d="M9 18V5l10-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="16" r="2.5" fill="currentColor"/></symbol>
+<symbol id="filt" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="#fff"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#A0A0B8" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#A0A0B8" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="#A0A0B8" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="ladder" viewBox="0 0 24 24"><path d="M4 20h4v-5h4v-5h4V5h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+<symbol id="school" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z M6 11v5c3 2 9 2 12 0v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<template id="nav"><div class="nav"><div class="navrow">
+<div><svg width="20" height="20"><use href="#edit"/></svg>Editor</div><div><svg width="20" height="20"><use href="#globe"/></svg>Web</div><div><svg width="20" height="20"><use href="#school"/></svg>Learn</div><div><svg width="20" height="20"><use href="#note"/></svg>Songs</div><div class="on"><svg width="20" height="20"><use href="#book"/></svg>Words</div>
+</div><div class="sys"><i></i></div></div></template>
+<template id="levelbar"><div class="lb"><div class="track"><i style="flex:310;background:var(--seen)"></i><i style="flex:420;background:var(--rec)"></i><i style="flex:980;background:var(--rcl)"></i><i style="flex:1160;background:var(--kn)"></i></div>
+<div class="labels"><span><i class="dot" style="background:var(--seen)"></i>Seen <b>310</b></span><span><i class="dot" style="background:var(--rec)"></i>Recognized <b>420</b></span><span><i class="dot" style="background:var(--rcl)"></i>Recalled <b>980</b></span><span><i class="dot" style="background:var(--kn)"></i>Known <b>1,160</b></span></div></div></template>
+<template id="toolbar"><div class="tb"><div class="chip"><svg width="15" height="15" style="color:#fff"><use href="#note"/></svg>All songs<svg width="14" height="14"><use href="#chev"/></svg></div><div class="chip"><svg width="15" height="15" style="color:#fff"><use href="#filt"/></svg>Filters<svg width="14" height="14"><use href="#chev"/></svg></div><div class="bolt" style="display:flex;gap:4px;align-items:center"><svg width="14" height="14"><use href="#bolt"/></svg>18</div></div></template>
+<template id="cards">
+<div class="card"><div class="w">scheißkalt<span class="ipa">/ˈʃaɪ̯s.kalt/</span></div><div class="m"><span class="pill" style="color:var(--seen)">Seen</span>freezing cold</div><div class="l">Draußen ist es <b>scheißkalt</b>, drinnen brennt das Licht</div></div>
+<div class="card"><div class="w">hoch<span class="ipa">/hoːx/</span></div><div class="m"><span class="pill" style="color:var(--rec)">Recognized</span>high, up</div><div class="l">Und wir fliegen <b>hoch</b> über die Stadt</div></div>
+<div class="card"><div class="w">Herz<span class="ipa">/hɛʁt͡s/</span></div><div class="m"><span class="pill" style="color:var(--rcl)">Recalled</span>heart</div><div class="l">Mein <b>Herz</b> schlägt nur für dich</div></div>
+<div class="card"><div class="w">jagen<span class="ipa">/ˈjaːɡn̩/</span></div><div class="m"><span class="pill" style="color:var(--kn)">Known</span>to chase</div><div class="l">Ich <b>jag</b> die Schatten durch die Nacht</div></div>
+</template>
+<template id="seg"><div class="seg"><span class="on">Saved</span><span>Top</span></div><svg width="22" height="22"><use href="#search"/></svg></template>
+
+<!-- OPTION A -->
+<div class="col"><div class="cap">A. Level chip + progress strip<small>A B1 chip beside the flag. A strip under the level bar shows how far to B2. Tap either for the ladder sheet.</small></div>
+<div class="ph"><div class="status"></div>
+<div class="top"><div style="display:flex;align-items:center;gap:8px"><div class="flagbtn">🇩🇪<svg width="14" height="14"><use href="#chev"/></svg></div><span class="lvl">B1</span></div><div style="display:flex;gap:14px;align-items:center" data-t="seg"></div></div>
+<div data-t="levelbar"></div>
+<div class="strip"><div class="srow"><span><b>B1</b> · 2,140 words mastered</span><span>860 to <b>B2</b></span></div>
+<div class="bar"><i style="width:14%;background:var(--pl)"></i></div></div>
+<div data-t="toolbar"></div><div data-t="cards"></div><div data-t="nav"></div></div></div>
+
+<!-- OPTION B -->
+<div class="col"><div class="cap">B. Ladder card<small>All six steps always on screen under the level bar, the current one filling up. Clearest, but takes the most room.</small></div>
+<div class="ph"><div class="status"></div>
+<div class="top"><div class="flagbtn">🇩🇪<svg width="14" height="14"><use href="#chev"/></svg></div><div style="display:flex;gap:14px;align-items:center" data-t="seg"></div></div>
+<div data-t="levelbar"></div>
+<div class="strip"><div class="srow"><span>Vocabulary ≈ <b>B1</b></span><span><b>2,140</b> / 3,000 to B2</span></div>
+<div class="ladder">
+<div class="done"><div class="s">A1</div></div><div class="done"><div class="s">A2</div></div><div class="done"><div class="s">B1</div></div>
+<div class="cur"><div class="s"><i style="position:absolute;left:0;top:0;bottom:0;width:14%;background:rgba(162,155,254,.45)"></i><span style="position:relative">B2</span></div></div><div><div class="s">C1</div></div><div><div class="s">C2</div></div></div></div>
+<div data-t="toolbar"></div><div data-t="cards"></div><div data-t="nav"></div></div></div>
+
+<!-- OPTION C -->
+<div class="col"><div class="cap">C. Ring on the flag<small>The flag button gets a progress ring to the next level and a small B1 badge. No new rows; tap for the ladder sheet.</small></div>
+<div class="ph"><div class="status"></div>
+<div class="top"><div class="flagbtn"><div class="ring"><svg width="40" height="40" viewBox="0 0 40 40" style="position:absolute;inset:0"><circle cx="20" cy="20" r="17" fill="none" stroke="#25253D" stroke-width="3"/><circle cx="20" cy="20" r="17" fill="none" stroke="#A29BFE" stroke-width="3" stroke-dasharray="15 107" stroke-linecap="round" transform="rotate(-90 20 20)"/></svg><div class="f">🇩🇪</div><div class="badge">B1</div></div><svg width="14" height="14" style="margin-left:6px"><use href="#chev"/></svg></div><div style="display:flex;gap:14px;align-items:center" data-t="seg"></div></div>
+<div data-t="levelbar"></div>
+<div data-t="toolbar"></div><div data-t="cards"></div><div data-t="nav"></div></div></div>
+
+<!-- SHEET -->
+<div class="col" id="sheetcol"><div class="cap">Ladder sheet (all options)<small>Opens from the chip, strip, card or ring. Explains what counts and what's on the way.</small></div>
+<div class="ph"><div class="status"></div>
+<div class="top"><div style="display:flex;align-items:center;gap:8px"><div class="flagbtn">🇩🇪<svg width="14" height="14"><use href="#chev"/></svg></div><span class="lvl">B1</span></div><div style="display:flex;gap:14px;align-items:center" data-t="seg"></div></div>
+<div data-t="levelbar"></div><div data-t="toolbar"></div><div data-t="cards"></div><div data-t="nav"></div>
+<div class="dim"></div>
+<div class="sheet"><div class="grab"></div>
+<div class="h"><div class="t">🇩🇪 German vocabulary</div><svg width="22" height="22"><use href="#close"/></svg></div>
+<div class="big"><div class="L">B1</div><div class="d"><b style="color:#fff">2,140</b> words Recalled or Known<br>860 more to reach B2</div></div>
+<div class="bar" style="height:8px"><i style="width:71.3%;background:var(--pl)"></i><i style="width:14%;background:rgba(253,203,110,.55)"></i></div>
+<div class="srow" style="margin-top:6px;font-size:11.5px"><span><i class="dot" style="background:var(--pl)"></i>Mastered</span><span><i class="dot" style="background:var(--rec)"></i>420 Recognized on the way</span></div>
+<div style="margin-top:8px">
+<div class="rung reached"><span class="k">A1</span><svg width="16" height="16" style="color:var(--pl)"><use href="#check"/></svg><span class="n">500</span></div>
+<div class="rung reached"><span class="k">A2</span><svg width="16" height="16" style="color:var(--pl)"><use href="#check"/></svg><span class="n">1,000</span></div>
+<div class="rung reached"><span class="k">B1</span><svg width="16" height="16" style="color:var(--pl)"><use href="#check"/></svg><span class="n">2,000</span></div>
+<div class="rung"><span class="k">B2</span><span class="mini"><i style="width:14%"></i></span><span class="n">3,000</span></div>
+<div class="rung future"><span class="k">C1</span><span class="n">4,000</span></div>
+<div class="rung future"><span class="k">C2</span><span class="n">5,000</span></div></div>
+<div class="note"><svg width="15" height="15" style="flex:none"><use href="#info"/></svg>A rough estimate of vocabulary only, not grammar, listening or speaking. Each word counts once with its forms; ignored words don't count.</div>
+<div style="height:calc(16px + 22px)"></div></div></div></div>
+
+<!-- REVIEW PICKER + SIDEBAR -->
+<div class="col"><div class="cap">Review picker<small>Each language row shows its level and progress to the next one beside the due count.</small></div>
+<div class="ph"><div class="status"></div><div data-t="cards" style="margin-top:60px"></div><div class="dim"></div>
+<div class="modal"><div class="h"><div class="t" style="font-size:17px">Which language?</div><svg width="22" height="22"><use href="#close"/></svg></div>
+<div class="lrow"><span class="fl">🇩🇪</span><div><div class="nm">German <span class="lvl" style="font-size:11px;padding:1px 6px;margin-left:4px">B1</span></div><div class="sub"><span class="mini"><i style="width:14%"></i></span>860 to B2</div></div><span class="due">18 due</span><svg width="18" height="18"><use href="#chevr"/></svg></div>
+<div class="lrow"><span class="fl">🇫🇷</span><div><div class="nm">French <span class="lvl" style="font-size:11px;padding:1px 6px;margin-left:4px">A2</span></div><div class="sub"><span class="mini"><i style="width:56%"></i></span>440 to B1</div></div><span class="due">7 due</span><svg width="18" height="18"><use href="#chevr"/></svg></div>
+<div class="lrow"><span class="fl">🇯🇵</span><div><div class="nm">Japanese <span class="lvl" style="font-size:11px;padding:1px 6px;margin-left:4px;color:var(--t2);border-color:var(--bd);background:none">Pre-A1</span></div><div class="sub"><span class="mini"><i style="width:30%"></i></span>560 to A1</div></div><span class="due">3 due</span><svg width="18" height="18"><use href="#chevr"/></svg></div>
+<div style="height:calc(16px + 22px)"></div></div></div></div>
+
+<div class="col"><div class="cap">Sidebar (optional)<small>A Levels section in the sidebar's progress, one row per language.</small></div>
+<div class="ph"><div class="status"></div><div data-t="cards" style="margin-top:60px"></div><div class="dim"></div>
+<div class="sidebar"><div style="font-size:18px;font-weight:700">Lyricsionary</div>
+<div class="sec">Vocabulary level</div>
+<div class="lrow"><span class="fl" style="font-size:20px">🇩🇪</span><div style="flex:1"><div class="srow"><b>German</b><span class="lvl" style="font-size:11px;padding:1px 6px">B1</span></div><div class="bar" style="height:4px;margin-top:6px"><i style="width:14%;background:var(--pl)"></i></div><div class="sub">2,140 words · 860 to B2</div></div></div>
+<div class="lrow"><span class="fl" style="font-size:20px">🇫🇷</span><div style="flex:1"><div class="srow"><b>French</b><span class="lvl" style="font-size:11px;padding:1px 6px">A2</span></div><div class="bar" style="height:4px;margin-top:6px"><i style="width:56%;background:var(--pl)"></i></div><div class="sub">1,560 words · 440 to B1</div></div></div>
+<div class="lrow"><span class="fl" style="font-size:20px">🇯🇵</span><div style="flex:1"><div class="srow"><b>Japanese</b><span class="lvl" style="font-size:11px;padding:1px 6px;color:var(--t2);border-color:var(--bd);background:none">Pre-A1</span></div><div class="bar" style="height:4px;margin-top:6px"><i style="width:30%;background:var(--pl)"></i></div><div class="sub">240 words · 560 to A1</div></div></div>
+</div></div></div>
+<script>
+document.querySelectorAll('[data-t]').forEach(el=>{const t=document.getElementById(el.dataset.t);el.append(t.content.cloneNode(true));if(el.dataset.t==='nav'||el.dataset.t==='levelbar'||el.dataset.t==='toolbar'||el.dataset.t==='cards'){while(el.firstChild)el.parentNode.insertBefore(el.firstChild,el);el.remove()}});
+</script></body></html>

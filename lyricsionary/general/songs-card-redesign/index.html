@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--bg:#0F0F1A;--s:#1A1A2E;--sl:#25253D;--t:#fff;--t2:#A0A0B8;--m:#6C6C80;--b:#2D2D44;--p:#6C5CE7;--pl:#A29BFE;--r:#FF6B6B;--y:#FDCB6E;--lg:#55EFC4;--g:#00B894}
+*{box-sizing:border-box;margin:0}body{background:#07070d;font-family:-apple-system,Roboto,sans-serif;color:var(--t);padding:20px;display:flex;gap:20px;align-items:flex-start;width:max-content}
+.col{width:380px;background:var(--bg);border-radius:18px;padding:16px 14px}
+h2{font-size:17px;margin-bottom:4px}.sub{color:var(--t2);font-size:12.5px;margin-bottom:14px;line-height:1.35;min-height:52px}
+.card{background:var(--s);border:1px solid var(--b);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.title{font-size:18px;font-weight:600}.artist{color:var(--t2);font-size:14px;margin-top:2px}
+.muted{color:var(--m);font-size:13px}.row{display:flex;align-items:center;gap:6px}
+.fav{width:14px;height:14px;border-radius:50%;background:#fff;display:inline-block}
+.bar{display:flex;height:4px;border-radius:2px;overflow:hidden;gap:1px;background:var(--b)}
+.btn{display:flex;align-items:center;gap:4px;border:1px solid var(--b);border-radius:10px;padding:5px 10px;color:var(--pl);font-size:14px}
+.chev{color:var(--m);font-size:20px}
+.pill{background:var(--sl);border-radius:8px;padding:2px 7px;font-size:12px;color:var(--t2)}
+</style></head><body>
+<script>
+const songs=[{t:'Kurztrip',a:'Udo West',w:'178/353',pc:50,lv:[22,4,2,23],due:23,gap:3},{t:'Hotpants für Männer',a:'Udo West',w:'124/141',pc:87,lv:[45,1,1,10],due:47,gap:1}];
+const bar=(lv,w)=>`<div class="bar" style="width:${w}">${lv.map((n,i)=>n?`<div style="flex:${n};background:${['var(--r)','var(--y)','var(--lg)','var(--g)'][i]}"></div>`:'').join('')}</div>`;
+const flags='🇩🇪 <span class="muted">→</span> 🇬🇧';
+const opts=[
+['E · Ring + full bar + footer','C\'s ring, title, flags and stats, with the full-width level bar under them and A\'s labelled action footer at the bottom. The whole card opens the song.',
+s=>`<div class="row" style="gap:14px"><div style="width:54px;height:54px;border-radius:50%;background:conic-gradient(var(--g) ${s.pc}%,var(--b) 0);display:flex;align-items:center;justify-content:center;flex:none"><div style="width:44px;height:44px;border-radius:50%;background:var(--s);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600">${s.pc}%</div></div>
+<div style="flex:1;min-width:0"><div class="title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${s.t}</div><div class="artist">${s.a} <span style="font-size:13px;margin-left:4px">${flags}</span></div>
+<div class="muted" style="margin-top:4px;font-size:12px">${s.w} words · ${s.lv[2]+s.lv[3]}/${s.lv.reduce((a,b)=>a+b)} recalled</div></div></div>
+<div style="margin-top:12px">${bar(s.lv,'100%')}</div>
+<div class="row" style="border-top:1px solid var(--b);margin:12px -16px -4px;padding:10px 16px 0;gap:10px"><div class="btn" style="flex:1;justify-content:center">⚡ Review ${s.due}</div><div class="btn" style="flex:1;justify-content:center">✎ Fill in ${s.gap}</div></div>`],
+['A · Action footer','Info on top, flags beside the title. The two buttons become a full-width footer under a divider, labelled so they say what they do. No chevron, the whole card opens the song.',
+s=>`<div class="row" style="justify-content:space-between"><div class="title">${s.t}</div><div style="font-size:15px">${flags}</div></div>
+<div class="artist">${s.a}</div>
+<div class="row" style="margin-top:8px"><span class="fav"></span><span class="muted">${s.w} words (${s.pc}%)</span></div>
+<div class="row" style="margin-top:6px">${bar(s.lv,'140px')}<span class="muted" style="font-size:12px">${s.lv[2]+s.lv[3]}/${s.lv.reduce((a,b)=>a+b)} recalled</span></div>
+<div class="row" style="border-top:1px solid var(--b);margin:12px -16px -4px;padding:10px 16px 0;gap:10px"><div class="btn" style="flex:1;justify-content:center">⚡ Review ${s.due}</div><div class="btn" style="flex:1;justify-content:center">✎ Fill in ${s.gap}</div></div>`],
+['B · Corner badges','Same layout as now, but the buttons shrink into small badges in the top-right corner beside the title. The text gets the full width, so nothing wraps.',
+s=>`<div class="row" style="justify-content:space-between;align-items:flex-start"><div><div class="title">${s.t.length>12?s.t.slice(0,11)+'…':s.t}</div><div class="artist">${s.a}</div></div>
+<div class="row" style="gap:6px"><div class="btn" style="padding:3px 8px;font-size:13px">⚡ ${s.due}</div><div class="btn" style="padding:3px 8px;font-size:13px">✎ ${s.gap}</div></div></div>
+<div class="row" style="margin-top:8px"><span class="fav"></span><span class="muted">${s.w} words (${s.pc}%)</span><span style="font-size:15px;margin-left:4px">${flags}</span></div>
+<div class="row" style="margin-top:6px">${bar(s.lv,'160px')}<span class="muted" style="font-size:12px">${s.lv[2]+s.lv[3]}/${s.lv.reduce((a,b)=>a+b)} recalled</span></div>`],
+['C · Progress ring','A big % on the left shows how much of the song you know at a glance. Words, recalled and flags fold into one muted line. Buttons stack on the right.',
+s=>`<div class="row" style="gap:14px"><div style="width:54px;height:54px;border-radius:50%;background:conic-gradient(var(--g) ${s.pc}%,var(--b) 0);display:flex;align-items:center;justify-content:center;flex:none"><div style="width:44px;height:44px;border-radius:50%;background:var(--s);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600">${s.pc}%</div></div>
+<div style="flex:1;min-width:0"><div class="title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${s.t}</div><div class="artist">${s.a} <span style="font-size:13px;margin-left:4px">${flags}</span></div>
+<div class="muted" style="margin-top:4px;font-size:12px">${s.w} words · ${s.lv[2]+s.lv[3]} recalled</div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><div class="btn" style="padding:3px 8px;font-size:13px">⚡ ${s.due}</div><div class="btn" style="padding:3px 8px;font-size:13px">✎ ${s.gap}</div></div></div>
+<div style="margin-top:10px">${bar(s.lv,'100%')}</div>`],
+['D · Full-width bar + chips','Title and flags on top. The level bar runs the full width of the card. Stats and actions share one bottom row: muted stats on the left, compact chips on the right.',
+s=>`<div class="row" style="justify-content:space-between"><div class="title">${s.t}</div><span class="chev">›</span></div>
+<div class="row" style="justify-content:space-between"><div class="artist">${s.a}</div><div style="font-size:14px">${flags}</div></div>
+<div style="margin:10px 0 8px">${bar(s.lv,'100%')}</div>
+<div class="row" style="justify-content:space-between"><div class="row"><span class="fav"></span><span class="muted" style="font-size:12px">${s.pc}% · ${s.lv[2]+s.lv[3]}/${s.lv.reduce((a,b)=>a+b)} recalled</span></div>
+<div class="row" style="gap:6px"><div class="btn" style="padding:3px 8px;font-size:13px">⚡ ${s.due}</div><div class="btn" style="padding:3px 8px;font-size:13px">✎ ${s.gap}</div></div></div>`],
+];
+const only=location.hash.slice(1);document.write(opts.filter(o=>!only||o[0][0]===only).map(([h,d,f])=>`<div class="col"><h2>${h}</h2><div class="sub">${d}</div>${songs.map(s=>`<div class="card">${f(s)}</div>`).join('')}</div>`).join(''));
+</script></body></html>

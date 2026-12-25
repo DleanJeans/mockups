@@ -1,0 +1,115 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--bg:#0F0F1A;--sf:#1A1A2E;--sl:#25253D;--bd:#2D2D44;--tx:#fff;--t2:#A0A0B8;--tm:#6C6C80;--pr:#6C5CE7;--pl:#A29BFE;--red:#FF6B6B;--yel:#FDCB6E;--lime:#A3E635;--grn:#00B894;--org:#F0932B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#05050a;font-family:"Google Sans","Product Sans",Roboto,Arial,sans-serif;color:var(--tx);padding:24px;display:flex;gap:28px;width:max-content}
+.col{display:flex;flex-direction:column;gap:12px;width:360px}
+.cap{font-size:15px;font-weight:700}.cap small{display:block;font-weight:400;color:var(--t2);font-size:12.5px;margin-top:4px;line-height:1.4}
+.ph{width:360px;height:780px;background:var(--bg);border-radius:28px;overflow:hidden;position:relative;border:1px solid #222238}
+.status{height:26px}
+svg{display:block;flex:none}
+.hdr{display:flex;align-items:center;gap:10px;padding:6px 16px 10px}
+.w{font-size:26px;font-weight:700}.ipa{color:var(--t2);font-size:15px}
+.mean{padding:0 16px;font-size:15px;color:#ddd}
+.ring{margin-left:auto;position:relative;width:58px;height:58px}.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px}
+.sec{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--tm);padding:14px 16px 6px;font-weight:700}
+.sk{display:flex;align-items:center;gap:10px;padding:5px 16px}
+.sk .n{width:76px;font-size:14px}
+.bar{flex:1;display:flex;gap:3px}.bar i{flex:1;height:8px;border-radius:4px;background:var(--sl);overflow:hidden;position:relative}.bar i u{position:absolute;left:0;top:0;bottom:0;background:var(--grn)}
+.sk .v{width:38px;text-align:right;font-size:13px;color:var(--t2)}
+.qt{display:flex;align-items:center;gap:10px;padding:6px 16px;border-top:1px solid #1b1b2c}
+.qt .nm{flex:1;font-size:13.5px}.qt .nm small{display:block;font-size:11px;margin-top:1px}
+.cl{width:40px;display:flex;justify-content:center}.dash{display:block;width:10px;height:2px;background:#3a3a52;border-radius:1px}.si{display:flex;gap:4px;color:#A29BFE;width:40px;justify-content:flex-end}.e{color:var(--grn)}.h{color:var(--red)}.ho{color:var(--org)}
+.dlg{position:absolute;left:12px;right:12px;top:110px;background:var(--sf);border:1px solid var(--bd);border-radius:20px;padding:16px}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.th{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--t2)}
+.tag{font-size:11.5px;font-weight:700;border-radius:8px;padding:3px 8px;border:1px solid}
+.line{font-size:18px;line-height:1.5;margin:16px 0 6px}.gap{display:inline-block;width:70px;border-bottom:2px solid var(--pl);margin:0 4px}
+.tr{font-size:14px;color:var(--t2);font-style:italic}
+.inp{margin-top:16px;border:1px solid var(--bd);background:var(--bg);border-radius:12px;padding:12px;color:var(--tm);font-size:15px}
+.row{display:flex;gap:8px;margin-top:12px}.btn{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:12px;height:46px;padding:0 8px;font-size:13.5px;font-weight:700;white-space:nowrap}
+.hint{border:1px solid var(--pl);color:var(--pl)}.hint.cost{border-color:var(--yel);color:var(--yel)}.go{background:var(--pr)}
+.res{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;color:var(--grn);margin-top:14px}
+.gain{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.gain span{font-size:12.5px;border-radius:8px;padding:4px 8px;background:rgba(0,184,148,.15);color:var(--grn)}
+.sc{margin-top:10px;font-size:13.5px;color:var(--t2)}.sc b{color:#fff}
+.cefr{display:flex;align-items:center;gap:10px;padding:8px 0}.cefr .n{width:80px;font-size:14px;display:flex;gap:6px;align-items:center}.cefr .lv{width:34px;font-weight:700;font-size:15px}
+.cb{flex:1;height:8px;border-radius:4px;background:var(--sl);overflow:hidden}.cb u{display:block;height:100%;background:var(--pr)}
+.avg{border-top:1px solid var(--bd);margin-top:6px;padding-top:10px}
+.sw{display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-size:14px}.tog{width:40px;height:22px;border-radius:11px;background:var(--pr);position:relative}.tog i{position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:8px;background:#fff}
+.sep{height:1px;background:var(--bd);margin:14px 0}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="book" viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5C4.7 19 4 18.3 4 17.5zM20 5.5C20 4.7 19.3 4 18.5 4H13v15h5.5c.8 0 1.5-.7 1.5-1.5z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="ear" viewBox="0 0 24 24"><path d="M7 10a5 5 0 0 1 10 0c0 3-3 4-3 7a2.5 2.5 0 0 1-5 0M10 10a2 2 0 0 1 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#00B894"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#0F0F1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#FF6B6B"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#0F0F1A" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="na" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#6C6C80" stroke-width="2"/></symbol>
+<symbol id="refresh" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2-5M19 4v4h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="de" viewBox="0 0 24 16"><rect width="24" height="5.33" fill="#000"/><rect y="5.33" width="24" height="5.33" fill="#D00"/><rect y="10.66" width="24" height="5.34" fill="#FFCE00"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol><symbol id="chevd" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol></defs></svg>
+
+<div class="col"><div class="cap">A. Word page<small>Score ring replaces the level badge. Quiz types: one row per name, the skills it counts toward, then Easy and Hard results. The section folds (see B, bottom).</small></div>
+<div class="ph"><div class="status"></div>
+<div class="hdr"><div><div class="w">Herz <span class="ipa">/hɛʁts/</span></div></div>
+<div class="ring"><svg width="58" height="58" viewBox="0 0 58 58"><circle cx="29" cy="29" r="25" fill="none" stroke="#25253D" stroke-width="6"/><circle cx="29" cy="29" r="25" fill="none" stroke="#A3E635" stroke-width="6" stroke-dasharray="78.5 157" transform="rotate(-90 29 29)" stroke-linecap="round"/></svg><b>50%</b></div></div>
+<div class="mean">heart · noun</div>
+<div class="sec">Skills</div>
+<div class="sk"><svg width="20" height="20" style="color:#A29BFE"><use href="#book"/></svg><span class="n">Meaning</span><div class="bar"><i><u style="width:100%"></u></i><i><u style="width:100%"></u></i></div><span class="v">100</span></div>
+<div class="sk"><svg width="20" height="20" style="color:#A29BFE"><use href="#ear"/></svg><span class="n">Listening</span><div class="bar"><i><u style="width:100%"></u></i><i></i></div><span class="v">50</span></div>
+<div class="sk"><svg width="20" height="20" style="color:#A29BFE"><use href="#pen"/></svg><span class="n">Writing</span><div class="bar"><i><u style="width:50%"></u></i><i></i></div><span class="v">25</span></div>
+<div class="sk"><svg width="20" height="20" style="color:#A29BFE"><use href="#mic"/></svg><span class="n">Speaking</span><div class="bar"><i><u style="width:50%"></u></i><i></i></div><span class="v">25</span></div>
+<div class="sec" style="display:flex;align-items:center">Quiz types<span style="margin-left:8px;text-transform:none;letter-spacing:0;font-weight:400;color:#A0A0B8">8 of 14 right</span><svg width="16" height="16" style="margin-left:auto;color:#A0A0B8"><use href="#chev"/></svg></div>
+<div class="qt" style="border:0;padding-top:0"><div class="nm"></div><span class="si"></span><span class="cl e" style="font-size:11.5px;font-weight:700">Easy</span><span class="cl h" style="font-size:11.5px;font-weight:700">Hard</span></div>
+<div class="qt"><div class="nm">Pick the meaning</div><span class="si"><svg width="15" height="15"><use href="#book"/></svg></span><span class="cl"><svg width="20" height="20"><use href="#ok"/></svg></span><span class="cl"><i class="dash"></i></span></div>
+<div class="qt"><div class="nm">Fill in the blank</div><span class="si"><svg width="15" height="15"><use href="#book"/></svg></span><span class="cl"><svg width="20" height="20"><use href="#ok"/></svg></span><span class="cl"><svg width="20" height="20"><use href="#ok"/></svg></span></div>
+<div class="qt"><div class="nm">Meaning from audio</div><span class="si"><svg width="15" height="15"><use href="#ear"/></svg><svg width="15" height="15"><use href="#book"/></svg></span><span class="cl"><svg width="20" height="20"><use href="#ok"/></svg></span><span class="cl"><i class="dash"></i></span></div>
+<div class="qt"><div class="nm">Hear the word</div><span class="si"><svg width="15" height="15"><use href="#ear"/></svg><svg width="15" height="15"><use href="#pen"/></svg></span><span class="cl"><svg width="20" height="20"><use href="#ok"/></svg></span><span class="cl"><svg width="20" height="20"><use href="#no"/></svg></span></div>
+<div class="qt"><div class="nm">Meaning from IPA</div><span class="si"><svg width="15" height="15"><use href="#book"/></svg></span><span class="cl"><i class="dash"></i></span><span class="cl"><svg width="20" height="20"><use href="#ok"/></svg></span></div>
+<div class="qt"><div class="nm">Say the word</div><span class="si"><svg width="15" height="15"><use href="#mic"/></svg></span><span class="cl"><svg width="20" height="20"><use href="#ok"/></svg></span><span class="cl"><svg width="20" height="20"><use href="#na"/></svg></span></div>
+<div class="qt"><div class="nm">Type in the blank</div><span class="si"><svg width="15" height="15"><use href="#pen"/></svg><svg width="15" height="15"><use href="#book"/></svg></span><span class="cl"><svg width="20" height="20"><use href="#ok"/></svg></span><span class="cl"><svg width="20" height="20"><use href="#no"/></svg></span></div>
+<div class="qt"><div class="nm">Say the missing word</div><span class="si"><svg width="15" height="15"><use href="#mic"/></svg><svg width="15" height="15"><use href="#book"/></svg></span><span class="cl"><svg width="20" height="20"><use href="#na"/></svg></span><span class="cl"><svg width="20" height="20"><use href="#na"/></svg></span></div>
+<div class="qt"><div class="nm">Spell from IPA</div><span class="si"><svg width="15" height="15"><use href="#pen"/></svg></span><span class="cl"><svg width="20" height="20"><use href="#na"/></svg></span><span class="cl"><i class="dash"></i></span></div>
+<div style="padding:8px 16px;font-size:11.5px;color:#6C6C80">Hear the word: Easy picks it, Hard types what you hear. A dash means the type has no Easy or Hard version.</div>
+</div></div>
+</div></div>
+
+<div class="col"><div class="cap">B. Quiz header<small>Type name plus an Easy or Hard tag, no "no translation" in the name. Buttons centered on one line. Bottom: the word page's Quiz types section folded.</small></div>
+<div class="ph"><div class="status"></div><div class="dim"></div>
+<div class="dlg" style="top:40px"><div class="th"><svg width="18" height="18" style="color:#A0A0B8"><use href="#pen"/></svg>Type in the blank<span class="tag" style="color:#00B894;border-color:#00B894">Easy</span></div>
+<div class="line">Mein <span class="gap"></span> brennt</div><div class="tr">My heart is burning</div><div class="inp">Type the missing word</div>
+<div class="row"><div class="btn hint">Hint · highlight meaning</div><div class="btn go">Check</div></div></div>
+<div class="dlg" style="top:300px"><div class="th"><svg width="18" height="18" style="color:#A0A0B8"><use href="#pen"/></svg>Type in the blank<span class="tag" style="color:#FF6B6B;border-color:#FF6B6B">Hard</span></div>
+<div class="line">Mein <span class="gap"></span> brennt</div><div class="inp">Type the missing word</div>
+<div class="row"><div class="btn hint">Hint · show translation</div><div class="btn go">Check</div></div></div>
+<div class="dlg" style="top:520px;padding:10px 0"><div class="sec" style="display:flex;align-items:center;padding:6px 16px">Quiz types<span style="margin-left:8px;text-transform:none;letter-spacing:0;font-weight:400;color:#A0A0B8">8 of 14 right</span><svg width="16" height="16" style="margin-left:auto;color:#A0A0B8"><use href="#chevd"/></svg></div></div>
+</div></div>
+<div class="col"><div class="cap">C. Refresh quiz and answered card<small>Refresh is always a hard type. Hint costs the type's 25 points and says so. After a right answer, the card says which skills moved and the new score.</small></div>
+<div class="ph"><div class="status"></div><div class="dim"></div>
+<div class="dlg" style="top:40px"><div class="th"><svg width="18" height="18" style="color:#A0A0B8"><use href="#ear"/></svg>Type what you hear<span class="tag" style="color:#FF6B6B;border-color:#FF6B6B">Hard</span><span class="tag" style="color:#A29BFE;border-color:#A29BFE;display:flex;gap:4px;align-items:center"><svg width="12" height="12"><use href="#refresh"/></svg>Refresh</span></div>
+<div class="line" style="display:flex;align-items:center;gap:10px"><span style="width:44px;height:44px;border-radius:22px;background:var(--pr);display:flex;align-items:center;justify-content:center"><svg width="22" height="22" style="color:#fff"><use href="#ear"/></svg></span><span style="font-size:14px;color:var(--t2)">Tap to hear it again</span></div>
+<div class="inp">Type what you hear</div>
+<div class="row"><div class="btn hint cost">Hint · −25 points</div><div class="btn go">Check</div></div></div>
+<div class="dlg" style="top:330px"><div class="th"><svg width="18" height="18" style="color:#A0A0B8"><use href="#pen"/></svg>Type in the blank<span class="tag" style="color:#00B894;border-color:#00B894">Easy</span></div>
+<div class="line">Mein <b style="color:#00B894">Herz</b> brennt</div><div class="tr">My heart is burning</div>
+<div class="res"><svg width="22" height="22"><use href="#ok"/></svg>Right</div>
+<div class="gain"><span>Writing +25</span><span>Meaning (already 100)</span></div>
+<div class="sc">Score <b>44% → 50%</b></div>
+<div class="row"><div class="btn hint">Look up</div><div class="btn go">Next</div></div></div>
+</div></div>
+
+<div class="col"><div class="cap">D. CEFR detail dialog<small>One level per skill and their average. The flag badge and Review picker keep showing Meaning (B1 here). Speaking switch per language.</small></div>
+<div class="ph"><div class="status"></div><div class="dim"></div>
+<div class="dlg" style="top:60px"><div class="th" style="color:#fff;font-size:17px;font-weight:700"><svg width="26" height="18"><use href="#de"/></svg>German vocabulary</div>
+<div style="margin-top:12px">
+<div class="cefr"><span class="n"><svg width="18" height="18" style="color:#A29BFE"><use href="#book"/></svg>Meaning</span><span class="lv">B1</span><div class="cb"><u style="width:62%"></u></div></div>
+<div class="cefr"><span class="n"><svg width="18" height="18" style="color:#A29BFE"><use href="#ear"/></svg>Listening</span><span class="lv">A2</span><div class="cb"><u style="width:40%"></u></div></div>
+<div class="cefr"><span class="n"><svg width="18" height="18" style="color:#A29BFE"><use href="#pen"/></svg>Writing</span><span class="lv">A2</span><div class="cb"><u style="width:28%"></u></div></div>
+<div class="cefr"><span class="n"><svg width="18" height="18" style="color:#A29BFE"><use href="#mic"/></svg>Speaking</span><span class="lv">A1</span><div class="cb"><u style="width:70%"></u></div></div>
+<div class="cefr avg"><span class="n" style="font-weight:700">Average</span><span class="lv">A2</span><div class="cb"><u style="width:55%"></u></div></div>
+</div>
+<div style="font-size:12.5px;color:var(--t2);margin-top:6px;line-height:1.45">Bars show the way to the next level. Words with a skill at 50 or more count half; at 100, a whole word.</div>
+<div class="sep"></div>
+<div class="sw"><span style="display:flex;gap:8px;align-items:center"><svg width="18" height="18" style="color:#A29BFE"><use href="#mic"/></svg>Practice speaking in German</span><div class="tog"><i></i></div></div>
+</div></div></div>
+</body></html>

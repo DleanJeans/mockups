@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#0b0b14;font-family:Inter,Roboto,system-ui,sans-serif;color:#fff;display:flex;gap:28px;padding:24px}
+.col{width:280px}.cap{font-size:15px;font-weight:700;color:#A29BFE;margin-bottom:10px}.sub{font-size:12px;color:#A0A0B8;margin-bottom:12px;height:32px}
+.side{background:#1A1A2E;border:1px solid #2D2D44;border-radius:12px;padding:16px 12px}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.title{font-size:13px;font-weight:700;color:#A0A0B8;letter-spacing:.5px;text-transform:uppercase}
+.row{margin-bottom:12px}.top{display:flex;align-items:center;gap:6px;font-size:13px;margin-bottom:5px}
+.name{flex:1;color:#fff}.days{font-weight:700}.dim{color:#A0A0B8}.goal{font-size:11px;color:#6C6C80}
+.track{height:6px;border-radius:3px;background:#25253D;overflow:hidden}.fill{height:100%;border-radius:3px}
+.lit{background:linear-gradient(90deg,#E17055,#FDCB6E)}.wait{background:#6C6C80}
+.segs{display:flex;gap:3px}.seg{flex:1;height:8px;border-radius:2px;background:#25253D}.seg.on{background:#FDCB6E}.seg.on.old{background:#E1705599}.seg.today{outline:1px dashed #FDCB6E88}
+.flag{font-size:14px;width:18px}
+.lbls{display:flex;gap:3px;margin-top:3px}.lbls span{flex:1;text-align:center;font-size:9px;color:#6C6C80}
+</style></head><body>
+<script>
+const F=(lit)=>`<svg width="14" height="14" viewBox="0 0 512 512"><path fill="${lit?'#FDCB6E':'none'}" stroke="${lit?'#FDCB6E':'#6C6C80'}" stroke-width="36" d="M394.23 197.56a300.43 300.43 0 00-53.37-90C301.2 61.65 249.05 32 208 32a16 16 0 00-15.48 20c13.87 53-14.88 97.07-45.31 143.72C122 234.36 96 274.27 96 320c0 88.22 71.78 160 160 160s160-71.78 160-160c0-43.3-7.32-84.49-21.77-122.44z"/></svg>`;
+const OPT=`<svg width="16" height="16" viewBox="0 0 512 512"><path stroke="#A0A0B8" stroke-width="32" stroke-linecap="round" d="M368 128h80M64 128h240M368 384h80M64 384h240M208 256h240M64 256h80"/><circle cx="336" cy="128" r="28" fill="none" stroke="#A0A0B8" stroke-width="32"/><circle cx="176" cy="256" r="28" fill="none" stroke="#A0A0B8" stroke-width="32"/><circle cx="336" cy="384" r="28" fill="none" stroke="#A0A0B8" stroke-width="32"/></svg>`;
+const L=[['All',null,12,true],['German','🇩🇪',12,true],['French','🇫🇷',3,false],['Spanish','🇪🇸',1,true]];
+const M=[3,7,14,30,60,100,180,365];const next=d=>M.find(m=>m>d);const prev=d=>[0,...M].filter(m=>m<=d).pop();
+const flag=(f)=>f?`<span class="flag">${f}</span>`:`<span class="flag"><svg width="15" height="15" viewBox="0 0 512 512"><circle cx="256" cy="256" r="200" fill="none" stroke="#A0A0B8" stroke-width="32"/><path d="M56 256h400M256 56c-60 60-60 340 0 400M256 56c60 60 60 340 0 400" fill="none" stroke="#A0A0B8" stroke-width="28"/></svg></span>`;
+const side=(inner)=>`<div class="side"><div class="head"><span class="title">Streaks</span>${OPT}</div>${inner}</div>`;
+// A: milestone
+let a=L.map(([n,f,d,t])=>{const nx=next(d),pv=prev(d);const pct=(d-pv)/(nx-pv)*100;return `<div class="row"><div class="top">${flag(f)}<span class="name">${n}</span>${F(t)}<span class="days ${t?'':'dim'}">${d}</span><span class="goal">/ ${nx}</span></div><div class="track"><div class="fill ${t?'lit':'wait'}" style="width:${Math.max(pct,4)}%"></div></div></div>`}).join('');
+// B: relative to longest
+const max=12;let b=L.map(([n,f,d,t])=>`<div class="row"><div class="top">${flag(f)}<span class="name">${n}</span>${F(t)}<span class="days ${t?'':'dim'}">${d} ${d==1?'day':'days'}</span></div><div class="track"><div class="fill ${t?'lit':'wait'}" style="width:${d/max*100}%"></div></div></div>`).join('');
+// C: last 7 days segments
+const wk={All:[1,1,1,1,1,1,1],German:[1,1,1,1,1,1,1],French:[0,0,0,1,1,1,0],Spanish:[0,1,0,0,0,0,1]};
+let c=L.map(([n,f,d,t])=>`<div class="row"><div class="top">${flag(f)}<span class="name">${n}</span>${F(t)}<span class="days ${t?'':'dim'}">${d}</span></div><div class="segs">${wk[n].map((o,i)=>`<div class="seg ${o?'on':''} ${o&&i<6?'old':''} ${i==6&&!o?'today':''}"></div>`).join('')}</div></div>`).join('')+`<div class="lbls">${'TFSSMTW'.split('').map(x=>`<span>${x}</span>`).join('')}</div>`;
+document.body.innerHTML=[['A. Toward the next milestone','Each bar fills toward 3, 7, 14, 30, 60, 100, 180, 365 days. Grey until today is done.',a],['B. Compared to the longest','Bars are as long as each streak next to the longest one.',b],['C. Last 7 days','7 segments per language, one per day; today dashed until done.',c]].map(([h,s,i])=>`<div class="col"><div class="cap">${h}</div><div class="sub">${s}</div>${side(i)}</div>`).join('');
+</script></body></html>

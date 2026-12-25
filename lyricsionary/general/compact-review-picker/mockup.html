@@ -1,0 +1,75 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#08080f;font-family:Inter,Roboto,"Noto Sans",sans-serif;color:#fff;padding:24px;display:flex;gap:28px;align-items:flex-start}
+.col{width:360px}
+.lab{font-size:18px;font-weight:800;margin-bottom:4px}
+.note{font-size:12.5px;color:#A0A0B8;line-height:1.45;margin-bottom:10px;height:92px}
+.phone{width:360px;height:720px;background:#0F0F1A;border-radius:20px;border:1px solid #2D2D44;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.status{height:28px}
+.title{font-size:13px;letter-spacing:1.4px;font-weight:700;color:#A0A0B8;padding:6px 16px 8px}
+.list{flex:1 1 auto;overflow:hidden;padding:0 16px;display:flex;flex-direction:column;gap:8px;position:relative}
+.tabs{height:62px;border-top:1px solid #2D2D44;background:#1A1A2E;display:flex;justify-content:space-around;align-items:center;flex:none}
+.tabs div{width:40px;height:22px;border-radius:6px;background:#2D2D44}
+.tabs div.on{background:#6C5CE7}
+.flag{font-family:"Noto Color Emoji";}
+.pill{font-size:10.5px;font-weight:700;color:#a3a3ad;border:1px solid #a3a3ad;background:#a3a3ad2e;border-radius:8px;padding:0 5px;line-height:15px}
+.pill.c1{color:#f472b6;border-color:#f472b6;background:#f472b62e}
+.track{height:4px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden}
+.fill{height:100%;background:#d4a373}
+.fill.c2{background:#fbbf24}
+.muted{color:#6C6C80;font-size:12px}
+.sec{color:#A0A0B8;font-size:13px}
+.box{width:22px;height:22px;border-radius:5px;flex:none;display:flex;align-items:center;justify-content:center}
+.box.on{background:#6C5CE7}
+.box.off{border:2px solid #6C6C80}
+.dock{flex:none;padding:8px 16px 10px;display:flex;flex-direction:column;gap:8px}
+.btn{background:#6C5CE7;border-radius:10px;height:44px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+.seg{display:flex;gap:6px}
+.seg div{flex:1;height:34px;border:1.5px solid #6C5CE7;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#A29BFE;font-size:15px}
+.seg div.on{background:#6C5CE7;color:#fff}
+.slider{height:24px;position:relative;margin:0 10px}
+.slider .t{position:absolute;left:0;right:0;top:10px;height:4px;border-radius:2px;background:#2D2D44}
+.slider .f{position:absolute;left:0;top:10px;height:4px;border-radius:2px;background:#6C5CE7;width:24%}
+.slider .h{position:absolute;left:24%;top:2px;margin-left:-10px;width:20px;height:20px;border-radius:10px;background:#6C5CE7;border:3px solid #fff}
+.share{font-size:11px;font-weight:700;color:#A29BFE;background:#6C5CE72e;border-radius:8px;padding:0 6px;line-height:16px}
+.fold{position:absolute;left:0;right:0;border-top:2px dashed #ff6b6b}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="chk" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#6C6C80" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="#6C6C80" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</defs></svg>
+<div id="root" style="display:contents"></div>
+<script>
+const L=[
+ {f:'🇫🇷',n:'French',lv:'C1',c:'c1',due:2034,frac:.7,to:'2,410 to C2',known:'13,590',on:false,fc:'c2'},
+ {f:'🇩🇪',n:'German',lv:'A0',due:777,frac:.13,to:'563 to A1',known:'87',on:true},
+ {f:'🇵🇹',n:'Portuguese',lv:'A0',due:126,frac:.02,to:'490 to A1',known:'10',on:true},
+ {f:'🇮🇹',n:'Italian',lv:'A0',due:56,frac:.02,to:'491 to A1',known:'9',on:true},
+];
+const box=o=>o?'<div class="box on"><svg width="16" height="16"><use href="#chk"/></svg></div>':'<div class="box off"></div>';
+const bar=l=>`<div class="track"><div class="fill ${l.fc||''}" style="width:${l.frac*100}%"></div></div>`;
+const tabs='<div class="tabs"><div></div><div></div><div class="on"></div><div></div><div></div></div>';
+const seg='<div class="seg"><div>3</div><div class="on">5</div><div>10</div><div>20</div></div>';
+const slider='<div class="slider"><div class="t"></div><div class="f"></div><div class="h"></div></div>';
+function phone(title,list,dock){return `<div class="phone"><div class="status"></div><div class="title">${title}</div><div class="list">${list}</div><div class="dock">${dock}</div>${tabs}</div>`}
+function col(lab,note,p){return `<div class="col"><div class="lab">${lab}</div><div class="note">${note}</div>${p}</div>`}
+let out='';
+// Current
+out+=col('Now','For comparison: each row is 3 lines (~84 dp), the dock is 6 rows. With 4 languages the top row is cut off.',
+ phone('CHOOSE LANGUAGES TO REVIEW',L.map(l=>`<div style="background:#25253D;border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:12px;flex:none;${l.on?'':'opacity:.55'}">${box(l.on)}<span class="flag" style="font-size:22px">${l.f}</span><div style="flex:1;display:flex;flex-direction:column;gap:8px"><div style="display:flex;align-items:center;gap:8px"><span style="font-size:16px">${l.n}</span><span class="pill ${l.c||''}">${l.lv}</span><span class="sec" style="margin-left:auto">${l.due} due</span></div>${bar(l)}<span class="muted">${l.to} · ${l.known} words known</span></div></div>`).join(''),
+ `<div style="text-align:center;font-size:16px">How many of each language?</div>${seg.replace(/34px/,'')}${slider}<div class="muted" style="text-align:center">5 per language · 15 words</div><div style="display:flex;gap:8px;justify-content:center">${L.filter(l=>l.on).map(l=>`<div style="border:1px solid #2D2D44;border-radius:14px;padding:3px 8px;font-size:13px"><span class="flag">${l.f}</span> 5</div>`).join('')}</div><div class="muted" style="text-align:center">Missed and most-seen words come first</div><div class="btn">Start reviewing</div>`));
+// A
+out+=col('A · Slim rows','Each language is one card of 2 short lines: name, level, due on top; the level bar with "87 known · 563 to A1" under it. The words each language gets show as a "5" chip on its row, so the flag pills go. The count row is label + 3/5/10/20 on one line, the slider under it, and Start says the total.',
+ phone('CHOOSE LANGUAGES TO REVIEW',L.map(l=>`<div style="background:#25253D;border-radius:12px;padding:9px 12px;display:flex;align-items:center;gap:10px;flex:none;${l.on?'':'opacity:.55'}">${box(l.on)}<span class="flag" style="font-size:20px">${l.f}</span><div style="flex:1;display:flex;flex-direction:column;gap:5px;min-width:0"><div style="display:flex;align-items:center;gap:7px"><span style="font-size:15px">${l.n}</span><span class="pill ${l.c||''}">${l.lv}</span><span style="margin-left:auto;display:flex;gap:6px;align-items:center">${l.on?'<span class="share">5</span>':''}<span class="sec">${l.due.toLocaleString('en-US')} due</span></span></div><div style="display:flex;align-items:center;gap:8px"><div style="flex:1">${bar(l)}</div><span class="muted" style="font-size:11px">${l.known} known · ${l.to}</span></div></div></div>`).join(''),
+ `<div style="display:flex;align-items:center;gap:10px"><span class="sec" style="white-space:nowrap">Each language</span><div style="flex:1">${seg}</div></div>${slider}<div class="btn" style="flex-direction:column;line-height:1.1"><span>Start reviewing 15 words</span><span style="font-size:11px;font-weight:500;opacity:.8">Missed and most-seen first</span></div>`));
+// B
+out+=col('B · 2-column tiles','Languages sit 2 to a row as tiles: flag + name, level pill + due, the level bar, then "87 known". Tap a tile to pick it (purple border + check). 4 languages take 2 rows, 6 take 3. Dock same as A.',
+ phone('CHOOSE LANGUAGES TO REVIEW',`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">`+L.map(l=>`<div style="background:#25253D;border-radius:12px;padding:10px 11px;display:flex;flex-direction:column;gap:6px;position:relative;border:1.5px solid ${l.on?'#6C5CE7':'transparent'};${l.on?'':'opacity:.55'}"><div style="display:flex;align-items:center;gap:7px"><span class="flag" style="font-size:18px">${l.f}</span><span style="font-size:15px;flex:1">${l.n}</span>${l.on?'<div class="box on" style="width:18px;height:18px;border-radius:9px"><svg width="13" height="13"><use href="#chk"/></svg></div>':'<div class="box off" style="width:18px;height:18px;border-radius:9px"></div>'}</div><div style="display:flex;align-items:center;gap:6px"><span class="pill ${l.c||''}">${l.lv}</span><span class="sec" style="font-size:12px">${l.due.toLocaleString('en-US')} due</span>${l.on?'<span class="share" style="margin-left:auto">5</span>':''}</div>${bar(l)}<span class="muted" style="font-size:11px">${l.known} known · ${l.to}</span></div>`).join('')+'</div>',
+ `<div style="display:flex;align-items:center;gap:10px"><span class="sec" style="white-space:nowrap">Each language</span><div style="flex:1">${seg}</div></div>${slider}<div class="btn" style="flex-direction:column;line-height:1.1"><span>Start reviewing 15 words</span><span style="font-size:11px;font-weight:500;opacity:.8">Missed and most-seen first</span></div>`));
+// C
+out+=col('C · One list, flag rings','All languages in one card with dividers, 1 line each (~48 dp). The flag gets the level ring and pill badge (as on Words), the checkbox moves to the right. Presets sit under the slider as its tick labels, so the count is just one slider.',
+ phone('CHOOSE LANGUAGES TO REVIEW',`<div style="background:#25253D;border-radius:12px;overflow:hidden">`+L.map((l,i)=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 12px;${i?'border-top:1px solid #2D2D44;':''}${l.on?'':'opacity:.55'}"><div style="position:relative;width:38px;height:38px;flex:none"><svg width="38" height="38" style="position:absolute"><circle cx="19" cy="19" r="16" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3"/><circle cx="19" cy="19" r="16" fill="none" stroke="${l.fc?'#fbbf24':'#d4a373'}" stroke-width="3" stroke-dasharray="${2*Math.PI*16*l.frac} 999" transform="rotate(-90 19 19)" stroke-linecap="round"/></svg><span class="flag" style="position:absolute;left:9px;top:7px;font-size:17px">${l.f}</span><span class="pill ${l.c||''}" style="position:absolute;right:-8px;bottom:-3px;font-size:9px;line-height:12px;background:#25253D">${l.lv}</span></div><div style="flex:1;min-width:0;margin-left:4px"><div style="font-size:15px">${l.n}</div><div class="muted" style="font-size:11px">${l.known} known · ${l.to}</div></div><div style="text-align:right"><div class="sec">${l.due.toLocaleString('en-US')} due</div>${l.on?'<div style="font-size:11px;color:#A29BFE;font-weight:700">+5 in review</div>':''}</div>${box(l.on)}</div>`).join('')+'</div>',
+ `<div style="display:flex;justify-content:space-between;align-items:baseline"><span class="sec">Each language</span><span style="font-weight:700;color:#A29BFE">5 · 15 words</span></div>${slider}<div style="display:flex;justify-content:space-between;margin:-4px 2px 0">${['1','3','5','10','20','777'].map(x=>`<span style="font-size:12px;font-weight:700;padding:2px 8px;border-radius:8px;${x==='5'?'background:#6C5CE7;color:#fff':'color:#A29BFE'}">${x}</span>`).join('')}</div><div class="btn" style="flex-direction:column;line-height:1.1"><span>Start reviewing</span><span style="font-size:11px;font-weight:500;opacity:.8">Missed and most-seen first</span></div>`));
+document.getElementById('root').innerHTML=out;
+</script></body></html>

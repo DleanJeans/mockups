@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Ion;src:url(Ionicons.ttf)}
+.i{font-family:Ion;font-style:normal;line-height:1}
+body{margin:0;background:#0b0b14;font-family:Inter,Roboto,system-ui,sans-serif;color:#fff;display:flex;gap:28px;padding:24px;align-items:flex-start}
+.col{width:280px}.cap{font-size:15px;font-weight:700;color:#A29BFE;margin-bottom:10px}.sub{font-size:12px;color:#A0A0B8;margin-bottom:12px;min-height:48px}
+.side{background:#1A1A2E;border:1px solid #2D2D44;border-radius:12px;padding:16px 12px}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.title{font-size:13px;font-weight:700;color:#A0A0B8;letter-spacing:.5px;text-transform:uppercase}
+.row{margin-bottom:12px}.top{display:flex;align-items:center;gap:6px;font-size:13px;margin-bottom:5px}
+.name{flex:1}.days{font-weight:700;font-size:13px}.dim{color:#A0A0B8}
+.need{font-size:11px;color:#A0A0B8;margin-top:4px}.need b{color:#fff;font-weight:600}.done{color:#00B894}
+.track{height:6px;border-radius:3px;background:#25253D;overflow:hidden}.fill{height:100%;border-radius:3px;background:#6C5CE7}.fill.ok{background:linear-gradient(90deg,#E17055,#FDCB6E)}
+.flag{font-size:14px;width:18px}
+.dlg{width:360px;background:#1A1A2E;border:1px solid #2D2D44;border-radius:16px;padding:16px}
+.dh{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;margin-bottom:10px}
+.hint{font-size:12px;color:#A0A0B8;margin-bottom:10px}
+.drow{display:flex;align-items:center;gap:10px;min-height:40px;font-size:14px}
+.step{display:flex;align-items:center;gap:6px;border:1px solid #2D2D44;border-radius:999px;padding:3px 8px;font-size:12px;color:#fff}
+.step .i{color:#A29BFE;font-size:14px}
+.sw{width:34px;height:18px;border-radius:9px;background:#6C5CE7;position:relative}.sw:after{content:'';position:absolute;right:2px;top:2px;width:14px;height:14px;border-radius:7px;background:#fff}.sw.off{background:#2D2D44}.sw.off:after{left:2px;right:auto}
+</style></head><body>
+<script>
+const I=(n,c,s=14)=>`<span class="i" style="color:${c};font-size:${s}px">${String.fromCodePoint({flame:62227,'flame-outline':62228,opt:62603,earth:62147,check:61982,remove:62752,add:61699}[n])}</span>`;
+const L=[['German','🇩🇪',12,10,10],['French','🇫🇷',3,4,10],['Spanish','🇪🇸',1,0,5]];
+const row=([n,f,d,w,g])=>{const ok=w>=g;return `<div class="row"><div class="top"><span class="flag">${f}</span><span class="name">${n}</span>${I(ok?'flame':'flame-outline',ok?'#FDCB6E':'#6C6C80')}<span class="days ${ok?'':'dim'}">${d}</span></div><div class="track"><div class="fill ${ok?'ok':''}" style="width:${Math.max(w/g*100,w?4:0)}%"></div></div><div class="need">${ok?`<span class="done">${I('check','#00B894',11)} ${w} words, today's done</span>`:`<b>${w} / ${g} words</b> · ${g-w} more to keep the ${d}-day streak`}</div></div>`};
+const side=`<div class="side"><div class="head"><span class="title">Streaks</span>${I('opt','#A0A0B8',16)}</div>${L.map(row).join('')}</div>`;
+const dlg=`<div class="dlg"><div class="dh">${I('flame-outline','#A29BFE',18)}<span style="flex:1">Streaks</span></div><div class="hint">A day counts for a language once you answer quizzes on its goal of words in it (each word once a day). Tap − / + to change a goal.</div>${[['German','🇩🇪',10,1],['French','🇫🇷',10,1],['Spanish','🇪🇸',5,1],['Japanese','🇯🇵',10,0]].map(([n,f,g,on])=>`<div class="drow"><span class="flag">${f}</span><span style="flex:1">${n}</span>${on?`<span class="step">${I('remove','#A29BFE')} ${g} words ${I('add','#A29BFE')}</span>`:'<span style="font-size:12px;color:#6C6C80">Hidden</span>'}<span class="sw ${on?'':'off'}"></span></div>`).join('')}</div>`;
+document.body.innerHTML=`<div class="col"><div class="cap">Sidebar</div><div class="sub">One bar per language: words quizzed today toward its daily goal. Purple while short of it, flame colors once the goal is met and the streak is kept.</div>${side}</div><div><div class="cap">Popup (sliders icon)</div><div class="sub" style="width:360px">Each language: its goal (5, 10, 20, 30, 50 words) and a switch to show or hide it.</div>${dlg}</div>`;
+</script></body></html>

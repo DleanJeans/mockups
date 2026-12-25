@@ -1,0 +1,95 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--bg:#0F0F1A;--s:#1A1A2E;--sl:#25253D;--b:#2D2D44;--p:#6C5CE7;--pl:#A29BFE;--t:#fff;--t2:#A0A0B8;--tm:#6C6C80}
+body{margin:0;background:#07070d;font-family:system-ui,sans-serif;color:var(--t);display:flex;gap:28px;padding:24px;align-items:flex-start}
+.col{width:380px}.cap{font-size:20px;font-weight:700;margin-bottom:4px}.sub{color:var(--t2);font-size:13px;margin-bottom:12px;min-height:52px;line-height:1.35}
+.phone{background:var(--bg);border-radius:22px;padding:16px;border:1px solid var(--b);height:780px;overflow:hidden}
+h4{margin:2px 0 12px;font-weight:500;font-size:17px}
+.card{background:var(--s);border:1px solid var(--b);border-radius:14px;margin-bottom:14px;overflow:hidden}
+.card.active{border-color:var(--p);box-shadow:0 0 0 1px var(--p)}
+.song{display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--sl);font-size:13px;color:var(--t2)}
+.song b{color:var(--t);font-weight:600}.song .x{margin-left:auto;color:var(--tm)}
+.art{width:22px;height:22px;border-radius:5px;background:linear-gradient(135deg,#6C5CE7,#00CEC9)}
+.art.b{background:linear-gradient(135deg,#FF6B6B,#FDCB6E)}
+.line{padding:10px 12px 0;font-style:italic;font-size:15px}.line u{text-underline-offset:3px}
+.tr{padding:4px 12px 10px;font-style:italic;color:var(--t2);font-size:14px}.hl{background:#3b3080;color:#fff;border-radius:4px;padding:0 3px}
+.def{display:flex;margin:0 12px 10px;border:1px solid var(--b);border-radius:10px;background:var(--bg)}
+.def .e{width:42px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--b);font-size:20px}
+.def .d{padding:10px 12px;font-size:15px}
+.meta{display:flex;gap:8px;padding:0 12px 12px}.pill{font-size:12px;padding:4px 9px;border-radius:999px;border:1px dashed var(--b);color:var(--t2)}
+.pill.type{border-color:var(--p);color:var(--pl)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+.chip{font-size:13px;padding:6px 10px;border:1px solid var(--b);border-radius:9px;background:var(--bg)}
+.chip i{color:var(--tm);margin-right:4px;font-size:12px}.chip.used{opacity:.45}.chip.on{border-color:var(--p);background:#2a2360}
+.label{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--tm);padding:0 12px 6px}
+.shared{background:var(--s);border:1px solid var(--b);border-radius:14px;padding:10px 0 4px;margin-bottom:14px}
+.more{font-size:13px;color:var(--pl);padding:0 12px 12px}
+.collapsed .line{padding-bottom:10px}.sum{display:flex;align-items:center;gap:8px;padding:0 12px 12px;font-size:14px;color:var(--t2)}
+.sum .e{font-size:16px}.chev{margin-left:auto;color:var(--tm)}
+.add{color:var(--p);font-size:16px;padding:6px 2px}
+.group{font-size:12px;color:var(--t2);margin:2px 2px 8px;display:flex;align-items:center;gap:8px}
+</style></head><body>
+
+<!-- A -->
+<div class="col"><div class="cap">A · Song cards, chips on the open one</div>
+<div class="sub">Each context is a card with a song header. Only the card you're editing shows the suggestions; the rest fold to one line. Tap a folded card to open it.</div>
+<div class="phone"><h4>Contexts</h4>
+<div class="card active">
+ <div class="song"><div class="art"></div><b>Song Title One</b> · Artist A<span class="x">✕</span></div>
+ <div class="line">Baby, kommst du <u>kurz</u> mit</div>
+ <div class="tr">Baby, wanna come along for <span class="hl">a bit</span>?</div>
+ <div class="def"><div class="e">🙂</div><div class="d">a bit</div></div>
+ <div class="meta"><span class="pill type">set type ▾</span><span class="pill">+ IPA</span></div>
+ <div class="label">Wiktionary</div>
+ <div class="chips"><span class="chip"><i>adj</i>short</span><span class="chip"><i>adj</i>quick</span><span class="chip"><i>adj</i>brief</span><span class="chip"><i>adj</i>concise</span><span class="chip"><i>adv</i>briefly</span><span class="chip"><i>adv</i>just</span><span class="chip"><i>adj</i>near</span></div>
+</div>
+<div class="card collapsed">
+ <div class="song"><div class="art b"></div><b>Song Title Two</b> · Artist B<span class="x">✕</span></div>
+ <div class="line">Auch nur wenn ich <u>kurz</u> zur Apotheke lauf</div>
+ <div class="sum"><span class="e">🌄</span>popping over<span class="chev">⌄</span></div>
+</div>
+<div class="add">⊕ Add context</div>
+</div></div>
+
+<!-- B -->
+<div class="col"><div class="cap">B · One shared suggestion box</div>
+<div class="sub">Suggestions sit once above the contexts. Tapping a chip fills the highlighted card. Chips already used by a context are dimmed.</div>
+<div class="phone"><h4>Contexts</h4>
+<div class="shared"><div class="label">Wiktionary meanings · tap to fill the selected context</div>
+ <div class="chips"><span class="chip"><i>adj</i>short</span><span class="chip"><i>adj</i>quick</span><span class="chip"><i>adj</i>brief</span><span class="chip"><i>adj</i>concise</span><span class="chip"><i>adv</i>briefly</span><span class="chip used"><i>adv</i>just</span><span class="chip"><i>adj</i>near</span></div></div>
+<div class="card active">
+ <div class="song"><div class="art"></div><b>Song Title One</b> · Artist A<span class="x">✕</span></div>
+ <div class="line">Baby, kommst du <u>kurz</u> mit</div>
+ <div class="tr">Baby, wanna come along for <span class="hl">a bit</span>?</div>
+ <div class="def"><div class="e">🙂</div><div class="d">a bit</div></div>
+ <div class="meta"><span class="pill type">set type ▾</span><span class="pill">+ IPA</span></div>
+</div>
+<div class="card">
+ <div class="song"><div class="art b"></div><b>Song Title Two</b> · Artist B<span class="x">✕</span></div>
+ <div class="line">Auch nur wenn ich <u>kurz</u> zur Apotheke lauf</div>
+ <div class="tr">Even if I'm just <span class="hl">popping over</span> to the pharmacy</div>
+ <div class="def"><div class="e">🌄</div><div class="d">popping over</div></div>
+ <div class="meta"><span class="pill type">set type ▾</span><span class="pill">+ IPA</span></div>
+</div>
+</div></div>
+
+<!-- C -->
+<div class="col"><div class="cap">C · Grouped by song, chips on demand</div>
+<div class="sub">Contexts are grouped under their song. Every card stays open, and suggestions hide behind a "Suggestions" link on each card until you need them.</div>
+<div class="phone"><h4>Contexts</h4>
+<div class="group"><div class="art"></div><b style="color:#fff">Song Title One</b> · Artist A</div>
+<div class="card">
+ <div class="line">Baby, kommst du <u>kurz</u> mit<span style="float:right;color:var(--tm);font-style:normal">✕</span></div>
+ <div class="tr">Baby, wanna come along for <span class="hl">a bit</span>?</div>
+ <div class="def"><div class="e">🙂</div><div class="d">a bit</div></div>
+ <div class="meta"><span class="pill type">set type ▾</span><span class="pill">+ IPA</span><span class="pill" style="border-style:solid;color:var(--pl);margin-left:auto">✦ Suggestions 8 ⌃</span></div>
+ <div class="chips"><span class="chip"><i>adj</i>short</span><span class="chip"><i>adj</i>quick</span><span class="chip"><i>adj</i>brief</span><span class="chip"><i>adv</i>briefly</span><span class="chip"><i>adv</i>just</span></div>
+</div>
+<div class="group"><div class="art b"></div><b style="color:#fff">Song Title Two</b> · Artist B</div>
+<div class="card">
+ <div class="line">Auch nur wenn ich <u>kurz</u> zur Apotheke lauf<span style="float:right;color:var(--tm);font-style:normal">✕</span></div>
+ <div class="tr">Even if I'm just <span class="hl">popping over</span> to the pharmacy</div>
+ <div class="def"><div class="e">🌄</div><div class="d">popping over</div></div>
+ <div class="meta"><span class="pill type">set type ▾</span><span class="pill">+ IPA</span><span class="pill" style="border-style:solid;color:var(--pl);margin-left:auto">✦ Suggestions 8 ⌄</span></div>
+</div>
+</div></div>
+</body></html>
