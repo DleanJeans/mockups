@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mockups</title>
+<style>body{background:#0F0F1A;color:#fff;font:16px/1.6 system-ui,sans-serif;max-width:640px;margin:0 auto;padding:20px}a{color:#A29BFE}h2{font-size:18px;text-transform:capitalize}</style></head>
+<body><h1>Mockups</h1><main id="list">Loading…</main>
+<script>
+const list = document.getElementById('list')
+fetch('https://api.github.com/repos/DleanJeans/mockups/git/trees/main?recursive=1')
+  .then((r) => { if (!r.ok) throw new Error(r.status); return r.json() })
+  .then(({ tree }) => {
+    const groups = {}
+    for (const { path } of tree) {
+      const m = path.match(/^([^/]+)\/([^/]+)\/index\.html$/)
+      if (m) (groups[m[1]] ||= []).push(m[2])
+    }
+    list.textContent = ''
+    for (const [project, tickets] of Object.entries(groups)) {
+      const h = list.appendChild(document.createElement('h2'))
+      h.textContent = project
+      const ul = list.appendChild(document.createElement('ul'))
+      for (const t of tickets.sort((a, b) => b.localeCompare(a, undefined, { numeric: true }))) {
+        const a = ul.appendChild(document.createElement('li')).appendChild(document.createElement('a'))
+        a.href = `${project}/${t}/`
+        a.textContent = t
+      }
+    }
+  })
+  .catch(() => { list.innerHTML = '<a href="https://github.com/DleanJeans/mockups">Browse the files on GitHub</a>' })
+</script></body></html>
