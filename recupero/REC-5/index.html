@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recupero auto-queue and arrival auto-log</title>
+<meta name="claude:search" content="Interactive mockup of a dark habit-tracking phone app. Pick which behaviors queue up after one is logged, log it and see the Up next list. Pick saved places that log a behavior by themselves, then step through arriving, staying, stepping out and leaving. Four phone screens with sample data.">
+<meta name="mockup-date" content="2026-12-25T14:43:00+07:00">
+<meta name="mockup-tag" content="Routines">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#000;color:#fff;font:16px/1.5 "Google Sans",Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+button:focus-visible{outline:2px solid #5ab0ff;outline-offset:2px}
+svg{flex:none;display:block}
+main{max-width:960px;margin:auto;padding:24px 16px 48px}
+h1{font-size:32px;line-height:1.1;margin:0 0 10px}
+h2{font-size:24px;line-height:1.2;margin:48px 0 6px}
+main p{margin:0;color:#ccc;max-width:68ch}
+.pair{display:flex;flex-wrap:wrap;gap:28px;justify-content:center;margin-top:20px}
+.col{flex:0 1 412px;display:flex;flex-direction:column;gap:12px}
+.col h3{margin:0;font-size:17px}.col>p{font-size:14px;line-height:1.45;color:#aaa;min-height:62px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;min-height:44px}
+.ctl button{min-height:44px;padding:0 13px;border-radius:10px;background:#1e1e1e;color:#bbb;font-size:14px;font-weight:600;white-space:nowrap}
+.ctl .on{background:#fff;color:#000}
+.ph{height:860px;background:#121212;border:1px solid #333;border-radius:30px;overflow:hidden;position:relative;display:flex;flex-direction:column;font-size:14px;line-height:1.35}
+.bar{height:36px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600;flex:none}
+.hd{display:flex;align-items:center;gap:8px;padding:4px 16px 10px;font-size:22px;font-weight:700;flex:none}
+.hd button{width:44px;height:44px;margin-left:-12px;display:grid;place-items:center}
+.sc{flex:1;overflow-y:auto;padding:0 16px 96px;display:flex;flex-direction:column;gap:12px}
+.sc>*{flex:none}
+.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* form */
+.cb{background:#2a2a2a;border-radius:8px}
+.cb>button,.sub{display:flex;align-items:center;gap:10px;padding:10px 12px;width:100%;min-height:44px}
+.cb b,.sub b{display:block;color:#ccc;font-weight:500}.cb small,.sub small{display:block;color:#aaa;font-size:12px}
+.in{padding:2px 12px 12px;display:grid;gap:8px}
+.rw{display:flex;align-items:center;gap:10px;background:#1e1e1e;border-radius:10px;padding:6px 6px 6px 12px;min-height:52px;width:100%}
+.rw i,.em{font-style:normal;font-size:20px;flex:none}
+.rw>div,.rw>span.g{flex:1}.rw b{display:block;font-size:15px;font-weight:600}.rw small{color:#999;font-size:12px;display:block}
+.chip{min-height:40px;border-radius:9px;background:#333;padding:0 11px;font-size:13px;font-weight:600;color:#fff;white-space:nowrap;flex:none;display:flex;align-items:center;gap:6px}
+.x{width:36px;height:44px;display:grid;place-items:center;flex:none;color:#aaa}
+.add{min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;border:1px dashed #555;border-radius:10px;color:#ccc;font-weight:600;width:100%}
+.sg{display:flex;background:#1e1e1e;border-radius:10px;padding:3px}
+.sg button{flex:1;min-height:40px;text-align:center;border-radius:8px;color:#999;font-size:13px;font-weight:700;white-space:nowrap}.sg .on{background:#444;color:#fff}
+.lb{color:#aaa;font-size:13px;font-weight:600;margin-top:4px;display:flex;justify-content:space-between}
+.warn{color:#fbbf24!important}
+.big{position:absolute;left:16px;right:16px;bottom:22px;background:#fff;color:#000;border-radius:12px;font-size:16px;font-weight:600;min-height:50px;text-align:center}
+.dim{opacity:.45}
+/* routines */
+.tabs{display:flex;gap:18px;font-size:22px;font-weight:700}.tabs button{margin:0;width:auto;color:#666;white-space:nowrap}.tabs .on{color:#fff}
+.up{background:#17251b;border:1px solid #2c5a3a;border-radius:16px;padding:10px 6px 8px 12px}
+.up h4{margin:0 0 2px;font-size:13px;color:#86efac;display:flex;justify-content:space-between;padding-right:8px}
+.q{display:flex;align-items:center;gap:10px;min-height:52px}
+.q>div{flex:1}.q b{display:block;font-size:15px}.q small{color:#a9b8ad;font-size:12px;display:block}
+.go{min-height:40px;border-radius:20px;background:#4ade80;color:#000;font-size:13px;font-weight:700;padding:0 14px;display:flex;align-items:center;gap:5px;white-space:nowrap;flex:none}
+.go.w{background:#2b3a30;color:#d4e8d9}
+.card{display:flex;align-items:center;gap:13px;background:#1e1e1e;border:1px solid #333;border-radius:18px;padding:14px 14px 14px 20px;position:relative;width:100%;min-height:76px}
+.card::before{content:"";position:absolute;left:8px;top:12px;bottom:12px;width:4px;border-radius:4px;background:var(--c)}
+.card .em{font-size:30px}.card>div{flex:1}.card b{font-size:17px}.card small{color:#999;font-size:13px;display:block}
+.fl{position:absolute;left:16px;right:16px;bottom:78px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}.fl>*{pointer-events:auto}
+.pl{height:44px;border-radius:22px;background:#333;display:flex;align-items:center;gap:9px;padding:0 14px 0 12px;font-weight:600;max-width:100%;white-space:nowrap}
+.pl.n{background:#14532d;color:#86efac;box-shadow:0 0 0 1px #2c7a48}
+.pl.a{align-self:flex-end;background:#fff;color:#000}
+.tm{align-self:center;min-width:250px;border-radius:18px;background:#14532d;color:#86efac;padding:7px 14px 7px 8px;font-size:13px;font-weight:600}
+.tm.s{background:#333;color:#ccc}
+.tm div{display:flex;align-items:center;gap:8px}.tm .em{width:26px;height:26px;border-radius:50%;background:#0005;display:grid;place-items:center;font-size:14px}.tm small{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:500;padding:3px 0 0 34px}
+.nav{position:absolute;left:12px;right:12px;bottom:10px;height:58px;background:#191919;border:1px solid #333;border-radius:18px;display:flex;align-items:center}
+.nav span{flex:1;text-align:center;color:#888;font-size:12px;font-weight:600}.nav .on{color:#fff}
+.ts{position:absolute;left:16px;right:16px;top:44px;background:#1e1e1e;border:1px solid #444;border-radius:18px;padding:12px;display:grid;gap:10px;box-shadow:0 8px 24px #000a;z-index:3}
+.ts>div{display:flex;align-items:center;gap:11px}.ts>div>span{flex:1}.ts>div>.em{flex:none}.ts b{display:block;font-size:15px}.ts small{color:#bbb;font-size:13px;display:block}
+.ts .bt{gap:8px}.bt button{flex:1;min-height:42px;border-radius:10px;background:#333;text-align:center;font-size:13px;font-weight:700}.bt .p{background:#4caf50;color:#000}
+.fd{background:#2a2a2a;border-radius:10px;padding:12px;color:#ccc;min-height:46px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tl{display:flex;align-items:stretch;min-height:58px}.tl time{width:66px;align-self:center;color:#aaa;font-size:13px;font-weight:700;white-space:nowrap}
+.tl u{width:22px;position:relative;flex:none}.tl u::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:2px;background:#333}.tl u::after{content:"";position:absolute;left:5px;top:50%;margin-top:-6px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #121212}
+.tl>div{flex:1;margin:4px 0 4px 6px;background:#1e1e1e;border-radius:12px;padding:9px 12px;display:flex;gap:10px;align-items:center}.tl>div>span{flex:1}.tl b{display:block;font-size:15px;font-weight:600}.tl em{font-style:normal;color:#aaa;font-size:13px;font-weight:600;white-space:nowrap}
+.tl .new{box-shadow:inset 0 0 0 1px #5aa9f0}.loc{color:#8cc4f8!important;font-size:12px;display:flex;align-items:center;gap:3px}
+.sh{position:absolute;inset:0;background:#000a;z-index:4;display:flex;align-items:flex-end}.sh>div{background:#1e1e1e;width:100%;border-radius:22px 22px 0 0;padding:18px 16px 26px;display:grid;gap:8px;max-height:75%;overflow:auto}.sh h4{margin:0 0 4px;font-size:18px}.sh .rw{background:#2a2a2a}
+ul{margin:18px 0 0;padding-left:20px;color:#ccc;font-size:15px;max-width:72ch}li{margin:5px 0}
+@media(max-width:480px){.col>p{min-height:0}.ctl:empty{display:none}h1{font-size:28px}}
+</style></head><body><main>
+<h1>Auto-queue and arrival auto-log</h1>
+<p>Tap through it. In each part, the settings on the first phone change what the second one does. Places and times are made up.</p>
+
+<h2>Queue a behavior after another (REC-5)</h2>
+<p>Log Dinner and the next things to do wait in Up next until you do or skip them.</p>
+<div class="pair">
+<div class="col"><h3>Set it up on Edit Behavior</h3><p>Tap a wait time to change it, or add another behavior.</p><div class="ctl"></div><div class="ph" id="a"></div></div>
+<div class="col"><h3>Use it on Routines</h3><p>Open Dinner and log it. Then try both places for Up next, and jump ahead to see the delayed one arrive.</p><div class="ctl" id="ac"></div><div class="ph" id="b"></div></div>
+</div>
+<ul><li>A cue only reminds you once. A queued behavior stays until you log it, skip it, or the day ends.</li><li>Behaviors that track duration get Start. The rest get Log.</li></ul>
+
+<h2>Log a behavior when you arrive (REC-6)</h2>
+<p>Pick any of your saved places. The log starts when you arrived and ends when you left.</p>
+<div class="pair">
+<div class="col"><h3>Set it up on Edit Behavior</h3><p>It sits under Auto-track app usage and uses the same saved places as Cues and Sunlight.</p><div class="ctl"></div><div class="ph" id="c"></div></div>
+<div class="col"><h3>What happens on the day</h3><p id="dp"></p><div class="ctl" id="dc"></div><div class="ph" id="d"></div></div>
+</div>
+<ul><li>The minimum stay only decides whether to log. The time still counts from the moment you arrived.</li><li>A log made this way also fills Up next, so leaving the cafe can queue Stretch.</li></ul>
+</main>
+<script>
+{
+const P={back:'M15 5l-7 7 7 7',x:'M6 6l12 12M18 6L6 18',plus:'M12 5v14M5 12h14',ok:'M5 13l4 4L19 7',pin:'M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.500 7 12 7 12zM12 11.500a2.500 2.500 0 100-5 2.500 2.500 0 000 5z',clock:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2',down:'M7 10l5 5 5-5'};
+const I=(n,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const play='<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>';
+const box=on=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="${on?'#fff':'none'}" stroke="${on?'#fff':'#777'}" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/>${on?'<path d="M7 12.500l3.500 3.500L17 9" stroke="#2a2a2a" fill="none" stroke-width="2.600"/>':''}</svg>`;
+const B={dishes:['🍽️','Wash dishes',1],vit:['💊','Vitamins',0],walk:['🚶','Walk',1],teeth:['🪥','Brush teeth',0],stretch:['🤸','Stretch',0]};
+const PL=[['🕹️','Cyber Arena','120 m'],['🎮','Level Up Cafe','100 m'],['👾','Pixel Lounge','20 m'],['🏋️','City Gym','150 m']];
+const W=[0,15,30,60];
+const wait=m=>m?`in ${m} min`:'Right away';
+const clk=m=>{m=(m+1440)%1440;const h=Math.floor(m/60);return `${h%12||12}:${String(m%60).padStart(2,'0')} ${h<12?'AM':'PM'}`};
+const dur=m=>m<60?`${m}m`:`${Math.floor(m/60)}h ${m%60}m`;
+const D0=()=>({view:'home',t:1130,q:[],toast:null,din:0,run:null,off:[],undo:null,done:[]});
+let S={on:1,set:[['dishes',0],['vit',30]],skip:1,style:'card',pick:0,...{r:D0()},pOn:1,pl:[0,1],stay:10,gap:15,ask:0,step:0};
+const $=i=>document.getElementById(i);
+const cb=(act,on,l,h,inner='')=>`<div class="cb"><button data-a="${act}" role="checkbox" aria-checked="${!!on}">${box(on)}<span><b>${l}</b>${h?`<small>${h}</small>`:''}</span></button>${on&&inner?`<div class="in">${inner}</div>`:''}</div>`;
+const sub=(act,on,l,h)=>`<button class="sub" style="padding:4px 0" data-a="${act}" role="checkbox" aria-checked="${!!on}">${box(on)}<span><b>${l}</b><small>${h}</small></span></button>`;
+const bar=t=>`<div class="bar"><span>${t}</span><span>84%</span></div>`;
+const hd=(t,a='')=>`<div class="hd"><button ${a?`data-a="${a}"`:''} aria-label="Back">${I('back',24)}</button>${t}</div>`;
+const seg=(k,cur,o)=>`<div class="sg">${o.map(([v,l])=>`<button data-a="${k}:${v}" class="${v==cur?'on':''}" aria-pressed="${v==cur}">${l}</button>`).join('')}</div>`;
+const idle=(l,h)=>`<div class="dim">${cb('',0,l,h)}</div>`;
+
+function formA(){
+ const rows=S.set.map(([id,w],i)=>`<div class="rw"><i>${B[id][0]}</i><div><b class="one">${B[id][1]}</b></div><button class="chip" data-a="wait:${i}" aria-label="Wait for ${B[id][1]}: ${wait(w)}">${I('clock',14)}${wait(w)}</button><button class="x" data-a="del:${i}" aria-label="Remove ${B[id][1]}">${I('x')}</button></div>`).join('');
+ const left=Object.keys(B).filter(k=>!S.set.some(s=>s[0]==k));
+ return bar('6:45 PM')+hd('Edit Behavior')+`<div class="sc"><div class="rw" style="background:#2a2a2a"><i>🍜</i><span class="g"><b>Dinner</b></span></div>
+ ${idle('Cooldown','Limit how often this can be logged')}${idle('Star goals','')}
+ ${cb('on',S.on,'Queue next','Line up other behaviors after logging this',rows+(left.length?`<button class="add" data-a="pick">${I('plus',16)}Add behavior</button>`:'')+sub('skip',S.skip,'Skip if done today','Leaves out anything you already logged'))}
+ ${idle('Auto-track app usage','Log time spent in an app automatically')}${idle('Track duration','Use start and end time for each log')}${idle('Track XP','Show level, XP bar, and decay')}</div><button class="big">Save</button>`+
+ (S.pick?`<div class="sh" data-a="pick"><div><h4>Queue after Dinner</h4>${left.map(k=>`<button class="rw" data-a="addq:${k}"><i>${B[k][0]}</i><span class="g"><b>${B[k][1]}</b></span>${I('plus')}<span></span></button>`).join('')}</div></div>`:'');
+}
+const nav='<div class="nav"><span>Cues</span><span>Cravings</span><span class="on">Routines</span><span>Stats</span><span>Tasks</span></div>';
+const card=(e,n,s,c,a='')=>`<button class="card" style="--c:${c}" ${a?`data-a="${a}"`:'tabindex="-1"'}><span class="em">${e}</span><div><b class="one">${n}</b><small>${s}</small></div></button>`;
+const act=k=>B[k][2]?`${play}Start`:`${I('ok',15)}Log`;
+function upCard(q,t,after,k){
+ if(!q.length)return '';
+ return `<section class="up"><h4><span>Up next</span><span>${q.length}</span></h4>${q.map((it,i)=>{const rd=it.at<=t;return `<div class="q"><span class="em">${B[it.id][0]}</span><div><b class="one">${B[it.id][1]}</b><small class="one">${rd?`After ${after}`:`At ${clk(it.at)}`}</small></div><button class="go ${rd?'':'w'}" data-a="${k}do:${i}" aria-label="${B[it.id][2]?'Start':'Log'} ${B[it.id][1]}">${act(it.id)}</button><button class="x" data-a="${k}sk:${i}" aria-label="Skip ${B[it.id][1]}">${I('x')}</button></div>`}).join('')}</section>`;
+}
+function phoneB(){
+ const r=S.r,tb=bar(clk(r.t));
+ if(r.view=='log'){
+  const qs=S.on?S.set:[];
+  return tb+hd('<span class="em">🍜</span>Dinner','home')+`<div class="sc"><div class="two"><div class="fd">Today</div><div class="fd">${clk(r.t)}</div></div><div class="fd" style="min-height:84px;color:#888">Notes</div>
+  ${qs.length?`<div class="lb"><span>Queues next</span><span>tap to leave out</span></div>${qs.map(([id,w])=>{const off=r.off.includes(id);return `<button class="rw" data-a="off:${id}" role="checkbox" aria-checked="${!off}" style="${off?'opacity:.5':''}"><i>${B[id][0]}</i><span class="g"><b>${B[id][1]}</b><small>${wait(w)}</small></span>${box(!off)}<span></span></button>`}).join('')}`:''}</div><button class="big" data-a="logd">Log</button>`;
+ }
+ const pills=S.style=='pill',ready=r.q.filter(i=>i.at<=r.t);
+ return tb+`<div class="hd tabs"><button class="on">Behaviors</button><button>Timeline</button></div><div class="sc" style="padding-bottom:200px">
+ ${r.toast?'<div style="height:34px"></div>':''}${pills?'':upCard(r.q,r.t,'Dinner','')}
+ ${card('🍜','Dinner',r.din?`Logged ${clk(r.din)}`:'Last logged yesterday','#fbbf24','log')}
+ ${card('🍽️','Wash dishes','Last logged yesterday','#4ade80')}${card('💧','Water','1h ago','#4ade80')}${card('📖','Reading','Last logged yesterday','#4ade80')}${card('🚶','Walk','2 days ago','#4ade80')}</div>
+ <div class="fl">${r.run?`<button class="tm" data-a="stop"><div><span class="em">${B[r.run][0]}</span><span style="flex:1">${B[r.run][1]}</span>0:04</div><small>Tap to log</small></button>`:''}${pills?r.q.map((it,i)=>`<button class="pl ${it.at<=r.t?'n':''}" data-a="do:${i}"><span class="em">${B[it.id][0]}</span>${B[it.id][1]}<small style="opacity:.85">${it.at<=r.t?'next':clk(it.at)}</small></button>`).join(''):''}<span class="pl a">${I('plus')}Add behavior</span></div>${nav}
+ ${r.toast?`<div class="ts" role="status"><div><span class="em">${r.toast[0]}</span><span><b>${r.toast[1]}</b><small>${r.toast[2]}</small></span>${r.undo?'<button class="chip" data-a="undo">Undo</button>':''}<button class="x" data-a="tx" aria-label="Close">${I('x')}</button></div></div>`:''}`;
+}
+function formC(){
+ const n=S.pl.length;
+ return bar('6:45 PM')+hd('Edit Behavior')+`<div class="sc"><div class="rw" style="background:#2a2a2a"><i>🎮</i><span class="g"><b>Gaming Cafe</b></span></div>
+ ${idle('Auto-track app usage','Log time spent in an app automatically')}
+ ${cb('pon',S.pOn,'Auto-log at places','Log time spent at a saved place',PL.map((p,i)=>`<button class="rw" data-a="pl:${i}" role="checkbox" aria-checked="${S.pl.includes(i)}"><i>${p[0]}</i><span class="g"><b class="one">${p[1]}</b><small class="${i==2?'warn':''}">${p[2]}${i==2?' · small area, may be missed':''}</small></span>${box(S.pl.includes(i))}<span></span></button>`).join('')+
+ `<button class="add">${I('plus',16)}Add a place</button><div class="lb"><span>Log if I stay at least</span></div>${seg('stay',S.stay,[[5,'5 min'],[10,'10 min'],[20,'20 min'],[30,'30 min']])}
+ <div class="lb"><span>Ignore short trips out</span></div>${seg('gap',S.gap,[[0,'Off'],[5,'5 min'],[15,'15 min'],[30,'30 min']])}
+ ${sub('ask',S.ask,'Ask before logging','Check with me when I leave')}`)}
+ ${cb('',1,'Track duration','Turned on by Auto-log at places')}</div><button class="big">Save</button>`;
+}
+const A=1142; // 7:02 PM
+function steps(){
+ const s=S.stay,early=A+Math.max(2,s-4),out=1230,left=1276;
+ return [['Arrive',A],['Stay',A+s],['Step out',out+4],['Leave',left+S.gap],['Short visit',early+S.gap]].map((x,i)=>({l:x[0],t:x[1],early,out,left}));
+}
+function phoneD(){
+ const ok=S.pOn&&S.pl.length,p=PL[S.pl[0]]||PL[0],st=steps(),k=S.step,c=st[k],L=dur(c.left-A);
+ const txt=!ok?'Turn on Auto-log and pick a place on the first phone.':[
+  `${clk(A)}. You arrive. Nothing is logged yet, and no notification.`,
+  `${clk(c.t)}. You stayed ${S.stay} min, so the timer shows, counting from ${clk(A)}.`,
+  S.gap>4?`${clk(c.t)}. You stepped out 4 min ago. The timer keeps going because short trips are ignored.`:`${clk(c.t)}. You stepped out 4 min ago. With short trips off, that ended the first log at ${clk(c.out)}.`,
+  `${clk(c.t)}. You left at ${clk(c.left)}. ${S.gap?`After ${S.gap} min away, `:''}${S.ask?'it asks before logging.':'it is logged on its own.'}`,
+  `${clk(c.t)}. You left at ${clk(c.early)}, under ${S.stay} min, so nothing is logged.`][k];
+ $('dp').textContent=txt;
+ $('dc').innerHTML=st.map((x,i)=>`<button data-a="step:${i}" class="${i==k?'on':''}" aria-pressed="${i==k}">${x.l}</button>`).join('');
+ const split=k==2&&S.gap<=4,done=ok&&k==3&&(!S.ask||S.ans=='yes'),cancel=S.ans=='no';
+ let pill='',ts='';
+ if(ok&&!cancel){
+  if(k==0)pill=`<div class="tm s"><div><span class="em">🎮</span><span style="flex:1">Gaming Cafe</span></div><small>${I('pin',13)}Logs after ${S.stay} min here</small></div>`;
+  if(k==1||(k==2&&!split))pill=`<div class="tm"><div><span class="em">🎮</span><span style="flex:1">Gaming Cafe</span>${k==1?`${S.stay}:00`:'1:32:00'}</div><small>${I('pin',13)}${k==1?p[1]:`Away 4 min, ends after ${S.gap}`}</small></div>`;
+  if(k==1)ts=['🎮','Gaming Cafe started',`${p[1]}, since ${clk(A)}`,[['no','Not this time'],['','Keep going',1]]];
+  if(k==3)ts=S.ask&&!S.ans?['🎮','Log Gaming Cafe?',`${clk(A)} to ${clk(c.left)}, ${L}`,[['no','Don\'t log'],['yes','Log it',1]]]:S.ans=='yes'&&S.ask?'':['🎮',`Logged Gaming Cafe, ${L}`,`${p[1]}, ${clk(A)} to ${clk(c.left)}`,[['no','Undo'],['','Edit']]];
+ }
+ if(S.tsx)ts='';
+ const row=(t,e,n,d='',loc='',nw='')=>`<div class="tl"><time>${clk(t)}</time><u></u><div class="${nw}"><span class="em" style="flex:none">${e}</span><span><b class="one">${n}</b>${loc?`<small class="loc">${I('pin',12)}${loc}</small>`:''}</span><em>${d}</em></div></div>`;
+ return bar(clk(ok?c.t:A))+`<div class="hd tabs"><button>Behaviors</button><button class="on">Timeline</button></div><div class="sc" style="gap:10px;padding-bottom:170px">${ts?'<div style="height:96px"></div>':''}
+ ${done&&!cancel&&!S.sk?upCard([{id:'stretch',at:0}],1,'Gaming Cafe','c'):''}
+ <div>${ok&&done&&!cancel?row(A,'🎮','Gaming Cafe',L,p[1],'new'):''}${ok&&split&&!cancel?row(A,'🎮','Gaming Cafe',dur(c.out-A),p[1],'new'):''}${row(1110,'🍜','Dinner')}${row(1020,'🚶','Walk','32m')}${row(960,'💧','Water')}${row(765,'🍱','Lunch')}${row(430,'🪥','Brush teeth')}</div></div>
+ <div class="fl">${pill}</div>${nav}${ts?`<div class="ts" role="status"><div><span class="em">${ts[0]}</span><span><b>${ts[1]}</b><small>${ts[2]}</small></span></div><div class="bt">${ts[3].map(b=>`<button data-a="ans:${b[0]}" class="${b[2]?'p':''}">${b[1]}</button>`).join('')}</div></div>`:''}`;
+}
+function draw(){
+ const keep=['a','b','c','d'].map(i=>$(i).querySelector('.sc')?.scrollTop||0),f=document.activeElement?.dataset?.a,h=document.activeElement?.closest?.('.ph,.ctl')?.id;
+ $('ac').innerHTML=[['style:card','Card on top',S.style=='card'],['style:pill','Floating pills',S.style=='pill'],['later','30 min later'],['reset','Replay']].map(b=>`<button data-a="${b[0]}" class="${b[2]?'on':''}">${b[1]}</button>`).join('');
+ [formA,phoneB,formC,phoneD].forEach((fn,i)=>{const el=$('abcd'[i]);el.innerHTML=fn();const s=el.querySelector('.sc');if(s)s.scrollTop=keep[i]});
+ if(f&&h)[...$(h).querySelectorAll('[data-a]')].find(e=>e.dataset.a==f)?.focus({preventScroll:true});
+}
+const say=(e,a,b,u)=>{S.r.toast=[e,a,b];S.r.undo=u||null};
+const X={
+ on(){S.on=!S.on},skip(){S.skip=!S.skip},pick(){S.pick=!S.pick},wait(i){const s=S.set[i];s[1]=W[(W.indexOf(s[1])+1)%W.length]},del(i){S.set.splice(i,1)},addq(k){S.set.push([k,0]);S.pick=0},
+ style(v){S.style=v},log(){S.r.view='log';S.r.toast=null;S.r.off=[]},home(){S.r.view='home'},
+ off(id){const o=S.r.off;o.includes(id)?o.splice(o.indexOf(id),1):o.push(id)},
+ logd(){const r=S.r;r.view='home';r.din=r.t;const add=(S.on?S.set:[]).filter(s=>!r.off.includes(s[0])&&!r.q.some(q=>q.id==s[0])&&!(S.skip&&r.done.includes(s[0]))).map(([id,w])=>({id,at:r.t+w}));const old=[...r.q];r.q=[...r.q,...add].sort((a,b)=>a.at-b.at);say('🍜','Logged Dinner',add.length?`Queued ${add.map(a=>B[a.id][1]).join(', ')}`:'Nothing queued',add.length?old:null)},
+ do(i){const r=S.r,old=[...r.q],[it]=r.q.splice(i,1),b=B[it.id];if(b[2]){r.run=it.id;r.toast=null}else{r.done.push(it.id);say(b[0],`Logged ${b[1]}`,clk(r.t),old)}},
+ sk(i){const r=S.r,old=[...r.q],[it]=r.q.splice(i,1);say(B[it.id][0],`Skipped ${B[it.id][1]}`,'Queued again next time',old)},
+ undo(){const g=S.r.undo;S.r.done=S.r.done.filter(d=>!g.some(q=>q.id==d));S.r.q=g;S.r.toast=S.r.undo=null},tx(){S.r.toast=null},stop(){const b=B[S.r.run];S.r.done.push(S.r.run);S.r.run=null;say(b[0],`Logged ${b[1]}`,'4 seconds')},
+ later(){const r=S.r,was=r.t;r.t+=30;r.view='home';const n=r.q.filter(i=>i.at>was&&i.at<=r.t);r.toast=null;if(n.length)say(B[n[0].id][0],`Up next: ${n.map(i=>B[i.id][1]).join(', ')}`,'After Dinner')},
+ reset(){S.r=D0()},
+ pon(){S.pOn=!S.pOn},pl(i){i=+i;const p=S.pl;p.includes(i)?p.splice(p.indexOf(i),1):p.push(i);p.sort()},stay(v){S.stay=+v},gap(v){S.gap=+v},ask(){S.ask=!S.ask;S.ans='';S.tsx=0;S.step=3},
+ step(i){S.step=+i;S.ans='';S.tsx=0;S.sk=0},ans(v){S.ans=v;S.tsx=1},cdo(){S.sk=1},csk(){S.sk=1}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!b.dataset.a)return;if(b.classList.contains('sh')&&e.target!==b)return;const [k,v]=b.dataset.a.split(':');X[k]?.(v);draw()});
+const start=d=>{if(d&&d.set)S=d;draw()};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script></body></html>
