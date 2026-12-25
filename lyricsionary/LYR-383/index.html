@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="mockup-date" content="2026-12-25T14:04:00+07:00">
+<meta name="mockup-tag" content="Learn">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LYR-383 header ⋮ menu mockup</title>
+<meta name="claude:search" content="Design mockup of a lyrics app header. Three round buttons for search, pick words and display settings collapse into a vertical ellipsis menu when the pane is narrow. Drag the width slider and open the menu to try it.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0F0F1A;color:#fff;font:14px/1.45 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;padding:20px 16px 60px}
+main{max-width:640px;margin:0 auto}
+h1{font-size:17px}h2{font-size:13px;color:#A0A0B8;margin:26px 0 8px;font-weight:600}
+p{color:#A0A0B8;margin-top:6px}
+.pane{border:1px dashed #2D2D44;border-radius:12px;padding:12px;position:relative;max-width:100%}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:32px}
+.sw{display:flex;height:30px;padding:2px;border:1px solid #2D2D44;background:#1A1A2E;border-radius:15px;flex:none}
+.sw span{display:flex;align-items:center;gap:4px;padding:0 9px;border-radius:13px;font-weight:600;font-size:13px;color:#A0A0B8}
+.sw span.on{background:#6C5CE7;color:#fff}
+.btns{display:flex;gap:8px}
+.b{width:44px;height:32px;border-radius:16px;border:1px solid #2D2D44;background:#1A1A2E;color:#A0A0B8;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.b.on{background:#6C5CE7;border-color:#6C5CE7;color:#fff}
+svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.menu{position:absolute;right:12px;top:58px;width:230px;background:#25253D;border:1px solid #3a3a58;border-radius:14px;padding:6px;box-shadow:0 10px 30px #000a;z-index:2}
+.menu:before{content:"";position:absolute;top:-7px;right:16px;width:12px;height:12px;background:#25253D;border-left:1px solid #3a3a58;border-top:1px solid #3a3a58;transform:rotate(45deg)}
+.item{position:relative;display:flex;gap:10px;align-items:center;padding:10px;border-radius:10px;cursor:pointer;font-weight:600}
+.item.on{background:#6C5CE7}
+.title{margin-top:14px;font-size:16px;font-weight:700}.artist{color:#A0A0B8;font-size:15px}
+.line{margin-top:14px;font-size:17px}
+.find{display:flex;align-items:center;gap:8px;height:34px;border:1px solid #2D2D44;background:#1A1A2E;border-radius:17px;padding:0 12px;color:#A0A0B8;margin-top:10px}
+.find b{margin-left:auto;font-weight:400}
+input[type=range]{width:100%;accent-color:#6C5CE7;margin-top:8px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>LYR-383: header buttons become ⋮ when they don't fit</h1>
+<p>Today they stack on top of each other in a narrow pane. Proposed: all three stay in one row while they fit, otherwise one ⋮ button. Drag the slider and tap the buttons.</p>
+
+<h2>Try it: pane width</h2>
+<input type="range" id="w" min="320" max="600" value="345" aria-label="Pane width">
+<div class="pane" id="pane" style="height:300px">
+  <div class="row">
+    <div class="sw"><span class="on"><svg><use href="#i-note"/></svg>Song</span><span><svg><use href="#i-cap"/></svg>Review</span><span><svg><use href="#i-pen"/></svg>Write</span></div>
+    <div class="btns" id="three">
+      <button class="b" data-k="search" aria-label="Search the lyrics"><svg><use href="#i-search"/></svg></button>
+      <button class="b" data-k="pick" aria-label="Pick words"><svg><use href="#i-checks"/></svg></button>
+      <button class="b" data-k="set" aria-label="Display settings"><svg><use href="#i-gear"/></svg></button>
+    </div>
+    <button class="b" id="more" aria-label="More"><svg><use href="#i-more"/></svg></button>
+  </div>
+  <div class="menu" id="menu" hidden>
+    <div class="item" data-k="search"><svg><use href="#i-search"/></svg>Search lyrics</div>
+    <div class="item" data-k="pick"><svg><use href="#i-checks"/></svg>Pick words</div>
+    <div class="item" data-k="set"><svg><use href="#i-gear"/></svg>Display settings</div>
+  </div>
+  <div class="find" id="find" hidden><svg><use href="#i-search"/></svg>Search lyrics<b>✕</b></div>
+  <div class="title">Paper Lanterns</div><div class="artist">The Sample Band</div>
+  <div class="line">Les lanternes dansent sur l'eau</div>
+  <div class="line">Et la nuit s'ouvre doucement</div>
+</div>
+<p>When search or Pick words is on, the ⋮ button turns purple and its menu row is highlighted. In the narrow layout the search box gets its own row under the switch, so it isn't squeezed. Tapping an item closes the menu.</p>
+</main>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M11 4H4v16h16v-7"/><path d="M18 3l3 3-9 9H9v-3z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></symbol>
+<symbol id="i-checks" viewBox="0 0 24 24"><path d="M2 13l5 5L17 7"/><path d="M13 17l1 1L23 8"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2l2 3 4-1v4l3 2-3 2v4l-4 1-2 3-2-3-4-1v-4l-3-2 3-2V4l4 1z"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="19" r="1.4" fill="currentColor"/></symbol>
+</svg>
+<script>
+const $=id=>document.getElementById(id),on={search:false,pick:false,set:false};
+let open=true,narrow=false;
+function draw(){
+  const pane=$('pane'),sw=pane.querySelector('.sw');
+  pane.style.width=$('w').value+'px';
+  // switch + gap + three buttons must fit in one row
+  narrow=pane.clientWidth-24 < sw.offsetWidth+12+148;
+  $('three').hidden=narrow;$('more').hidden=!narrow;
+  $('menu').hidden=!(narrow&&open);$('find').hidden=!on.search;
+  document.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('on',on[e.dataset.k]));
+  $('more').classList.toggle('on',open||on.search||on.pick||on.set);
+}
+document.querySelectorAll('[data-k]').forEach(e=>e.onclick=()=>{on[e.dataset.k]=!on[e.dataset.k];open=false;draw()});
+$('more').onclick=()=>{open=!open;draw()};
+$('w').oninput=draw;addEventListener('resize',draw);draw();
+</script>
+</body>
+</html>
