@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book reading settings</title>
+<meta name="claude:search" content="Mockups for a reading app's book reader: toolbar pills for search, picking words and settings, and a settings dialog adapted from a lyrics screen. Shown on phone frames and a wide web layout in a dark purple theme, with chips you can tap to see the page change.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0F0F1A;--sf:#1A1A2E;--sl:#25253D;--bd:#2D2D44;--tx:#fff;--t2:#A0A0B8;--tm:#6C6C80;--pr:#6C5CE7;--pl:#A29BFE;--seen:#FF6B6B;--rec:#FDCB6E;--rcl:#A3E635;--kn:#00B894}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#08080f;color:var(--tx);font:16px/1.5 "Google Sans",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:40px;line-height:1.05;margin:0 0 10px}
+h2{font-size:26px;margin:48px 0 6px}
+p.lead{color:var(--t2);max-width:70ch;margin:0 0 6px}
+.note{color:var(--t2);font-size:14px;max-width:72ch}
+.row{display:flex;flex-wrap:wrap;gap:28px;margin-top:20px;align-items:flex-start}
+figure{margin:0}
+figcaption{font-weight:700;font-size:17px;margin-bottom:4px}
+figcaption span{display:block;font-weight:400;font-size:14px;color:var(--t2);max-width:360px}
+.tag{display:inline-block;background:var(--pr);color:#fff;border-radius:8px;padding:0 8px;font-size:13px;margin-right:6px}
+/* phone */
+.phone{width:360px;height:740px;background:var(--bg);border:1px solid var(--bd);border-radius:28px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.status{height:28px;flex:none;display:flex;justify-content:space-between;padding:6px 20px 0;font-size:12px;color:var(--t2)}
+.scr{flex:1;padding:8px 16px 0;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.tabs{flex:none;display:flex;justify-content:space-around;border-top:1px solid var(--bd);background:var(--sf);padding:8px 0 30px;position:relative}
+.tabs::after{content:"";position:absolute;bottom:0;left:0;right:0;height:22px;background:repeating-linear-gradient(90deg,transparent 0 6px,rgba(255,255,255,.03) 6px 12px)}
+.tabs div{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--tm);gap:2px}
+.tabs .on{color:var(--pl)}
+.navhint{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--tm);z-index:1}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg.s{width:16px;height:16px}
+/* reader header */
+.title{font-size:20px;font-weight:700;line-height:1.2}
+.author{font-size:13px;color:var(--t2)}
+.hrow{display:flex;align-items:center;gap:6px;margin-top:8px}
+.ib{min-width:40px;height:40px;border-radius:8px;background:var(--sf);display:flex;align-items:center;justify-content:center;color:var(--tx)}
+.chap{display:flex;align-items:center;gap:6px;height:40px;padding:0 10px;border-radius:8px;background:var(--sf);color:var(--t2);font-size:14px;flex:1 1 auto}
+.chap b{font-weight:400;color:var(--t2)}
+.pills{display:flex;gap:6px;margin-left:auto;flex:none}
+.pill{height:32px;min-width:44px;padding:0 12px;border-radius:16px;background:var(--sf);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;color:var(--t2);cursor:pointer}
+.pill.on{background:var(--pr);border-color:var(--pr);color:#fff}
+.trow{display:flex;gap:10px;align-items:flex-start}
+.trow .pills{margin-top:2px}
+/* reading text */
+.page{flex:1;overflow:hidden;margin-top:12px;-webkit-mask:linear-gradient(#000 85%,transparent)}
+.para{display:flex;flex-wrap:wrap;align-items:flex-end;margin-bottom:.9em}
+.w{display:inline-flex;flex-direction:column;align-items:center;margin-right:.3em;cursor:pointer}
+.w .a{font-size:.55em;color:var(--t2);line-height:1.15;text-align:center;white-space:nowrap}
+.w .t{line-height:1.25}
+.w.sel .t{color:var(--pl)!important;text-decoration:underline}
+.w.pk .t{color:var(--pr)!important}
+.w.pk{background:rgba(108,92,231,.18);border-radius:6px}
+.hit{background:rgba(253,203,110,.28);border-radius:4px}
+/* search */
+.search{display:flex;align-items:center;gap:4px;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:0 4px 0 12px;height:44px;margin-top:10px}
+.search input{flex:1;background:none;border:0;color:var(--tx);font:16px "Google Sans",sans-serif;outline:none}
+.search .cnt{font-size:13px;color:var(--t2)}
+.search .ib{background:none;min-width:34px;color:var(--pl)}
+.scope{display:flex;gap:6px;margin-top:8px}
+.chip{height:32px;padding:0 12px;border-radius:16px;background:var(--sf);border:1px solid var(--bd);display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--t2);cursor:pointer;user-select:none}
+.chip.on{background:var(--pr);border-color:var(--pr);color:#fff}
+.chip.new{border-style:dashed;border-color:var(--pl)}
+.results{margin-top:10px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.res{background:var(--sf);border-radius:10px;padding:8px 10px}
+.res small{display:block;color:var(--tm);font-size:12px}
+.res mark{background:rgba(253,203,110,.3);color:var(--tx);border-radius:3px}
+/* pick bar */
+.markbar{position:absolute;left:12px;right:12px;bottom:10px;background:var(--sl);border:1px solid var(--bd);border-radius:14px;display:flex;align-items:center;gap:8px;padding:8px}
+.markbar .cnt{flex:1;font-weight:600}
+.btn{height:36px;border-radius:12px;background:var(--pr);color:#fff;display:inline-flex;align-items:center;gap:6px;padding:0 12px;font-weight:600;font-size:14px}
+.menu{position:absolute;right:12px;bottom:66px;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:4px;width:180px}
+.menu div{display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;font-size:14px}
+.dot{width:10px;height:10px;border-radius:50%}
+/* dialog */
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:3}
+.dlg{width:90%;max-height:85%;background:var(--sf);border-radius:16px;display:flex;flex-direction:column;overflow:hidden}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 10px;border-bottom:1px solid var(--bd);font-size:20px;font-weight:700}
+.db{padding:12px 18px 18px;overflow:auto}
+.sect{font-size:13px;color:var(--t2);font-weight:600;margin:16px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.prev{background:var(--bg);border-radius:12px;padding:10px 12px}
+.size{display:flex;align-items:center;gap:8px}
+.size .ib{background:var(--bg);border:1px solid var(--bd);height:36px;min-width:44px;cursor:pointer;font-weight:700}
+.size .val{min-width:44px;text-align:center;font-weight:600}
+.size .bar{flex:1;height:6px;border-radius:3px;background:var(--bd);position:relative}
+.size .bar i{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--pr)}
+.tiles{display:flex;gap:10px;margin-top:18px}
+.tile{flex:1;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:2px;cursor:pointer;font-size:13px}
+.tile.on{border-color:var(--pr);background:rgba(108,92,231,.18)}
+.tile small{color:var(--t2)}
+.outline{margin-top:16px;height:44px;border-radius:12px;border:1px solid var(--pr);color:var(--pl);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600}
+/* sheet */
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--sf);border-radius:16px 16px 0 0;z-index:3;max-height:58%;display:flex;flex-direction:column;box-shadow:0 -8px 30px rgba(0,0,0,.5)}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--bd);margin:8px auto 0}
+.sheet .db{padding-bottom:calc(18px + 24px)}
+/* wide */
+.wide{width:100%;max-width:1180px;aspect-ratio:16/9.4;background:var(--bg);border:1px solid var(--bd);border-radius:14px;overflow:hidden;display:flex;position:relative}
+.side{width:200px;flex:none;background:var(--sf);border-right:1px solid var(--bd);padding:16px 12px;display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--t2)}
+.side div{display:flex;align-items:center;gap:10px;height:38px;padding:0 10px;border-radius:10px}
+.side .on{background:var(--sl);color:var(--tx)}
+.wmain{flex:1;padding:20px 24px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.wmain .page{max-width:820px}
+.panel{width:380px;flex:none;border-left:1px solid var(--bd);padding:18px;display:flex;flex-direction:column;gap:10px}
+.panel .wd{font-size:26px;font-weight:700}
+.panel .card{background:var(--sf);border-radius:14px;padding:12px;font-size:14px;color:var(--t2)}
+.pop{position:absolute;top:96px;width:400px;background:var(--sf);border:1px solid var(--bd);border-radius:16px;z-index:3;box-shadow:0 12px 40px rgba(0,0,0,.6);max-height:calc(100% - 110px);display:flex;flex-direction:column}
+.pop::before{content:"";position:absolute;top:-7px;right:24px;width:12px;height:12px;background:var(--sf);border-left:1px solid var(--bd);border-top:1px solid var(--bd);transform:rotate(45deg)}
+.seg{display:inline-flex;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:3px;gap:2px;margin-top:14px}
+.seg button{all:unset;cursor:pointer;padding:8px 14px;border-radius:9px;font-weight:600;color:var(--t2);font-size:14px}
+.seg button:focus-visible{outline:2px solid var(--pl)}
+.seg button.on{background:var(--pr);color:#fff}
+.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:16px}
+.box{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:16px}
+.box h3{margin:0 0 8px;font-size:17px}
+.box ul{margin:0;padding-left:18px;color:var(--t2);font-size:15px}
+.box li{margin:4px 0}
+.box li b{color:var(--tx);font-weight:500}
+.q{background:var(--sf);border-left:4px solid var(--pr);border-radius:10px;padding:12px 16px;margin-top:12px;max-width:820px}
+.q b{display:block;margin-bottom:2px}
+.q span{color:var(--t2);font-size:15px}
+.scale{transform-origin:top left}
+@media(max-width:820px){.wide{aspect-ratio:auto;height:620px}.side{display:none}.panel{display:none}}
+@media(prefers-reduced-motion:no-preference){.chip,.pill,.tile{transition:background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<main>
+<h1>Book reading settings</h1>
+<p class="lead"><b style="color:var(--pl)">v2, with your picks: pills B, settings Y, settings in the right panel on wide web.</b> LYR-214. The Read screen gets Learn's three toolbar pills (search, pick words, settings) in place of its A- / A+ buttons, and a settings dialog with only the Learn settings that fit a book. Tap any chip in a dialog: every reader on this page follows it.</p>
+<p class="note">Sample text: the first lines of Kafka's <i>Die Verwandlung</i> (public domain), with made-up word levels.</p>
+
+<h2>1. Where the pills go</h2>
+<p class="note">Same pills as Learn: 32 tall, filter-chip look, solid purple while on. Text size moves into the settings dialog.</p>
+<div class="row">
+  <figure><figcaption><span class="tag">A</span>Beside the chapter picker<span>Title gets the full width. The chapter button shrinks to fit (its name wraps, never cut).</span></figcaption><div class="phone" id="pA"></div></figure>
+  <figure><figcaption><span class="tag">B</span>Beside the title <span class="tag" style="background:var(--kn)">Picked</span><span>Like Learn's header: buttons at the top right, names flow under. The chapter row stays as it is today.</span></figcaption><div class="phone" id="pB"></div></figure>
+</div>
+
+<h2>2. Search and pick words</h2>
+<p class="note">Shown with layout B. Pick mode is Learn's: tap or drag across words, then "Set to" a level or Ignore.</p>
+<div class="row">
+  <figure><figcaption>Search open<span>Chips choose This chapter or Whole book. In a whole-book search, results list by chapter; tap one to jump there.</span></figcaption><div class="phone" id="pS"></div></figure>
+  <figure><figcaption>Pick words<span>Picked words turn purple. The bar sits above the system nav bar.</span></figcaption><div class="phone" id="pP"></div></figure>
+</div>
+
+<h2>3. The settings dialog</h2>
+<p class="note">Two ways to show the same settings. Chips marked with a dashed border are new for books; the rest are Learn's.</p>
+<div class="row">
+  <figure><figcaption><span class="tag">X</span>Centered dialog, like Learn<span>Has its own preview line at the top. Same look as Learn Settings.</span></figcaption><div class="phone" id="pX"></div></figure>
+  <figure><figcaption><span class="tag">Y</span>Bottom sheet over the page <span class="tag" style="background:var(--kn)">Picked</span><span>No preview box: the page itself shows each change above the sheet. Pads for the system nav bar.</span></figcaption><div class="phone" id="pY"></div></figure>
+</div>
+
+<h2>4. Wide web</h2>
+<p class="note">Pills sit beside the title. The gear opens Book Settings inline in the right panel, where Word Details shows today, and the page reflows beside it as you change things. Tapping a word swaps the panel to Word Details (the gear turns off); the gear brings the settings back. With nothing open, the panel is gone and the page takes the width.</p>
+<div class="seg" role="tablist"><button class="on" data-w="set">Settings open</button><button data-w="word">Word tapped</button><button data-w="none">Nothing open</button></div>
+<div class="row"><div class="wide" id="wide"></div></div>
+
+<h2>5. What's in and what's left out</h2>
+<div class="lists">
+  <div class="box"><h3>In the Book settings</h3><ul>
+    <li><b>Text size</b> (moved from the A- / A+ buttons)</li>
+    <li><b>Line spacing</b>: Compact / Normal / Roomy <i>(new)</i></li>
+    <li><b>Above words</b>: Emoji, Meaning, IPA, Slashes, Portuguese IPA (Portuguese books only)</li>
+    <li><b>Words</b>: Wide spacing, Label gap, New words, Quiet known</li>
+    <li><b>Tiles</b>: Mastery colors, Auto-play audio</li>
+    <li><b>Book</b>: Language chip (fix a wrongly guessed language), Edit book (title, author)</li>
+  </ul></div>
+  <div class="box"><h3>Left out (songs only)</h3><ul>
+    <li>Original / Translations chips and Blur translations: books have no translation lines</li>
+    <li>Reverse, Song sections, Copy sections: song structure</li>
+    <li>Auto 1 by 1, Line flags: line-by-line song features</li>
+    <li>Edit song (Edit book takes its place)</li>
+  </ul></div>
+</div>
+<div class="q"><b>Book settings are the Book's own</b><span>Books get their own copy of these settings, started from Learn's, so a bigger text size or Meaning off for reading doesn't change your songs. Say so if you'd rather share one set with Learn.</span></div>
+<div class="q"><b>Your picks</b><span>Pills B, search and pick words as shown, settings Y on phones, settings inline in the right panel on wide web. Say "go ahead" to build.</span></div>
+</main>
+
+<script>
+{
+const P={
+search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+done:'<path d="M2 12l5 5L18 6"/><path d="M12 17l1 1L22 7"/>',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+back:'<path d="m15 18-6-6 6-6"/>',fwd:'<path d="m9 18 6-6-6-6"/>',down:'<path d="m6 9 6 6 6-6"/>',up:'<path d="m18 15-6-6-6 6"/>',
+x:'<path d="M18 6 6 18M6 6l12 12"/>',book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/>',
+music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+smile:'<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>',text:'<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',
+mic:'<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/>',
+swap:'<path d="M17 3l4 4-4 4M3 7h18M7 21l-4-4 4-4M21 17H3"/>',spark:'<path d="M12 3l1.9 5.8L20 10l-5 3.6L16.2 20 12 16.5 7.8 20 9 13.6 4 10l6.1-1.2z"/>',
+moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/>',palette:'<circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c.9 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7h2A5.6 5.6 0 0 0 22 11c0-5-4.5-9-10-9z"/>',
+vol:'<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/>',
+pencil:'<path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/>',lines:'<path d="M3 6h18M3 12h18M3 18h18"/>',eyeoff:'<path d="M17.9 17.9A10 10 0 0 1 12 20c-7 0-11-8-11-8a18 18 0 0 1 5.1-5.9M9.9 4.2A9 9 0 0 1 12 4c7 0 11 8 11 8a18 18 0 0 1-2.2 3.2M1 1l22 22"/>',
+opts:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',home:'<path d="m3 10 9-7 9 7v11H3z"/>',words:'<path d="M4 4h16v16H4zM8 9h8M8 13h5"/>',chart:'<path d="M3 3v18h18M7 15l4-4 3 3 5-6"/>'
+};
+const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
+const L={S:'var(--seen)',R:'var(--rec)',C:'var(--rcl)',K:'var(--kn)'};
+// word, meaning, ipa, level (S/R/C/K or '' = new, '-' = not a word to annotate), emoji
+const PARAS=[
+[['Als','when','als','K'],['Gregor','','','-'],['Samsa','','','-'],['eines','one','ˈaɪ̯nəs','K'],['Morgens','morning','ˈmɔʁɡn̩s','C'],['aus','from','aʊ̯s','K'],['unruhigen','uneasy','ˈʊnˌʁuːɪɡn̩','S'],['Träumen','dreams','ˈtʁɔɪ̯mən','R','💭'],['erwachte,','woke','ɛɐ̯ˈvaxtə','',''],['fand','found','fant','C'],['er','he','eːɐ̯','K'],['sich','himself','zɪç','K'],['in','in','ɪn','K'],['seinem','his','ˈzaɪ̯nəm','K'],['Bett','bed','bɛt','K','🛏️'],['zu','into','tsuː','K'],['einem','a','ˈaɪ̯nəm','K'],['ungeheueren','monstrous','ˈʊnɡəˌhɔɪ̯ərən','',''],['Ungeziefer','vermin','ˈʊnɡəˌtsiːfɐ','S','🪲'],['verwandelt.','changed','fɛɐ̯ˈvandl̩t','R']],
+[['Er','he','eːɐ̯','K'],['lag','lay','laːk','C'],['auf','on','aʊ̯f','K'],['seinem','his','ˈzaɪ̯nəm','K'],['panzerartig','armor-like','ˈpantsɐˌʔaːɐ̯tɪç','',''],['harten','hard','ˈhaʁtn̩','R'],['Rücken','back','ˈʁʏkn̩','R'],['und','and','ʊnt','K'],['sah,','saw','zaː','C'],['wenn','when','vɛn','K'],['er','he','eːɐ̯','K'],['den','the','deːn','K'],['Kopf','head','kɔpf','C'],['ein','a','aɪ̯n','K'],['wenig','little','ˈveːnɪç','C'],['hob,','lifted','hoːp','S'],['seinen','his','ˈzaɪ̯nən','K'],['gewölbten,','domed','ɡəˈvœlptn̩','',''],['braunen','brown','ˈbʁaʊ̯nən','R'],['Bauch.','belly','baʊ̯x','C']],
+[['Was','what','vas','K'],['ist','is','ɪst','K'],['mit','with','mɪt','K'],['mir','me','miːɐ̯','K'],['geschehen?','happened','ɡəˈʃeːən','R'],['dachte','thought','ˈdaxtə','C'],['er.','he','eːɐ̯','K'],['Es','it','ɛs','K'],['war','was','vaːɐ̯','K'],['kein','no','kaɪ̯n','K'],['Traum.','dream','tʁaʊ̯m','R','💭']]
+];
+const st={emoji:true,meaning:true,ipa:false,slashes:true,colors:true,newWords:false,quiet:true,wide:false,gap:false,size:18,spacing:'Normal',audio:true,scopeBook:false};
+const spacingMul={Compact:.75,Normal:1,Roomy:1.35};
+function word(w,opt){
+  const [t,m,ipa,lv,em]=w; const known=lv==='K', isNew=lv==='';
+  const quiet=st.quiet&&known;
+  let col='var(--tx)';
+  if(lv!=='-'){ if(st.newWords) col=isNew?'var(--tx)':'var(--tm)'; else if(st.colors&&lv) col=L[lv]; }
+  const ann=[]; if(lv!=='-'&&!quiet){ if(st.emoji&&em) ann.push(em); if(st.meaning&&m&&!isNew) ann.push(m); if(st.ipa&&ipa) ann.push(st.slashes?`/${ipa}/`:ipa); }
+  const cls=['w']; if(opt.sel===t) cls.push('sel'); if(opt.picked&&opt.picked.includes(t)) cls.push('pk');
+  const tt=opt.hit&&t.toLowerCase().startsWith(opt.hit)?`<span class="hit">${t}</span>`:t;
+  const gap=st.gap?'padding:0 .25em;':'';
+  return `<span class="${cls.join(' ')}" style="${gap}margin-right:${st.wide?.55:.3}em"><span class="a">${ann.join('<br>')}</span><span class="t" style="color:${col}">${tt}</span></span>`;
+}
+function page(opt={},paras=PARAS){
+  const fs=opt.fs||st.size, mul=spacingMul[st.spacing];
+  return `<div class="page" style="font-size:${fs}px">`+paras.map(p=>`<div class="para" style="row-gap:${(fs*.25*mul).toFixed(1)}px;margin-bottom:${(fs*.9*mul).toFixed(1)}px">${p.map(w=>word(w,opt)).join('')}</div>`).join('')+'</div>';
+}
+const pills=(on={})=>`<div class="pills"><span class="pill ${on.s?'on':''}" title="Search the book">${ic('search','s')}</span><span class="pill ${on.p?'on':''}" title="Pick words to mark Known">${ic('done','s')}</span><span class="pill ${on.g?'on':''}" title="Book settings">${ic('gear','s')}</span></div>`;
+const chapRow=(withPills,on)=>`<div class="hrow"><span class="ib">${ic('back')}</span><span class="chap"><b>I · 1/3</b>${ic('down','s')}</span><span class="ib">${ic('fwd')}</span>${withPills?pills(on):''}</div>`;
+const titleA=`<div class="title">Die Verwandlung</div><div class="author">Franz Kafka</div>`;
+const tabs=`<div class="tabs"><div>${ic('music')}Songs</div><div class="on">${ic('book')}Read</div><div>${ic('words')}Words</div><div>${ic('chart')}Stats</div><span class="navhint">system nav bar</span></div>`;
+const topB=on=>`<div class="trow"><div style="flex:1">${titleA}</div>${pills(on)}</div>`;
+const phone=(inner,over='')=>`<div class="status"><span>9:41</span><span>●●● ▮</span></div><div class="scr">${inner}</div>${tabs}${over}`;
+
+const C=(k,label,icon,isNew)=>`<span class="chip ${st[k]?'on':''} ${isNew?'new':''}" data-k="${k}" role="button" tabindex="0">${ic(icon,'s')}${label}</span>`;
+function settingsBody(withPreview){
+  return `${withPreview?`<div class="prev">${page({fs:16},[PARAS[0].slice(4,10)])}</div>`:''}
+  <div class="sect">Text size</div>
+  <div class="size"><span class="ib" data-sz="-2" role="button" tabindex="0">A-</span><span class="bar"><i style="width:${(st.size-12)/20*100}%"></i></span><span class="val">${st.size}</span><span class="ib" data-sz="2" role="button" tabindex="0">A+</span></div>
+  <div class="sect">Line spacing</div>
+  <div class="chips">${['Compact','Normal','Roomy'].map(s=>`<span class="chip new ${st.spacing===s?'on':''}" data-sp="${s}" role="button" tabindex="0">${ic('lines','s')}${s}</span>`).join('')}</div>
+  <div class="sect">Above words</div>
+  <div class="chips">${C('emoji','Emoji','smile')}${C('meaning','Meaning','text')}${C('ipa','IPA','mic')}${st.ipa?C('slashes','Slashes','text'):''}</div>
+  <div class="sect">Words</div>
+  <div class="chips">${C('wide','Wide spacing','swap')}${C('gap','Label gap','swap')}${C('newWords','New words','spark')}${C('quiet','Quiet known','moon')}</div>
+  <div class="tiles"><span class="tile ${st.colors?'on':''}" data-k="colors" role="button" tabindex="0">${ic('palette')}Mastery colors<small>${st.colors?'On':'Off'}</small></span><span class="tile ${st.audio?'on':''}" data-k="audio" role="button" tabindex="0">${ic('vol')}Auto-play audio<small>${st.audio?'On':'Off'}</small></span></div>
+  <div class="sect">Book</div>
+  <div class="chips"><span class="chip new">${ic('globe','s')}Language: German</span></div>
+  <div class="outline">${ic('pencil')}Edit book</div>`;
+}
+const head=t=>`<div class="dh">${t}${ic('x')}</div>`;
+let wideMode='set';
+function render(){
+  const $=id=>document.getElementById(id);
+  $('pA').innerHTML=phone(titleA+chapRow(true,{})+page({sel:'Ungeziefer'}));
+  $('pB').innerHTML=phone(`<div class="trow"><div style="flex:1">${titleA}</div>${pills({})}</div>`+chapRow(false)+page({sel:'Ungeziefer'}));
+  const results=[['I','… einem ungeheueren Ungeziefer <mark>verwandelt</mark>.'],['II','… seit seiner <mark>Verwandlung</mark> …'],['III','… nach der <mark>Verwandlung</mark> …']];
+  $('pS').innerHTML=phone(topB({s:1})+chapRow(false)+`<div class="search"><input value="verwand" aria-label="Search the book"><span class="cnt">${st.scopeBook?'14 in 3 chapters':'1/2'}</span><span class="ib">${ic('up')}</span><span class="ib">${ic('down')}</span><span class="ib" style="color:var(--t2)">${ic('x')}</span></div>
+  <div class="scope"><span class="chip ${st.scopeBook?'':'on'}" data-scope="0" role="button" tabindex="0">This chapter</span><span class="chip ${st.scopeBook?'on':''}" data-scope="1" role="button" tabindex="0">Whole book</span></div>`+
+  (st.scopeBook?`<div class="results">${results.map(r=>`<div class="res"><small>Chapter ${r[0]}</small>${r[1]}</div>`).join('')}</div>`:page({hit:'verwand'})));
+  $('pP').innerHTML=phone(topB({p:1})+chapRow(false)+page({picked:['Träumen','fand','Ungeziefer','Morgens']}),
+   `<div class="menu" style="bottom:122px">${[['Seen','--seen'],['Recognized','--rec'],['Recalled','--rcl'],['Known','--kn']].map(l=>`<div><span class="dot" style="background:var(${l[1]})"></span>${l[0]}</div>`).join('')}<div style="color:var(--t2);border-top:1px solid var(--bd)">${ic('eyeoff')}Ignore</div></div><div class="markbar" style="bottom:72px"><span style="color:var(--t2)">${ic('x')}</span><span class="cnt">4 picked</span><span class="btn">${ic('opts','s')}Set to${ic('up','s')}</span></div>`);
+  $('pX').innerHTML=phone(titleA+chapRow(true,{g:1})+page(),`<div class="dim"><div class="dlg">${head('Book Settings')}<div class="db">${settingsBody(true)}</div></div></div>`);
+  $('pY').innerHTML=phone(topB({g:1})+chapRow(false)+page(),`<div class="sheet"><div class="grab"></div>${head('Book Settings')}<div class="db">${settingsBody(false)}</div></div>`);
+  const side=`<div class="side"><div style="color:var(--tx);font-weight:700;font-size:16px">Lyricsionary</div><div>${ic('music')}Songs</div><div class="on">${ic('book')}Read</div><div>${ic('words')}Words</div><div>${ic('chart')}Stats</div></div>`;
+  const panel=`<div class="panel"><div class="wd">Ungeziefer</div><div style="color:var(--t2)">/ˈʊnɡəˌtsiːfɐ/ · Seen</div><div class="card">vermin, pests<br><small style="color:var(--tm)">From this book: “… zu einem ungeheueren Ungeziefer verwandelt.”</small></div><div class="card">Word Details panel (as today)</div></div>`;
+  const setPanel=`<div class="panel" style="padding:0;gap:0;overflow:hidden">${head('Book Settings')}<div class="db">${settingsBody(false)}</div></div>`;
+  const right=wideMode==='set'?setPanel:wideMode==='word'?panel:'';
+  $('wide').innerHTML=side+`<div class="wmain">${topB({g:wideMode==='set'})}${chapRow(false)}${page({sel:wideMode==='word'?'Ungeziefer':null})}</div>`+right;
+}
+render();
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-k],[data-sz],[data-sp],[data-scope],[data-w]'); if(!t) return;
+  if(t.dataset.k){st[t.dataset.k]=!st[t.dataset.k];}
+  else if(t.dataset.sz){st.size=Math.max(12,Math.min(32,st.size+ +t.dataset.sz));}
+  else if(t.dataset.sp){st.spacing=t.dataset.sp;}
+  else if(t.dataset.scope){st.scopeBook=t.dataset.scope==='1';}
+  else if(t.dataset.w){wideMode=t.dataset.w;document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b===t));}
+  render();
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button]')){e.preventDefault();e.target.click();}});
+}
+</script>
+</body>
+</html>

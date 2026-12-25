@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LYR-201 Say the word quizzes redesign</title>
+<meta name="claude:search" content="A mockup of two speaking quiz screens from a lyrics language app, in its dark purple theme: Say the missing word (Hard) and Say the word (Easy). Hint buttons cost points and can be tapped to see the score change, the give-up actions sit together in one box, and the lyric line shows each word in its learning level color.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0F0F1A;--surface:#1A1A2E;--surface2:#25253D;--border:#2D2D44;--primary:#6C5CE7;--primaryL:#A29BFE;--text:#fff;--text2:#A0A0B8;--muted:#6C6C80;--seen:#FF6B6B;--recog:#FDCB6E;--recall:#A3E635;--known:#00B894;--tint:rgba(108,92,231,.18)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 "Google Sans",system-ui,sans-serif;overflow-x:clip}
+h1{font-size:32px;line-height:1.1;margin:0 0 6px}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 16px 48px}
+.lede{color:var(--text2);margin:0 0 24px;max-width:70ch}
+.screens{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start}
+.label{font-size:13px;color:var(--text2);margin:0 0 8px;font-weight:500}
+.phone{background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:14px;position:relative}
+.top{display:flex;align-items:center;gap:10px;font-size:15px}
+.top b{letter-spacing:.06em;color:var(--text2)}
+.top .t{color:var(--text2)}
+.hard{color:var(--seen);font-weight:700}.easy{color:var(--known);font-weight:700}
+.top .x{margin-left:auto;color:var(--text2);font-size:22px}
+.bar{display:flex;gap:4px}.bar i{flex:1;height:4px;border-radius:2px;background:var(--surface2)}
+.pill{align-self:center;display:flex;gap:6px;align-items:center;border:1px solid var(--border);border-radius:16px;padding:4px 12px;font-size:14px;color:var(--text2);font-weight:700}
+/* line drawn like Learn Song */
+.line{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:2px 7px;font-size:21px;text-align:center;padding-top:4px}
+.w{display:flex;flex-direction:column;align-items:center;line-height:1.25}
+.w small{font-size:11px;color:var(--text2);min-height:14px;line-height:14px;opacity:0;transition:opacity .2s}
+.meanings .w small{opacity:1}
+.w.k{color:var(--known)}.w.r{color:var(--recall)}.w.g{color:var(--recog)}.w.s{color:var(--seen)}.w.p{color:var(--text)}
+.gap{color:var(--primary);font-weight:700;letter-spacing:1px}
+.target{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.prompt{display:flex;justify-content:center;align-items:center;gap:8px;color:var(--text2);font-size:17px}
+.prompt b{color:var(--text)}
+.flag{all:unset;cursor:pointer;font-size:20px;line-height:1;padding:6px 8px;border-radius:12px;border:1px solid transparent;position:relative}
+.flag:hover,.flag:focus-visible{border-color:var(--border);background:var(--surface)}
+.flag:focus-visible{outline:2px solid var(--primaryL)}
+.menu{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:6px;min-width:240px;z-index:3;display:none;text-align:left}
+.menu.open{display:block}
+.menu div{padding:9px 10px;border-radius:10px;font-size:14px;color:var(--text);display:flex;gap:8px;align-items:center}
+.menu div:hover{background:var(--surface2)}
+.menu .mt{color:var(--muted);font-size:12px;padding:4px 10px}
+.tr{display:grid;grid-template-rows:0fr;opacity:0;margin:-14px 0 0;transform:translateY(-6px);transition:grid-template-rows .55s cubic-bezier(.4,0,.2,1),margin .55s cubic-bezier(.4,0,.2,1),opacity .45s ease .1s,transform .55s cubic-bezier(.4,0,.2,1)}
+.tr.show{grid-template-rows:1fr;opacity:1;margin:0;transform:none}
+.tr>span{overflow:hidden;font-size:15px;color:var(--text2);font-style:italic;text-align:center}
+.tr mark{background:none;color:inherit;font-weight:inherit;font-style:inherit;transition:color .4s ease,font-weight .4s}
+.tr.lit mark{color:var(--text);font-weight:700;font-style:normal}
+.dict{border:1.5px dashed var(--primaryL);border-radius:14px;min-height:62px;display:flex;align-items:center;justify-content:center;gap:12px;color:var(--muted);font-size:22px}
+.dict svg{color:var(--primaryL)}
+.keys{color:var(--text2);font-size:14px;text-align:center;margin-top:-6px}
+.keys span{border:1px solid var(--border);background:var(--surface);border-radius:6px;padding:1px 5px;margin:0 1px}
+.audio{align-self:center;width:120px;height:120px;border-radius:60px;border:1.5px solid var(--primary);background:#1e1e3a;display:grid;place-items:center;color:var(--primaryL)}
+.voices{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.voices span{background:var(--surface2);border-radius:16px;padding:4px 12px;font-size:14px;color:var(--primaryL)}
+.ipa{text-align:center;font-size:34px}
+/* boxes */
+.box{border:1px solid var(--surface2);background:var(--surface);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.boxhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:0 2px;font-size:12px;font-weight:600;color:var(--text2)}
+.boxhead .pts{color:var(--muted)}
+.boxhead .pts b{color:var(--text);font-variant-numeric:tabular-nums}
+.boxhead .pts s{margin-right:4px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{all:unset;cursor:pointer;flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:6px 12px;border-radius:12px;border:1px solid var(--primary);color:var(--primaryL);font-size:13px;font-weight:600;text-align:center}
+.btn:hover{background:var(--tint)}
+.btn:focus-visible{outline:2px solid var(--primaryL);outline-offset:2px}
+.btn .cost{color:var(--muted);font-weight:500}
+.btn.used{border-color:var(--border);color:var(--muted);cursor:default;background:none}
+.btn.used .cost{text-decoration:line-through}
+.btn[hidden]{display:none}
+.reveal{display:grid;grid-template-rows:0fr;opacity:0;margin-top:-8px;transform:translateY(-6px);transition:grid-template-rows .55s cubic-bezier(.4,0,.2,1),margin .55s cubic-bezier(.4,0,.2,1),opacity .45s ease .12s,transform .55s cubic-bezier(.4,0,.2,1)}
+.reveal.open{grid-template-rows:1fr;opacity:1;margin-top:0;transform:none}
+.reveal>div{overflow:hidden;display:flex}
+.reveal .btn{flex:1 1 auto}
+.btn{transition:border-color .35s ease,color .35s ease,background-color .35s ease,box-shadow .35s ease}
+.reveal.open .btn{animation:glow 1.6s ease-out .45s}
+@keyframes glow{0%{background-color:rgba(108,92,231,0)}35%{background-color:rgba(108,92,231,.28)}100%{background-color:rgba(108,92,231,0)}}
+@media (prefers-reduced-motion:reduce){.tr,.reveal,.btn,.tr mark{transition:none}.reveal.open .btn{animation:none}}
+.act{border-color:var(--border);color:var(--text2)}
+.act:hover{background:var(--surface2)}
+.act svg{flex:none}
+.acts .btn{flex:1 1 0;flex-direction:column;gap:4px;padding:10px 8px;min-height:64px}
+.toast{position:absolute;left:16px;right:16px;bottom:16px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--text);display:none}
+.toast.show{display:block}
+.reset{all:unset;cursor:pointer;color:var(--primaryL);font-size:13px;align-self:flex-end}
+.notes{margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.note{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px}
+.note h2{font-size:17px;margin:0 0 8px}
+.note p,.note li{color:var(--text2);font-size:15px;margin:0 0 6px}
+.note ul{margin:0;padding-left:18px}
+.note b{color:var(--text)}
+.steps{display:flex;gap:4px;margin:10px 0 4px}
+.steps div{flex:1;text-align:center;font-size:13px;color:var(--text2)}
+.steps div i{display:block;height:8px;border-radius:4px;background:var(--primary);margin-bottom:4px}
+.sample{font-size:12px;color:var(--muted);margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Say the word quizzes, redesigned</h1>
+<p class="lede">LYR-201. Both screens are live: tap the hints, the flag and the three actions. Words are in their level colors as in Learn Song, with no IPA.</p>
+
+<div class="screens">
+<!-- HARD -->
+<section>
+<p class="label">Say the missing word · Hard</p>
+<div class="phone" id="hard">
+  <div class="top"><b>REVIEW 1 OF 8</b><span class="t">Say the missing word</span><span class="hard">Hard</span><span class="x">×</span></div>
+  <div class="bar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="pill">▮▮▮ Top #26 seen</div>
+  <div class="line" id="hline"></div>
+  <div class="prompt">
+    <button class="flag" data-menu aria-label="German line. Tap if it's in another language">🇩🇪
+      <div class="menu"><div class="mt">This line is in German</div><div>⚑ It's in another language…</div></div>
+    </button>
+    <span>Say the word that goes in the gap</span>
+  </div>
+  <div class="tr" id="htr"><span>I've been waiting here for an hour and you're <mark>still</mark> not here</span></div>
+  <div class="dict"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12h-2Z"/></svg>Dictate here</div>
+  <div class="keys">Press <span>fn</span><span>fn</span> to start Dictation, then say it</div>
+
+  <div class="box">
+    <div class="boxhead"><span>Hints</span><span class="pts" id="hpts">this answer earns <b>+25</b></span></div>
+    <div class="row">
+      <button class="btn" data-hint="meanings">Show meanings <span class="cost">−5</span></button>
+      <button class="btn" data-hint="translation">Show translation <span class="cost">−5</span></button>
+    </div>
+    <div class="reveal" id="hlwrap"><div><button class="btn" data-hint="highlight" tabindex="-1">Highlight in translation <span class="cost">−5</span></button></div></div>
+  </div>
+
+  <div class="box acts">
+    <div class="row">
+      <button class="btn act" data-act="forgot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.5"/></svg>I don't remember</button>
+      <button class="btn act" data-act="cantsay"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>I can't say it</button>
+      <button class="btn act" data-act="switch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>Can't use dictation?</button>
+    </div>
+  </div>
+  <button class="reset" data-reset>Reset this screen</button>
+  <div class="toast"></div>
+</div>
+</section>
+
+<!-- EASY -->
+<section>
+<p class="label">Say the word · Easy</p>
+<div class="phone" id="easy">
+  <div class="top"><b>REVIEW 2 OF 8</b><span class="t">Say the word</span><span class="easy">Easy</span><span class="x">×</span></div>
+  <div class="bar"><i style="background:var(--seen)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="pill">▮▮▮ Top #58 seen</div>
+  <div class="line" id="eline"></div>
+  <div class="audio"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></div>
+  <div class="voices"><span>🔊 Germany (Berlin)</span><span>🔊 Austria</span><span>☆</span><span>⚐</span></div>
+  <div class="ipa">/ˈaːbɐ/</div>
+  <div class="prompt">
+    <button class="flag" data-menu aria-label="German line. Tap if it's in another language">🇩🇪
+      <div class="menu"><div class="mt">This line is in German</div><div>⚑ It's in another language…</div></div>
+    </button>
+    <span>Say <b>aber</b> out loud</span>
+  </div>
+  <div class="dict"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12h-2Z"/></svg>Dictate here</div>
+  <div class="keys">Press <span>fn</span><span>fn</span> to start Dictation, then say it</div>
+  <div class="box acts">
+    <div class="row">
+      <button class="btn act" data-act="cantsay-easy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>I can't say it</button>
+      <button class="btn act" data-act="switch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>Can't use dictation?</button>
+    </div>
+  </div>
+  <div class="toast"></div>
+</div>
+</section>
+</div>
+
+<div class="notes">
+  <div class="note">
+    <h2>How hints score</h2>
+    <p>Each hint takes 5 off the 25 a right answer is worth.</p>
+    <div class="steps"><div><i style="width:100%"></i>No hint · 25</div><div><i style="width:80%"></i>1 · 20</div><div><i style="width:60%"></i>2 · 15</div><div><i style="width:40%"></i>3 · 10</div></div>
+    <ul>
+      <li>A hinted right answer now keeps <b>25 − 5 per hint</b> on the quiz type, where today it earns 0.</li>
+      <li>A type with fewer than 25 comes back in later reviews until you answer it with no hints, which fills it to 25. A wrong answer still sets it to 0.</li>
+      <li>On a refresh, a hinted right answer keeps 25 − 5 per hint instead of losing all 25.</li>
+      <li>When you press Show translation, the translation and a Highlight button below the hints open smoothly, with a soft glow on Highlight. Meanings go over every word but the gap.</li>
+    </ul>
+  </div>
+  <div class="note">
+    <h2>The three actions</h2>
+    <ul>
+      <li><b>I don't remember</b>: you don't know the word. It shows the answer and counts as a miss, asked again at the end. This is what "I can't say it" does today.</li>
+      <li><b>I can't say it</b>: you know the word but not how to say it. The word fills the gap and its recording plays, then you say it after hearing it. That earns 0 but isn't a miss, so the word's progress stays as it was.</li>
+      <li><b>Can't use dictation?</b> switches to another quiz, as now. On a phone it reads "Can't use the mic?".</li>
+      <li>Easy shows the word, so it has no "I don't remember" and no hints.</li>
+    </ul>
+  </div>
+  <div class="note">
+    <h2>Flag and line</h2>
+    <ul>
+      <li>The separate report flag is gone. The 🇩🇪 flag itself is the button: tap it to say the line is in another language.</li>
+      <li>The line uses Learn Song's own drawing code, so the colors match your levels and settings, without IPA. Easy underlines the word to say.</li>
+      <li>Other quizzes keep their current hint box (+25 struck to +0) unless you want −5 there too.</li>
+    </ul>
+    <p class="sample">Levels, meanings and the translation here are sample content.</p>
+  </div>
+</div>
+</div>
+
+<script>
+{
+const hardWords=[['Ich','k','I'],['warte','k','wait'],['seit','r','since'],['einer','k','a'],['Stunde','s','hour'],['hier','k','here'],['und','k','and'],['du','k','you'],['bist','g','are'],[null],['nicht','k','not'],['da','g','there']];
+const easyWords=[['Ja,','k','yes'],['ich','k','I'],['habe','k','have'],['viele','r','many'],['Pläne,','g','plans'],['aber','s','but',1],['heute','g','today'],['keine','r','no'],['Zeit','p','']];
+const draw=(el,ws)=>{el.innerHTML=ws.map(([w,l,m,t])=>w===null?'<span class="w"><small></small><span class="gap">_____</span></span>':`<span class="w ${l}${t?' target':''}"><small>${m}</small><span>${w}</span></span>`).join('')};
+const hline=document.getElementById('hline'),eline=document.getElementById('eline');
+draw(hline,hardWords);draw(eline,easyWords);
+const hard=document.getElementById('hard'),tr=document.getElementById('htr'),pts=document.getElementById('hpts');
+let used=new Set();
+const render=()=>{
+  const left=25-5*used.size;
+  pts.innerHTML=used.size?`this answer earns <s>+25</s><b>+${left}</b>`:'this answer earns <b>+25</b>';
+  hline.classList.toggle('meanings',used.has('meanings'));
+  tr.classList.toggle('show',used.has('translation'));
+  tr.classList.toggle('lit',used.has('highlight'));
+  const hw=document.getElementById('hlwrap');hw.classList.toggle('open',used.has('translation'));hw.querySelector('button').tabIndex=used.has('translation')?0:-1;
+  hard.querySelectorAll('[data-hint]').forEach(b=>{b.classList.toggle('used',used.has(b.dataset.hint));});
+};
+render();
+const toast=(phone,msg)=>{const t=phone.querySelector('.toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3200)};
+const msgs={forgot:"Shows the answer: noch. Counts as a miss, asked again at the end.",cantsay:"noch fills the gap and plays. Say it after hearing it: 0 points, not a miss.",'cantsay-easy':"aber plays again. Say it after hearing it: 0 points, not a miss.",switch:"Switches to another quiz for this word."};
+document.querySelectorAll('[data-hint]').forEach(b=>b.addEventListener('click',()=>{if(used.has(b.dataset.hint))return;used.add(b.dataset.hint);render()}));
+document.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>toast(b.closest('.phone'),msgs[b.dataset.act])));
+document.querySelector('[data-reset]').addEventListener('click',()=>{used=new Set();render()});
+document.querySelectorAll('[data-menu]').forEach(f=>f.addEventListener('click',e=>{e.stopPropagation();const m=f.querySelector('.menu');const open=!m.classList.contains('open');document.querySelectorAll('.menu').forEach(x=>x.classList.remove('open'));m.classList.toggle('open',open)}));
+document.addEventListener('click',()=>document.querySelectorAll('.menu').forEach(x=>x.classList.remove('open')));
+}
+</script>
+</body>
+</html>

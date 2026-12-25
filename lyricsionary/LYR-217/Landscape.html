@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Landscape: two columns</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+.w{display:inline-flex;flex-direction:column;align-items:center;vertical-align:bottom;margin-right:5px}
+.w small{font-size:10px;line-height:12px;color:#A29BFE}
+a{color:#A29BFE}a:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div style="width: 844px; height: 390px; box-sizing: border-box; background: #0F0F1A; color: #FFFFFF; font-family: Inter, sans-serif; padding: 14px 24px; display: flex; flex-direction: column; gap: 10px; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <h1 style="margin: 0; font-size: 17px; font-weight: 700; flex: 1">Die Verwandlung <span style="font-weight: 400; font-size: 13px; color: #A0A0B8">· Kapitel 1 · 1/3</span></h1>
+    <button aria-label="Versions" style="height: 32px; min-width: 44px; border-radius: 16px; border: 1px solid #6C5CE7; background: #6C5CE7; color: #FFFFFF; font: 600 13px Inter, sans-serif">文A</button>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; font-size: 12px; color: #A0A0B8">
+    <span>🇩🇪 Die Verwandlung</span><span>🇬🇧 The Metamorphosis</span>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; row-gap: 14px; align-items: start">
+    <div style="font-size: 16px; line-height: 28px">Als Gregor Samsa eines <span class="w"><small>morning</small>Morgens</span> aus <span class="w"><small>restless</small>unruhigen</span> Träumen erwachte, fand er sich in seinem Bett zu einem ungeheueren Ungeziefer verwandelt.</div>
+    <div style="font-size: 14px; line-height: 21px; color: #D6D6E4; padding-top: 12px">When Gregor Samsa woke one morning from restless dreams, he found himself changed in his bed into a monstrous vermin.</div>
+    <div style="font-size: 16px; line-height: 28px">»Was ist mit mir <span class="w"><small>happened</small>geschehen?«,</span> dachte er. Es war kein Traum.</div>
+    <div style="font-size: 14px; line-height: 21px; color: #D6D6E4; padding-top: 12px">“What has happened to me?” he thought. It was no dream.</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":844,"height":390}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

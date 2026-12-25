@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Split screen</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+.w{display:inline-flex;flex-direction:column;align-items:center;vertical-align:bottom;margin-right:5px}
+.w small{font-size:10px;line-height:12px;color:#A29BFE}
+a{color:#A29BFE}a:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #0F0F1A; color: #FFFFFF; font-family: Inter, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <div style="padding: 16px 16px 8px; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <div style="width: 34px; height: 48px; border-radius: 4px; background: #25253D; flex-shrink: 0"></div>
+      <h1 style="margin: 0; font-size: 19px; font-weight: 700; flex: 1">Die Verwandlung</h1>
+      <button aria-label="Versions" style="height: 32px; min-width: 44px; border-radius: 16px; border: 1px solid #6C5CE7; background: #6C5CE7; color: #FFFFFF; font: 600 13px Inter, sans-serif">文A</button>
+    </div>
+    <div style="display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: #A0A0B8">
+      <span>Kapitel 1 · 1/3</span>
+      <span style="padding: 3px 10px; border-radius: 10px; background: #1A1A2E; border: 1px solid #2D2D44">Split ▾</span>
+    </div>
+  </div>
+
+  <div style="height: 372px; overflow: hidden; padding: 4px 16px; display: flex; flex-direction: column; gap: 14px">
+    <div style="font-size: 17px; line-height: 30px">Als Gregor Samsa eines <span class="w"><small>morning</small>Morgens</span> aus <span class="w"><small>restless</small>unruhigen</span> <span class="w"><small>dreams</small>Träumen</span> <span class="w"><small>woke</small>erwachte,</span> fand er sich in seinem Bett zu einem ungeheueren Ungeziefer verwandelt.</div>
+    <div style="font-size: 17px; line-height: 30px; background: rgba(108, 92, 231, 0.16); border-radius: 8px; padding: 2px 6px; margin: 0 -6px">»Was ist mit mir <span class="w"><small>happened</small>geschehen?«,</span> <span class="w"><small>thought</small>dachte</span> er. Es war kein <span class="w"><small>dream</small>Traum.</span></div>
+    <div style="font-size: 17px; line-height: 30px">Sein Zimmer, ein richtiges, nur etwas zu kleines Menschenzimmer, lag ruhig zwischen den vier wohlbekannten Wänden.</div>
+  </div>
+
+  <div role="separator" aria-label="Drag to resize" style="height: 28px; display: flex; align-items: center; justify-content: center; background: #1A1A2E; border-top: 1px solid #2D2D44; border-bottom: 1px solid #2D2D44; font-size: 12px; color: #A0A0B8; gap: 8px">
+    <span style="width: 36px; height: 4px; border-radius: 2px; background: #6C6C80"></span>
+    <span>🇬🇧 The Metamorphosis · Chapter 1</span>
+  </div>
+
+  <div style="flex: 1; overflow: hidden; padding: 12px 16px; display: flex; flex-direction: column; gap: 14px; font-size: 15px; line-height: 23px; color: #D6D6E4">
+    <div>When Gregor Samsa woke one morning from restless dreams, he found himself changed in his bed into a monstrous vermin.</div>
+    <div style="background: rgba(108, 92, 231, 0.16); border-radius: 8px; padding: 2px 6px; margin: 0 -6px">“What has happened to me?” he thought. It was no dream.</div>
+    <div>His room, a proper human room, only rather too small, lay quiet between the four familiar walls.</div>
+  </div>
+
+  <nav style="height: 64px; border-top: 1px solid #2D2D44; background: #1A1A2E; display: flex; justify-content: space-around; align-items: center; font-size: 12px; color: #A0A0B8">
+    <span>Books</span>
+    <span style="color: #A29BFE; font-weight: 600; padding: 8px 20px; border-radius: 12px; background: #25253D">Read</span>
+    <span>Words</span>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

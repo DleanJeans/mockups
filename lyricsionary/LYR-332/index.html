@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LYR-332 Word Details tabs</title>
+<meta name="claude:search" content="Interactive mockup of the Word Details screen of a language-learning app, regrouped into tabs. Shows a phone and a web panel side by side in the app's dark purple theme, with sample words, a layout switch between three and four tabs, and a list of where each part goes.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--p:#6C5CE7;--pl:#A29BFE;--bg:#0F0F1A;--sf:#1A1A2E;--sl:#25253D;--tx:#fff;--t2:#A0A0B8;--tm:#6C6C80;--bd:#2D2D44;--red:#FF6B6B;--grn:#00B894;--yel:#FDCB6E;--lime:#A3E635}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#08080F;color:var(--tx);font:16px/1.5 "Google Sans","Google Sans Text",Roboto,"Noto Sans",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0}
+button{cursor:pointer;text-align:inherit}
+:focus-visible{outline:2px solid var(--pl);outline-offset:2px}
+svg.i{width:1em;height:1em;flex:none;display:block;fill:currentColor}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header.top{padding:28px 0 18px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.08;margin:0 0 8px;font-weight:700}
+h2{font-size:24px;line-height:1.15;margin:0 0 6px}
+p{margin:0;color:var(--t2);max-width:66ch}
+.bar{display:grid;gap:14px;padding:0 0 20px}
+.grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grp>b{font-size:14px;font-weight:600;color:var(--t2);flex:0 0 92px}
+.ch{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--bd);background:var(--sf);color:var(--t2);font-size:14px;font-weight:600}
+.ch.on{background:var(--p);border-color:var(--p);color:#fff}
+.stage{background:#14142A;padding:28px 0}
+.devs{display:flex;gap:32px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+figure{margin:0;width:100%;max-width:390px}
+figure.web{max-width:700px;flex:1 1 440px}
+figcaption{font-size:14px;color:var(--t2);margin:0 0 10px;font-weight:600}
+.phone{height:790px;border-radius:30px;border:1px solid #3a3a58;overflow:hidden;background:var(--bg);position:relative;box-shadow:0 0 0 7px #05050a}
+.browser{height:790px;border-radius:12px;border:1px solid #3a3a58;overflow:hidden;background:var(--bg);display:flex}
+.reader{flex:1 1 0;padding:26px 24px;display:flex;flex-direction:column;gap:15px;overflow:hidden}
+.reader i{display:block;height:9px;border-radius:5px;background:var(--sl);flex:none}
+.reader i.w{background:var(--p);width:64px;height:15px}
+.panel{flex:0 0 430px;border-left:1px solid var(--bd);position:relative}
+@media(max-width:760px){.reader{display:none}.panel{flex:1 1 auto;border:0}}
+@media(max-width:760px){.web .h1{gap:4px}.web .ib:not(.x){width:27px;font-size:17px}}
+/* Word Details */
+.wd{height:100%;display:flex;flex-direction:column;font-size:15px;line-height:1.35;position:relative}
+.hd{background:var(--sf);flex:none}
+.h1{display:flex;align-items:center;gap:8px;padding:14px 14px 8px}
+.web .h1{padding:10px 10px 6px}
+.h1 .ti{flex:1;text-align:center;font-size:20px;font-weight:700;overflow-wrap:anywhere;line-height:1.2}
+.web .ti{font-size:19px;white-space:nowrap;overflow:hidden;-webkit-mask:linear-gradient(90deg,#000 88%,#0000);mask:linear-gradient(90deg,#000 88%,#0000)}
+.web .wl{justify-content:flex-start;padding-left:48px}
+.ib{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;font-size:23px;flex:none}
+.web .ib{width:30px;font-size:19px;color:var(--t2)}
+@media(max-width:760px){.web .h1{gap:4px!important}.web .ib:not(.x){width:27px!important;font-size:17px!important}}
+.web .ib.x{color:#fff;font-size:23px}
+.ib.red{color:var(--red)!important}
+.pill{display:inline-flex;align-items:center;min-height:22px;border-radius:8px;padding:0 8px;font-size:12px;font-weight:700;color:var(--bg);flex:none}
+.pill.new{background:var(--grn);color:#fff}
+.wl{display:flex;align-items:center;justify-content:center;gap:10px;padding:0 14px 8px;font-size:15px;color:var(--t2);flex-wrap:wrap}
+.wl button{min-height:30px;display:inline-flex;align-items:center;gap:6px}
+.wl .ply{color:var(--pl);font-size:19px;padding:0 6px}
+.wl .ipa{color:#fff}.wl .no{color:var(--pl);font-weight:600;font-size:14px}
+.tabs{display:flex;border-bottom:1px solid var(--bd)}
+.tabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 2px;font-size:14px;font-weight:600;color:var(--t2);border-bottom:2px solid transparent;margin-bottom:-1px;position:relative;font-variant-numeric:tabular-nums}
+.tabs button .i{font-size:16px}
+.tabs button.on{color:#fff;border-color:var(--p)}
+.tabs .dot{width:7px;height:7px;border-radius:50%;background:var(--yel);margin-left:1px;flex:none}
+.area{flex:1;position:relative;overflow:hidden}
+.sc{position:absolute;inset:0;overflow-y:auto;padding:16px 16px 72px;display:flex;flex-direction:column;gap:16px;scrollbar-width:thin;scrollbar-color:var(--bd) transparent}
+.sc>*{flex:none}
+.f{display:flex;flex-direction:column;gap:7px}
+.lb{font-size:14px;font-weight:600;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.lb small{font-size:12px;font-weight:400;color:var(--t2)}
+.sec{font-size:11.5px;font-weight:700;letter-spacing:.05em;color:var(--tm);text-transform:uppercase}
+.in{display:flex;align-items:center;background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:0 14px;min-height:46px;gap:8px;width:100%}
+.in input{flex:1;height:44px;outline-offset:-2px;font-size:16px}
+textarea.in{padding:12px 14px;min-height:76px;resize:none;display:block;font-size:16px}
+::placeholder{color:var(--tm);opacity:1}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.das{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;border:1px dashed var(--bd);border-radius:10px;padding:11px 12px;color:var(--pl);font-weight:600;font-size:14px}
+.rec{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--bd);background:var(--sf);border-radius:12px;min-height:38px;padding:0 13px;font-size:14px;font-weight:500}
+.rec .i,.vio{color:var(--pl)}
+.out{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 12px;border:1px solid var(--p);border-radius:12px;color:var(--pl);font-size:13px;font-weight:600}
+.card{background:var(--sf);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:9px}
+.card.b{border:1px solid var(--bd)}
+.sk{display:flex;align-items:center;gap:8px;font-size:13px;width:100%;min-height:24px}
+.sk .i{font-size:18px;color:var(--pl)}.sk .n{width:72px}.sk .v{width:26px;text-align:right;font-size:12px;color:var(--t2)}
+.sk.s{padding-left:9px}.sk.s .n{width:70px;color:var(--t2);font-size:12px}.sk.s::before{content:"";width:9px;height:10px;margin-top:-8px;border:solid var(--tm);border-width:0 0 1.5px 1.5px;border-radius:0 0 0 3px;flex:none}
+.bars{flex:1;display:flex;gap:3px}.bars i{flex:1;height:6px;border-radius:3px;background:var(--sl);overflow:hidden}.bars i b{display:block;height:100%;border-radius:3px;background:var(--pl)}
+.ring{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;flex:none;position:relative}
+.ring::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--sf)}.ring span{position:relative}
+.seg{align-self:center;display:flex;border:1px solid var(--bd);border-radius:16px;padding:2px;height:32px}
+.seg button{min-width:62px;border-radius:14px;text-align:center;font-size:13px;font-weight:600;color:var(--t2)}.seg button.on{background:var(--p);color:#fff}
+.hint{font-size:12px;color:var(--tm)}
+.qt{display:grid;grid-template-columns:1fr 42px 42px;font-size:13px;align-items:center}
+.qt>*{padding:7px 0;border-top:1px solid var(--bd);min-height:35px;display:grid;align-items:center}.qt .c{justify-items:center;font-size:18px;color:var(--tm)}.qt .h{border:0;font-size:12px;font-weight:700}
+.ev{display:flex;align-items:center;gap:8px;font-size:14px;padding:4px 0}.ev span{flex:1}.ev small{font-size:12px;color:var(--tm)}.ev .i{font-size:16px}
+.fact{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bd);border-radius:16px;padding:6px 11px;font-size:13px;font-weight:600;color:var(--t2)}.fact.v{color:#8577f0}
+.chip2{display:inline-flex;align-items:center;gap:6px;background:var(--sl);border-radius:12px;padding:5px 11px;font-size:14px}.chip2 b{color:var(--pl);font-weight:600}.chip2 .i{color:var(--t2)}
+.mp{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 13px;border-radius:18px;background:var(--p);font-size:14px;font-weight:500;position:relative;border:1.5px solid var(--p)}
+.mp.on{border-color:var(--pl);box-shadow:0 0 6px #a29bfe99}
+.mp em{font-style:normal;font-size:11px;font-weight:700;background:#ffffff38;border-radius:9px;padding:1px 6px}
+.mp.d{background:none;border:1.5px dashed var(--tm);color:var(--t2)}
+.mp u{position:absolute;left:12px;right:12px;bottom:3px;height:3px;border-radius:2px;background:#ffffff33}.mp u b{display:block;height:100%;border-radius:2px}
+.cx{background:var(--sf);border:1px solid var(--bd);border-radius:14px;overflow:hidden}
+.cx.open{border-color:var(--p)}.cx.new{border-color:var(--grn)}.cx.dim{opacity:.4}.cx.un{background:#1a1a2e59;border:1.5px dashed #4a4a6a}
+.cx .ch1{display:flex;align-items:center;gap:8px;background:var(--sl);padding:8px 12px;font-size:13px;font-weight:600}
+.cx .ch1 .i{color:var(--pl);font-size:14px}.cx .ch1 span{flex:1;overflow-wrap:anywhere}.cx .ch1 span small{font-size:13px;color:var(--t2);font-weight:400}
+.cx .ch1 .tag{flex:none;font-size:11px;color:var(--grn);background:#00b89426;border-radius:6px;padding:1px 6px}.cx.un .tag{color:var(--tm);background:none}
+.cx .ch1 button .i{color:var(--tm);font-size:18px}
+.bd{padding:12px;display:flex;flex-direction:column;gap:9px;width:100%}
+.ln{font-size:17px;line-height:1.75}.ln .k{color:var(--grn)}.ln .c{color:#8577f0}
+.tr{font-size:14px;font-style:italic;color:var(--t2);line-height:1.6}.tr mark{background:#4a3fa8;color:#fff;border-radius:4px;padding:1px 3px;font-weight:600}
+.meta{font-size:12px;color:var(--tm);display:flex;gap:5px;align-items:center}
+.def{display:flex;height:46px;background:var(--bg);border:1px solid var(--bd);border-radius:10px;overflow:hidden}
+.def>span{width:46px;display:grid;place-items:center;border-right:1px solid var(--bd);font-size:21px;color:var(--tm);flex:none}.def input{flex:1;padding:0 12px;font-size:16px;outline-offset:-2px}
+.tc{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--bd);background:var(--bg);border-radius:8px;padding:4px 9px;font-size:12px;color:var(--t2)}.tc.d{border-style:dashed}
+.act{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;color:var(--pl);font-size:14px;font-weight:500}.act span{display:inline-flex;gap:5px;align-items:center;min-height:30px}
+.sug{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:8px 12px;font-size:14px}.sug i{font-size:12px;color:var(--tm)}
+.fold{display:flex;gap:8px;align-items:center}.fold span{flex:1}.fold small{color:var(--tm);font-size:12px}
+.addc{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border:1px dashed var(--p);border-radius:12px;color:var(--pl);font-weight:600;font-size:14px;width:100%}
+.sh{position:absolute;inset:0;background:var(--sf);border-top:1px solid var(--bd);border-radius:16px 16px 0 0;transform:translateY(calc(100% - 54px));transition:transform .26s ease-out;display:flex;flex-direction:column}
+.sh.up{transform:none}.sh.drag{transition:none}
+@media(prefers-reduced-motion:reduce){.sh{transition:none}}
+.gr{flex:none;padding:6px 16px 9px;touch-action:none;cursor:grab}
+.gr::before{content:"";display:block;width:36px;height:4px;border-radius:2px;background:var(--tm);margin:0 auto 7px}
+.sw{display:flex;border:1px solid var(--bd);border-radius:16px;height:32px;padding:2px;background:var(--sf)}
+.sw button{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:14px;font-size:13px;font-weight:600;color:var(--t2)}.sw button.on{background:var(--p);color:#fff}
+.pg{flex:1;overflow-y:auto;background:#101418;padding:16px;color:#dfe3e8;font-size:15px;border-top:1px solid var(--bd)}
+.pg h4{font:400 22px Georgia,serif;margin:0 0 8px;border-bottom:1px solid #3a4048;padding-bottom:4px}.pg h5{font-size:16px;margin:14px 0 6px}.pg p{color:#dfe3e8}
+.use{color:var(--pl);border:1px solid var(--p);border-radius:8px;padding:2px 9px;font-size:13px;font-weight:600;margin-left:6px}
+.sv{flex:none;background:var(--sf);padding:10px 16px 14px}
+.sv button{width:100%;height:48px;border-radius:12px;background:var(--p);font-size:16px;font-weight:600;text-align:center}.sv button:disabled{opacity:.35;cursor:default}
+.menu{position:absolute;right:12px;top:56px;background:var(--sl);border:1px solid var(--bd);border-radius:12px;padding:4px 0;z-index:5;box-shadow:0 4px 14px #0009}
+.menu button{display:flex;gap:10px;align-items:center;padding:12px 16px;width:100%}.menu .i{font-size:18px}
+/* lower part */
+.low{padding-block:40px 56px;display:grid;gap:44px}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:26px 32px;margin-top:18px}
+.map h3{font-size:18px;margin:0 0 8px;display:flex;gap:8px;align-items:center}.map h3 .i{color:var(--pl)}
+.map ul{margin:0;padding:0;list-style:none;font-size:15px;color:#d5d5e4}.map li{padding:7px 0;border-top:1px solid var(--bd)}
+.q{display:grid;gap:22px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));margin-top:18px}
+.q h3{font-size:18px;margin:0 0 10px}
+.op{display:block;width:100%;border:1px solid var(--bd);background:var(--sf);border-radius:14px;padding:13px 15px;margin-bottom:10px}
+.op.on{border-color:var(--p);background:#6c5ce72e}.op b{display:block}.op span{color:var(--t2);font-size:15px}
+.op em{font-style:normal;font-size:13px;color:var(--pl);font-weight:600;margin-left:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><h1>Word Details in tabs</h1><p>Try it: switch tabs, type in a field, tap a skill, drag up Wiktionary, save. The words and lines are samples, and a few buttons (play, forms, Explain in Google) are only drawn.</p></header>
+<div class="bar">
+<div class="grp" id="layout"><b>Layout</b></div>
+<div class="grp" id="words"><b>Word</b></div>
+</div>
+</div>
+<section class="stage"><div class="wrap devs">
+<figure><figcaption>Phone</figcaption><div class="phone" id="phone"></div></figure>
+<figure class="web"><figcaption>Web, in the right-side panel</figcaption><div class="browser"><div class="reader" id="reader" aria-hidden="true"></div><div class="panel web" id="web"></div></div></figure>
+</div></section>
+<div class="wrap low">
+<section><h2>Where everything goes</h2><p>Nothing is removed. The Wiktionary | Google sheet and Save stay under every tab, and one Save keeps the edits of all tabs. A yellow dot marks a tab with unsaved edits.</p><div class="map" id="map"></div><p style="margin-top:16px">In the web panel a long word still rolls on one line. There is room above Contexts for the Songs | Books switch from the Books design, which isn't built yet.</p></section>
+<section><h2>Two things to pick</h2><div class="q">
+<div id="q1"><h3>Which layout?</h3></div><div id="q2"><h3>Which tab opens first?</h3></div></div></section>
+</div>
+<script>
+{
+const IC={"bookmark":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"currentColor\" d=\"M400 480a16 16 0 01-10.63-4L256 357.41 122.63 476A16 16 0 0196 464V96a64.07 64.07 0 0164-64h192a64.07 64.07 0 0164 64v368a16 16 0 01-16 16z\"/></svg>","leaf":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"currentColor\" d=\"M161.35 242a16 16 0 0122.62-.68c73.63 69.36 147.51 111.56 234.45 133.07 11.73-32 12.77-67.22 2.64-101.58-13.44-45.59-44.74-85.31-90.49-114.86-40.84-26.38-81.66-33.25-121.15-39.89-49.82-8.38-96.88-16.3-141.79-63.85-5-5.26-11.81-7.37-18.32-5.66-7.44 2-12.43 7.88-14.82 17.6-5.6 22.75-2 86.51 13.75 153.82 25.29 108.14 65.65 162.86 95.06 189.73 38 34.69 87.62 53.9 136.93 53.9a186 186 0 0027.77-2.04c41.71-6.32 76.43-27.27 96-57.75-89.49-23.28-165.94-67.55-242-139.16a16 16 0 01-.65-22.65zM467.43 384.19c-16.83-2.59-33.13-5.84-49-9.77a157.71 157.71 0 01-12.13 25.68c-.73 1.25-1.5 2.49-2.29 3.71a584.21 584.21 0 0058.56 12 16 16 0 104.87-31.62z\"/></svg>","close-circle":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"currentColor\" d=\"M256 48C141.31 48 48 141.31 48 256s93.31 208 208 208 208-93.31 208-208S370.69 48 256 48zm75.31 260.69a16 16 0 11-22.62 22.62L256 278.63l-52.69 52.68a16 16 0 01-22.62-22.62L233.37 256l-52.68-52.69a16 16 0 0122.62-22.62L256 233.37l52.69-52.68a16 16 0 0122.62 22.62L278.63 256z\"/></svg>","checkmark-circle":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"currentColor\" d=\"M256 48C141.31 48 48 141.31 48 256s93.31 208 208 208 208-93.31 208-208S370.69 48 256 48zm108.25 138.29l-134.4 160a16 16 0 01-12 5.71h-.27a16 16 0 01-11.89-5.3l-57.6-64a16 16 0 1123.78-21.4l45.29 50.32 122.59-145.91a16 16 0 0124.5 20.58z\"/></svg>","trending-up":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M352 144h112v112\"/><path d=\"M48 368l121.37-121.37a32 32 0 0145.26 0l50.74 50.74a32 32 0 0045.26 0L448 160\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/></svg>","newspaper":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"currentColor\" d=\"M439.91 112h-23.82a.09.09 0 00-.09.09V416a32 32 0 0032 32 32 32 0 0032-32V152.09A40.09 40.09 0 00439.91 112z\"/><path fill=\"currentColor\" d=\"M384 416V72a40 40 0 00-40-40H72a40 40 0 00-40 40v352a56 56 0 0056 56h342.85a1.14 1.14 0 001.15-1.15 1.14 1.14 0 00-.85-1.1A64.11 64.11 0 01384 416zM96 128a16 16 0 0116-16h64a16 16 0 0116 16v64a16 16 0 01-16 16h-64a16 16 0 01-16-16zm208 272H112.45c-8.61 0-16-6.62-16.43-15.23A16 16 0 01112 368h191.55c8.61 0 16 6.62 16.43 15.23A16 16 0 01304 400zm0-64H112.45c-8.61 0-16-6.62-16.43-15.23A16 16 0 01112 304h191.55c8.61 0 16 6.62 16.43 15.23A16 16 0 01304 336zm0-64H112.45c-8.61 0-16-6.62-16.43-15.23A16 16 0 01112 240h191.55c8.61 0 16 6.62 16.43 15.23A16 16 0 01304 272zm0-64h-63.55c-8.61 0-16-6.62-16.43-15.23A16 16 0 01240 176h63.55c8.61 0 16 6.62 16.43 15.23A16 16 0 01304 208zm0-64h-63.55c-8.61 0-16-6.62-16.43-15.23A16 16 0 01240 112h63.55c8.61 0 16 6.62 16.43 15.23A16 16 0 01304 144z\"/></svg>","text-outline":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M32 415.5l120-320 120 320M230 303.5H74M326 239.5c12.19-28.69 41-48 74-48h0c46 0 80 32 80 80v144\"/><path d=\"M320 358.5c0 36 26.86 58 60 58 54 0 100-27 100-106v-15c-20 0-58 1-92 5-32.77 3.86-68 19-68 58z\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/></svg>","document-text-outline":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path d=\"M416 221.25V416a48 48 0 01-48 48H144a48 48 0 01-48-48V96a48 48 0 0148-48h98.75a32 32 0 0122.62 9.37l141.26 141.26a32 32 0 019.37 22.62z\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path d=\"M256 56v120a32 32 0 0032 32h120M176 288h160M176 368h160\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/></svg>","barbell-outline":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M48 256h416\"/><rect x=\"384\" y=\"128\" width=\"32\" height=\"256\" rx=\"16\" ry=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><rect x=\"96\" y=\"128\" width=\"32\" height=\"256\" rx=\"16\" ry=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><rect x=\"32\" y=\"192\" width=\"16\" height=\"128\" rx=\"8\" ry=\"8\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><rect x=\"464\" y=\"192\" width=\"16\" height=\"128\" rx=\"8\" ry=\"8\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/></svg>","volume-high-outline":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path d=\"M126 192H56a8 8 0 00-8 8v112a8 8 0 008 8h69.65a15.93 15.93 0 0110.14 3.54l91.47 74.89A8 8 0 00240 392V120a8 8 0 00-12.74-6.43l-91.47 74.89A15 15 0 01126 192zM320 320c9.74-19.38 16-40.84 16-64 0-23.48-6-44.42-16-64M368 368c19.48-33.92 32-64.06 32-112s-12-77.74-32-112M416 416c30-46 48-91.43 48-160s-18-113-48-160\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/></svg>","create-outline":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path d=\"M384 224v184a40 40 0 01-40 40H104a40 40 0 01-40-40V168a40 40 0 0140-40h167.48\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path fill=\"currentColor\" d=\"M459.94 53.25a16.06 16.06 0 00-23.22-.56L424.35 65a8 8 0 000 11.31l11.34 11.32a8 8 0 0011.34 0l12.06-12c6.1-6.09 6.67-16.01.85-22.38zM399.34 90L218.82 270.2a9 9 0 00-2.31 3.93L208.16 299a3.91 3.91 0 004.86 4.86l24.85-8.35a9 9 0 003.93-2.31L422 112.66a9 9 0 000-12.66l-9.95-10a9 9 0 00-12.71 0z\"/></svg>","book-outline":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path d=\"M256 160c16-63.16 76.43-95.41 208-96a15.94 15.94 0 0116 16v288a16 16 0 01-16 16c-128 0-177.45 25.81-208 64-30.37-38-80-64-208-64-9.88 0-16-8.05-16-17.93V80a15.94 15.94 0 0116-16c131.57.59 192 32.84 208 96zM256 160v288\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/></svg>","ear-outline":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path d=\"M335.72 330.76C381.73 299.5 416 251.34 416 192a160 160 0 00-320 0v206.57c0 44.26 35.74 81.43 80 81.43h0c44.26 0 66.83-25.94 77.29-40 14.77-19.81 41.71-81.56 82.43-109.24z\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path d=\"M160 304V184c0-48.4 43.2-88 96-88h0c52.8 0 96 39.6 96 88\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path d=\"M160 239c25-18 79.82-15 79.82-15 26 0 41.17 29.42 26 50.6 0 0-36.86 42.4-41.86 61.4\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/></svg>","pencil-outline":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M364.13 125.25L87 403l-23 45 44.99-23 277.76-277.13-22.62-22.62zM420.69 68.69l-22.62 22.62 22.62 22.63 22.62-22.63a16 16 0 000-22.62h0a16 16 0 00-22.62 0z\"/></svg>","mic-outline":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M192 448h128M384 208v32c0 70.4-57.6 128-128 128h0c-70.4 0-128-57.6-128-128v-32M256 368v80\"/><path d=\"M256 64a63.68 63.68 0 00-64 64v111c0 35.2 29 65 64 65s64-29 64-65V128c0-36-28-64-64-64z\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/></svg>","search":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"currentColor\" d=\"M456.69 421.39L362.6 327.3a173.81 173.81 0 0034.84-104.58C397.44 126.38 319.06 48 222.72 48S48 126.38 48 222.72s78.38 174.72 174.72 174.72A173.81 173.81 0 00327.3 362.6l94.09 94.09a25 25 0 0035.3-35.3zM97.92 222.72a124.8 124.8 0 11124.8 124.8 124.95 124.95 0 01-124.8-124.8z\"/></svg>","musical-notes":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"currentColor\" d=\"M421.84 37.37a25.86 25.86 0 00-22.6-4.46L199.92 86.49A32.3 32.3 0 00176 118v226c0 6.74-4.36 12.56-11.11 14.83l-.12.05-52 18C92.88 383.53 80 402 80 423.91a55.54 55.54 0 0023.23 45.63A54.78 54.78 0 00135.34 480a55.82 55.82 0 0017.75-2.93l.38-.13 21.84-7.94A47.84 47.84 0 00208 423.91v-212c0-7.29 4.77-13.21 12.16-15.07l.21-.06L395 150.14a4 4 0 015 3.86v141.93c0 6.75-4.25 12.38-11.11 14.68l-.25.09-50.89 18.11A49.09 49.09 0 00304 375.92a55.67 55.67 0 0023.23 45.8 54.63 54.63 0 0049.88 7.35l.36-.12 21.84-7.95A47.83 47.83 0 00432 375.92V58a25.74 25.74 0 00-10.16-20.63z\"/></svg>","bookmark-outline":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path d=\"M352 48H160a48 48 0 00-48 48v368l144-128 144 128V96a48 48 0 00-48-48z\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/></svg>","add-circle-outline":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path d=\"M448 256c0-106-86-192-192-192S64 150 64 256s86 192 192 192 192-86 192-192z\" fill=\"none\" stroke=\"currentColor\" stroke-miterlimit=\"10\" stroke-width=\"32\"/><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M256 176v160M336 256H176\"/></svg>","book":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"currentColor\" d=\"M202.24 74C166.11 56.75 115.61 48.3 48 48a31.36 31.36 0 00-17.92 5.33A32 32 0 0016 79.9V366c0 19.34 13.76 33.93 32 33.93 71.07 0 142.36 6.64 185.06 47a4.11 4.11 0 006.94-3V106.82a15.89 15.89 0 00-5.46-12A143 143 0 00202.24 74zM481.92 53.3A31.33 31.33 0 00464 48c-67.61.3-118.11 8.71-154.24 26a143.31 143.31 0 00-32.31 20.78 15.93 15.93 0 00-5.45 12v337.13a3.93 3.93 0 006.68 2.81c25.67-25.5 70.72-46.82 185.36-46.81a32 32 0 0032-32v-288a32 32 0 00-14.12-26.61z\"/></svg>","close":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"currentColor\" d=\"M289.94 256l95-95A24 24 0 00351 127l-95 95-95-95a24 24 0 00-34 34l95 95-95 95a24 24 0 1034 34l95-95 95 95a24 24 0 0034-34z\"/></svg>","chevron-down":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"48\" d=\"M112 184l144 144 144-144\"/></svg>","happy-outline":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><circle cx=\"184\" cy=\"232\" r=\"24\"/><path fill=\"currentColor\" d=\"M256.05 384c-45.42 0-83.62-29.53-95.71-69.83a8 8 0 017.82-10.17h175.69a8 8 0 017.82 10.17c-11.99 40.3-50.2 69.83-95.62 69.83z\"/><circle cx=\"328\" cy=\"232\" r=\"24\"/><circle cx=\"256\" cy=\"256\" r=\"208\" fill=\"none\" stroke=\"currentColor\" stroke-miterlimit=\"10\" stroke-width=\"32\"/></svg>","eye-outline":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path d=\"M255.66 112c-77.94 0-157.89 45.11-220.83 135.33a16 16 0 00-.27 17.77C82.92 340.8 161.8 400 255.66 400c92.84 0 173.34-59.38 221.79-135.25a16.14 16.14 0 000-17.47C428.89 172.28 347.8 112 255.66 112z\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><circle cx=\"256\" cy=\"256\" r=\"80\" fill=\"none\" stroke=\"currentColor\" stroke-miterlimit=\"10\" stroke-width=\"32\"/></svg>","logo-google":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"currentColor\" d=\"M473.16 221.48l-2.26-9.59H262.46v88.22H387c-12.93 61.4-72.93 93.72-121.94 93.72-35.66 0-73.25-15-98.13-39.11a140.08 140.08 0 01-41.8-98.88c0-37.16 16.7-74.33 41-98.78s61-38.13 97.49-38.13c41.79 0 71.74 22.19 82.94 32.31l62.69-62.36C390.86 72.72 340.34 32 261.6 32c-60.75 0-119 23.27-161.58 65.71C58 139.5 36.25 199.93 36.25 256s20.58 113.48 61.3 155.6c43.51 44.92 105.13 68.4 168.58 68.4 57.73 0 112.45-22.62 151.45-63.66 38.34-40.4 58.17-96.3 58.17-154.9 0-24.67-2.48-39.32-2.59-39.96z\"/></svg>","swap-horizontal-outline":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M304 48l112 112-112 112M398.87 160H96M208 464L96 352l112-112M114 352h302\"/></svg>","chevron-up":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"48\" d=\"M112 328l144-144 144 144\"/></svg>","close-circle-outline":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path d=\"M448 256c0-106-86-192-192-192S64 150 64 256s86 192 192 192 192-86 192-192z\" fill=\"none\" stroke=\"currentColor\" stroke-miterlimit=\"10\" stroke-width=\"32\"/><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M320 320L192 192M192 320l128-128\"/></svg>","stats-chart-outline":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><rect x=\"64\" y=\"320\" width=\"48\" height=\"160\" rx=\"8\" ry=\"8\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><rect x=\"288\" y=\"224\" width=\"48\" height=\"256\" rx=\"8\" ry=\"8\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><rect x=\"400\" y=\"112\" width=\"48\" height=\"368\" rx=\"8\" ry=\"8\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><rect x=\"176\" y=\"32\" width=\"48\" height=\"448\" rx=\"8\" ry=\"8\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/></svg>","ellipse-outline":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><circle cx=\"256\" cy=\"256\" r=\"192\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/></svg>","add":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M256 112v288M400 256H112\"/></svg>","ellipsis-vertical":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><circle cx=\"256\" cy=\"256\" r=\"48\"/><circle cx=\"256\" cy=\"416\" r=\"48\"/><circle cx=\"256\" cy=\"96\" r=\"48\"/></svg>","arrow-up-outline":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"48\" d=\"M112 244l144-144 144 144M256 120v292\"/></svg>","open-outline":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path d=\"M384 224v184a40 40 0 01-40 40H104a40 40 0 01-40-40V168a40 40 0 0140-40h167.48M336 64h112v112M224 288L440 72\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/></svg>","copy-outline":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><rect x=\"128\" y=\"128\" width=\"336\" height=\"336\" rx=\"57\" ry=\"57\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path d=\"M383.5 128l.5-24a56.16 56.16 0 00-56-56H112a64.19 64.19 0 00-64 64v216a56.16 56.16 0 0056 56h24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/></svg>","eye-off-outline":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"currentColor\" d=\"M432 448a15.92 15.92 0 01-11.31-4.69l-352-352a16 16 0 0122.62-22.62l352 352A16 16 0 01432 448zM255.66 384c-41.49 0-81.5-12.28-118.92-36.5-34.07-22-64.74-53.51-88.7-91v-.08c19.94-28.57 41.78-52.73 65.24-72.21a2 2 0 00.14-2.94L93.5 161.38a2 2 0 00-2.71-.12c-24.92 21-48.05 46.76-69.08 76.92a31.92 31.92 0 00-.64 35.54c26.41 41.33 60.4 76.14 98.28 100.65C162 402 207.9 416 255.66 416a239.13 239.13 0 0075.8-12.58 2 2 0 00.77-3.31l-21.58-21.58a4 4 0 00-3.83-1 204.8 204.8 0 01-51.16 6.47zM490.84 238.6c-26.46-40.92-60.79-75.68-99.27-100.53C349 110.55 302 96 255.66 96a227.34 227.34 0 00-74.89 12.83 2 2 0 00-.75 3.31l21.55 21.55a4 4 0 003.88 1 192.82 192.82 0 0150.21-6.69c40.69 0 80.58 12.43 118.55 37 34.71 22.4 65.74 53.88 89.76 91a.13.13 0 010 .16 310.72 310.72 0 01-64.12 72.73 2 2 0 00-.15 2.95l19.9 19.89a2 2 0 002.7.13 343.49 343.49 0 0068.64-78.48 32.2 32.2 0 00-.1-34.78z\"/><path fill=\"currentColor\" d=\"M256 160a95.88 95.88 0 00-21.37 2.4 2 2 0 00-1 3.38l112.59 112.56a2 2 0 003.38-1A96 96 0 00256 160zM165.78 233.66a2 2 0 00-3.38 1 96 96 0 00115 115 2 2 0 001-3.38z\"/></svg>","trash-outline":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path d=\"M112 112l20 320c.95 18.49 14.4 32 32 32h184c17.67 0 30.87-13.51 32-32l20-320\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"32\" d=\"M80 112h352\"/><path d=\"M192 112V72h0a23.93 23.93 0 0124-24h80a23.93 23.93 0 0124 24h0v40M256 176v224M184 176l8 224M328 176l-8 224\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/></svg>","arrow-back":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"48\" d=\"M244 400L100 256l144-144M120 256h292\"/></svg>","menu":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"48\" d=\"M88 152h336M88 256h336M88 360h336\"/></svg>","open":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"currentColor\" d=\"M224 304a16 16 0 01-11.31-27.31l157.94-157.94A55.7 55.7 0 00344 112H104a56.06 56.06 0 00-56 56v240a56.06 56.06 0 0056 56h240a56.06 56.06 0 0056-56V168a55.7 55.7 0 00-6.75-26.63L235.31 299.31A15.92 15.92 0 01224 304z\"/><path fill=\"currentColor\" d=\"M448 48H336a16 16 0 000 32h73.37l-38.74 38.75a56.35 56.35 0 0122.62 22.62L432 102.63V176a16 16 0 0032 0V64a16 16 0 00-16-16z\"/></svg>","save":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"currentColor\" d=\"M465.94 119.76l-73.7-73.7A47.68 47.68 0 00358.3 32H96a64 64 0 00-64 64v320a64 64 0 0064 64h320a64 64 0 0064-64V153.7a47.68 47.68 0 00-14.06-33.94zM120 112h176a8 8 0 018 8v48a8 8 0 01-8 8H120a8 8 0 01-8-8v-48a8 8 0 018-8zm139.75 319.91a80 80 0 1176.16-76.16 80.06 80.06 0 01-76.16 76.16z\"/><circle cx=\"256\" cy=\"352\" r=\"48\"/></svg>","map":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"currentColor\" d=\"M48.17 113.34A32 32 0 0032 141.24V438a32 32 0 0047 28.37c.43-.23.85-.47 1.26-.74l84.14-55.05a8 8 0 003.63-6.72V46.45a8 8 0 00-12.51-6.63zM212.36 39.31A8 8 0 00200 46v357.56a8 8 0 003.63 6.72l96 62.42A8 8 0 00312 466V108.67a8 8 0 00-3.64-6.73zM464.53 46.47a31.64 31.64 0 00-31.5-.88 12.07 12.07 0 00-1.25.74l-84.15 55a8 8 0 00-3.63 6.72v357.46a8 8 0 0012.52 6.63l107.07-73.46a32 32 0 0016.41-28v-296a32.76 32.76 0 00-15.47-28.21z\"/></svg>","albums-outline":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><rect x=\"64\" y=\"176\" width=\"384\" height=\"256\" rx=\"28.87\" ry=\"28.87\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"32\" d=\"M144 80h224M112 128h288\"/></svg>","reader":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"currentColor\" d=\"M368 32H144a64.07 64.07 0 00-64 64v320a64.07 64.07 0 0064 64h224a64.07 64.07 0 0064-64V96a64.07 64.07 0 00-64-64zM256 304h-80a16 16 0 010-32h80a16 16 0 010 32zm80-80H176a16 16 0 010-32h160a16 16 0 010 32zm0-80H176a16 16 0 010-32h160a16 16 0 010 32z\"/></svg>"};
+const ic=n=>IC[n].replace('<svg ','<svg class="i" aria-hidden="true" ');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const FR='🇫🇷',DE='🇩🇪',PT='🇵🇹';
+const WORDS={
+ penseurs:{chip:'penseurs',note1:'saved, from a book',lang:FR+' French',flag:FR,ipas:['/pɑ̃.sœʁ/'],recs:['France (Lyon)'],skills:[100,0,0,0],note:'',base:'penseur',facts:['0 songs · 1 sentence'],hist:[['bookmark','var(--red)','Saved at 0%','Today']],
+  senses:[{book:1,src:'Sample book',by:'Sample author',line:'*Les *grands #penseurs *posent *des *questions *simples.',tr:'Great [[thinkers]] ask simple questions.',from:'From Sample translation, matched',chap:'1 - Sample chapter',def:'thinkers',type:'noun'}],sugg:[],un:[],wik:['Noun','plural of penseur']},
+ Blatt:{chip:'Blatt',note1:'saved, two meanings, songs',lang:DE+' German',flag:DE,ipas:['/blat/'],recs:['Germany','Austria'],skills:[75,50,25,0],per:[['leaf',100],['sheet',50]],note:'Same word for paper and trees.',forms:['Blätter','Blatts'],facts:['3 songs · 4 sentences','Top #212 seen','Wrong 2 times · yesterday'],
+  hist:[['close-circle','var(--red)','Type in the blank','Yesterday'],['checkmark-circle','var(--grn)','Hear the word','Yesterday'],['checkmark-circle','var(--grn)','Pick the meaning','Dec 21'],['trending-up','var(--grn)','Raised to 25%','Dec 21'],['bookmark','var(--red)','Saved at 0%','Dec 19']],sum:'2 right, 1 wrong',
+  senses:[{src:'Sample song',by:'Sample artist',line:'*Ein #Blatt fällt *leise *auf *den *Weg',tr:'A [[leaf]] falls softly on the path',def:'leaf',type:'noun',em:'🍃'},{src:'Another sample song',by:'Sample artist',line:'*Ich schreib *es *auf *ein #Blatt *Papier',tr:'I write it on a [[sheet]] of paper',def:'sheet',type:'noun',em:'📄'}],
+  sugg:['blade','newspaper','hand of cards'],un:[{src:'Third sample song',line:'*Kein #Blatt bewegt *sich *im *Wind',tr:'Not a [[leaf]] is moving in the wind'}],wik:['Noun','leaf (part of a plant)']},
+ neu:{chip:'Zwischenräumen',note1:'new, no IPA',title:'Zwischenräumen',isNew:1,lang:DE+' German',flag:DE,ipas:[''],noipa:1,recs:['Voice'],skills:[0,0,0,0],note:'',base:'Zwischenraum',lower:1,also:['zwischen','Räumen'],facts:[],hist:[],
+  senses:[{book:1,isNew:1,src:'Sample book',by:'Sample author',line:'*In *den #Zwischenräumen wächst *Gras.',tr:'Grass grows in the gaps.',from:'From Sample translation, matched',chap:'4 - Sample chapter',def:''}],sugg:['space between, gap','interval'],un:[],wik:['Noun','dative plural of Zwischenraum']},
+ phrase:{chip:'sich auseinandersetzen mit',note1:'long phrase',title:'sich auseinandersetzen mit',lang:DE+' German',flag:DE,ipas:['/zɪç ʔaʊ̯sʔaɪ̯ˈnandɐˌzɛt͡sn̩ mɪt/'],recs:['Voice'],skills:[50,0,0,0],note:'',also:['sich','auseinandersetzen','mit'],facts:['1 song · 1 sentence'],hist:[['bookmark','var(--red)','Saved at 0%','Dec 20']],
+  senses:[{src:'Sample song',by:'Sample artist',line:'*Ich *muss #mich #damit #auseinandersetzen',tr:'I have to [[deal with]] it',def:'deal with',type:'phrase',em:'🤔'}],sugg:[],un:[],wik:['Verb','to deal with, to look into']},
+ saudade:{chip:'saudade',note1:'Portuguese, two IPAs',lang:PT+' Portuguese',flag:PT,ipas:['/sawˈda.d͡ʒi/'],pt:['/sɐwˈda.dɨ/'],recs:['Brazil','Portugal'],skills:[100,100,50,50],note:'',facts:['2 songs · 5 sentences','Top #18 seen'],hist:[['checkmark-circle','var(--grn)','Say the word','Today'],['bookmark','var(--red)','Saved at 0%','Dec 12']],sum:'1 right, 0 wrong',
+  senses:[{src:'Sample song',by:'Sample artist',line:'*Que #saudade *do *mar',tr:'How I [[miss]] the sea',def:'miss',type:'noun',em:'🌊'}],sugg:['longing','yearning'],un:[],wik:['Noun','longing for something or someone absent']}
+};
+const L={3:[['word','Word','text-outline'],['meanings','Meanings','document-text-outline'],['skills','Skills','barbell-outline']],
+ 4:[['sound','Sound','volume-high-outline'],['notes','Notes','create-outline'],['meanings','Meanings','document-text-outline'],['skills','Skills','barbell-outline']]};
+const MAP={3:{every:['Back, the word and the ⋮ menu','Score, flag, IPA and play button, now under the word','Wiktionary | Google sheet','Save'],meanings:['Also look up buttons','Meanings','Contexts from songs and books','Also in your songs, not saved','Add context'],skills:['Skill bars and the score ring','Quiz types','Songs and sentences, Top #, wrong answers','History'],word:['Language','Pronunciation, Find IPA on Google','Recordings','Forms and Lowercase','Note']},
+ 4:{every:['Back, the word and the ⋮ menu','Wiktionary | Google sheet','Save'],meanings:['Also look up buttons','Meanings','Contexts from songs and books','Also in your songs, not saved','Add context'],skills:['Skill bars and the score ring','Quiz types','Songs and sentences, Top #, wrong answers','History'],sound:['Language','Pronunciation, Find IPA on Google','Recordings'],notes:['Forms and Lowercase','Note']}};
+const ROWS=[['Pick the meaning',1,0],['Fill in the blank',1,1],['Meaning from audio',1,0],['Hear the word',1,1],['Meaning from IPA',0,1],['Say the word',1,1],['Type the word',0,1],['Type in the blank',1,1],['Say the missing word',1,1],['Spell from IPA',1,0]];
+const SK=[['Meaning','book-outline'],['Listening','ear-outline'],['Writing','pencil-outline'],['Speaking','mic-outline']];
+let lay=3,first='meanings',key='penseurs';
+const clone=o=>JSON.parse(JSON.stringify(o));
+const form={},saved={};
+for(const k in WORDS){form[k]=clone(WORDS[k]);saved[k]=clone(WORDS[k])}
+const D={phone:{web:false,tab:'meanings'},web:{web:true,tab:'meanings'}};
+const resetDev=(d,tab)=>Object.assign(d,{sheet:false,src:'w',open:0,edit:null,qt:false,menu:false,hl:null,scroll:{},tab});
+for(const d in D)resetDev(D[d],'meanings');
+const W=()=>form[key],title=()=>W().title||key;
+const score=w=>Math.round(w.skills.reduce((a,b)=>a+b)/4);
+const col=s=>s>=100?'var(--grn)':s>=50?'var(--lime)':s>=25?'var(--yel)':'var(--red)';
+const diff=(a,b)=>JSON.stringify(a)!==JSON.stringify(b);
+const dirty=()=>{const f=form[key],s=saved[key],m=diff(f.senses,s.senses),i=diff([f.ipas,f.pt],[s.ipas,s.pt]),n=f.note.trim()!==s.note.trim();return lay==3?{meanings:m,word:i||n}:{meanings:m,sound:i,notes:n}};
+const canSave=()=>W().isNew||Object.values(dirty()).some(Boolean);
+const line=s=>s.split(' ').map(t=>t[0]=='*'?`<span class="k">${t.slice(1)}</span>`:t[0]=='#'?`<span class="c">${t.slice(1)}</span>`:t).join(' ');
+const tr=s=>esc(s).replace(/\[\[(.+?)\]\]/,'<mark>$1</mark>');
+const pillH=w=>w.isNew?'<span class="pill new">NEW</span>':`<span class="pill" style="background:${col(score(w))}">${score(w)}%</span>`;
+const wordTab=()=>lay==3?'word':'sound';
+const T={
+ also:w=>w.also?`<div class="row" style="align-items:center"><span class="sec">Also look up</span>${w.also.map(a=>`<span class="out">${ic('search')}${a}</span>`).join('')}</div>`:'',
+ meanings(w,d){
+  const cnt={};w.senses.forEach(s=>{const k=s.def.trim();if(k)cnt[k]=(cnt[k]||0)+1});
+  const per=Object.fromEntries(w.per||[]);
+  const ms=Object.keys(cnt),hl=ms.includes(d.hl)?d.hl:null;
+  const pills=ms.map(m=>`<button class="mp${hl===m?' on':''}" data-a="hl" data-v="${esc(m)}">${esc(m)}<em>${cnt[m]}</em>${per[m]!=null?`<u><b style="width:${per[m]}%;background:${col(per[m])}"></b></u>`:''}</button>`).join('')+w.sugg.filter(s=>!cnt[s]).map(s=>`<span class="mp d">${s}</span>`).join('');
+  return T.also(w)+(pills?`<div class="f"><div class="lb">Meanings${w.sugg.length?'<small>dashed = from Wiktionary</small>':''}</div><div class="row">${pills}</div></div>`:'')+
+  `<div class="f"><div class="lb">Contexts</div>${w.senses.map((s,i)=>T.ctx(w,s,i,d,hl)).join('')}</div>`+
+  (w.un.length?`<div class="f"><span class="sec">Also in your songs · not saved</span>${w.un.map(u=>`<div class="cx un"><div class="ch1">${ic('musical-notes')}<span>${u.src}</span><i class="tag" style="font-style:normal">Unsaved</i></div><div class="bd"><div class="ln">${line(u.line)}</div><div class="tr">${tr(u.tr)}</div><button class="addc" data-a="saveline">${ic('bookmark-outline')}Save this sentence</button></div></div>`).join('')}</div>`:'')+
+  `<button class="addc" data-a="addctx">${ic('add-circle-outline')}Add context</button>`},
+ ctx(w,s,i,d,hl){
+  const open=d.open===i||w.senses.length==1,dim=hl&&s.def.trim()!==hl;
+  const head=`<div class="ch1">${ic(s.book?'book':'musical-notes')}<span>${s.src?`${s.src} <small>· ${s.by}</small>`:'<small>Not from a song</small>'}</span>${s.isNew?'<i class="tag" style="font-style:normal">new</i>':''}<button data-a="rm" data-v="${i}" aria-label="Remove context">${ic('close')}</button></div>`;
+  const c=`cx${open&&w.senses.length>1?' open':''}${s.isNew?' new':''}${dim?' dim':''}`;
+  if(!open)return `<div class="${c}">${head}<button class="bd" data-a="open" data-v="${i}"><div class="ln">${line(s.line)}</div><div class="tr">${tr(s.tr)}</div><div class="fold">${s.em||''}<span>${esc(s.def)||'No definition yet'}</span><small>${s.type||''}</small>${ic('chevron-down')}</div></button></div>`;
+  return `<div class="${c}">${head}<div class="bd">${s.line?`<div class="ln">${line(s.line)}</div><div class="tr">${tr(s.tr)}</div>`:'<div class="in" style="background:var(--bg);color:var(--tm)">Context</div>'}${s.from?`<div class="meta">${ic('book-outline')}${s.from}</div>`:''}${s.chap?`<div class="meta">${s.chap}</div>`:''}<div class="def"><span>${s.em||ic('happy-outline')}</span><input data-f="def" data-v="${i}" id="${d.web?'w':'p'}def${i}" aria-label="Definition" placeholder="Definition" value="${esc(s.def)}"></div><div class="row" style="gap:6px">${s.def?`<span class="tc">${s.type||'set type'} ${ic('chevron-down')}</span><span class="tc">${ic('eye-outline')} above</span>`:''}<span class="tc d">+ IPA</span></div>${w.sugg.length?`<span class="sec">Wiktionary</span><div class="row">${w.sugg.map(x=>`<button class="sug" data-a="sug" data-v="${i}" data-t="${x}"><i>noun</i> ${x}</button>`).join('')}</div>`:''}${s.line?`<div class="act"><span>${ic('logo-google')}Explain in Google</span>${s.book?`<span>${ic('swap-horizontal-outline')}Pick sentence</span>`:''}</div>`:''}</div></div>`},
+ skills(w,d){
+  const bar=(v,c)=>`<div class="bars"><i><b style="width:${Math.min(100,v*2)}%${c?`;background:${c}`:''}"></b></i><i><b style="width:${Math.max(0,v*2-100)}%${c?`;background:${c}`:''}"></b></i></div>`;
+  const seg=(i,v)=>`<div class="seg">${[0,50,100].map(x=>`<button data-a="set" data-v="${i}" data-t="${x}" class="${v===x?'on':''}">${x}%</button>`).join('')}</div>`;
+  const s=score(w),same=w.skills.every(v=>v===w.skills[0])?w.skills[0]:-1;
+  const right=w.isNew?0:key=='Blatt'?6:key=='saudade'?11:0;
+  return `<div class="f"><div class="lb">Skills</div><div class="card"><div style="display:flex;gap:12px;align-items:center"><div style="flex:1;display:flex;flex-direction:column;gap:7px">${SK.map(([n,c],i)=>`<button class="sk" data-a="edit" data-v="${i}">${ic(c)}<span class="n">${n}</span>${bar(w.skills[i])}<span class="v">${w.skills[i]}</span></button>${d.edit===i?seg(i,w.skills[i]):''}${i==0&&w.per?w.per.map(([m,v])=>`<div class="sk s"><span class="n">${m}</span>${bar(v,col(v))}<span class="v">${v}</span></div>`).join(''):''}`).join('')}<div class="hint">Tap a skill or the ring to set it</div></div><button data-a="edit" data-v="4" aria-label="Set all skills" class="ring" style="background:conic-gradient(${col(s)} ${s}%,var(--sl) 0)"><span>${s}%</span></button></div>${d.edit===4?seg(4,same):''}<button data-a="qt" class="fold" style="font-size:13px;padding-top:4px"><b>Quiz types</b><span style="color:var(--t2)">${right} of 15 right</span>${ic(d.qt?'chevron-up':'chevron-down')}</button>${d.qt?T.qt(right):''}</div></div>`+
+  (w.facts.length?`<div class="row">${w.facts.map((f,i)=>`<span class="fact${i?'':' v'}">${ic(f.startsWith('Wrong')?'close-circle-outline':'stats-chart-outline')}${f}</span>`).join('')}</div>`:'')+
+  (w.hist.length?`<div class="f"><div class="lb">History</div><div class="card b" style="gap:2px;padding:8px 12px">${w.sum?`<div class="hint" style="color:var(--t2);font-size:13px">${w.sum}</div>`:''}${w.hist.map(h=>`<div class="ev"><i style="color:${h[1]}">${ic(h[0])}</i><span${h[0]=='bookmark'?` style="color:${h[1]}"`:''}>${h[2]}</span><small>${h[3]}</small></div>`).join('')}</div></div>`:'')},
+ qt(right){let n=0;const c=on=>!on?'<div class="c">–</div>':n++<right?`<div class="c" style="color:var(--grn)">${ic('checkmark-circle')}</div>`:`<div class="c">${ic('ellipse-outline')}</div>`;
+  return `<div class="qt"><div class="h"></div><div class="h c" style="color:var(--grn);font-size:12px">Easy</div><div class="h c" style="color:var(--red);font-size:12px">Hard</div>${ROWS.map(r=>`<div>${r[0]}</div>${c(r[1])}${c(r[2])}`).join('')}</div>`},
+ sound(w,d){const p=d.web?'w':'p';
+  const box=(v,f,l)=>`<div class="in"><input data-f="${f}" id="${p}${f}" aria-label="${l}" placeholder="${w.noipa?'e.g., /prəˌnʌnsiˈeɪʃən/':'IPA'}" value="${esc(v)}">${v?`<button data-a="clr" data-v="${f}" aria-label="Remove IPA" style="color:var(--tm);font-size:19px">${ic('close')}</button>`:''}</div>`;
+  return `<div class="f"><div class="lb">Language</div><div class="in">${w.lang}<span style="flex:1"></span>${ic('chevron-down')}</div></div>
+  <div class="f"><div class="lb">Pronunciation</div>${w.pt?`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="f"><span class="hint" style="color:var(--t2)">Brazilian (BR)</span>${box(w.ipas[0],'ipa','Brazilian IPA')}<span class="das">${ic('add')}Add IPA</span></div><div class="f"><span class="hint" style="color:var(--t2)">European (PT)</span>${box(w.pt[0],'ipt','European IPA')}<span class="das">${ic('add')}Add IPA</span></div></div>`:box(w.ipas[0],'ipa','IPA')+`<div class="row">${w.ipas[0]?`<span class="das">${ic('add')}Add IPA</span>`:''}<span class="das">${ic('logo-google')}${w.noipa&&!w.ipas[0]?'No IPA on Wiktionary. Find it on Google':'Find IPA on Google'}</span></div>`}<div class="row">${w.recs.map(r=>`<span class="rec">${ic(r=='Voice'?'mic-outline':'volume-high-outline')}${r=='Voice'?'Text-to-speech':r}</span>`).join('')}<span class="rec vio" style="padding:0 10px">${ic('ellipsis-vertical')}</span></div></div>`},
+ notes(w,d){const note=`<div class="f"><div class="lb">Note</div><textarea class="in" data-f="note" id="${d.web?'w':'p'}note" aria-label="Note" placeholder="A mnemonic, a grammar tip...">${esc(w.note)}</textarea></div>`;return ''+
+  (w.lower?`<div class="act" style="justify-content:flex-start"><span>${ic('text-outline')}Lowercase “${title()}”</span></div>`:'')+
+  `<div class="f"><div class="lb">Forms</div><div class="row">${w.base?`<span class="chip2">${ic('arrow-up-outline')}Form of <b>${w.base}</b>${ic('close')}</span>`:''}${(w.forms||[]).map(f=>`<span class="chip2">${f} ${ic('close')}</span>`).join('')}</div>${w.base?'':`<div class="act" style="justify-content:flex-start">${w.forms?'':`<span>${ic('arrow-up-outline')}Set base form</span>`}<span>${ic('add-circle-outline')}Add forms</span></div>`}</div>`+note},
+ word:(w,d)=>T.sound(w,d)+T.notes(w,d)
+};
+const el=id=>document.getElementById(id);
+function draw(id){
+ const d=D[id],w=W(),root=el(id),old=root.querySelector('.sc');
+ if(old)d.scroll[old.dataset.tab]=old.scrollTop;
+ const dt=dirty();
+ const head=d.web?`<div class="h1"><button class="ib x" aria-label="Close">${ic('close')}</button><button data-a="score" aria-label="Go to Skills">${pillH(w)}</button><div class="ti" style="text-align:left">${title()}</div>${[['open-outline','Open in new tab'],['copy-outline','Copy word'],['eye-off-outline','Ignore']].concat(w.isNew?[]:[['trash-outline','Unsave word']]).map(([i,l])=>`<button class="ib${i[0]=='t'?' red':''}" title="${l}" aria-label="${l}">${ic(i)}</button>`).join('')}</div>`
+ :`<div class="h1"><button class="ib" aria-label="Back">${ic('arrow-back')}</button><div class="ti">${title()}</div><button class="ib" data-a="menu" aria-label="More actions">${ic('ellipsis-vertical')}</button></div>`;
+ const wl=lay==3?`<div class="wl">${d.web?'':`<button data-a="score" aria-label="Go to Skills">${pillH(w)}</button>`}<button data-a="toword" aria-label="Go to pronunciation">${w.flag} ${w.ipas[0]?`<span class="ipa">${esc(w.ipas[0])}</span>`:'<span class="no">Add IPA</span>'}</button><button class="ply" aria-label="Play ${esc(title())}">${ic('volume-high-outline')}</button></div>`:'';
+ const wik=d.src=='w'?`<h4>${w.lang.split(' ')[1]}</h4><h5>${w.wik[0]}</h5><p><b>${title()}</b></p><p>1. ${w.wik[1]} <button class="use" data-a="use">+ Use</button></p>`:`<h4 style="font-family:inherit">${w.lang.split(' ')[1]} define ${title()}</h4><p>${w.wik[1]}</p>`;
+ root.innerHTML=`<div class="wd"><div class="hd">${head}${wl}</div><div class="area" style="display:flex;flex-direction:column"><div class="tabs hd" role="tablist">${L[lay].map(([k,n,i])=>`<button role="tab" aria-selected="${d.tab==k}" class="${d.tab==k?'on':''}" data-a="tab" data-v="${k}">${lay==4&&!d.web?'':ic(i)}${n}<i class="dot" data-dot="${k}" title="Unsaved edits"${dt[k]?'':' hidden'}></i></button>`).join('')}</div><div style="flex:1;position:relative"><div class="sc" data-tab="${d.tab}">${T[d.tab](w,d)}</div></div>
+ <div class="sh${d.sheet?' up':''}"><div class="gr"><div class="sw">${d.sheet?`<button data-a="down" aria-label="Back to the word's details" style="flex:0 0 36px;color:#fff;font-size:18px">${ic('chevron-down')}</button>`:''}<button data-a="src" data-v="w" class="${d.src=='w'?'on':''}">${ic('book-outline')}Wiktionary</button><button data-a="src" data-v="g" class="${d.src=='g'?'on':''}">${ic('logo-google')}Google</button></div></div><div class="pg">${wik}</div></div></div>
+ ${d.sheet?'':`<div class="sv"><button data-a="save"${canSave()?'':' disabled'}>${w.isNew?'Save word':'Save changes'}</button></div>`}
+ ${d.menu?`<div class="menu">${[['open-outline','Open page in Web tab'],['copy-outline','Copy word'],['eye-off-outline','Ignore']].concat(w.isNew?[]:[['trash-outline','Unsave word']]).map(([i,l])=>`<button data-a="menu"${i[0]=='t'?' style="color:var(--red)"':''}>${ic(i)}${l}</button>`).join('')}</div>`:''}</div>`;
+ const sc=root.querySelector('.sc');sc.scrollTop=d.scroll[d.tab]||0;
+ grab(root,d,id);
+}
+const drawAll=()=>{draw('phone');draw('web')};
+function marks(){const dt=dirty();for(const id in D){el(id).querySelectorAll('[data-dot]').forEach(n=>{n.hidden=!dt[n.dataset.dot]});const b=el(id).querySelector('[data-a=save]');if(b)b.disabled=!canSave()}}
+function grab(root,d,id){
+ const g=root.querySelector('.gr'),sh=root.querySelector('.sh');let y0=null,dy=0,H=0;
+ const move=e=>{dy=e.clientY-y0;if(Math.abs(dy)<7&&!sh.classList.contains('drag'))return;sh.classList.add('drag');
+  sh.style.transform=`translateY(${Math.max(0,Math.min(H,(d.sheet?0:H)+dy))}px)`};
+ const end=()=>{removeEventListener('pointermove',move);removeEventListener('pointerup',end);removeEventListener('pointercancel',end);
+  if(!sh.classList.contains('drag'))return;d.sheet=d.sheet?dy<H*.25:-dy>H*.25;d.justDragged=true;setTimeout(()=>{d.justDragged=false},50);draw(id)};
+ g.addEventListener('pointerdown',e=>{y0=e.clientY;dy=0;H=sh.offsetHeight-54;addEventListener('pointermove',move);addEventListener('pointerup',end);addEventListener('pointercancel',end)});
+}
+for(const id in D){
+ const root=el(id),d=D[id];
+ root.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b||d.justDragged)return;
+  const a=b.dataset.a,v=b.dataset.v,t=b.dataset.t,w=W();let both=false;
+  if(a!='menu')d.menu=false;
+  if(a=='tab'){d.tab=v;d.edit=null}
+  else if(a=='score')d.tab='skills',d.sheet=false;
+  else if(a=='toword')d.tab=wordTab(),d.sheet=false;
+  else if(a=='menu')d.menu=!d.menu;
+  else if(a=='hl')d.hl=d.hl===v?null:v;
+  else if(a=='open')d.open=+v;
+  else if(a=='edit')d.edit=d.edit===+v?null:+v;
+  else if(a=='qt')d.qt=!d.qt;
+  else if(a=='set'){both=true;if(v=='4')w.skills=w.skills.map(()=>+t);else w.skills[+v]=+t;if(w.per&&(v=='0'||v=='4'))w.per=w.per.map(p=>[p[0],+t]);w.isNew=0;saved[key].skills=clone(w.skills);d.edit=null}
+  else if(a=='sug'){both=true;w.senses[+v].def=t;w.senses[+v].type='noun'}
+  else if(a=='clr'){both=true;(v=='ipa'?w.ipas:w.pt)[0]=''}
+  else if(a=='rm'){both=true;w.senses.splice(+v,1);d.open=0}
+  else if(a=='addctx'){both=true;w.senses.push({line:'',tr:'',def:'',isNew:1});d.open=w.senses.length-1}
+  else if(a=='saveline'){both=true;const u=w.un.shift();w.senses.push({...u,by:'Sample artist',def:'leaf',type:'noun',isNew:1});d.open=w.senses.length-1}
+  else if(a=='src'){d.src=v;d.sheet=true}
+  else if(a=='down')d.sheet=false;
+  else if(a=='use'){both=true;const i=w.senses.findIndex(s=>!s.def.trim());if(i>=0)w.senses[i].def=w.wik[1];else w.senses.push({line:'',tr:'',def:w.wik[1],isNew:1});d.sheet=false;d.tab='meanings'}
+  else if(a=='save'){both=true;w.isNew=0;w.senses.forEach(s=>{s.isNew=0});saved[key]=clone(w)}
+  both?drawAll():draw(id);
+ });
+ root.addEventListener('input',e=>{
+  const f=e.target.dataset.f,w=W();if(!f)return;const x=e.target.value;
+  if(f=='def')w.senses[+e.target.dataset.v].def=x;else if(f=='note')w.note=x;else if(f=='ipa')w.ipas[0]=x;else if(f=='ipt')w.pt[0]=x;
+  draw(id=='phone'?'web':'phone');marks();
+  if(f=='ipa'){const s=root.querySelector('.wl .ipa,.wl .no');if(s){s.className=x?'ipa':'no';s.textContent=x||'Add IPA'}}
+ });
+}
+const LAY=[[3,'3 tabs','The score, IPA and play button stay under the word on every tab. That takes one more line at the top.'],[4,'4 tabs','No extra line at the top, but the IPA and play button are only on Sound. On the phone the tabs have no icons.']];
+const FIRST=[['meanings','Always Meanings','The middle tab. Matches how a lookup lands on its context card now.'],['start','Always the first tab','Word opens first. The context card is one tap away.'],['last','The tab I used last','Matches Settings and the sidebar. The context card can then be one tap away.']];
+function ui(){
+ el('layout').innerHTML='<b>Layout</b>'+LAY.map(o=>`<button class="ch${lay==o[0]?' on':''}" data-l="${o[0]}">${o[1]}</button>`).join('');
+ el('words').innerHTML='<b>Word</b>'+Object.entries(WORDS).map(([k,w])=>`<button class="ch${k==key?' on':''}" data-w="${k}" title="${w.note1}">${w.chip}</button>`).join('');
+ el('q1').innerHTML='<h3>Which layout?</h3>'+LAY.map(o=>`<button class="op${lay==o[0]?' on':''}" data-l="${o[0]}"><b>${o[1]}${o[0]==3?'<em>my pick</em>':''}</b><span>${o[2]}</span></button>`).join('');
+ el('q2').innerHTML='<h3>Which tab opens first?</h3>'+FIRST.map(o=>`<button class="op${first==o[0]?' on':''}" data-o="${o[0]}"><b>${o[1]}${o[0]=='meanings'?'<em>my pick</em>':''}</b><span>${o[2]}</span></button>`).join('');
+ el('map').innerHTML=[['every','On every tab','albums-outline'],...L[lay]].map(([k,n,i])=>`<div><h3>${ic(i)}${n}</h3><ul>${MAP[lay][k].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-l],[data-w],[data-o]');if(!b)return;
+ if(b.dataset.l){lay=+b.dataset.l;for(const k in D){const d=D[k];d.scroll={};if(!L[lay].some(t=>t[0]==d.tab))d.tab=lay==3?'word':'sound'}}
+ if(b.dataset.w){key=b.dataset.w;for(const k in D)resetDev(D[k],first=='last'?D[k].tab:first=='start'?L[lay][0][0]:'meanings')}
+ if(b.dataset.o){first=b.dataset.o;if(first!='last')for(const k in D)D[k].tab=first=='start'?L[lay][0][0]:'meanings'}
+ ui();drawAll();
+});
+el('reader').innerHTML=[92,78,96,88,40,0,90,97,-1,84,60,0,94,88,72,91,35,0,89,95,80].map(n=>n<0?'<i class="w"></i>':n?`<i style="width:${n}%"></i>`:'<i style="background:none"></i>').join('');
+ui();drawAll();
+}
+</script>
+</body>
+</html>

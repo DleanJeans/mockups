@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Words › Unsaved: row action buttons</title>
+<meta name="claude:search" content="Wide web mockup of a dark vocabulary app's Unsaved word rows, showing Mark 100% and Ignore hover buttons placed in the empty space before the songs and lines text.">
+<style>
+:root{--bg:#0F0F1A;--sf:#1A1A2E;--sl:#25253D;--bd:#2D2D44;--tx:#fff;--t2:#A0A0B8;--tm:#6C6C80;--p:#6C5CE7;--pl:#A29BFE;--ok:#00B894}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#07070d;color:var(--tx);font:15px/1.45 system-ui,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:24px 16px 56px}
+h1{font-size:30px;margin:0 0 6px}h2{font-size:18px;margin:34px 0 4px}
+.lead,.cap{color:var(--t2);max-width:80ch;margin:0 0 12px}.cap b,.lead b{color:var(--tx)}
+.panel{background:var(--bg);border:1px solid var(--bd);border-radius:14px;overflow:hidden}
+.lab{font-size:12px;color:var(--tm);padding:8px 14px 0;text-transform:uppercase;letter-spacing:.06em}
+.row{position:relative;display:flex;align-items:center;gap:12px;padding:9px 14px;border-bottom:1px solid var(--bd)}
+.row:last-child{border-bottom:0}
+.rank{min-width:28px;font-size:13px;color:var(--tm)}
+.wc{width:260px;flex:none;display:flex;align-items:baseline;gap:8px;overflow:hidden;white-space:nowrap}
+.w{font-size:17px;font-weight:600}.ipa{font-size:13px;color:var(--tm)}
+.mean{flex:1;font-size:13px;color:var(--t2)}
+.songs{width:130px;flex:none;font-size:13px;color:var(--t2);white-space:nowrap}
+.cnt{min-width:40px;text-align:right;font-size:15px;font-weight:600;color:var(--pl)}
+.acts{display:flex;gap:2px;flex:none;opacity:0;margin-left:8px}
+.row.hov{background:var(--sf)}.row.hov .acts{opacity:1}
+.b{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;position:relative}
+.b.on{background:var(--sl)}.b.press{background:var(--p)}
+.tip{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);background:#000;border:1px solid var(--bd);color:#fff;font-size:12px;padding:3px 8px;border-radius:6px;white-space:nowrap;z-index:2}
+.m100{display:flex;flex-direction:column;align-items:center;gap:1.5px;color:var(--ok)}
+.m100 i{font-style:italic;font-weight:800;font-size:12px;line-height:13px;letter-spacing:-.3px}.m100 u{display:block;width:23px;height:1.5px;background:var(--ok)}
+.two{display:grid;gap:16px}.two .row{padding:16px 14px}
+.follow{display:inline-flex;gap:2px;margin-left:8px;vertical-align:middle}
+.stack{max-width:560px}
+.stack .row{align-items:flex-start}.stack .col{flex:1}.stack .top{display:flex;align-items:center;gap:6px}
+.stack .col .w{flex:1}.stack .s{font-size:13px;color:var(--t2)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}@media(max-width:1000px){.cols{grid-template-columns:1fr}}.col260{max-width:300px}.cr{padding:10px 14px;border-bottom:1px solid var(--bd);background:var(--sf)}.cr:last-child{border-bottom:0}.cr .top{display:flex;align-items:baseline;gap:8px}.cr .w{font-size:17px}.cr .cnt{margin-left:auto}.cr .s{font-size:13px;color:var(--t2)}.cr .bot{display:flex;align-items:center}.cr .bot .s{flex:1}.cr .bot .acts{margin:0;opacity:1}.c2{display:flex;gap:8px;align-items:center}.c2 .t{flex:1}.c2 .acts{margin:0;opacity:1}.notes{margin-top:30px;background:var(--sf);border-radius:14px;padding:16px 20px}.notes li{margin:6px 0;color:var(--t2)}.notes b{color:var(--tx)}
+</style></head><body><main>
+<h1>Words › Unsaved (wide web): Mark 100% and Ignore move to the empty middle</h1>
+<p class="lead">The two buttons leave the row's far left (where they covered the rank and the start of the word) and sit in the empty gap between the meaning and “4 songs · 6 lines”, hugging the songs text. Same two buttons, same tooltips, still shown only while the mouse is on the row.</p>
+
+<h2>A · Buttons just before “n songs · n lines” (proposed)</h2>
+<p class="cap">The buttons are a fixed slot (about 64px) between the meaning and the songs column, so the meaning never moves when you hover. Rank, word and IPA stay fully visible.</p>
+<div class="panel" id="A"></div>
+
+<h2>States</h2>
+<div class="two">
+<div><p class="cap"><b>Row hovered:</b> background lifts, both buttons appear.</p><div class="panel" id="s1"></div></div>
+<div><p class="cap"><b>Over a button:</b> its tile lights and the tooltip names it. <b>Pressed:</b> accent fill.</p><div class="panel" id="s2"></div></div>
+</div>
+
+<h2>Long meaning</h2>
+<p class="cap">The meaning gets the space left of the slot and wraps to a second line (no “…”), so the buttons never overlap it and stay vertically centered.</p>
+<div class="panel" id="L"></div>
+
+<h2>B · Alternative: buttons follow the end of the meaning text</h2>
+<p class="cap">Like the Learn line toolbar (LYR-196), the buttons sit right after the meaning's last word, so they are closest to what you just read. They jump per row, so the meaning needs room reserved or it can overlap on long text. Less tidy than A, which is why A is my pick.</p>
+<div class="panel" id="B"></div>
+
+<h2>Top tab › Unsaved column (your first screenshot)</h2>
+<p class="cap">This is the narrow stacked row (word, IPA and ×count on top; meaning; “n songs · n lines”). Today the hover buttons are laid over the row's left end and hide the start of the word (“…lein”). Here they move into the empty right side, under the ×count, next to the lines they relate to. Column about 260px wide, same as your screenshot.</p>
+<div class="cols">
+<div><p class="cap"><b>C1 (my pick):</b> buttons at the right end of the “n songs · n lines” line, closest to it.</p><div class="panel col260" id="C1"></div></div>
+<div><p class="cap"><b>C2:</b> buttons centered vertically in the empty right side, spanning the meaning and songs lines.</p><div class="panel col260" id="C2"></div></div>
+<div><p class="cap"><b>Long meaning (C1):</b> the meaning wraps over two lines at full width, the buttons stay on the songs line, so nothing is covered or cut.</p><div class="panel col260" id="C3"></div></div>
+</div>
+
+<div class="notes"><ul>
+<li><b>Only the wide table row changes</b> (src/screens/WordsScreen.tsx FrequencyRow, table layout); on phones, long press still opens the Mark 100% / Ignore sheet.</li>
+<li>The buttons occupy their own slot, so hovering never shifts the meaning, songs or ×count.</li>
+<li>Icons are the app's own: underlined “100” and the eye-off icon. No emojis.</li>
+</ul></div>
+</main>
+<script>
+const eye='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A0A0B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c5 0 8.7 4.4 9.8 7-.5 1.1-1.4 2.5-2.7 3.8M6.6 6.6C4.6 7.9 3 10 2.2 12c1.1 2.6 4.8 7 9.8 7 1.7 0 3.3-.5 4.6-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+const m100='<span class="m100"><i>100</i><u></u><u></u></span>';
+function btns(state,tipOn){return `<span class="acts">`+
+ `<span class="b ${state==='m'?'on':state==='mp'?'press':''}">${m100}${tipOn==='m'?'<span class="tip">Mark 100%</span>':''}</span>`+
+ `<span class="b ${state==='i'?'on':''}">${eye}${tipOn==='i'?'<span class="tip">Ignore</span>':''}</span></span>`}
+const data=[[1,'ein','/(ʔ)aˈlaɪn/','alone','4 songs · 6 lines',6],[2,'sind','/zɪnt/','are','9 songs · 21 lines',18],[3,'nicht','/nɪçt/','not','11 songs · 30 lines',27],[4,'dich','/dɪç/','you (accusative)','8 songs · 17 lines',14]];
+function row(d,o={}){const mean=o.mean||d[3];
+ if(o.follow) return `<div class="row ${o.hov?'hov':''}"><span class="rank">${d[0]}</span><span class="wc"><span class="w">${d[1]}</span><span class="ipa">${d[2]}</span></span><span class="mean">${mean}<span class="follow">${btns(o.st,o.tip).replace('class="acts"','class="acts" style="opacity:'+(o.hov?1:0)+'"')}</span></span><span class="songs">${d[4]}</span><span class="cnt">×${d[5]}</span></div>`;
+ return `<div class="row ${o.hov?'hov':''}"><span class="rank">${d[0]}</span><span class="wc"><span class="w">${d[1]}</span><span class="ipa">${d[2]}</span></span><span class="mean">${mean}</span>${btns(o.st,o.tip)}<span class="songs">${d[4]}</span><span class="cnt">×${d[5]}</span></div>`}
+const $=id=>document.getElementById(id);
+$('A').innerHTML='<div class="lab">Mouse on row 2</div>'+[row(data[0]),row(data[1],{hov:1}),row(data[2]),row(data[3])].join('');
+$('s1').innerHTML=row(data[1],{hov:1});
+$("s2").style.paddingTop="30px";$("s2").innerHTML=row(data[1],{hov:1,st:'m',tip:'m'})+row(data[2],{hov:1,st:'mp'})+row(data[3],{hov:1,st:'i',tip:'i',mean:'you'});
+const long='to be in a state of being without others, apart from other people or things, unaccompanied; also used for “only” or “merely” in some phrases';
+$('L').innerHTML=row(data[0],{hov:1,mean:long})+row(data[2]);
+$('B').innerHTML=[row(data[0],{follow:1,hov:1}),row(data[1],{follow:1}),row(data[3],{follow:1,hov:1,mean:'you (accusative)'})].join('');
+const topL=(w,i,c)=>`<div class="top"><span class="w">${w}</span><span class="ipa">${i}</span><span class="cnt">×${c}</span></div>`;
+const plain=(w,i,m,sg,c)=>`<div class="cr" style="background:var(--bg)">${topL(w,i,c)}<div class="s">${m}</div><div class="s">${sg}</div></div>`;
+$('C1').innerHTML=plain('nicht','/nɪçt/','not','11 songs · 30 lines',27)+`<div class="cr">${topL('allein','/(ʔ)aˈlaɪn/',6)}<div class="s">alone</div><div class="bot"><span class="s">4 songs · 6 lines</span>${btns('')}</div></div>`+plain('dich','/dɪç/','you (accusative)','8 songs · 17 lines',14);
+$('C2').innerHTML=plain('nicht','/nɪçt/','not','11 songs · 30 lines',27)+`<div class="cr">${topL('allein','/(ʔ)aˈlaɪn/',6)}<div class="c2"><div class="t"><div class="s">alone</div><div class="s">4 songs · 6 lines</div></div>${btns('')}</div></div>`+plain('dich','/dɪç/','you (accusative)','8 songs · 17 lines',14);
+$('C3').innerHTML=`<div class="cr">${topL('allein','/(ʔ)aˈlaɪn/',6)}<div class="s">alone, solitary; by oneself, without others around, unaccompanied</div><div class="bot"><span class="s">4 songs · 6 lines</span>${btns('m')}</div></div>`;
+document.querySelectorAll('#C1 .acts,#C2 .acts,#C3 .acts').forEach(a=>a.style.opacity=1);
+</script></body></html>

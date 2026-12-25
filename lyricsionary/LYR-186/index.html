@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Books mode design</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans:wght@400&amp;display=swap">
+<style>
+body{margin:0;background:#0F0F1A;color:#fff;font-family:Inter,system-ui,sans-serif}
+a{color:#A29BFE}a:hover{color:#fff}
+h2{font-size:28px;line-height:1.15;margin:0 0 14px;font-weight:700}
+h3{font-size:18px;margin:22px 0 8px;font-weight:600}
+p,li{font-size:16px;line-height:1.6;color:#D6D6E4}
+ul,ol{padding-left:22px;margin:8px 0}
+code{font-size:14px;color:#A29BFE;overflow-wrap:anywhere}
+.ph{width:320px;flex:none;background:#0F0F1A;border:1px solid #2D2D44;border-radius:28px;padding:14px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px}
+.w{display:inline-flex;flex-direction:column;align-items:center;margin:0 3px 6px;vertical-align:bottom}
+.m{font-size:10px;color:#A0A0B8;line-height:1.2}
+.i{font-family:'Noto Sans',sans-serif;font-size:10px;color:#6C6C80;line-height:1.2}
+.t{font-size:17px;line-height:1.3}
+.sec{border-top:1px solid #2D2D44;padding:40px 0 8px}
+.q{background:#1A1A2E;border:1px solid #2D2D44;border-radius:14px;padding:14px 16px}
+</style>
+</helmet>
+<div style="max-width: 1240px; margin: 0 auto; padding: 48px 20px 80px; box-sizing: border-box">
+
+<p style="margin: 0 0 6px; color: #A0A0B8; font-size: 14px">LYR-186 · design for review · nothing built yet</p>
+<h1 style="margin: 0 0 14px; font-size: 44px; line-height: 1.05; font-weight: 700">Books mode: read EPUB and PDF books the way you learn songs</h1>
+<p style="max-width: 760px; font-size: 18px; margin: 0 0 10px">A Songs/Books switch turns Songs into Books and Learn into a reader. Each sentence is drawn with the same code as a Learn line, so colors, IPA, meaning above and tap to look up work the same. A saved word keeps the one sentence as its context, and Word Details gets a Songs · Books · Both toggle. You can also add a translated copy of the book and read both side by side.</p>
+<p style="max-width: 760px; margin: 0 0 28px; color: #FDCB6E">Your answers are in: book text syncs between devices, and the other 12 questions go with the suggestions. Once you OK the mockups, Phase 1 (EPUB on web) can start.</p>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+
+<div class="ph">
+<p style="margin: 0; font-size: 12px; color: #6C6C80">1 · Books screen</p>
+<div style="display: flex; background: #1A1A2E; border-radius: 12px; padding: 4px">
+<button style="flex: 1; min-height: 40px; border: 0; border-radius: 9px; background: transparent; color: #A0A0B8; font: 500 14px Inter">Songs</button>
+<button style="flex: 1; min-height: 40px; border: 0; border-radius: 9px; background: #6C5CE7; color: #fff; font: 600 14px Inter">Books</button>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-size: 22px; font-weight: 700">Books</span>
+<button style="min-height: 40px; padding: 0 14px; border: 0; border-radius: 10px; background: #6C5CE7; color: #fff; font: 600 14px Inter">+ Import</button>
+</div>
+<div style="display: flex; gap: 12px; background: #1A1A2E; border-radius: 14px; padding: 12px">
+<div style="width: 52px; height: 74px; flex: none; border-radius: 6px; background: #3B2F2F; display: flex; align-items: center; justify-content: center; font-size: 9px; color: #E8D8C0; text-align: center">Die Ver&#173;wand&#173;lung</div>
+<div style="display: flex; flex-direction: column; gap: 4px; flex: 1">
+<span style="font-size: 15px; font-weight: 600">Die Verwandlung</span>
+<span style="font-size: 13px; color: #A0A0B8">Franz Kafka · 🇩🇪 · EPUB</span>
+<span style="font-size: 12px; color: #A0A0B8">Chapter 1 of 3 · 18% read</span>
+<div style="display: flex; height: 6px; border-radius: 3px; overflow: hidden; background: #25253D"><div style="width: 46%; background: #00B894"></div><div style="width: 9%; background: #A3E635"></div><div style="width: 7%; background: #FDCB6E"></div><div style="width: 6%; background: #FF6B6B"></div></div>
+<span style="font-size: 12px; color: #A0A0B8">612 new words to go</span>
+</div>
+</div>
+<div style="display: flex; gap: 12px; background: #1A1A2E; border-radius: 14px; padding: 12px">
+<div style="width: 52px; height: 74px; flex: none; border-radius: 6px; background: #25253D; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #A0A0B8">PDF</div>
+<div style="display: flex; flex-direction: column; gap: 4px; flex: 1">
+<span style="font-size: 15px; font-weight: 600">Grammatik-Übungen</span>
+<span style="font-size: 13px; color: #A0A0B8">🇩🇪 · PDF · 84 pages</span>
+<span style="font-size: 12px; color: #A0A0B8">Not opened yet</span>
+</div>
+</div>
+<p style="margin: 0; font-size: 11px; color: #6C6C80">Sample books and figures</p>
+</div>
+
+<div class="ph">
+<p style="margin: 0; font-size: 12px; color: #6C6C80">2 · Import sheet</p>
+<span style="font-size: 20px; font-weight: 700">Import a book</span>
+<div style="background: #1A1A2E; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; color: #A0A0B8">die-verwandlung.epub · 212 KB</span>
+<label style="font-size: 12px; color: #A0A0B8">Title<input value="Die Verwandlung" style="display: block; width: 100%; box-sizing: border-box; margin-top: 4px; min-height: 40px; background: #25253D; border: 1px solid #2D2D44; border-radius: 8px; color: #fff; padding: 0 10px; font: 16px Inter"></label>
+<label style="font-size: 12px; color: #A0A0B8">Author<input value="Franz Kafka" style="display: block; width: 100%; box-sizing: border-box; margin-top: 4px; min-height: 40px; background: #25253D; border: 1px solid #2D2D44; border-radius: 8px; color: #fff; padding: 0 10px; font: 16px Inter"></label>
+<span style="font-size: 12px; color: #A0A0B8">Language (from the book, change if wrong)</span>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><span style="padding: 6px 10px; border-radius: 16px; background: #6C5CE7; font-size: 13px">🇩🇪 German</span><span style="padding: 6px 10px; border-radius: 16px; background: #25253D; font-size: 13px; color: #A0A0B8">+ Add</span></div>
+</div>
+<div style="background: #1A1A2E; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; font-weight: 600">Found</span>
+<span style="font-size: 13px; color: #D6D6E4">3 chapters · 1,612 sentences · 19,180 words</span>
+<span style="font-size: 13px; color: #D6D6E4">2,104 different words, 640 already saved or known</span>
+</div>
+<div style="background: #2A2416; border-radius: 14px; padding: 12px; font-size: 13px; line-height: 1.5; color: #FDCB6E">For a PDF, a warning shows here when pages have no text (scanned pages), or when headers and page numbers were taken out.</div>
+<button style="min-height: 44px; border: 0; border-radius: 12px; background: #6C5CE7; color: #fff; font: 600 15px Inter">Import and open</button>
+</div>
+
+<div class="ph">
+<p style="margin: 0; font-size: 12px; color: #6C6C80">3 · Reader (Learn in Books mode)</p>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 17px; font-weight: 700">Die Verwandlung</span>
+<button style="align-self: flex-start; min-height: 32px; padding: 0 10px; border: 1px solid #2D2D44; border-radius: 8px; background: #1A1A2E; color: #A0A0B8; font: 13px Inter">Chapter 1 ▾ · 18%</button>
+</div>
+<div style="line-height: 1; padding: 6px 0">
+<span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">Als</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #A0A0B8">Gregor</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #A0A0B8">Samsa</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">eines</span></span><span class="w"><span class="m">morning</span><span class="i">/ˈmɔʁɡn̩s/</span><span class="t" style="color: #A3E635">Morgens</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">aus</span></span><span class="w"><span class="m">restless</span><span class="i">/ˈʊnʁuːɪɡn̩/</span><span class="t">unruhigen</span></span><span class="w"><span class="m">dreams</span><span class="i">/ˈtʁɔʏmən/</span><span class="t" style="color: #FDCB6E">Träumen</span></span><span class="w"><span class="m">woke up</span><span class="i">/ɛɐ̯ˈvaxtə/</span><span class="t" style="color: #FF6B6B">erwachte,</span></span><span class="w"><span class="m">found</span><span class="i">/fant/</span><span class="t" style="color: #A3E635">fand</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">er</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">sich</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">in</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">seinem</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">Bett</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">zu</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">einem</span></span><span class="w"><span class="m">monstrous</span><span class="i">/ʊnɡəˈhɔʏəʁən/</span><span class="t">ungeheueren</span></span><span class="w"><span class="m">vermin</span><span class="i">/ˈʊnɡəˌt͡siːfɐ/</span><span class="t" style="color: #FF6B6B; background: #3A2A5E; border-radius: 4px; padding: 0 2px">Ungeziefer</span></span><span class="w"><span class="m">transformed</span><span class="i">/fɛɐ̯ˈvandl̩t/</span><span class="t">verwandelt.</span></span>
+</div>
+<p style="margin: 0; font-size: 12px; color: #6C6C80">One paragraph, sentences flow on like a page. Colors and annotations come from the Learn line code.</p>
+<div style="background: #1A1A2E; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 20px; font-weight: 700; color: #FF6B6B">Ungeziefer</span><span style="font-size: 12px; color: #A0A0B8">Seen</span></div>
+<span class="i" style="font-size: 13px">/ˈʊnɡəˌt͡siːfɐ/</span>
+<span style="font-size: 14px">vermin</span>
+<span style="font-size: 12px; color: #A0A0B8; line-height: 1.5">Context: Als Gregor Samsa eines Morgens aus unruhigen Träumen erwachte, fand er sich in seinem Bett zu einem ungeheueren <b style="color: #fff">Ungeziefer</b> verwandelt.</span>
+<span style="font-size: 12px; color: #A0A0B8">Die Verwandlung · Chapter 1</span>
+</div>
+<div style="display: flex; gap: 8px">
+<button style="flex: 1; min-height: 40px; border: 1px solid #2D2D44; border-radius: 10px; background: transparent; color: #D6D6E4; font: 13px Inter">Translate paragraph</button>
+<button style="flex: 1; min-height: 40px; border: 1px solid #2D2D44; border-radius: 10px; background: transparent; color: #D6D6E4; font: 13px Inter">Next page</button>
+</div>
+<p style="margin: 0; font-size: 11px; color: #6C6C80">Kafka, 1915, public domain</p>
+</div>
+
+<div class="ph">
+<p style="margin: 0; font-size: 12px; color: #6C6C80">4 · Word Details with the toggle</p>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 24px; font-weight: 700; color: #FDCB6E">Traum</span><span style="font-size: 12px; color: #A0A0B8">Recognized</span></div>
+<span class="i" style="font-size: 13px">/tʁaʊ̯m/ · forms: Träumen</span>
+<div style="display: flex; background: #1A1A2E; border-radius: 12px; padding: 4px">
+<button style="flex: 1; min-height: 38px; border: 0; border-radius: 9px; background: transparent; color: #A0A0B8; font: 500 13px Inter">Songs 1</button>
+<button style="flex: 1; min-height: 38px; border: 0; border-radius: 9px; background: #6C5CE7; color: #fff; font: 600 13px Inter">Books 2</button>
+<button style="flex: 1; min-height: 38px; border: 0; border-radius: 9px; background: transparent; color: #A0A0B8; font: 500 13px Inter">Both</button>
+</div>
+<div style="background: #1A1A2E; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; color: #A0A0B8">Book · Die Verwandlung · Chapter 1</span>
+<span style="font-size: 14px; line-height: 1.5">Als Gregor Samsa eines Morgens aus unruhigen <b style="color: #FDCB6E">Träumen</b> erwachte, fand er sich in seinem Bett zu einem ungeheueren Ungeziefer verwandelt.</span>
+<span style="font-size: 13px; color: #A0A0B8">Meaning here: dreams</span>
+</div>
+<div style="background: #1A1A2E; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; color: #A0A0B8">Book · Die Verwandlung · Chapter 2</span>
+<span style="font-size: 14px; line-height: 1.5">Es war kein <b style="color: #FDCB6E">Traum</b>.</span>
+<span style="font-size: 13px; color: #A0A0B8">Meaning here: dream</span>
+</div>
+<p style="margin: 0; font-size: 12px; color: #6C6C80; line-height: 1.5">Opens on the tab of the mode you are in. Shown only when the word has contexts from both. Tapping a book context opens the book at that sentence.</p>
+</div>
+
+</div>
+
+<div class="sec" style="margin-top: 44px">
+<h2>Translation version: original and translation side by side</h2>
+<p style="max-width: 820px">You can add a translated copy of a book (EPUB or PDF, any language) from the book's card. The app pairs its paragraphs and sentences with the original, then shows them side by side on web and in one of two layouts on the phone. The pairs also pick the meaning above unsaved words, the way a song's translation does.</p>
+
+<p style="margin: 18px 0 8px; font-size: 12px; color: #6C6C80">5 · Web, wide screen: two columns, one row per paragraph pair</p>
+<div style="border: 1px solid #2D2D44; border-radius: 16px; overflow: hidden; background: #0F0F1A">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 16px; background: #1A1A2E; border-bottom: 1px solid #2D2D44">
+<span style="font-size: 17px; font-weight: 700">Die Verwandlung</span>
+<button style="min-height: 34px; padding: 0 10px; border: 1px solid #2D2D44; border-radius: 8px; background: #0F0F1A; color: #A0A0B8; font: 13px Inter">Chapter 1 ▾</button>
+<span style="flex: 1"></span>
+<div style="display: flex; background: #0F0F1A; border-radius: 10px; padding: 3px">
+<button style="min-height: 32px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: #A0A0B8; font: 13px Inter">Original</button>
+<button style="min-height: 32px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: #A0A0B8; font: 13px Inter">Below</button>
+<button style="min-height: 32px; padding: 0 10px; border: 0; border-radius: 8px; background: #6C5CE7; color: #fff; font: 600 13px Inter">Side by side</button>
+</div>
+<button style="min-height: 34px; padding: 0 10px; border: 1px solid #2D2D44; border-radius: 8px; background: #0F0F1A; color: #D6D6E4; font: 13px Inter">🇬🇧 English ▾</button>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 28px; padding: 18px 20px">
+<div style="padding: 8px 10px; border-radius: 10px; line-height: 1"><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">Als</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #A0A0B8">Gregor</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #A0A0B8">Samsa</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">eines</span></span><span class="w"><span class="m">morning</span><span class="i">/ˈmɔʁɡn̩s/</span><span class="t" style="color: #A3E635">Morgens</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">aus</span></span><span class="w"><span class="m">restless</span><span class="i">/ˈʊnʁuːɪɡn̩/</span><span class="t">unruhigen</span></span><span class="w"><span class="m">dreams</span><span class="i">/ˈtʁɔʏmən/</span><span class="t" style="color: #FDCB6E">Träumen</span></span><span class="w"><span class="m">woke</span><span class="i">/ɛɐ̯ˈvaxtə/</span><span class="t" style="color: #FF6B6B">erwachte,</span></span><span class="w"><span class="m">found</span><span class="i">/fant/</span><span class="t" style="color: #A3E635">fand</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">er</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">sich</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">in</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">seinem</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">Bett</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">zu</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">einem</span></span><span class="w"><span class="m">monstrous</span><span class="i">/ʊnɡəˈhɔʏəʁən/</span><span class="t">ungeheueren</span></span><span class="w"><span class="m">vermin</span><span class="i">/ˈʊnɡəˌt͡siːfɐ/</span><span class="t" style="color: #FF6B6B">Ungeziefer</span></span><span class="w"><span class="m">changed</span><span class="i">/fɛɐ̯ˈvandl̩t/</span><span class="t">verwandelt.</span></span></div>
+<p style="margin: 0; padding: 8px 10px; font-size: 16px; line-height: 1.6; color: #A0A0B8; align-self: end">When Gregor Samsa woke one morning from restless dreams, he found himself changed in his bed into a monstrous vermin.</p>
+<div style="margin-top: 14px; padding: 8px 10px; border-radius: 10px; background: #1F1B3A; line-height: 1"><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #A0A0B8">»Was</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">ist</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">mit</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">mir</span></span><span class="w"><span class="m">happened</span><span class="i">/ɡəˈʃeːən/</span><span class="t" style="color: #FDCB6E">geschehen?«,</span></span><span class="w"><span class="m">thought</span><span class="i">/ˈdaxtə/</span><span class="t" style="color: #A3E635">dachte</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">er.</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">Es</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">war</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">kein</span></span><span class="w"><span class="m">dream</span><span class="i">/tʁaʊ̯m/</span><span class="t" style="color: #FDCB6E; background: #3A2A5E; border-radius: 4px; padding: 0 2px">Traum.</span></span></div>
+<p style="margin: 14px 0 0; padding: 8px 10px; border-radius: 10px; background: #1F1B3A; font-size: 16px; line-height: 1.6; color: #D6D6E4; align-self: end">“What has happened to me?” he thought. <span style="color: #fff; background: #3A2A5E; border-radius: 4px; padding: 0 2px">It was no dream.</span></p>
+</div>
+<p style="margin: 0; padding: 0 20px 16px; font-size: 13px; color: #A0A0B8; line-height: 1.5">Each pair shares one row, so both columns always line up and scroll as one. Hovering or tapping a sentence lights up its pair. Tapping a word in the right column looks it up too (in English). Sample translation, written for this mockup.</p>
+</div>
+<ul style="margin-top: 14px">
+<li><b>Word Details on web:</b> wide screens show Word Details in the right panel today. With two columns, the panel opens in place of the translation column while a word is open, and closing it brings the translation back. At 1600 px and wider, the panel gets a third column of its own.</li>
+<li><b>Close translations on web:</b> the view menu gets Line by line too, the default for a book whose paragraphs mostly pair sentence for sentence. Side by side stays one click away.</li>
+<li>Below 900 px wide, web uses the phone layout.</li>
+</ul>
+
+<p style="margin: 28px 0 8px; font-size: 12px; color: #6C6C80">Phone: adding a translation, and the two layouts</p>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+
+<div class="ph">
+<p style="margin: 0; font-size: 12px; color: #6C6C80">6 · Add a translation (book card menu)</p>
+<span style="font-size: 20px; font-weight: 700">Add a translation</span>
+<div style="background: #1A1A2E; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #A0A0B8">For: Die Verwandlung · 🇩🇪</span>
+<span style="font-size: 13px; color: #A0A0B8">File: the-metamorphosis.epub · 230 KB</span>
+<span style="font-size: 12px; color: #A0A0B8">Language</span>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><span style="padding: 6px 10px; border-radius: 16px; background: #6C5CE7; font-size: 13px">🇬🇧 English</span></div>
+</div>
+<div style="background: #1A1A2E; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 14px; font-weight: 600">Pairing with the original</span>
+<span style="font-size: 13px; color: #D6D6E4">Chapters: 3 of 3 matched</span>
+<div style="display: flex; height: 6px; border-radius: 3px; overflow: hidden; background: #25253D"><div style="width: 96%; background: #00B894"></div><div style="width: 4%; background: #FDCB6E"></div></div>
+<span style="font-size: 13px; color: #D6D6E4">Paragraphs: 412 paired, 15 to check</span>
+<span style="font-size: 12px; color: #A0A0B8; line-height: 1.5">Paragraphs to check get a small mark in the reader. Hold one to pair it with the next or previous paragraph instead.</span>
+</div>
+<button style="min-height: 44px; border: 0; border-radius: 12px; background: #6C5CE7; color: #fff; font: 600 15px Inter">Add translation</button>
+<p style="margin: 0; font-size: 11px; color: #6C6C80">Sample figures</p>
+</div>
+
+<div class="ph">
+<p style="margin: 0; font-size: 12px; color: #6C6C80">7 · Phone A: translation below each paragraph (suggested)</p>
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 17px; font-weight: 700">Die Verwandlung</span><button style="min-height: 32px; padding: 0 10px; border: 1px solid #2D2D44; border-radius: 8px; background: #1A1A2E; color: #A0A0B8; font: 13px Inter">Below ▾</button></div>
+<div style="line-height: 1"><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #A0A0B8">»Was</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">ist</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">mit</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">mir</span></span><span class="w"><span class="m">happened</span><span class="i">/ɡəˈʃeːən/</span><span class="t" style="color: #FDCB6E">geschehen?«,</span></span><span class="w"><span class="m">thought</span><span class="i">/ˈdaxtə/</span><span class="t" style="color: #A3E635">dachte</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">er.</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">Es</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">war</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">kein</span></span><span class="w"><span class="m">dream</span><span class="i">/tʁaʊ̯m/</span><span class="t" style="color: #FDCB6E">Traum.</span></span></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #A0A0B8">🇬🇧 “What has happened to me?” he thought. It was no dream.</p>
+<div style="line-height: 1; margin-top: 6px"><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">Sein</span></span><span class="w"><span class="m">room</span><span class="i">/ˈtsɪmɐ/</span><span class="t" style="color: #A3E635">Zimmer,</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">ein</span></span><span class="w"><span class="m">proper</span><span class="i">/ˈʁɪçtɪɡəs/</span><span class="t" style="color: #FF6B6B">richtiges,</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">nur</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">etwas</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">zu</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">kleines</span></span><span class="w"><span class="m">human</span><span class="i">/ˈmɛnʃn̩/</span><span class="t" style="color: #FDCB6E">Menschen&#173;zimmer…</span></span></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #6C6C80; background: #25253D; border-radius: 6px; padding: 4px 8px; filter: blur(3px)">His room, a proper human room, only rather too small…</p>
+<p style="margin: 0; font-size: 12px; color: #A0A0B8; line-height: 1.5">Works like a song's translation lines: the Blur translations setting hides each one until tapped (second paragraph). In landscape or on a tablet, it switches to side by side like web.</p>
+</div>
+
+<div class="ph">
+<p style="margin: 0; font-size: 12px; color: #6C6C80">8 · Phone B: split screen</p>
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 17px; font-weight: 700">Die Verwandlung</span><button style="min-height: 32px; padding: 0 10px; border: 1px solid #2D2D44; border-radius: 8px; background: #1A1A2E; color: #A0A0B8; font: 13px Inter">Split ▾</button></div>
+<div style="height: 210px; overflow: hidden; line-height: 1"><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">Als</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #A0A0B8">Gregor</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #A0A0B8">Samsa</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">eines</span></span><span class="w"><span class="m">morning</span><span class="i">/ˈmɔʁɡn̩s/</span><span class="t" style="color: #A3E635">Morgens</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">aus</span></span><span class="w"><span class="m">restless</span><span class="i">/ˈʊnʁuːɪɡn̩/</span><span class="t">unruhigen</span></span><span class="w"><span class="m">dreams</span><span class="i">/ˈtʁɔʏmən/</span><span class="t" style="color: #FDCB6E">Träumen</span></span><span class="w"><span class="m">woke</span><span class="i">/ɛɐ̯ˈvaxtə/</span><span class="t" style="color: #FF6B6B">erwachte,</span></span><span class="w"><span class="m">found</span><span class="i">/fant/</span><span class="t" style="color: #A3E635">fand</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">er</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">sich</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">in</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">seinem</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">Bett</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">zu</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">einem</span></span><span class="w"><span class="m">monstrous</span><span class="i">/ʊnɡəˈhɔʏəʁən/</span><span class="t">ungeheueren</span></span><span class="w"><span class="m">vermin</span><span class="i">/ˈʊnɡəˌt͡siːfɐ/</span><span class="t" style="color: #FF6B6B">Ungeziefer</span></span><span class="w"><span class="m">changed</span><span class="i">/fɛɐ̯ˈvandl̩t/</span><span class="t">verwandelt.</span></span></div>
+<div style="display: flex; justify-content: center; padding: 4px 0; border-top: 1px solid #2D2D44; border-bottom: 1px solid #2D2D44"><span style="width: 40px; height: 4px; border-radius: 2px; background: #6C6C80"></span></div>
+<div style="height: 150px; overflow: hidden; display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #D6D6E4; background: #1F1B3A; border-radius: 6px; padding: 4px 8px">When Gregor Samsa woke one morning from restless dreams, he found himself changed in his bed into a monstrous vermin.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #A0A0B8; padding: 0 8px">“What has happened to me?” he thought. It was no dream.</p>
+</div>
+<p style="margin: 0; font-size: 12px; color: #A0A0B8; line-height: 1.5">The original on top, the translation below, each scrolling on its own but following the other to the same paragraph. Drag the bar to give either more room.</p>
+</div>
+
+<div class="ph">
+<p style="margin: 0; font-size: 12px; color: #6C6C80">9 · Close translation: line by line, like Learn Song</p>
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 17px; font-weight: 700">Die Verwandlung</span><button style="min-height: 32px; padding: 0 10px; border: 1px solid #2D2D44; border-radius: 8px; background: #1A1A2E; color: #A0A0B8; font: 13px Inter">Line by line ▾</button></div>
+<div style="line-height: 1"><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #A0A0B8">»Was</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">ist</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">mit</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">mir</span></span><span class="w"><span class="m">happened</span><span class="i">/ɡəˈʃeːən/</span><span class="t" style="color: #FDCB6E">geschehen?«,</span></span><span class="w"><span class="m">thought</span><span class="i">/ˈdaxtə/</span><span class="t" style="color: #A3E635">dachte</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">er.</span></span></div><p style="margin: 0 0 6px; font-size: 15px; line-height: 1.45; color: #A0A0B8">🇬🇧 “What has happened to me?” he thought.</p><div style="line-height: 1"><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">Es</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">war</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">kein</span></span><span class="w"><span class="m">dream</span><span class="i">/tʁaʊ̯m/</span><span class="t" style="color: #FDCB6E">Traum.</span></span></div><p style="margin: 0 0 6px; font-size: 15px; line-height: 1.45; color: #A0A0B8">🇬🇧 It was no dream.</p><div style="height: 6px"></div><div style="line-height: 1"><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">Sein</span></span><span class="w"><span class="m">room</span><span class="i">/ˈtsɪmɐ/</span><span class="t" style="color: #A3E635">Zimmer,</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">ein</span></span><span class="w"><span class="m">proper</span><span class="i">/ˈʁɪçtɪɡəs/</span><span class="t" style="color: #FF6B6B">richtiges,</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">nur</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">etwas</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">zu</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">kleines</span></span><span class="w"><span class="m">human room</span><span class="i">/ˈmɛnʃn̩ˌtsɪmɐ/</span><span class="t">Menschen&#173;zimmer,</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">lag</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">ruhig</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">zwischen</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">den</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">vier</span></span><span class="w"><span class="m">known</span><span class="i">/ˈvoːlbəˌkantn̩/</span><span class="t">wohlbekannten</span></span><span class="w"><span class="m">&#160;</span><span class="i">&#160;</span><span class="t" style="color: #00B894">Wänden.</span></span></div><p style="margin: 0 0 6px; font-size: 15px; line-height: 1.45; color: #A0A0B8">🇬🇧 His room, a proper human room, only rather too small, lay quiet between the four familiar walls.</p><p style="margin: 0; font-size: 12px; color: #A0A0B8; line-height: 1.5">Each sentence gets its own line with its translation right under it, exactly like a song's lines in Learn. A small gap marks where a paragraph ends. Used for every paragraph whose sentences pair one to one; any other paragraph falls back to its translation below it (A).</p>
+</div>
+
+</div>
+
+<h3 style="margin-top: 26px">How the phone versions compare</h3>
+<ul>
+<li><b>Line by line (9), when the translation is close:</b> chosen by itself for a paragraph whose sentences pair one to one with the original, on phone and on web. It looks and works like Learn Song: sentence, translation, sentence, translation. The book card shows how much of the book pairs this way, e.g. "88% line by line".</li>
+<li><b>A, translation below each paragraph:</b> the same pattern as Learn's translation lines, so nothing new to learn, and it works at any font size. The page gets about twice as long. My pick as the default.</li>
+<li><b>B, split screen:</b> keeps a long run of text in each language, closest to reading two books at once. Each half is small on a phone, and with IPA and meanings above words the top half fits only a few lines.</li>
+<li><b>Hold to peek</b> (with translations off): holding a paragraph shows its translation in a small card until you let go. Good for reading mostly in the original.</li>
+<li><b>Landscape or tablet</b> (600 px wide and up): the web's two columns.</li>
+</ul>
+
+<h3>Adding a translation and pairing it</h3>
+<ul>
+<li>The book card's menu gets Add translation. The file goes through the same EPUB or PDF import, then the app pairs it with the original. A book can have several translations; the reader's language menu picks one.</li>
+<li><b>Chapters</b> pair in order. When the counts differ, the sheet shows both chapter lists side by side to match by hand.</li>
+<li><b>Paragraphs</b> pair by length inside each chapter, allowing one paragraph to match two (the standard length-based method for aligning translations, Gale and Church). Numbers, names, quote marks and question marks help it line up.</li>
+<li><b>Sentences</b> pair the same way inside each paragraph pair, only where it is sure. Where it isn't, the whole paragraph is the pair, which is still enough for side by side.</li>
+<li><b>When a translation counts as close:</b> a paragraph is shown line by line when it has the same number of sentences in both languages and each pair's length ratio stays near the book's usual ratio (for German to English, about 1.1 to 1). Pairs that also share numbers, names or question marks count as surer. Free translations that merge or split sentences fail this test, so those paragraphs keep the paragraph layout and nothing shows mispaired.</li>
+<li>Fixing by hand: hold a paragraph and pick Pair with next or Pair with previous. Fixes are saved with the book.</li>
+</ul>
+
+<h3>What a translation adds besides showing it</h3>
+<ul>
+<li>Meanings above unsaved words are picked from the paired sentence, as a song's line translation does today, before falling back to Wiktionary.</li>
+<li>A word saved from the book keeps the paired sentence as its context's translation, so Word Details and Review show it like a song line's translation.</li>
+<li>Translate paragraph (DeepL) stays for books without a translation and for paragraphs left unpaired.</li>
+</ul>
+
+<h3>Data</h3>
+<p>The book text file gets <code>translations: [{ id, language, label?, fileHash, chapters, pairs }]</code>, where <code>pairs</code> lists, per chapter, which original paragraphs (and sentences, where sure) go with which translated ones, plus hand fixes. Translations sync with the book's text, in the same gzipped parts; the <code>Book</code> record lists each translation's id and language. A setting, <code>bookTranslationView</code>: Original, Below, Split or Side by side, kept per device since phone and web differ.</p>
+</div>
+
+<div class="sec">
+<h2>How it fits the app</h2>
+<h3>Mode switch</h3>
+<ul>
+<li>A Songs · Books switch sits at the top of the Songs screen and, on wide screens, in the sidebar above the tabs. Your choice is kept with the other Learn settings and syncs.</li>
+<li>In Books mode the Songs tab becomes <b>Books</b> (library icon, since Words already uses the book icon) and Learn opens the book you read last.</li>
+<li>Editor is hidden in Books mode, since there are no lyrics to edit. Words, Review, Web and Settings stay the same and share one word list across both modes.</li>
+</ul>
+<h3>Reader</h3>
+<ul>
+<li>A new <code>ReadScreen</code> shown on the Learn tab in Books mode. It reuses <code>renderLyricLine</code> (LyricLineWords.tsx) for each sentence, so colors, emoji, IPA, meaning above, compounds, elisions, ignored words and the known list all behave exactly like Learn.</li>
+<li>One chapter at a time in a virtualized list of paragraphs. Learn's lyrics are one ScrollView with every line, which a 20,000 word book would make slow (see LYR-176).</li>
+<li>Sentences flow inside a paragraph like a printed page. A setting, One sentence per line, lays them out like lyrics for closer study.</li>
+<li>Tap a word: the same word card and Look Up as Learn. Drag across words for a phrase. Hold a sentence: copy, translate, explain in Google.</li>
+<li>Learn's settings menu, font size, quiet known words and highlight new words carry over. Preloading IPA and meanings uses the visible paragraphs, as Learn does with visible lines.</li>
+<li>The reading position (chapter and paragraph) is saved on scroll, and the Books card shows how far you are.</li>
+</ul>
+<h3>Meanings above unsaved words</h3>
+<p>Songs pick the meaning above a new word from the line's translation. A book with an added translation does the same from the paired sentence. Without one, the reader shows Wiktionary's first meaning, which Learn already preloads. A Translate paragraph button sends that paragraph to DeepL (the DeepLWorker Write uses), keeps the result with the book, shows it under the paragraph and lets it pick better meanings.</p>
+</div>
+
+<div class="sec">
+<h2>Import</h2>
+<h3>Picking the file</h3>
+<ul>
+<li>Web: a file input for .epub and .pdf, and drag and drop onto the Books screen.</li>
+<li>Phone: <code>expo-document-picker</code>, read with the <code>expo-file-system</code> the app already has. It is a new native module, so the first phone build needs <code>build-apk</code>. Open with Lyricsionary from other apps can come later.</li>
+</ul>
+<h3>EPUB</h3>
+<ul>
+<li>Unzip with <code>fflate</code> (small, pure JS, works in Hermes and the browser). Read <code>container.xml</code>, then the OPF for title, author, language and the spine order, then each chapter's XHTML.</li>
+<li>Turn XHTML into paragraphs with <code>htmlparser2</code> (pure JS, no DOM needed): block tags become paragraphs, headings and the table of contents name the chapters, images and footnote marks are dropped.</li>
+<li>The cover becomes a small thumbnail. A DRM-locked EPUB (bought from Kindle or Adobe stores) can't be read: the sheet says so.</li>
+</ul>
+<h3>PDF</h3>
+<ul>
+<li>Text comes from <code>pdfjs-dist</code>. On web it runs directly. On the phone it runs inside a hidden WebView, the same way the DeepL worker runs, because pdf.js needs browser features Hermes doesn't have.</li>
+<li>Clean-up: join lines into paragraphs by line gaps, rejoin words broken by a hyphen at a line end, drop lines that repeat on most pages (headers, footers, page numbers).</li>
+<li>Limits: scanned pages have no text and get no OCR. Two-column pages and tables can come out in a jumbled order. Each page counts as at least one paragraph, and the chapter picker lists pages in groups of 10 when the PDF has no outline.</li>
+</ul>
+<h3>Splitting into sentences</h3>
+<p>Done once at import and stored, so the reader never splits text again. A rule-based splitter (end marks . ! ? … 。！？, closing quotes kept with their sentence, abbreviations such as Dr. or z. B. per language) lives with the language rules in <code>src/languages</code>. Intl.Segmenter isn't used, because the phone's JS engine may not have it.</p>
+</div>
+
+<div class="sec">
+<h2>Data and storage</h2>
+<h3>Book (small, in the store)</h3>
+<p><code>Book { id, title, author?, languages, format: 'epub' | 'pdf', fileHash, cover?, chapters: { title, paragraphs, words }[], wordCount, importedAt, lastOpenedAt?, openCount?, position: { chapter, paragraph }, textHash, textParts, translations: { id, language, label? }[], ignoredParagraphs?, archivedAt? }</code> under a new <code>@lyricsionary_books</code> key, beside songs.</p>
+<h3>Book text (large, kept apart)</h3>
+<ul>
+<li>A novel is roughly 300 KB to 1 MB of text. Songs and words are read whole at launch, so book text stays out of that: on the phone one JSON file per book under the app's documents folder, on web its own IndexedDB store (webAsyncStorage reads its whole store into memory, so not there).</li>
+<li>Shape: chapters, each a list of paragraphs, each a list of sentences. Paragraph translations from DeepL are kept beside it.</li>
+<li>The original EPUB or PDF file isn't kept.</li>
+</ul>
+<h3>Word context from a book</h3>
+<p><code>WordContext</code> gets <code>bookId</code>, <code>bookTitle</code> and <code>at: { chapter, paragraph, sentence }</code>. <code>context</code> holds the one sentence. <code>fromSong</code> stays true for a book sentence, since it means the context is a real line, so Review's line quizzes (fill in the blank, typing the line) work on book sentences with no changes. A helper <code>contextSource(c)</code> returns song or book, and every place that reads <code>songId</code> to open or name a song gets the book case.</p>
+<h3>Word Details</h3>
+<ul>
+<li>A Songs · Books · Both switch above the contexts, opening on the current mode. Hidden when the word has contexts from only one kind.</li>
+<li>The switch filters which context cards show. Meanings and the word's level don't change. A meaning saved only from a book still shows in Songs, without its line, so nothing seems lost.</li>
+<li>Also in songs gets a twin, Also in books. Tapping a book context opens the reader at that sentence, highlighted.</li>
+</ul>
+<h3>Sync (your answer: book text syncs too)</h3>
+<ul>
+<li>Book records sync as a new record kind, <code>book</code>, next to song and word, with the reading position, as part of every normal sync.</li>
+<li>Book text, and any added translation, syncs too, in its own Firestore collection, <code>users/{uid}/bookTexts</code>, so the normal sync stays fast and a new device doesn't pull every book at sign-in.</li>
+<li>Each book's text is gzipped (fflate, about 3 times smaller) and split into parts under the app's 900,000-character record cap, roughly one part per chapter. A typical novel comes to 1 to 3 parts.</li>
+<li>Uploaded once after import, in the background, with the sync progress bar. The <code>book</code> record carries the text's hash and part count, so a changed text (a hand fix to translation pairs) uploads only the parts that changed.</li>
+<li>Downloaded on another device the first time the book is opened there, then kept on that device. A Download all books button in Settings is there for reading offline.</li>
+<li>Firestore's rules allow only <code>records</code> today, so the build includes one rule for <code>bookTexts</code> (same owner-only rule) that you paste into the Firebase console once. The app shows a clear message if it's missing.</li>
+<li>Cost: Firestore's free tier stores 1 GiB, so about 1,000 gzipped novels; each book is a handful of writes. Firebase Storage was not picked, because new projects need the paid Blaze plan for it.</li>
+</ul>
+</div>
+
+<div class="sec">
+<h2>13 questions, answered</h2>
+<p>You picked sync for question 5 and the suggestions for the rest, so each suggestion below is now the plan.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 12px">
+<div class="q"><b>1. Where does the mode switch go?</b><p style="margin: 6px 0 0">Going with: top of the Songs/Books screen, plus the wide sidebar. Not in Settings, since you'll switch often.</p></div>
+<div class="q"><b>2. Hide Editor in Books mode?</b><p style="margin: 6px 0 0">Going with: yes. Book details (title, language) are edited from the book card's menu.</p></div>
+<div class="q"><b>3. A very long sentence as context?</b><p style="margin: 6px 0 0">Going with: keep the whole sentence up to 300 characters. Longer ones are cut to the clause around the word, at commas or semicolons, with … at the cut.</p></div>
+<div class="q"><b>4. Meanings above unsaved words?</b><p style="margin: 6px 0 0">Going with: from the added translation when there is one, else Wiktionary's first meaning, with Translate paragraph (DeepL) for better picks.</p></div>
+<div class="q" style="border-color: #6C5CE7"><b>5. Sync book text between devices?</b><p style="margin: 6px 0 0">Your answer: yes, a must. Text and translations sync, gzipped, in their own collection (see Sync above).</p></div>
+<div class="q"><b>6. Book sentences in Review quizzes?</b><p style="margin: 6px 0 0">Going with: yes, same as song lines.</p></div>
+<div class="q"><b>7. Paragraph flow or one sentence per line?</b><p style="margin: 6px 0 0">Going with: paragraph flow by default, with One sentence per line as a setting.</p></div>
+<div class="q"><b>8. Scanned PDFs?</b><p style="margin: 6px 0 0">Going with: show a message and skip OCR for now.</p></div>
+<div class="q"><b>9. Should Words filter by source?</b><p style="margin: 6px 0 0">Going with: later. Words stays one list in both modes for the first build.</p></div>
+<div class="q"><b>10. Word Details toggle default?</b><p style="margin: 6px 0 0">Going with: follows the mode you're in each time, not the last tab you picked.</p></div>
+<div class="q"><b>11. Phone default for a translated book?</b><p style="margin: 6px 0 0">Going with: line by line wherever sentences pair one to one (your note), translation below the paragraph elsewhere, split screen as a choice, side by side in landscape.</p></div>
+<div class="q"><b>12. Pair sentences, or paragraphs only?</b><p style="margin: 6px 0 0">Going with: paragraphs always, sentences only where the pairing is sure, so a wrong sentence pair never shows.</p></div>
+<div class="q"><b>13. Translations of PDFs too?</b><p style="margin: 6px 0 0">Going with: yes, same flow. Pairing will be weaker where the PDF's paragraphs come out jumbled.</p></div>
+</div>
+</div>
+
+<div class="sec">
+<h2>Build plan</h2>
+<ol>
+<li><b>Phase 1, EPUB on web.</b> Mode switch, Books screen, import sheet, EPUB parser and sentence splitter, reader for one chapter with colors, IPA, meaning above and tap to look up, saving a word with its sentence, reading position. Tests: EPUB parsing, sentence splitting, context building, mode switch tabs.</li>
+<li><b>Phase 2, phone, sync and Word Details.</b> Document picker (APK build), file storage on the phone, book and book text sync (with the Firestore rule), the Songs · Books · Both switch, Also in books, open at sentence, book sentences in Review.</li>
+<li><b>Phase 3, translation version.</b> Add translation, chapter, paragraph and sentence pairing with hand fixes, side by side on web, Below and Split on the phone, meanings and contexts from the paired sentence.</li>
+<li><b>Phase 4, PDF.</b> pdf.js on web and in the phone's hidden WebView, clean-up of lines, headers and hyphens, page-group chapters.</li>
+<li><b>Phase 5, extras.</b> Translate paragraph, the book's new-word bar and stats, Download all books, read a sentence aloud.</li>
+</ol>
+<p>Each phase is its own LYR issue and gets pushed when its tests pass.</p>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":8600}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

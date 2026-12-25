@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LYR-219 Books on Google Drive</title>
+<meta name="claude:search" content="A mockup of a reading app's books screens in a dark purple theme: a books list where books from another device can be downloaded, a settings section that keeps books in Google Drive and imports new EPUBs from a chosen Drive folder, a folder chooser, and a delete dialog with a this-device or everywhere choice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0F0F1A;--s:#1A1A2E;--s2:#25253D;--b:#2D2D44;--p:#6C5CE7;--pl:#A29BFE;--t:#fff;--t2:#A0A0B8;--m:#6C6C80;--ok:#00B894;--warn:#FDCB6E;--bad:#FF6B6B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.5 "Google Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 16px 56px}
+h1{font-size:34px;line-height:1.08;margin:0 0 8px}
+.lede{color:var(--t2);margin:0 0 26px;max-width:72ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:28px;align-items:start}
+.label{font-size:13px;color:var(--t2);margin:0 0 8px;font-weight:500}
+.phone{background:var(--bg);border:1px solid var(--b);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.mode{display:flex;background:var(--s);border-radius:12px;padding:4px;gap:4px}
+.mode span{flex:1;text-align:center;padding:6px;border-radius:9px;color:var(--t2);font-size:14px}
+.mode .on{background:var(--p);color:#fff;font-weight:500}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.title{font-size:24px;font-weight:700;flex:1}
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:10px;min-height:40px;padding:0 14px;font:500 14px "Google Sans",sans-serif;cursor:pointer;color:#fff;background:var(--p)}
+.btn.q{background:var(--s2);color:var(--t)}
+.btn.g{background:transparent;color:var(--t2);padding:0 8px}
+.btn.d{background:transparent;color:var(--bad)}
+.btn:focus-visible{outline:2px solid var(--pl);outline-offset:2px}
+.icon{width:18px;height:18px;flex:none}
+.card{display:flex;gap:12px;background:var(--s);border-radius:14px;padding:12px}
+.cover{width:56px;height:80px;border-radius:6px;flex:none;display:grid;place-items:center;font-weight:700;font-size:20px}
+.ct{flex:1;display:flex;flex-direction:column;gap:3px}
+.bt{font-weight:500}
+.meta{font-size:13px;color:var(--t2)}
+.bar{height:6px;border-radius:3px;background:var(--s2);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:6px;background:var(--p)}
+.cloud{color:var(--ok)}
+.away{opacity:.75}
+.away .cover{filter:grayscale(.6)}
+.toast{background:var(--s2);border-left:3px solid var(--ok);border-radius:10px;padding:10px 12px;font-size:14px}
+.sec{font-size:13px;color:var(--t2);font-weight:500;margin-top:6px}
+.box{background:var(--s);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.sw{display:flex;gap:12px;align-items:flex-start}
+.sw .ct b{font-weight:500}
+.tog{width:44px;height:26px;border-radius:13px;background:var(--p);position:relative;flex:none;border:0;cursor:pointer}
+.tog::after{content:"";position:absolute;top:3px;left:21px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
+.tog[aria-checked=false]{background:var(--s2)}.tog[aria-checked=false]::after{left:3px}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat div{background:var(--s2);border-radius:10px;padding:8px}
+.stat b{display:block;font-size:18px}
+.stat span{font-size:12px;color:var(--t2)}
+.folder{display:flex;align-items:center;gap:10px;background:var(--s2);border-radius:10px;padding:10px 12px}
+.folder .ct span{font-size:13px;color:var(--t2)}
+.sheet{background:var(--s);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.sheet h3{margin:0;font-size:19px}
+.list div{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 6px;border-bottom:1px solid var(--b);font-size:15px}
+.list div.sel{color:var(--pl);font-weight:500}
+.list div span{margin-left:auto;font-size:13px;color:var(--t2)}
+.choice{display:flex;gap:10px;align-items:flex-start;background:var(--s2);border-radius:12px;padding:12px;cursor:pointer;border:2px solid transparent}
+.choice.on{border-color:var(--p)}
+.choice p{margin:2px 0 0;font-size:13px;color:var(--t2)}
+.dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--t2);flex:none;margin-top:2px}
+.choice.on .dot{border:6px solid var(--p)}
+.q{background:var(--s);border:1px solid var(--b);border-radius:16px;padding:18px;margin-top:32px}
+.q h2{margin:0 0 10px;font-size:22px}
+.q ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px;max-width:80ch}
+.q li span{color:var(--t2)}
+.note{font-size:13px;color:var(--m)}
+.warn{color:var(--warn)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Books on Google Drive</h1>
+<p class="lede">LYR-219. Your books, covers and reading place follow you to every device you sign in on. Each book's text and cover go to a hidden app folder in your Google Drive, and new EPUBs you drop into a Drive folder you choose are imported on their own. Tap the buttons to try the states.</p>
+
+<div class="grid">
+<section>
+<p class="label">1. Books list on a second device</p>
+<div class="phone">
+<div class="mode"><span>Songs</span><span class="on">Books</span></div>
+<div class="row"><span class="title">Books</span>
+<button class="btn q" id="check" aria-label="Check the Drive folder for new books"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H4z"/><path d="M4 13h5l1 2h4l1-2h5"/></svg>Check folder</button>
+<button class="btn"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>Import EPUB</button></div>
+<div class="toast" id="toast" hidden>2 new books from Lyricsionary books: Der Sandmann, Aus dem Leben eines Taugenichts</div>
+<div id="books"></div>
+<p class="note">The cloud tick means the book is saved in Drive. A greyed book is on another device: its reading place has synced, and Download brings the text here.</p>
+</div>
+</section>
+
+<section>
+<p class="label">2. Settings, new Books section (under Account)</p>
+<div class="phone">
+<p class="sec">Books</p>
+<div class="box">
+<div class="sw"><div class="ct"><b>Keep books in Google Drive</b><span class="meta">Saves each book's text and cover in a hidden app folder in your Drive, so your other devices can download them. Google asks once to allow it.</span></div><button class="tog" id="t1" role="switch" aria-checked="true" aria-label="Keep books in Google Drive"></button></div>
+<div class="stat"><div><b>12</b><span>books saved</span></div><div><b>4.1 MB</b><span>in Drive</span></div><div><b>2 min</b><span>since last save</span></div></div>
+<div class="row"><button class="btn q">Save now</button><span class="meta">Only books not saved yet are sent.</span></div>
+</div>
+<div class="box">
+<div class="sw"><div class="ct"><b>Import from a Drive folder</b><span class="meta">New EPUBs you put in this folder are imported when the app opens. Books already imported are skipped.</span></div><button class="tog" id="t2" role="switch" aria-checked="true" aria-label="Import from a Drive folder"></button></div>
+<div class="folder"><svg class="icon" viewBox="0 0 24 24" fill="var(--warn)"><path d="M3 6h7l2 2h9v11H3z"/></svg><div class="ct"><b>Lyricsionary books</b><span>My Drive · 9 EPUBs · checked 5 min ago</span></div><button class="btn g" id="change">Change</button></div>
+<div class="row"><button class="btn q">Check now</button></div>
+</div>
+<p class="note">On the web, Google can ask you to allow Drive again about once an hour; the app then shows "Allow Drive" in place of the stats until you tap it.</p>
+</div>
+</section>
+
+<section>
+<p class="label">3. Choose the folder (from Change)</p>
+<div class="phone"><div class="sheet">
+<h3>Choose a folder</h3>
+<span class="meta">My Drive</span>
+<div class="list">
+<div>📁 Books<span>3 EPUBs</span></div>
+<div class="sel">📁 Lyricsionary books<span>9 EPUBs</span></div>
+<div>📁 Photos<span>0 EPUBs</span></div>
+<div>📁 Work<span>0 EPUBs</span></div>
+</div>
+<div class="row" style="justify-content:flex-end"><button class="btn g">Cancel</button><button class="btn">Use this folder</button></div>
+</div></div>
+</section>
+
+<section>
+<p class="label">4. Delete a book (hold a book, Delete)</p>
+<div class="phone"><div class="sheet">
+<h3>Delete Der Sandmann?</h3>
+<div class="choice on" data-c><span class="dot"></span><div><b>Remove from this device</b><p>Stays in Drive and on your other devices. Shows here greyed, ready to download again.</p></div></div>
+<div class="choice" data-c><span class="dot"></span><div><b>Delete everywhere</b><p>Removed from every device and from Drive. The EPUB in your import folder stays, so it isn't imported again.</p></div></div>
+<p class="meta">Words you saved from it stay either way.</p>
+<div class="row" style="justify-content:flex-end"><button class="btn g">Cancel</button><button class="btn d">Delete</button></div>
+</div></div>
+</section>
+</div>
+
+<div class="q">
+<h2>Two choices for you</h2>
+<ol>
+<li><b>Drive permission for the import folder.</b> <span>Google only lets an app see the files you drop into a folder if it asks to "see and download all your Google Drive files". Until Google reviews the app, the Allow screen also shows a "Google hasn't verified this app" step (Advanced, then Go to Lyricsionary). It's asked only when you turn the folder on, so sign-in and Drive saving stay as they are. The other way is an "Import from Drive" button that opens Google's own file picker each time, with no warning, but nothing comes in on its own.</span> <b class="warn">I suggest the folder, since it's what you asked for.</b></li>
+<li><b>What Delete does by default.</b> <span>The mockup starts on "Remove from this device".</span></li>
+</ol>
+</div>
+</div>
+
+<script>
+{
+const books=[
+ {t:'Immensee',a:'Theodor Storm',c:'#6C5CE7',l:'Kapitel 4 · 31% read',p:31,s:'here'},
+ {t:'Der Sandmann',a:'E.T.A. Hoffmann',c:'#00B894',l:'Teil 1, 7 · 18% read',p:18,s:'away',kb:'640 KB'},
+ {t:'Aus dem Leben eines Taugenichts',a:'Joseph von Eichendorff',c:'#E17055',l:'Not opened yet · 38,210 words',p:0,s:'away',kb:'410 KB'},
+];
+const el=document.getElementById('books');
+const draw=()=>{el.innerHTML=books.map((b,i)=>`<div class="card ${b.s==='away'?'away':''}" style="margin-bottom:12px"><div class="cover" style="background:${b.c}">${b.t[0]}</div><div class="ct"><span class="bt">${b.t}</span><span class="meta">${b.a} · 🇩🇪 · EPUB ${b.s==='here'?'<span class="cloud">· ☁ saved</span>':''}</span><span class="meta">${b.l}</span>${b.s==='down'?`<span class="meta">Downloading… ${b.d}%</span><div class="bar"><i style="width:${b.d}%;background:var(--ok)"></i></div>`:`<div class="bar"><i style="width:${b.p}%"></i></div>`}${b.s==='away'?`<div class="row" style="margin-top:6px"><button class="btn q" data-i="${i}">⬇ Download · ${b.kb}</button><span class="meta">Not on this device</span></div>`:''}</div></div>`).join('')};
+draw();
+el.addEventListener('click',e=>{const i=e.target.closest('[data-i]')?.dataset.i;if(i==null)return;const b=books[i];b.s='down';b.d=0;const t=setInterval(()=>{b.d+=20;if(b.d>=100){clearInterval(t);b.s='here'}draw()},250);draw()});
+document.getElementById('check').addEventListener('click',()=>{document.getElementById('toast').hidden=false});
+for(const id of['t1','t2'])document.getElementById(id).addEventListener('click',e=>e.currentTarget.setAttribute('aria-checked',e.currentTarget.getAttribute('aria-checked')!=='true'));
+document.querySelectorAll('[data-c]').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===c))}));
+}
+</script>
+</body>
+</html>

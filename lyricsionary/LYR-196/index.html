@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LYR-196 Learn hover buttons</title>
+<meta name="claude:search" content="Mockup of four ways to show the per-line hover buttons (play, copy, edit, ignore, language, translation) in a lyrics learning app's wide web layout without making lines wrap early. Dark app frames with a lyrics column, a split and a word details panel; hover a line to try each option.">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0F0F1A;--sf:#1A1A2E;--sl:#25253D;--bd:#2D2D44;--pr:#6C5CE7;--pl:#A29BFE;--tx:#fff;--t2:#A0A0B8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#08080f;color:var(--tx);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header,section{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding-top:32px}
+h1{font-size:40px;line-height:1.05;margin:0 0 12px;font-weight:700}
+h2{font-size:24px;margin:0 0 4px}
+p{margin:0 0 10px;color:var(--t2);max-width:75ch}
+p b{color:var(--tx)}
+section{margin:36px auto}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;background:var(--sl);color:var(--pl);margin-left:8px;vertical-align:middle}
+.rec{background:var(--pr);color:#fff}
+/* app frame */
+.app{display:flex;border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:var(--bg);margin-top:14px;height:300px}
+.lyr{flex:0 1 780px;padding:22px 0 0 18px;position:relative}
+.split{width:1px;background:var(--bd);flex:none}
+.panel{flex:1;background:var(--bg);padding:20px 24px;position:relative}
+.panel .w{font-size:28px;font-weight:700;color:#ff7b6b}
+.panel .ipa{color:var(--t2);font-size:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chips span{background:var(--sf);border:1px solid var(--bd);border-radius:999px;padding:4px 12px;font-size:14px}
+.panel .ex{margin-top:16px;color:var(--t2);font-size:14px}
+/* lines */
+.lb{position:relative;margin-bottom:14px;padding-right:12px}
+.orig{font-size:22px;line-height:1.6;display:inline}
+.wrapRes{display:inline-block;padding-right:176px} /* today: reserved room */
+.res28{padding-right:34px}
+.tr{color:var(--pl);font-size:18px;margin-top:2px}
+.f{font-size:15px;margin-right:6px}
+.r{color:#ff7b6b}.y{color:#f6c56b}.g{color:#7ee08a}.l{color:#c6e84a}.n{color:#5fd39a}
+/* buttons */
+.bar{position:absolute;display:none;align-items:center;z-index:5;height:30px}
+.lb.on .bar{display:flex}
+.btn{width:28px;height:28px;display:grid;place-items:center;border-radius:6px;color:var(--pl);cursor:pointer;background:none;border:0;padding:0}
+.btn:hover{background:var(--sl);color:#fff}
+.btn svg{width:19px;height:19px}
+.pill{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:0 3px;box-shadow:0 6px 18px #0008;height:34px}
+.menu{position:absolute;display:none;z-index:6;background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:6px;box-shadow:0 10px 28px #000a;min-width:200px}
+.menu.open{display:block}
+.menu div{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:6px;font-size:14px;color:var(--tx);cursor:pointer;white-space:nowrap}
+.menu div:hover{background:var(--sl)}
+.menu svg{width:17px;height:17px;color:var(--pl)}
+.gut{position:absolute;display:none;z-index:5}
+.lb.on .gut{display:block}
+.note{font-size:13px;color:var(--t2);margin-top:8px}
+.pros{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 24px;margin-top:10px;font-size:15px;color:var(--t2)}
+.pros div::before{content:"+ ";color:#7ee08a;font-weight:700}
+.pros div.c::before{content:"– ";color:#ff7b6b}
+@media(max-width:760px){.app{height:auto;flex-direction:column}.split{width:auto;height:1px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Learn hover buttons on wide web</h1>
+<p>Today every lyric line keeps 176 px free on its right for the six hover buttons, so long lines wrap well before the split. Below are four ways to stop that. In every option the buttons (or ⋮) sit at the <b>end of the first line</b>, not centered on the line block. Hover any line to try it; the first line of each frame is shown hovered. Phone stays as it is.</p>
+</header>
+
+<section id="today">
+<h2>Today</h2>
+<p>"Karten" drops to a second line although there is plenty of room before the split.</p>
+<div class="app" data-mode="today"></div>
+</section>
+
+<section id="a">
+<h2>A · ⋮ menu <span class="tag">your idea 1</span></h2>
+<p>Only 34 px is kept free, for one ⋮ button at the end of the first line. Click it for a menu with the six actions, each with an icon and its name.</p>
+<div class="app" data-mode="a"></div>
+<div class="pros"><div>Almost no room taken; lines wrap only near the split</div><div>Labels make each action clear</div><div class="c">Every action takes two clicks</div></div>
+</section>
+
+<section id="b">
+<h2>B · Floating toolbar over the panel <span class="tag rec">recommended</span> <span class="tag">your idea 2</span></h2>
+<p>No room is kept at all. On hover a small toolbar appears right after the first line. When the first line runs up to the split, the toolbar sits over the right panel for as long as the mouse is on the line.</p>
+<div class="app" data-mode="b"></div>
+<div class="pros"><div>Lines use the full width up to the split</div><div>Still one click per action, same buttons as now</div><div class="c">Briefly covers the top-left of the right panel on long lines</div></div>
+</section>
+
+<section id="c">
+<h2>C · ⋮ that opens sideways</h2>
+<p>34 px kept free for ⋮, like A. Hovering the ⋮ (no click) slides the six buttons out as a toolbar, over the right panel when needed.</p>
+<div class="app" data-mode="c"></div>
+<div class="pros"><div>Calm lines: only ⋮ shows until you reach for it</div><div>One click per action once open</div><div class="c">Two steps of mouse movement; buttons cover the panel like B</div></div>
+</section>
+
+<section id="d">
+<h2>D · ⋮ in the left gutter</h2>
+<p>Nothing on the right at all. A ⋮ handle appears in the margin left of the first line (like a document editor's block handle) and opens the same menu as A.</p>
+<div class="app" data-mode="d"></div>
+<div class="pros"><div>Nothing ever overlaps text or the panel</div><div>Same spot on every line, easy to aim at</div><div class="c">Needs a 24 px left margin; two clicks per action</div></div>
+</section>
+<section><p class="note">Made-up sample lines. Mockup for LYR-196.</p></section>
+
+<script>
+{
+const acts=[['play','Play this line'],['copy','Copy'],['square-pen','Edit line'],['eye-off','Ignore line'],['globe','Change language'],['languages','Edit translation']];
+const icon=n=>`<i data-lucide="${n}"></i>`;
+const lines=[
+ {o:'<span class="f">🇩🇪</span><span class="g">Ich</span> <span class="y">kam</span> <span class="r">vorbei und wollte fragen, ob du heute</span> <span class="l">mit</span> <span class="n">mir</span> <span class="r">Karten spielst</span>',t:'<span class="f">🇬🇧</span>I came by to ask whether you\'d play cards with me tonight'},
+ {o:'<span class="f">🇩🇪</span><span class="r">Und jetzt</span> <span class="g">warte</span> <span class="r">ich hier</span>',t:'<span class="f">🇬🇧</span>And now I\'m waiting here'},
+ {o:'<span class="f">🇩🇪</span><span class="y">Der</span> <span class="r">Abend ist noch</span> <span class="g">lang</span> <span class="r">und still</span>',t:'<span class="f">🇬🇧</span>The evening is still long and quiet'}];
+const panel=`<div class="w">Karten</div><div class="ipa">/ˈkaʁtn̩/</div><div class="chips"><span>cards</span><span>tickets</span><span>maps</span></div><div class="ex">Plural of Karte · Top 812 German word</div>`;
+const bar=pill=>`<div class="bar ${pill?'pill':''}">${acts.map(a=>`<button class="btn" title="${a[1]}">${icon(a[0])}</button>`).join('')}</div>`;
+const dots=`<button class="btn dots" title="Line actions">${icon('ellipsis-vertical')}</button>`;
+const menu=`<div class="menu">${acts.map(a=>`<div>${icon(a[0])}${a[1]}</div>`).join('')}</div>`;
+for(const app of document.querySelectorAll('.app')){
+ const m=app.dataset.mode;
+ const ls=lines.map((x,i)=>{
+  const o=m==='today'?`<span class="wrapRes"><span class="orig">${x.o}</span></span>`:`<span class="orig ${m==='a'||m==='c'?'':''}">${x.o}</span>`;
+  let ctl='';
+  if(m==='today')ctl=bar(false);
+  if(m==='b')ctl=bar(true);
+  if(m==='a')ctl=`<div class="bar">${dots}</div>${menu}`;
+  if(m==='c')ctl=`<div class="bar">${dots}</div>${bar(true).replace('class="bar','class="bar fly')}`;
+  if(m==='d')ctl=`<div class="gut">${dots}</div>${menu}`;
+  return `<div class="lb${i===0?' on pin':''}"><div class="ow ${m==='a'||m==='c'?'res28':''}">${o}</div><div class="tr">${x.t}</div>${ctl}</div>`;
+ }).join('');
+ app.innerHTML=`<div class="lyr" ${m==='d'?'style="padding-left:40px"':''}>${ls}</div><div class="split"></div><div class="panel">${panel}</div>`;
+}
+lucide.createIcons();
+// End of the first visual line of a line's original text
+function firstEnd(lb){
+ const o=lb.querySelector('.orig'),r=document.createRange();r.selectNodeContents(o);
+ const rs=[...r.getClientRects()].filter(x=>x.width>0&&x.height>18);
+ const c0=rs[0].top+rs[0].height/2,first=rs.filter(x=>Math.abs(x.top+x.height/2-c0)<10);
+ const b=lb.getBoundingClientRect();
+ return {x:Math.max(...first.map(x=>x.right))-b.left,y:first[0].top-b.top,h:first[0].height};
+}
+function place(lb){
+ const m=lb.closest('.app').dataset.mode,e=firstEnd(lb);
+ const lyr=lb.closest('.lyr').getBoundingClientRect(),b=lb.getBoundingClientRect();
+ const mid=e.y+e.h/2;
+ if(m==='today'){ // as the app does now: after the reserved room, on the last row
+  const bar=lb.querySelector('.bar'),w=lb.querySelector('.wrapRes').getBoundingClientRect();
+  const rs=[...lb.querySelector('.orig').getClientRects()].filter(x=>x.height>18);const last=rs[rs.length-1];
+  bar.style.left=(w.right-b.left-176+8)+'px';bar.style.top=(last.top-b.top+last.height/2-15)+'px';
+ }
+ for(const bar of lb.querySelectorAll('.bar:not(.fly)')){
+  if(m==='today')continue;
+  bar.style.left=(e.x+6)+'px';bar.style.top=(mid-(bar.classList.contains('pill')?17:15))+'px';
+ }
+ const fly=lb.querySelector('.fly');
+ if(fly){fly.style.left=(e.x+6)+'px';fly.style.top=(mid-17)+'px';fly.style.display=lb.classList.contains('fly-on')?'flex':'none'}
+ const g=lb.querySelector('.gut');if(g){g.style.left='-32px';g.style.top=(mid-14)+'px'}
+ const menu=lb.querySelector('.menu');
+ if(menu){menu.style.left=(m==='d'?-32:e.x+6)+'px';menu.style.top=(mid+16)+'px'}
+}
+const all=[...document.querySelectorAll('.lb')];
+const refresh=()=>all.forEach(place);
+for(const lb of all){
+ lb.addEventListener('mouseenter',()=>{lb.closest('.lyr').querySelectorAll('.lb').forEach(x=>{if(x!==lb){x.classList.remove('on','fly-on');x.querySelector('.menu')?.classList.remove('open')}});lb.classList.add('on');place(lb)});
+ lb.addEventListener('mouseleave',()=>{if(!lb.classList.contains('pin')||true){if(!lb.querySelector('.menu.open'))lb.classList.remove('on','fly-on');place(lb)}});
+ const d=lb.querySelector('.dots');
+ if(d){
+  const m=lb.closest('.app').dataset.mode;
+  if(m==='c'){d.addEventListener('mouseenter',()=>{lb.classList.add('fly-on');place(lb)});lb.querySelector('.fly').addEventListener('mouseleave',()=>{})}
+  else d.addEventListener('click',ev=>{ev.stopPropagation();lb.querySelector('.menu').classList.toggle('open')});
+ }
+}
+document.addEventListener('click',()=>document.querySelectorAll('.menu.open').forEach(x=>x.classList.remove('open')));
+// Show C open and A's menu open in the first frame line, for the static view
+document.querySelector('[data-mode=c] .lb').classList.add('fly-on');
+document.querySelector('[data-mode=a] .menu').classList.add('open');
+new ResizeObserver(refresh).observe(document.body);
+refresh();
+}
+</script>
+</body>
+</html>
