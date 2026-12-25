@@ -4,6 +4,8 @@ HTML design mockups, served by GitHub Pages at https://dleanjeans.github.io/mock
 
 ## Publish a mockup
 
+Show the mockup as an artifact first. Upload it here only after the requester says "build it" or "go ahead".
+
 1. Save it as a standalone page at `<project>/<TICKET>/index.html` (`lyricsionary/LYR-n/`, `recupero/REC-n/`).
    Extra screens or assets go in the same folder, linked with relative paths.
    Give each page its date in `<head>`: `<meta name="mockup-date" content="2026-12-25T10:22:00+07:00">`.
