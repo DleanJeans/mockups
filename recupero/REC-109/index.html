@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recupero mood tracker mockup</title>
+<meta name="claude:search" content="Interactive mockup of a dark habit-tracking app's new Mood screen. Tap a mood to log it, add a note, then look back by week, month or year, open any day, and see which habits go with better days. Shown on a phone and in a wide web window, beside six design choices that change the mockup when tapped.">
+<meta name="mockup-date" content="2026-12-25T16:39:00+07:00">
+<meta name="mockup-tag" content="Mood">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#121212;--side:#191919;--card:#1e1e1e;--in:#2a2a2a;--el:#383838;--line:#333;--mut:#9c9c9c;--soft:#ccc;--mood:#b98cf0;--grn:#4ade80;--yel:#fbbf24}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#251f2e;color:#f4f1f8;font:16px/1.5 "Google Sans",Figtree,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--mood);outline-offset:2px}
+svg{display:block}
+.page{max-width:1200px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.06;margin:0 0 12px;letter-spacing:-.02em;font-weight:700}
+h2{font-size:26px;line-height:1.15;margin:52px 0 8px;letter-spacing:-.01em}
+.page>p,.lede{margin:0 0 14px;max-width:64ch;color:#d6cfe0}
+.small{font-size:14px;color:#b9b0c6}
+.top{display:grid;gap:28px 48px;align-items:start;margin-top:22px}
+@media(min-width:900px){.top{grid-template-columns:432px minmax(0,1fr)}}
+.big{min-height:44px;padding:0 18px;border-radius:99px;background:#f4f1f8;color:#1b1622;font-weight:700;font-size:15px}
+.phwrap{display:grid;justify-items:center;gap:14px}
+/* choices */
+.ch{border-top:1px solid #4a4058;padding:16px 0 18px}
+.ch h3{margin:0 0 4px;font-size:18px;line-height:1.25}
+.ch p{margin:0 0 10px;color:#cfc7da;font-size:15px;max-width:60ch}
+.op{display:grid;gap:6px}
+.op button{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:12px;background:#30283b;min-height:44px;font-size:15px;line-height:1.35}
+.op button i{width:26px;height:26px;border-radius:50%;background:#463b56;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px}
+.op button[aria-pressed=true]{background:#f4f1f8;color:#1b1622}
+.op button[aria-pressed=true] i{background:var(--mood);color:#1b1622}
+.op em{font-style:normal;font-weight:700;color:#d9bcff}
+.op button[aria-pressed=true] em{color:#6a35ad}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px}
+.chk input{width:22px;height:22px;accent-color:var(--mood);flex:none}
+.picks{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-top:16px;border-top:1px solid #4a4058}
+.picks b{font-size:18px}
+.lst{margin:0;padding-left:20px;max-width:70ch;color:#d6cfe0}.lst li{margin-bottom:8px}.lst b{color:#fff}
+/* phone frame */
+.ph{width:432px;padding:10px;border-radius:44px;background:#0a0a0a;box-shadow:0 30px 60px #0007}
+.scr{width:412px;height:860px;border-radius:34px;overflow:hidden;background:var(--bg);position:relative;display:flex;flex-direction:column;color:#fff;line-height:1.35;font-size:14px}
+.sb{height:34px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 24px;font-size:13px;font-weight:600}
+.exit{display:none}
+.full .page{display:none}
+.full .ph{position:fixed;inset:0;width:100%;height:100%;padding:0;border-radius:0;zoom:1!important;z-index:5}
+.full .scr{width:100%;height:100%;border-radius:0}
+.full .sb span{display:none}.full .sb{height:44px;justify-content:flex-end;padding:0 12px}
+.full .exit{display:block;min-height:36px;padding:0 14px;border-radius:99px;background:var(--in);font-size:14px;font-weight:600}
+/* web frame */
+.wscroll{overflow-x:auto;border-radius:16px}
+.win{width:1180px;height:800px;border-radius:14px;overflow:hidden;background:var(--bg);display:flex;color:#fff;line-height:1.35;font-size:14px;position:relative}
+/* app */
+.app{flex:1;display:flex;flex-direction:column;position:relative;min-height:0;overflow:hidden}
+.hd{display:flex;align-items:center;gap:4px;padding:6px 12px;min-height:54px;flex:none}
+.hd h4{font-size:25px;font-weight:700;margin:0;flex:1;letter-spacing:-.3px}
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;flex:none}
+.ib svg{width:24px;height:24px}
+.body{flex:1;overflow-y:auto;padding:4px 14px 40px;scrollbar-width:thin;scrollbar-color:#444 transparent}
+.wide .body{padding:4px 22px 40px}
+.cols{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.wide .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;max-width:1180px;margin:0 auto}
+.col{display:grid;gap:14px;align-content:start;grid-template-columns:minmax(0,1fr)}
+.k{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px}
+.kh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.kh b{font-size:16px;font-weight:700}.kh span{font-size:12.5px;color:var(--mut);text-align:right}
+.moods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.m{height:68px;border-radius:13px;background:var(--in);border:2px solid transparent;display:grid;place-content:center;justify-items:center;gap:3px;font-size:12.5px;font-weight:600;color:var(--soft);white-space:nowrap}
+.m i{font-style:normal;font-size:25px;line-height:1.1}
+.m[aria-pressed=true]{border-color:var(--mood);background:#3a3048;color:#fff}
+.m.add{background:none;border:1.5px dashed #555;color:var(--mut)}
+.ex{margin-top:11px;display:grid;gap:11px}
+.done{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px;color:var(--soft)}
+.done button,.lnk{color:var(--grn);font-weight:700;min-height:36px;padding:0 4px;font-size:14px}
+.f{width:100%;background:var(--in);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:16px;min-height:46px;resize:none;display:block}
+.row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.row>span{font-size:13px;color:var(--mut);margin-right:2px}
+.cp{min-height:36px;padding:0 12px;border-radius:99px;background:var(--in);border:1px solid transparent;font-size:13px;font-weight:600;color:var(--soft);white-space:nowrap;display:inline-flex;align-items:center}
+.cp[aria-pressed=true]{background:#3a3048;border-color:var(--mood);color:#fff}
+span.cp{min-height:28px;padding:0 10px;font-size:12.5px;font-weight:500}
+.go{min-height:46px;border-radius:12px;background:#fff;color:#111;font-weight:700;font-size:15px;text-align:center;width:100%}
+.go:disabled{background:var(--el);color:var(--mut);cursor:default}
+.seg{display:flex;background:var(--in);border-radius:11px;padding:3px;margin-bottom:10px}
+.seg button{flex:1;text-align:center;min-height:36px;border-radius:9px;font-weight:700;font-size:13.5px;color:var(--mut)}
+.seg [aria-pressed=true]{background:#4a4a4a;color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.nav b{font-size:14.5px}.nav .ib svg{width:20px;height:20px}.nav button:disabled{opacity:.25;cursor:default}
+.hint{font-size:12.5px;color:var(--mut);margin:8px 0 0}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cal span{font-size:11.5px;color:var(--mut);text-align:center}
+.d{height:48px;border-radius:10px;background:#242424;display:grid;place-content:center;justify-items:center;font-size:11px;color:var(--soft);line-height:1.15;border:2px solid transparent}
+.d i{font-style:normal;font-size:18px}.d.on{border-color:#fff}.d.no{color:#9c9c9c}.d:disabled{opacity:.35;cursor:default}
+.key{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:10px;font-size:12px;color:var(--mut)}
+.key span{display:inline-flex;gap:5px;align-items:center}.key i{width:11px;height:11px;border-radius:3px}
+.yr{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 6px;align-items:center;font-size:11.5px;color:var(--mut)}
+.yr div{display:grid;grid-template-columns:repeat(31,minmax(0,1fr));gap:2px}
+.yr button,.yr u{aspect-ratio:1/1.35;border-radius:2px;background:#262626;min-width:0}
+.yr button.on{outline:2px solid #fff;outline-offset:0}
+.yr u{visibility:hidden}
+.lr{display:grid;grid-template-columns:40px minmax(0,1fr) 16px;gap:11px;align-items:center;width:100%;padding:9px 0;border-top:1px solid #2b2b2b}
+.lr .e{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:21px}
+.lr b{font-size:15px;display:block}.lr small{font-size:13px;color:var(--soft);display:block;overflow-wrap:anywhere}.lr b+small{color:var(--mut)}
+.lr svg{width:16px;height:16px;color:#777}
+.ctx{margin-bottom:8px}
+.w{display:grid;grid-template-columns:minmax(0,132px) minmax(0,1fr) 40px;gap:9px;align-items:center;width:100%;min-height:38px;font-size:14px}
+.w>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w .t{height:12px;position:relative;background:linear-gradient(#4a4a4a,#4a4a4a) center/1px 100% no-repeat}
+.w .t i{position:absolute;top:0;bottom:0}
+.w b{text-align:right;font-variant-numeric:tabular-nums;font-size:13.5px}
+.wd{font-size:13px;color:var(--soft);margin:0 0 8px;padding:8px 10px;background:var(--in);border-radius:10px}
+.tm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tm div{border-radius:11px;padding:9px 4px;display:grid;justify-items:center;gap:2px;font-size:12px;color:var(--soft)}
+.tm i{font-style:normal;font-size:21px}.tm b{font-size:13.5px;color:#fff}
+.x{display:grid;grid-template-columns:26px 68px minmax(0,1fr) 26px;gap:8px;align-items:center;width:100%;min-height:36px;font-size:14px}
+.x i{font-style:normal;font-size:19px}.x .t{height:9px}.x .t u{display:block;height:100%;border-radius:0 4px 4px 0;min-width:3px}.x b{text-align:right;font-size:13.5px}
+.str{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--soft);background:#2b2118;border-radius:12px;padding:10px 12px}
+.str b{color:#fb923c}
+.nud{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}.nud small{display:block;color:var(--mut);font-size:12.5px}
+.lock{margin:auto;text-align:center;padding:40px 30px;color:var(--soft);max-width:300px;font-size:15px}
+/* sheets */
+.dim{position:absolute;inset:0;background:#000b;z-index:6;display:flex;align-items:flex-end}
+.wide .dim{align-items:center;justify-content:center}
+.sh{background:var(--card);width:100%;max-height:92%;overflow-y:auto;border-radius:20px 20px 0 0;border:1px solid var(--line);padding:14px 16px 24px;display:grid;gap:12px}
+.wide .sh{max-width:520px;border-radius:20px}
+.shh{display:flex;align-items:center;justify-content:space-between}.shh b{font-size:18px}
+.lvl{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:44px;font-size:15px}
+.lvl i{font-style:normal;font-size:21px}
+.dots{display:flex}.dots button{width:34px;height:40px;display:grid;place-items:center}
+.dots u{width:16px;height:16px;border-radius:50%;background:#3b3b3b}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.del{background:#3a2626;color:#f7b4b4}
+/* sidebar */
+.sd{background:var(--side);width:226px;flex:none;padding:10px 10px;overflow-y:auto;scrollbar-width:none}
+.pn{position:absolute;inset:0 auto 0 0;width:290px;z-index:7}
+.sd p{font-size:12px;font-weight:700;color:var(--mut);margin:10px 8px 3px}
+.sd div{display:flex;align-items:center;gap:10px;height:34px;padding:0 10px;border-radius:9px;font-size:14px;font-weight:600;color:var(--soft)}
+.sd div span{margin-left:auto;font-size:12px;font-weight:500;color:var(--mut)}
+.sd .on{background:#3a3048;color:#fff}.sd .on span{color:#dcc6fa}
+.pn div{height:40px}
+</style></head><body>
+<div class="page">
+<h1>A Mood screen for Recupero</h1>
+<p>One tap logs how you feel. Below that you can look back by week, month or year, open any day, and see what your better days have in common. The mockup works, so tap around, and the choices beside it change it as you pick. All data is made up.</p>
+<div class="top">
+<div class="phwrap"><div id="slot"></div><button class="big" id="fs">Open it full screen</button></div>
+<div id="choices"></div>
+</div>
+<h2>On web</h2>
+<p>Two columns, with logging on the left and looking back on the right. ☰ hides the sidebar, where Mood gets its own entry.</p>
+<div class="wscroll" id="wslot"><div class="win" id="web"></div></div>
+<h2>What changes around it</h2>
+<ul class="lst">
+<li><b>Mood gets a place on the sidebar</b>, under You and home, with your current mood beside it. You can move or hide it like any other screen.</li>
+<li><b>Logging from Cues stays as it is.</b> The Mood square still opens its quick sheet. Its "Add a note" link and the mood rows open this screen, which replaces today's small Mood screen.</li>
+<li><b>Notes become readable.</b> Recupero already saves them, but shows them nowhere today.</li>
+<li><b>Logs can be fixed.</b> Change the mood, time or note, delete a log, or add one for an earlier day.</li>
+<li><b>Your old mood logs show up from day one</b>, because the screen reads the ones you already have.</li>
+</ul>
+</div>
+<div class="ph" id="ph"><div class="scr"><div class="sb"><span>16:40</span><span>82%</span><button class="exit" id="ex">Close full screen</button></div><div id="phone" style="flex:1;display:flex;min-height:0"></div></div></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const IC={menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',set:'<path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/>',l:'<path d="m14 6-6 6 6 6"/>',r:'<path d="m10 6 6 6-6 6"/>',x:'<path d="m6 6 12 12M18 6 6 18"/>'};
+const ic=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
+const LC=['','#7584ff','#929dd6','#8f8f8f','#cdb06a','#fbbf24'],LN=['','Low','Rough','Okay','Good','Great'],LE=['','😔','😣','😐','🙂','😄'];
+const tint=(c,p=34)=>`color-mix(in srgb,${c} ${p}%,#1e1e1e)`;
+let MO=[['great','😄','Great',5],['good','🙂','Good',4],['calm','😌','Calm',4],['okay','😐','Okay',3],['stressed','😣','Stressed',2],['tired','😴','Tired',2],['low','😔','Low',1]].map(([id,e,n,l])=>({id,e,n,l}));
+const mo=id=>MO.find(m=>m.id===id)||MO[3];
+/* made-up data: 1 Aug to 25 Dec 2026 */
+const START=new Date(2026,7,1),TODAY=146,NOW=16*60+40;
+const date=i=>new Date(2026,7,1+i),idx=(y,m,d)=>Math.round((Date.UTC(y,m,d)-Date.UTC(2026,7,1))/864e5);
+const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ML=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const F=[['sleep','😴','Slept 7 h+','b'],['walk','🚶','Walk','a'],['friends','🧑‍🤝‍🧑','Saw friends','b'],['gym','💪','Workout','a'],['late','🎮','Late gaming','a'],['sun','☀️','30 min of sun','b']];
+let seed=20261225;const rnd=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const NOTES={5:['Best walk in weeks','Finished the thing I was avoiding','Long call with an old friend'],4:['Slow morning, good coffee','Workout felt easy','Cooked instead of ordering'],3:['Nothing special','Bit restless'],2:['Too many tabs open','Slept badly','Inbox again'],1:['Did not want to get up','Quiet day, stayed in']};
+const D=[],L=[];let nid=1;
+for(let i=0;i<=TODAY;i++){
+  const sl=5.4+rnd()*3.4,f={sleep:sl>=7,walk:rnd()<.42,friends:rnd()<.24,gym:rnd()<.36,late:rnd()<.38,sun:rnd()<.45};
+  D.push({sl,f});
+  const b=2.62+(sl-7)*.33+(f.walk?.5:0)+(f.friends?.65:0)+(f.gym?.15:0)-(f.late?.5:0)+(f.sun?.18:0)+Math.sin(i/17)*.3;
+  if(i<TODAY&&rnd()<.07)continue;
+  for(const h of [9,13,18,22]){
+    if(rnd()<.3&&h!==18)continue;
+    const t=Math.round(h*60+(rnd()-.5)*110),v=Math.max(1,Math.min(5,Math.round(b+(h===9?-.25:h===18?.25:0)+(rnd()-.5)*1.7))),q=rnd();
+    if(i===TODAY)continue;
+    const m=v===5?['great']:v===4?(q<.3?['calm']:q<.38?['good','tired']:['good']):v===3?['okay']:v===2?((h===9||h===22)&&q<.65?['tired']:['stressed']):['low'];
+    L.push({id:nid++,i,t,m,note:rnd()<.3?NOTES[v][Math.floor(rnd()*NOTES[v].length)]:'',en:m[0]==='tired'||m[0]==='low'?1:m[0]==='great'||m[0]==='stressed'?3:2});
+  }
+}
+Object.assign(D[TODAY].f,{walk:true,sleep:true,late:false,friends:false,gym:false,sun:true});D[TODAY].sl=7.4;
+L.push({id:nid++,i:TODAY,t:542,m:['tired'],note:'Slow start',en:1},{id:nid++,i:TODAY,t:805,m:['good'],note:'Walked before lunch',en:2});
+let S={scale:'set',log:'tap',day:'avg',with:'all',chk:'keep',hide:'notes',priv:false,view:'week',off:0,sel:TODAY,draft:null,open:null,sheet:null,side:true,panel:false};
+const C=[
+ {k:'scale',t:'How a mood becomes a point on the chart',p:'Today moods are just names. A chart needs to know which ones are higher.',o:[['set','Each mood has a fixed height, from Low (1) to Great (5). No extra tap, and you can move any mood in the settings.'],['energy','The same, plus Energy (low, medium, high). It tells Stressed from Tired, for one more tap.'],['ask','Rate 1 to 5 yourself each time. More exact, but slower to log.']]},
+ {k:'log',t:'Logging a mood',p:'Tap a mood at the top of the screen to feel the difference.',o:[['tap','One tap logs it. Tap a second mood to add it, and the note and time are optional.'],['pick','Pick one or more moods, then press Log. Nothing is saved until you do.']]},
+ {k:'day',t:'What a day’s mood is',p:'When you log several times, the week line, month and year show one of these.',o:[['avg','The average of the day.'],['last','The last mood you logged, as the Check-in calendar does now.'],['min','The lowest mood of the day, so hard moments don’t get averaged away.']]},
+ {k:'with',t:'What goes with your mood',p:'Compares days that had something with days that didn’t.',o:[['all','Your behaviors, plus sleep, sunlight and seeing people.'],['beh','Only behaviors you logged.'],['off','Leave it out. The screen only shows moods.']]},
+ {k:'chk',t:'The Check-in screen',p:'It has its own mood calendar and mood mix today, which this screen would repeat.',o:[['keep','Move both here. Check-in keeps the streak, XP and nudges, since those count body logs too.'],['merge','Bring the streak and nudges here too, and retire the Check-in screen.']]},
+ {k:'hide',t:'When Hide private behaviors is on',p:'Notes can be personal, and they will be on screen from now on.',o:[['notes','Hide the notes and keep the moods.'],['all','Hide the whole Mood screen, like the Journal.'],['none','Show everything.']]}];
+const lv=l=>S.scale==='ask'&&l.lv?l.lv:l.m.reduce((a,x)=>a+mo(x).l,0)/l.m.length;
+const dayL=i=>L.filter(l=>l.i===i).sort((a,b)=>a.t-b.t);
+const dv=i=>{const a=dayL(i);if(!a.length)return null;const v=a.map(lv);return S.day==='last'?v.at(-1):S.day==='min'?Math.min(...v):v.reduce((x,y)=>x+y,0)/v.length};
+const R=v=>Math.max(1,Math.min(5,Math.round(v)));
+const tm=t=>`${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`;
+const dl=i=>{const d=date(i);return`${WD[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()]}`};
+const names=m=>m.map(x=>mo(x).n).join(' + '),emo=m=>mo(m[0]).e;
+const b=(a,v,inner,c='',x='')=>`<button data-a="${a}" data-v="${esc(v)}" class="${c}" ${x}>${inner}</button>`;
+const pr=t=>`aria-pressed="${!!t}"`;
+function logCard(){
+  const d=S.draft,sel=d?d.m:[],last=[...L].filter(l=>!d||l.id!==d.id).sort((a,c)=>a.i-c.i||a.t-c.t).at(-1);
+  const ago=last?(last.i===TODAY?`${tm(last.t)}`:dl(last.i)):'';
+  let h=`<section class="k"><div class="kh"><b>How do you feel?</b><span>${last?`Last: ${esc(emo(last.m))} ${esc(names(last.m))}, ${ago}`:''}</span></div><div class="moods">`+
+   [...MO].sort((a,c)=>c.l-a.l).map(m=>b('mood',m.id,`<i>${esc(m.e)}</i>${esc(m.n)}`,'m',pr(sel.includes(m.id)))).join('')+b('sheet','add','<i>+</i>Add','m add')+'</div>';
+  const tap=S.log==='tap';
+  if(d&&sel.length){
+    const xp=dayL(TODAY).filter(l=>l.id!==d.id).length<4?' · +5 XP':'',min=[...sel].sort((a,c)=>mo(a).l-mo(c).l)[0],lo=mo(min).l<=2;
+    h+='<div class="ex">';
+    if(tap)h+=`<div class="done"><span>Logged at ${tm(NOW-d.ago)}${xp}</span>${b('undo','','Undo')}</div>`;
+    h+=`<textarea class="f" rows="1" data-i="note" aria-label="Note" placeholder="What’s on your mind? (optional)">${esc(d.note)}</textarea>`;
+    if(S.scale==='energy')h+=`<div class="row"><span>Energy</span>${['Low','Medium','High'].map((n,k)=>b('en',k+1,n,'cp',pr(d.en===k+1))).join('')}</div>`;
+    if(S.scale==='ask')h+=`<div class="row"><span>Rate it</span>${[1,2,3,4,5].map(n=>b('lv',n,n,'cp',pr(d.lv===n))).join('')}</div>`;
+    h+=`<div class="row"><span>When</span>${[[0,'Now'],[30,'30 min ago'],[60,'1 h ago'],[180,'3 h ago']].map(([v,n])=>b('ago',v,n,'cp',pr(d.ago===v))).join('')}</div>`;
+    if(lo)h+=`<div class="row"><span>Your reminders suggest</span><span class="cp">🚶 Walk</span><span class="cp">🫁 Breathing</span></div>`;
+    h+=b('done','',tap?'Done':`Log ${sel.length>1?sel.length+' moods':esc(mo(sel[0]).n)}${xp}`,'go')+'</div>';
+  }
+  return h+'</section>';
+}
+function week(wide){
+  const W=wide?500:356,H=196,g=28,cw=(W-g)/7,end=TODAY-S.off*7,y=v=>18+(5-v)*30;
+  let s='',line=[];
+  for(let k=0;k<7;k++){const i=end-6+k,x=g+cw*k,d=date(i);
+    if(i<0)continue;
+    if(i===S.sel)s+=`<rect x="${x+1}" y="2" width="${cw-2}" height="${H-4}" rx="9" fill="#333"/>`;
+    s+=`<text x="${x+cw/2}" y="${H-24}" text-anchor="middle" font-size="11.5" fill="#9c9c9c">${WD[d.getDay()]}</text><text x="${x+cw/2}" y="${H-9}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${i===TODAY?'#dcc6fa':'#ccc'}">${d.getDate()}</text>`;
+    const v=dv(i);if(v!=null)line.push([x+cw/2,y(v)]);
+  }
+  let gr='';for(let v=1;v<=5;v++)gr+=`<line x1="${g}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#3a3a3a" stroke-width="1"/><text x="10" y="${y(v)+5}" text-anchor="middle" font-size="14">${LE[v]}</text>`;
+  s=s+gr+`<polyline points="${line.map(p=>p.join()).join(' ')}" fill="none" stroke="#b98cf0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+  for(let k=0;k<7;k++){const i=end-6+k;if(i<0)continue;
+    for(const l of dayL(i)){const x=g+cw*k+cw*(.14+.72*Math.max(0,Math.min(1,(l.t-420)/1020))),v=lv(l);s+=`<circle cx="${x}" cy="${y(v)}" r="5.5" fill="${LC[R(v)]}" stroke="#1e1e1e" stroke-width="2"/>`}
+    s+=`<rect data-a="day" data-v="${i}" x="${g+cw*k}" y="0" width="${cw}" height="${H}" fill="transparent" style="cursor:pointer" role="button" tabindex="0" aria-label="${dl(i)}, ${dv(i)==null?'nothing logged':LN[R(dv(i))]}"/>`;}
+  const a=date(Math.max(0,end-6)),z=date(end),t=S.off?`${a.getDate()} ${MN[a.getMonth()]} to ${z.getDate()} ${MN[z.getMonth()]}`:'Last 7 days';
+  let e='';
+  if(S.scale==='energy'){e=`<div class="kh" style="margin:12px 0 4px"><span>Energy</span></div><svg viewBox="0 0 ${W} 40" width="100%" role="img" aria-label="Average energy per day">`;
+    for(let k=0;k<7;k++){const q=end-6+k<0?[]:dayL(end-6+k);if(!q.length)continue;const n=q.reduce((p,l)=>p+(l.en||2),0)/q.length,hh=n/3*36;e+=`<rect x="${g+cw*k+cw*.25}" y="${38-hh}" width="${cw*.5}" height="${hh}" rx="3" fill="#4fc9b0"/>`}e+='</svg>';}
+  return nav(t,(S.off+1)*7<=TODAY)+`<svg viewBox="0 0 ${W} ${H}" width="100%" role="group" aria-label="Mood per day">${s}</svg>${e}<p class="hint">Dots are your logs. The line is ${{avg:'the day’s average',last:'the day’s last mood',min:'the day’s lowest mood'}[S.day]}.</p>`;
+}
+const nav=(t,more)=>`<div class="nav">${b('off',1,ic('l'),'ib',`aria-label="Earlier" ${more?'':'disabled'}`)}<b>${t}</b>${b('off',-1,ic('r'),'ib',`aria-label="Later" ${S.off?'':'disabled'}`)}</div>`;
+const key=()=>`<div class="key">${[1,2,3,4,5].map(v=>`<span><i style="background:${LC[v]}"></i>${LN[v]}</span>`).join('')}</div>`;
+function month(){
+  const f=new Date(2026,11-S.off,1),y=f.getFullYear(),m=f.getMonth(),n=new Date(y,m+1,0).getDate(),lead=(f.getDay()+6)%7;
+  let h=nav(`${ML[m]} ${y}`,S.off<4)+'<div class="cal">'+['Mo','Tu','We','Th','Fr','Sa','Su'].map(x=>`<span>${x}</span>`).join('')+'<span></span>'.repeat(lead);
+  for(let d=1;d<=n;d++){const i=idx(y,m,d),v=i<=TODAY?dv(i):null,on=i===S.sel;
+    h+=b('day',i,v==null?d:`<i>${LE[R(v)]}</i>${d}`,'d'+(on?' on':'')+(v==null?' no':''),`${i>TODAY?'disabled':''} ${v==null?'':`style="background:${tint(LC[R(v)])}"`} aria-label="${dl(i)}, ${v==null?'nothing logged':LN[R(v)]}"`)}
+  return h+'</div>'+key();
+}
+function year(){
+  let h='<div class="nav" style="min-height:44px"><span class="ib"></span><b>2026</b><span class="ib"></span></div><div class="yr">';
+  for(let m=0;m<12;m++){h+=`<span>${MN[m]}</span><div>`;const n=new Date(2026,m+1,0).getDate();
+    for(let d=1;d<=31;d++){if(d>n){h+='<u></u>';continue}const i=idx(2026,m,d),v=i>=0&&i<=TODAY?dv(i):null;
+      h+=b('day',i,'',i===S.sel?'on':'',`tabindex="-1" ${i<0||i>TODAY?'disabled':''} ${v==null?'':`style="background:${LC[R(v)]}"`} aria-label="${dl(i)}"`)}
+    h+='</div>'}
+  return h+'</div>'+key()+'<p class="hint">One square per day. Tap one to open it.</p>';
+}
+const chart=w=>`<section class="k"><div class="seg">${[['week','Week'],['month','Month'],['year','Year']].map(([v,n])=>b('view',v,n,'',pr(S.view===v))).join('')}</div>${S.view==='week'?week(w):S.view==='month'?month():year()}</section>`;
+function dayCard(){
+  const i=S.sel,a=dayL(i).reverse(),v=dv(i),x=D[i],hid=S.priv&&S.hide==='notes';
+  const ctx=S.with==='off'?[]:F.filter(q=>x.f[q[0]]&&q[0]!=='sleep'&&(S.with==='all'||q[3]==='a')).map(q=>`<span class="cp">${q[1]} ${q[2]}</span>`);
+  if(S.with==='all')ctx.unshift(`<span class="cp">😴 ${x.sl.toFixed(1)} h sleep</span>`);
+  return`<section class="k"><div class="kh"><b>${i===TODAY?'Today':dl(i)}</b><span>${v==null?'':`${LE[R(v)]} ${LN[R(v)]}`}</span></div>${ctx.length?`<div class="row ctx">${ctx.join('')}</div>`:''}`+
+  (a.length?a.map(l=>b('edit',l.id,`<span class="e" style="background:${tint(LC[R(lv(l))])}">${esc(emo(l.m))}</span><span><b>${esc(names(l.m))}</b><small>${tm(l.t)}${S.scale==='energy'?` · ${['','Low','Medium','High'][l.en||2]} energy`:''}${S.scale==='ask'&&l.lv?` · rated ${l.lv}`:''}</small>${l.note?`<small>${hid?'Note hidden':esc(l.note)}</small>`:''}</span>${ic('r')}`,'lr')).join(''):'<p class="hint" style="margin:0 0 8px">Nothing logged this day.</p>')+
+  b('addday',i,`+ Add a mood ${i===TODAY?'earlier today':'for this day'}`,'lnk')+'</section>';
+}
+function withCard(){
+  if(S.with==='off')return'';
+  const from=TODAY-89,avg=q=>q.reduce((p,c)=>p+c,0)/q.length;
+  const rows=F.filter(f=>S.with==='all'||f[3]==='a').map(f=>{const y=[],n=[];for(let i=from;i<=TODAY;i++){const v=dv(i);if(v!=null)(D[i].f[f[0]]?y:n).push(v)}return{f,y:avg(y),n:avg(n),c:y.length,d:avg(y)-avg(n)}}).sort((p,q)=>q.d-p.d);
+  const mx=Math.max(.6,...rows.map(r=>Math.abs(r.d)));
+  return`<section class="k"><div class="kh"><b>What goes with better days</b><span>90 days</span></div>`+rows.map(r=>{const w=Math.abs(r.d)/mx*48,up=r.d>=0;
+    return b('open',r.f[0],`<span>${r.f[1]} ${r.f[2]}</span><span class="t"><i style="${up?'left':'right'}:50%;width:${w}%;background:${up?LC[5]:LC[2]};border-radius:${up?'0 4px 4px 0':'4px 0 0 4px'}"></i></span><b>${up?'+':'−'}${Math.abs(r.d).toFixed(1)}</b>`,'w',`aria-expanded="${S.open===r.f[0]}"`)+(S.open===r.f[0]?`<p class="wd">${r.c} days with it averaged ${r.y.toFixed(1)} out of 5. The other days averaged ${r.n.toFixed(1)}.</p>`:'')}).join('')+
+  '<p class="hint">Days with it against days without, on the 1 to 5 scale. This shows what goes together, not what causes it.</p></section>';
+}
+function timeCard(){
+  const P=[['Morning',5,12],['Afternoon',12,17],['Evening',17,21],['Night',21,29]];
+  return`<section class="k"><div class="kh"><b>Time of day</b><span>30 days</span></div><div class="tm">`+P.map(([n,a,z])=>{const q=L.filter(l=>l.i>TODAY-30&&(h=>h>=a&&h<z)(l.t/60<5?l.t/60+24:l.t/60)).map(lv),v=q.length?q.reduce((p,c)=>p+c,0)/q.length:null;return`<div style="background:${v==null?'#242424':tint(LC[R(v)],28)}"><i>${v==null?'·':LE[R(v)]}</i><b>${v==null?'None':v.toFixed(1)}</b>${n}</div>`}).join('')+'</div></section>';
+}
+function mixCard(){
+  const c=MO.map(m=>({m,n:L.filter(l=>l.i>TODAY-30&&l.m.includes(m.id)).length})).filter(q=>q.n).sort((p,q)=>q.n-p.n),mx=Math.max(1,...c.map(q=>q.n));
+  return`<section class="k"><div class="kh"><b>Mood mix</b><span>30 days</span></div>`+c.map(({m,n})=>b('sheet','mix:'+m.id,`<i>${esc(m.e)}</i><span>${esc(m.n)}</span><span class="t"><u style="width:${n/mx*100}%;background:${LC[m.l]}"></u></span><b>${n}</b>`,'x')).join('')+'<p class="hint">Tap a mood to see when it shows up and what you do next.</p></section>';
+}
+const DO={stressed:[['🚶 Walk',4],['🎮 Gaming',3],['🍜 Snack',2]],tired:[['☕ Coffee',7],['🛌 Nap',3]],low:[['🎮 Gaming',4],['📞 Call a friend',2]],good:[['💪 Workout',6],['💻 Coding',5]],great:[['💻 Coding',5],['🕺 Dancing',3]],calm:[['📓 Journaling',5]],okay:[['💻 Coding',6],['🍜 Snack',4]]};
+const dots=(id,l)=>`<div class="dots">${[1,2,3,4,5].map(v=>b('lev',id+':'+v,`<u style="${v===l?`background:${LC[v]};box-shadow:0 0 0 3px #fff4`:''}"></u>`,'',`${pr(v===l)} aria-label="${v} of 5"`)).join('')}</div>`;
+function sheet(){
+  const s=S.sheet;if(!s)return'';let h='';
+  const head=t=>`<div class="shh"><b>${t}</b>${b('close','',ic('x'),'ib','aria-label="Close"')}</div>`;
+  if(s.t==='edit'){h=head(s.id?'Edit log':`Add for ${s.i===TODAY?'today':dl(s.i)}`)+`<div class="row">${MO.map(m=>b('sm',m.id,`${esc(m.e)} ${esc(m.n)}`,'cp',pr(s.m.includes(m.id)))).join('')}</div><label class="row"><span>Time</span><input class="f" style="width:140px" type="time" data-i="stime" value="${tm(s.time)}"></label><textarea class="f" rows="3" data-i="snote" aria-label="Note" placeholder="Note (optional)">${esc(s.note)}</textarea><div class="${s.id?'two':''}">${s.id?b('del',s.id,'Delete','go del'):''}${b('save','','Save','go',s.m.length?'':'disabled')}</div>`}
+  else if(s.t==='set')h=head('Your moods')+`<p class="hint" style="margin:0">Where each mood sits on the chart, from low to high.</p><div>${MO.map(m=>`<div class="lvl"><i>${esc(m.e)}</i><span>${esc(m.n)}</span>${dots(m.id,m.l)}</div>`).join('')}</div>`+b('sheet','add','+ Add a mood','lnk');
+  else if(s.t==='add')h=head('Add a mood')+`<div style="display:grid;grid-template-columns:72px 1fr;gap:8px"><input class="f" data-i="aemo" aria-label="Emoji" value="${esc(s.e)}" style="text-align:center"><input class="f" data-i="aname" aria-label="Name" placeholder="Name, e.g. Excited" value="${esc(s.n)}"></div><div class="lvl" style="grid-template-columns:1fr auto"><span>Low to high</span>${dots('new',s.l)}</div>`+b('addm','','Add','go');
+  else{const m=mo(s.t.slice(4)),q=L.filter(l=>l.i>TODAY-30&&l.m.includes(m.id)),P=[['in the morning',5,12],['in the afternoon',12,17],['in the evening',17,21],['at night',21,30]].map(([n,a,z])=>[n,q.filter(l=>l.t/60>=a&&l.t/60<z).length]).sort((a,c)=>c[1]-a[1])[0];
+    h=head(`${esc(m.e)} ${esc(m.n)}`)+`<p style="margin:0;font-size:15px">${q.length} logs in 30 days${q.length?`, most often ${P[0]}`:''}.</p>${DO[m.id]?`<div class="kh" style="margin:4px 0 0"><b>What you did when ${esc(m.n)}</b></div><div class="row">${DO[m.id].map(([n,c])=>`<span class="cp">${n} · ${c}</span>`).join('')}</div>`:''}<p class="hint" style="margin:0">From logs where you picked ${esc(m.n)} as the cue.</p><div class="lvl" style="grid-template-columns:1fr auto"><span>Place on the chart</span>${dots(m.id,m.l)}</div>`}
+  return`<div class="dim" data-a="bg"><div class="sh" role="dialog" aria-label="Mood">${h}</div></div>`;
+}
+const cur=()=>[...L].sort((a,c)=>a.i-c.i||a.t-c.t).at(-1);
+const sideHTML=c=>`<nav class="sd ${c}" aria-label="Sidebar">`+[['Habit loop',['Cues','Cravings','Routines']],['Today',['Dashboard','Tasks','Journal','Timer','Stats','Projects']],['You and home',['Mood','Needs','Social','Body','Health','Sunlight','Tidiness','Inventory']]].map(([g,q])=>`<p>${g}</p>`+q.map(n=>n==='Mood'?`<div class="on">Mood<span>${esc(names(cur().m))}</span></div>`:`<div>${n}</div>`).join('')).join('')+'</nav>';
+function app(w){
+  const locked=S.priv&&S.hide==='all',me=w?'w':'p';
+  const str=S.chk==='merge'?'<div class="str"><span><b>🔥 12</b> day streak</span><span>Check-in · 412 XP</span></div>':'',nud=S.chk==='merge'?'<section class="k nud"><span>Check-in nudges<small>9:00, 13:00 and 19:00</small></span><span class="cp">On</span></section>':'';
+  const main=locked?'<div class="lock">Mood is hidden while private behaviors are hidden.</div>':`<div class="cols">${w?`<div class="col">${str}${logCard()}${withCard()}${timeCard()}${nud}</div><div class="col">${chart(w)}${dayCard()}${mixCard()}</div>`:`${str}${logCard()}${chart(w)}${dayCard()}${withCard()}${timeCard()}${mixCard()}${nud}`}</div>`;
+  return`<div class="app${w?' wide':''}"><div class="hd">${b('menu',me,ic('menu'),'ib','aria-label="Menu"')}<h4>Mood</h4>${b('sheet','set',ic('set'),'ib','aria-label="Your moods"')}</div><div class="body">${main}</div>${S.sheet&&S.sheet.w===me?sheet():''}${!w&&S.panel?`<div class="dim" data-a="panel">${sideHTML('pn')}</div>`:''}</div>`;
+}
+const PH=$('phone'),WB=$('web');
+function draw(){
+  for(const [el,w] of [[PH,0],[WB,1]]){
+    const st=el.querySelector('.body')?.scrollTop||0,sh=el.querySelector('.sh')?.scrollTop||0,f=el.contains(document.activeElement)?document.activeElement.dataset:null;
+    el.innerHTML=(w&&S.side?sideHTML(''):'')+app(w);
+    el.querySelector('.body').scrollTop=st;if(sh&&el.querySelector('.sh'))el.querySelector('.sh').scrollTop=sh;
+    if(f){const q=f.i?`[data-i="${f.i}"]`:f.a?`[data-a="${f.a}"][data-v="${CSS.escape(f.v||'')}"]`:null;q&&el.querySelector(q)?.focus({preventScroll:true})}
+  }
+}
+function choices(){
+  const A='ABC';
+  $('choices').innerHTML='<h2 style="margin-top:0">Six choices</h2><p class="lede">My suggestion is always A.</p>'+C.map((c,n)=>`<div class="ch"><h3>${n+1}. ${c.t}</h3><p>${c.p}</p><div class="op">${c.o.map(([v,t],k)=>`<button data-c="${c.k}" data-v="${v}" ${pr(S[c.k]===v)}><i>${A[k]}</i><span>${k?'':'<em>Suggested. </em>'}${t}</span></button>`).join('')}</div>${c.k==='hide'?`<label class="chk"><input type="checkbox" id="priv" ${S.priv?'checked':''}>Show the mockup with Hide private behaviors on</label>`:''}</div>`).join('')+
+  `<div class="picks"><b id="pk">${C.map((c,n)=>n+1+A[c.o.findIndex(o=>o[0]===S[c.k])]).join(' ')}</b><button class="big" id="cp">Copy my picks</button><span class="small" id="cn" role="status"></span></div>`;
+}
+const commit=()=>{const d=S.draft;if(!d)return;const t=NOW-d.ago,o={i:TODAY,t,m:[...d.m],note:d.note.trim(),en:d.en,lv:d.lv};let l=L.find(x=>x.id===d.id);if(l)Object.assign(l,o);else{d.id=nid++;L.push({id:d.id,...o})}S.sel=TODAY};
+const drop=id=>{const k=L.findIndex(l=>l.id===id);if(k>=0)L.splice(k,1)};
+const A={
+ mood(v){const d=S.draft||(S.draft={id:0,m:[],note:'',ago:0,en:2,lv:0});d.m=d.m.includes(v)?d.m.filter(x=>x!==v):[...d.m,v];if(!d.m.length){drop(d.id);S.draft=null;return}if(S.log==='tap')commit()},
+ undo(){drop(S.draft?.id);S.draft=null},
+ done(){commit();S.draft=null},
+ en(v){S.draft.en=+v;if(S.log==='tap')commit()},lv(v){S.draft.lv=+v;if(S.log==='tap')commit()},ago(v){S.draft.ago=+v;if(S.log==='tap')commit()},
+ view(v){S.view=v;S.off=0},off(v){S.off=Math.max(0,S.off+ +v)},day(v){S.sel=+v},open(v){S.open=S.open===v?null:v},
+ sheet(v,w){S.sheet=v==='add'?{t:'add',w,e:'🤩',n:'',l:4}:{t:v,w}},
+ edit(v,w){const l=L.find(x=>x.id===+v);S.sheet={t:'edit',w,id:l.id,i:l.i,m:[...l.m],time:l.t,note:l.note}},
+ addday(v,w){S.sheet={t:'edit',w,id:0,i:+v,m:[],time:+v===TODAY?600:1200,note:''}},
+ sm(v){const s=S.sheet;s.m=s.m.includes(v)?s.m.filter(x=>x!==v):[...s.m,v]},
+ save(){const s=S.sheet,o={m:s.m,t:s.time,note:s.note.trim()};if(s.id)Object.assign(L.find(l=>l.id===s.id),o);else L.push({id:nid++,i:s.i,en:2,...o});S.sheet=null},
+ del(v){if(S.draft?.id===+v)S.draft=null;drop(+v);S.sheet=null},
+ lev(v){const[a,n]=v.split(':');if(a==='new')S.sheet.l=+n;else mo(a).l=+n},
+ addm(){const s=S.sheet,n=s.n.trim();if(!n||MO.some(m=>m.n.toLowerCase()===n.toLowerCase()))return;MO.push({id:'c'+nid++,e:s.e.trim()||'🙂',n,l:s.l});S.sheet=null},
+ close(){S.sheet=null},menu(v){if(v==='w')S.side=!S.side;else S.panel=true}};
+for(const [el,w] of [[PH,'p'],[WB,'w']]){
+  const act=e=>{const t=e.target.closest('[data-a]');if(!t||t.disabled)return;const a=t.dataset.a;
+    if(a==='bg'){if(e.target===t){S.sheet=null;draw()}return}
+    if(a==='panel'){S.panel=false;draw();return}
+    A[a]?.(t.dataset.v,w);draw()};
+  el.addEventListener('click',act);
+  el.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('rect[data-a]')){e.preventDefault();act(e)}if(e.key==='Escape'&&(S.sheet||S.panel)){S.sheet=null;S.panel=false;draw()}});
+  el.addEventListener('input',e=>{const k=e.target.dataset.i,v=e.target.value;
+    if(k==='note'&&S.draft){S.draft.note=v;const l=L.find(x=>x.id===S.draft.id);if(l)l.note=v}
+    if(k==='snote')S.sheet.note=v;if(k==='aname')S.sheet.n=v;if(k==='aemo')S.sheet.e=v;
+    if(k==='stime'&&v){const[h,m]=v.split(':');S.sheet.time=h*60+ +m}});
+}
+$('choices').addEventListener('click',e=>{
+  const t=e.target.closest('[data-c]');
+  if(t){S[t.dataset.c]=t.dataset.v;if(t.dataset.c==='log'&&S.draft){drop(S.draft.id);S.draft=null}choices();$('choices').querySelector(`[data-c="${t.dataset.c}"][data-v="${t.dataset.v}"]`).focus({preventScroll:true});draw()}
+  if(e.target.id==='cp')navigator.clipboard?.writeText('Mood screen picks: '+$('pk').textContent).then(()=>$('cn').textContent='Copied',()=>$('cn').textContent='Copy it by hand');
+});
+$('choices').addEventListener('change',e=>{if(e.target.id==='priv'){S.priv=e.target.checked;draw()}});
+const phf=$('ph');$('slot').append(phf);
+$('fs').onclick=()=>{document.body.append(phf);document.body.classList.add('full')};
+$('ex').onclick=()=>{$('slot').append(phf);document.body.classList.remove('full')};
+const fit=()=>{const a=$('slot').parentElement.clientWidth,w=$('wslot').clientWidth;if(a)phf.style.zoom=Math.min(1,a/432);if(w)WB.style.zoom=Math.max(.62,Math.min(1,w/1180))};
+const ro=new ResizeObserver(fit);ro.observe($('slot').parentElement);ro.observe($('wslot'));
+const start=d=>{if(d&&d.S){S=d.S;MO=d.MO;L.length=0;L.push(...d.L);nid=d.nid}choices();draw();fit()};
+window.claude?.hot?.snapshot?.(()=>({S,MO,L,nid}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script></body></html>
