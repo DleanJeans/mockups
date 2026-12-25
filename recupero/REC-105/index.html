@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recupero wide Stats and time row</title>
+<meta name="mockup-date" content="2026-12-25T14:34:00+07:00">
+<meta name="mockup-tag" content="Stats">
+<meta name="claude:search" content="Interactive mockup of a dark habit-tracking app on wide desktop windows. Switch between the Stats screen and the log form, compare the current stretched layout with two narrower options, and change the window width. Shows a compact date control, body and journal cards, a day, week and month switch, goal tiles and a start and end time row.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#000;color:#fff;font:14px/1.35 "Google Sans",Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+button:focus-visible{outline:2px solid #5ab0ff;outline-offset:2px}
+svg{flex:none;display:block}
+/* mockup controls */
+.ctl{padding:14px 16px 12px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;max-width:1472px;margin:auto}
+.ctl div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ctl span{color:#aaa;font-size:13px}
+.ctl p{margin:0;flex:1 0 100%;color:#ccc;font-size:15px;max-width:85ch}
+.ctl button{min-height:40px;padding:0 13px;border-radius:9px;background:#1e1e1e;color:#aaa;font-weight:600}
+.ctl button.on{background:#fff;color:#000}
+.stage{overflow-x:auto;padding:0 16px 24px}
+.fit{margin:auto;position:relative}
+.win{transform-origin:0 0;height:860px;display:flex;background:#121212;border:1px solid #333;border-radius:12px;overflow:hidden}
+/* side nav as it is today */
+.nav{width:232px;flex:none;background:#191919;border-right:1px solid #2a2a2a;padding:14px 10px;display:flex;flex-direction:column;gap:4px}
+.nav b{font-size:18px;padding:4px 10px 14px}
+.nav a{height:44px;border-radius:10px;padding:0 8px;display:flex;align-items:center;gap:10px;color:#888;font-weight:600}
+.nav a.on{background:#2a2a2a;color:#fff}
+.rail .nav{width:68px}.rail .nav b,.rail .nav a span{display:none}.rail .nav a{justify-content:center}
+.main{flex:1;container-type:inline-size;overflow-y:auto}
+.page{max-width:1180px;margin:auto;padding:8px 16px 32px}
+h1{font-size:26px;margin:0;line-height:1.2}
+.dots{width:40px;height:40px;display:grid;place-items:center;justify-self:end}
+/* parts */
+.date{display:flex;gap:8px}
+.arr{width:44px;height:44px;border-radius:10px;background:#2a2a2a;display:grid;place-items:center;flex:none}.arr:disabled{opacity:.3}
+.fld{flex:1;height:44px;border-radius:10px;background:#2a2a2a;padding:0 14px;display:flex;align-items:center;gap:8px;white-space:nowrap;font-weight:700;font-size:15px}
+.fld small{color:#aaa;font-size:12px;flex:1}
+.seg{display:flex;background:#1e1e1e;border-radius:10px;padding:3px}
+.seg button{flex:1;min-height:38px;border-radius:8px;text-align:center;color:#888;font-size:13px;font-weight:700;white-space:nowrap}
+.seg .on{background:#333;color:#fff}
+.cards{display:grid;gap:10px}
+.cd{background:#1e1e1e;border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px;min-height:60px;width:100%}
+.cd i{font-style:normal;font-size:22px}.cd p{flex:1;margin:0;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cd p em{font-style:normal;font-size:12px;color:#4ade80}.cd small{display:block;color:#888;font-size:12px;font-weight:400;overflow:hidden;text-overflow:ellipsis}
+.wk{width:80px;height:32px;display:flex;align-items:flex-end;gap:3px;flex:none}.wk u{flex:1;border-radius:2px;background:#3b6675}.wk .d{background:#4ade80}
+.gt{color:#888;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin:0 0 10px}
+.tiles{display:grid;gap:10px;margin-bottom:18px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.tl{background:#1e1e1e;border:1px solid #333;border-radius:16px;padding:13px 14px;display:grid;gap:7px}
+.tl header{display:flex;justify-content:space-between;color:#888;font-size:13px;font-weight:600;gap:8px}
+.tl strong{font-size:20px}.tl strong small,.av small{color:#888;font-size:12px;font-weight:600}
+.pb{height:8px;border-radius:3px;background:#2a2a2a;display:flex;overflow:hidden}.pb u{background:#4ade80}.pb u+u{background:#fbbf24}
+.pc{color:#4ade80;font-size:12px;font-weight:700}
+.wide .tiles{grid-template-columns:repeat(auto-fill,minmax(400px,1fr))}
+.av{color:#5ab0ff;font-size:20px;font-weight:700;white-space:nowrap}
+.ch{height:110px;display:flex;align-items:flex-end;gap:5px;position:relative;border-bottom:1px solid #333}
+.ch::before{content:"";position:absolute;left:0;right:0;bottom:72%;border-top:2px dashed #aaa}
+.ch u{flex:1;background:#4ade80;border-radius:3px 3px 0 0}.ch .o{background:linear-gradient(#fbbf24 var(--o),#4ade80 0)}
+.ft{display:flex;justify-content:space-between;color:#888;font-size:11px;gap:8px}
+/* stats layouts */
+.st{display:grid;gap:10px;align-items:center}
+.t{grid-area:t}.dt{grid-area:d}.sg{grid-area:s}.mn{grid-area:m}.cs{grid-area:c}.gl{grid-area:g;padding-top:6px;align-self:start}
+.st.now{grid-template:"t m" "d d" "c c" "s s" "g g"/1fr auto}
+.st.a{grid-template:"t d . s m" "c c c c c" "g g g g g"/auto 330px 1fr 252px auto;column-gap:16px}
+.st.a .cs{grid-template-columns:1fr 1fr}
+.st.b{grid-template:"t t m" "d g g" "s g g" "c g g" ". g g"/300px 1fr auto;grid-template-rows:auto auto auto auto 1fr;column-gap:20px}
+.st.b .gl{padding-top:0}
+.st.b .fld{padding:0 10px;font-size:14px;gap:6px}
+.st.b .cd p+svg,.st.b .wk{display:none}
+.main .page:has(.lf){min-height:calc(100% - 64px)}
+.st.now.wide .tiles{grid-template-columns:1fr}
+@container(max-width:760px){.st.a{grid-template:"t t m" "d . s" "c c c" "g g g"/330px 1fr 230px}.st.b{grid-template-columns:270px 1fr auto}.wide .tiles{grid-template-columns:1fr}.st.b .tiles{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}}
+/* log form */
+.lh{display:flex;align-items:center;gap:12px;margin-bottom:12px}.lh p{flex:1;margin:0;font-size:22px;font-weight:700}.lh small{display:block;font-size:12px;color:#888;font-weight:400}
+.ti{width:44px;height:44px;border-radius:13px;background:#1e1e1e;display:grid;place-items:center;font-size:26px}
+.strip{display:flex;align-items:center;gap:6px;padding:8px;border-radius:14px;background:#1e1e1e}
+.strip button{height:44px;border-radius:10px;background:#2a2a2a;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;padding:0 10px;white-space:nowrap}
+.strip .tm{flex:1;font-size:20px;font-variant-numeric:tabular-nums}.tm small{font-size:12px;color:#aaa}
+.du{min-width:48px;text-align:center;color:#4ade80;font-weight:700}.du::after{content:"";display:block;width:32px;height:2px;background:#333;margin:3px auto 0}
+.lf{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:16px 24px}
+.lf .strip{grid-column:1/-1}
+.lf.a .strip{grid-column:1}.lf.a .q{grid-area:1/2/3/3}
+.lf.b .strip{justify-self:start}.lf.b .tm{flex:none;width:128px}
+.lb{color:#aaa;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;margin:0 0 10px}
+.mi{background:#1e1e1e;border-radius:12px;padding:0 14px;height:48px;display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;color:#ccc}.mi b{font-size:16px;color:#fff}
+.nt{background:#1e1e1e;border-radius:12px;height:120px;padding:12px 14px;color:#888;font-size:15px}
+.cu{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}.cu span{border:1px solid #333;background:#1e1e1e;border-radius:99px;padding:7px 12px;font-size:13px;font-weight:600;color:#aaa}.cu .on{color:#b98cf0;border-color:#b98cf0;background:#b98cf022}
+.main{position:relative}.act{position:sticky;bottom:16px;display:flex;justify-content:flex-end;gap:10px;padding-right:20px}
+.act span{height:48px;border-radius:12px;background:#2a2a2a;display:flex;align-items:center;padding:0 16px;font-weight:600}.act .go{background:#fff;color:#000;font-size:16px;gap:8px}.go b{color:#166534;font-size:14px}
+</style></head><body>
+<div class="ctl" id="ctl"></div>
+<div class="stage" id="stage"><div class="fit" id="fit"><div class="win" id="win"></div></div></div>
+<script>
+{
+const I=(p,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const L='<path d="M15 5l-7 7 7 7"/>',R='<path d="M9 5l7 7-7 7"/>',C='<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',D='<path d="M12 5v.01M12 12v.01M12 19v.01"/>';
+const NAV=[['Cues','<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'],['Cravings','<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-3 2-4 1 2 2 2 2 2 0-4 0-6 2-9z"/>'],['Routines','<path d="M4 11V9a3 3 0 0 1 3-3h12l-3-3M20 13v2a3 3 0 0 1-3 3H5l3 3"/>'],['Stats',C],['Tasks','<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>'],['Needs','<path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/>'],['Social','<circle cx="9" cy="8" r="4"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M19 15c2 1 3 3 3 5"/>'],['Body','<path d="M3 8h18v8H3zM7 8v4M11 8v3M15 8v4M19 8v3"/>'],['Journal','<path d="M6 3h13v18H6zM3 8h4M3 12h4M3 16h4"/>']];
+const s={scr:'stats',lay:'a',w:1440,range:'Day',time:'range',cards:'on',day:0};
+const NOTE={
+ stats:{now:'Now: every row stretches to the full page width.',a:'Option A: the date and the Day / 7 days / Month switch move into the header row, so the goals start much higher. Body and Journal sit side by side if they stay on Stats.',b:'Option B: the date and switch stack in a 300px column on the left, with Body and Journal under them if they stay on Stats, and the goals fill the rest.'},
+ log:{now:'Now: the time row stretches across both columns.',a:'Option A: the time row is as wide as the left column, and Cues starts level with it on the right.',b:'Option B: the time row is only as wide as its content and keeps its own line above both columns.'}};
+const G=[['Nutrition',[['Protein',96,120,'g'],['Fiber',31,30,'g'],['Water',1.6,2.5,'L'],['Calories',1840,2200,'kcal'],['Fruit',2,3,'servings']]],['Training',[['Sets',14,12,''],['Steps',6240,8000,'']]]];
+const f=n=>n.toLocaleString('en-US');
+const tile=([l,v,g,u])=>{const m=Math.max(v,g);return `<div class="tl"><header><span>${l}</span>${I('<path d="M6 9l6 6 6-6"/>',16)}</header><strong>${f(v)}<small>/${f(g)} ${u}</small></strong><div class="pb"><u style="width:${Math.min(v,g)/m*100}%"></u>${v>g?`<u style="width:${(v-g)/m*100}%"></u>`:''}</div><div class="pc">${Math.round(v/g*100)}%</div></div>`};
+const week=([l,v,g,u],k)=>{const n=s.range==='Month'?30:7,p=Array.from({length:n},(_,i)=>.62+.46*Math.abs(Math.sin((i+1)*(k+1.7)))),a=p.reduce((x,y)=>x+y)/n,r=x=>g<10?Math.round(x*10)/10:Math.round(x);
+ return `<div class="tl"><header><span>${l}</span><span class="av">${f(r(a*g))} <small>avg /${f(g)} ${u}</small></span></header><div class="ch" ${n>7?'style="gap:2px"':''}>${p.map(x=>`<u class="${x>1?'o':''}" style="height:${x*72}%;--o:${(1-1/x)*100}%"></u>`).join('')}</div><div class="ft"><span>Avg is ${Math.round(a*100)}% of goal</span><span>Net ${a<1?'−':'+'}${f(r(Math.abs(a-1)*g*n))} vs ${f(r(g*n))}</span></div></div>`};
+const dstr=()=>{const d=new Date(2026,11,25-s.day);return [d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),s.day?s.day===1?'Yesterday':s.day+' days ago':'Today']};
+const stats=()=>{const d=dstr();return `<div class="page"><div class="st ${s.lay} ${s.range==='Day'?'':'wide'}">
+<h1 class="t">Stats</h1><span class="dots mn">${I(D,22)}</span>
+<div class="date dt"><button class="arr" data-d="1" aria-label="Previous day">${I(L)}</button><button class="fld">${d[0]} <small>${d[1]}</small>${I(C,18)}</button><button class="arr" data-d="-1" aria-label="Next day" ${s.day?'':'disabled'}>${I(R)}</button></div>
+<div class="seg sg">${['Day','7 days','Month'].map(x=>`<button data-k="range" data-v="${x}" class="${x===s.range?'on':''}">${x}</button>`).join('')}</div>
+${s.cards==='on'?`<div class="cards cs"><button class="cd"><i>📏</i><p>72.4 kg <em>−0.8 in 30 days</em><small>Body · weighed 2 days ago</small></p><svg width="80" height="32" fill="none" stroke="#5ab0ff" stroke-width="2"><path d="M2 6l14 4 14-2 16 8 16 2 16 8"/></svg>${I(R,16)}</button>
+<button class="cd"><i>📓</i><p>412 words<small>Journal · goal 750 · 14m</small></p><span class="wk">${[60,100,35,0,100,80,55].map(h=>`<u class="${h===100?'d':''}" style="height:${Math.max(6,h)}%"></u>`).join('')}</span>${I(R,16)}</button></div>`:''}
+<div class="gl">${G.map(([n,x])=>`<p class="gt">${n}</p><div class="tiles">${x.map(s.range==='Day'?tile:week).join('')}</div>`).join('')}</div></div></div>`};
+const tm=(a,b)=>`<button class="tm"><span>${a} <small>${b}</small></span></button>`;
+const log=()=>`<div class="page"><div class="lh"><button class="arr" style="background:none" aria-label="Back">${I(L,24)}</button><span class="ti">🎸</span><p>Guitar<small>Hobbies</small></p></div>
+<div class="lf ${s.lay}"><div class="strip"><button>${I(C,15)}Today</button>${s.time==='range'?tm('02:26','PM')+'<span class="du">5m</span>'+tm('02:31','PM'):tm('02:31','PM')+'<button style="color:#aaa">-1m</button>'}</div>
+<div><p class="lb">Metadata</p><div class="mi">Songs<b>2</b></div><div class="mi">Tempo<b>90 bpm</b></div><p class="lb" style="margin-top:20px">Notes</p><div class="nt">Optional notes...</div></div>
+<div class="q"><p class="lb">Cues</p>${[['Home','Desk','Living room','Park'],['Bored','Calm','Restless','Happy'],['After lunch','Finished work','Saw the guitar']].map((r,k)=>`<div class="cu">${r.map((x,i)=>`<span class="${k===1&&i===1?'on':''}">${x}</span>`).join('')}</div>`).join('')}</div></div></div>
+<div class="act"><span>Save for later</span><span class="go">Log <b>+5 XP</b></span></div>`;
+const grp=(l,k,o)=>`<div role="group" aria-label="${l}"><span>${l}</span>${o.map(([v,t])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${s[k]==v}" class="${s[k]==v?'on':''}">${t}</button>`).join('')}</div>`;
+const ctl=document.getElementById('ctl'),win=document.getElementById('win'),fit=document.getElementById('fit'),stage=document.getElementById('stage');
+const size=()=>{const z=Math.max(.5,Math.min(1,(stage.clientWidth-32)/s.w));win.style.width=s.w+'px';win.style.transform=`scale(${z})`;fit.style.width=s.w*z+'px';fit.style.height=860*z+'px'};
+const draw=()=>{
+ ctl.innerHTML=grp('Screen','scr',[['stats','Stats'],['log','Log form']])+grp('Layout','lay',[['now','Now'],['a','Option A'],['b','Option B']])+grp('Window','w',[[1440,'1440'],[1170,'1170'],[820,'820']])+(s.scr==='log'?grp('Time','time',[['range','Start and end'],['one','One time']]):grp('Body and Journal cards','cards',[['on','On Stats'],['off','Sidebar only']]))+`<p>${NOTE[s.scr][s.lay]} Sample data.</p>`;
+ win.className='win'+(s.w<1100?' rail':'');
+ win.innerHTML=`<div class="nav"><b>Recupero</b>${NAV.map(([n,p])=>`<a class="${n===(s.scr==='stats'?'Stats':'Routines')?'on':''}">${I(p,21)}<span>${n}</span></a>`).join('')}</div><div class="main">${s.scr==='stats'?stats():log()}</div>`;
+ size()};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const {k,v,d}=b.dataset;if(k)s[k]=k==='w'?+v:v;else if(d)s.day+=+d;else return;const c=b.closest('#ctl');draw();if(k)(c?ctl:win).querySelector(`[data-k="${k}"][data-v="${v}"]`)?.focus()});
+addEventListener('resize',size);draw();
+}
+</script></body></html>
