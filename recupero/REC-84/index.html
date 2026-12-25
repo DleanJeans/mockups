@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recupero muscle recovery mockup</title>
+<meta name="claude:search" content="A dark phone mockup for a habit tracker app that links workouts to body measurements. Workouts are tagged with the muscles they train, and each tape measurement waits a set time after the last set for those muscles, so the screen shows which measurements are ready and flags readings taken too soon. Also called a muscle recovery or measurement readiness design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--page:#0a0a0a;--ink:#efefef;--soft:#aaa;
+  --bg:#121212;--card:#1e1e1e;--input:#2a2a2a;--elev:#333;
+  --t1:#fff;--t2:#ccc;--muted:#888;--faint:#666;--dim:#555;
+  --b:#333;--green:#4ade80;--blue:#5ab0ff;--amber:#fbbf24;--pink:#f472b6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 Roboto,system-ui,sans-serif;overflow-x:clip}
+header.top{max-width:1240px;margin:0 auto;padding:28px 16px 8px}
+h1{font-size:34px;line-height:1.1;margin:0 0 8px;font-weight:700}
+.lede{color:var(--soft);max-width:70ch;margin:0}
+.sample{color:var(--faint);font-size:13px;margin-top:6px}
+.phones{max-width:1760px;margin:0 auto;padding:20px 16px;display:flex;flex-wrap:wrap;gap:28px 24px;justify-content:center}
+figure{margin:0;display:flex;flex-direction:column;gap:10px;align-items:center}
+figcaption{max-width:412px;color:var(--soft);font-size:14px;line-height:1.45}
+figcaption b{color:var(--ink)}
+.fit{width:calc(412px * var(--s,1));height:calc(915px * var(--s,1))}
+.phone{width:412px;height:915px;transform:scale(var(--s,1));transform-origin:top left;background:var(--card);border-radius:28px;overflow:hidden;position:relative;outline:6px solid #262626;font-size:14px;color:var(--t1)}
+.sb{height:28px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;color:var(--t2);font-size:12px}
+.navbar{position:absolute;left:0;right:0;bottom:0;height:18px;display:flex;justify-content:center;align-items:center}
+.navbar i{width:110px;height:4px;border-radius:2px;background:#555}
+.bar{display:flex;align-items:center;gap:4px;padding:0 8px;height:48px}
+.ico{width:40px;height:40px;display:grid;place-items:center;color:var(--t1)}
+.bar .t{flex:1;font-size:17px;font-weight:700}
+.content{padding:0 16px;display:flex;flex-direction:column;gap:8px}
+.hdr{display:flex;align-items:center;gap:10px}
+.hdr .e{font-size:26px}
+.hdr .tt{font-size:18px;font-weight:700}
+.sub{color:var(--muted);font-size:12px;line-height:16px}
+.label{color:var(--faint);font-size:12px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;padding:8px 4px 0}
+.lrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.box{background:var(--input);border-radius:10px;padding:10px}
+.list{background:var(--bg);border-radius:12px;padding:4px 12px}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #262626}
+.row:last-child{border-bottom:0}
+.row .n{font-weight:600;font-size:14px;white-space:nowrap}
+.row .d{font-size:11px;white-space:nowrap}
+.row .grow{flex:1}
+.row .val{font-weight:700;font-size:14px;white-space:nowrap;text-align:right}
+.row .ch{font-size:11px;font-weight:700;white-space:nowrap;text-align:right}
+.up{color:var(--green)}.flat{color:var(--muted)}.wait{color:var(--amber)}
+.action{color:var(--soft);font-size:12px;font-weight:700;padding:0 4px;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:4px;flex:none}
+.dot.ok{background:var(--green)}.dot.no{background:var(--amber)}
+.ready{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:12px;padding:10px 12px}
+.ready b{font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.m{border:1px solid #3a3a3a;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:600;border-radius:16px;padding:5px 11px;cursor:pointer;min-height:32px}
+.m.on{background:#13314f;border-color:#13314f;color:#8cc8ff}
+.m.sm{font-size:11px;padding:2px 8px;min-height:0;border-radius:10px;cursor:default}
+.card{background:var(--input);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.card .lb{color:var(--t2);font-size:14px;font-weight:500}
+.card .hint{color:var(--soft);font-size:12px;margin-top:-6px}
+.seg{display:flex;align-self:flex-start;border-radius:6px;overflow:hidden;border:1px solid var(--b)}
+.seg button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;padding:0 12px;min-height:36px;cursor:pointer;white-space:nowrap}
+.seg button.on{background:#13314f;color:#8cc8ff;font-weight:600}
+.seg button.off.on{background:#3a1a1a;color:#EF9A9A}
+.cbrow{background:var(--input);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.cbhead{display:flex;gap:10px;align-items:flex-start}
+.cb{width:20px;height:20px;border-radius:4px;background:#5ab0ff;display:grid;place-items:center;color:#121212;font-size:13px;font-weight:700;flex:none;margin-top:1px}
+.cb.offb{background:transparent;border:2px solid #555}
+.field{background:var(--card);border-radius:8px;padding:10px 12px;color:var(--t1)}
+.field .k{color:var(--faint);font-size:11px}
+.ghost{background:var(--input);border-radius:8px;height:52px;opacity:.45;display:flex;align-items:center;padding:0 12px;color:var(--faint);font-size:13px}
+.member{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #333}
+.member .nm{font-size:13px;font-weight:600;white-space:nowrap;width:132px;overflow:hidden;text-overflow:ellipsis}
+.bodycard{background:var(--bg);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.big{font-size:24px;font-weight:700;white-space:nowrap}
+.cta{position:absolute;left:16px;right:16px;bottom:34px;height:48px;border-radius:24px;background:#fff;color:#121212;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.6)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:18px 18px 0 0;padding:14px 16px 34px;display:flex;flex-direction:column;gap:10px;border-top:1px solid #2c2c2c}
+.handle{width:36px;height:4px;border-radius:2px;background:#444;margin:0 auto 2px}
+.sheet h3{margin:0;font-size:17px}
+.pill{background:var(--input);border-radius:16px;padding:6px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+.wfield{display:flex;align-items:center;gap:10px}
+.step{width:48px;height:48px;border-radius:24px;background:var(--input);display:grid;place-items:center;font-size:22px}
+.wbox{flex:1;background:var(--input);border-radius:12px;height:64px;display:flex;align-items:baseline;justify-content:center;gap:6px;padding-top:10px;border:1px solid #4a4a4a}
+.wbox b{font-size:32px}.wbox span{color:var(--muted);font-size:15px}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mf{background:var(--input);border-radius:10px;padding:7px 10px;display:flex;flex-direction:column}
+.mf .k{font-size:11px;color:var(--faint);display:flex;justify-content:space-between;white-space:nowrap}
+.mf .k s{text-decoration:none;color:var(--amber)}
+.mf .v{font-size:16px;font-weight:600;display:flex;justify-content:space-between}
+.mf .v i{font-style:normal;color:var(--dim)}
+.mf .v em{font-style:normal;color:var(--muted);font-size:12px;font-weight:400}
+.mf.typed{outline:1px solid #555}
+.mf.early{outline:1px solid #8a6a17}
+.warn{background:#2a2410;border-radius:10px;padding:8px 10px;color:#f5d58a;font-size:12px;line-height:17px}
+.hint{color:var(--faint);font-size:12px;line-height:17px;padding:0 4px}
+.btns{display:flex;gap:8px}
+.btn{flex:1;height:46px;border-radius:23px;display:grid;place-items:center;font-weight:700}
+.btn.g{background:var(--input)}.btn.w{background:#fff;color:#121212}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper span{width:32px;height:32px;border-radius:16px;background:var(--elev);display:grid;place-items:center;font-size:16px}
+.stepper b{min-width:44px;text-align:center;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--input);border-radius:10px;padding:8px 10px}
+.stat .k{color:var(--faint);font-size:11px;white-space:nowrap}
+.stat .v{font-size:15px;font-weight:700;white-space:nowrap}
+section.notes{max-width:1000px;margin:0 auto;padding:12px 16px 56px}
+section.notes h2{font-size:24px;margin:28px 0 8px}
+section.notes ul{padding-left:20px;margin:0}
+section.notes li{margin:6px 0;color:#d6d6d6}
+section.notes li b{color:var(--ink)}
+.map{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 14px;background:#161616;border-radius:12px;padding:12px 16px;margin-top:10px;font-size:15px}
+.map span:nth-child(odd){color:var(--soft)}
+.q{background:#161616;border-radius:12px;padding:14px 16px;margin-top:10px}
+.q p{margin:0 0 4px}
+.q .def{color:var(--soft);font-size:14px}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Muscle recovery for body measurements</h1>
+  <p class="lede">Workouts are tagged with the muscles they train. Each tape measurement waits 48 hours (you can change it) after the last set for its muscles, so you measure when the muscle isn't pumped and readings compare fairly.</p>
+  <p class="sample">Sample data: pseudo planche push-ups yesterday 7:10 PM, pistol squats today 9:15 AM, archer pull-ups Wednesday. It's Saturday 8:41 PM. Phones drawn at 412 × 915 dp. The muscle chips on phone 2 can be tapped.</p>
+</header>
+
+<div class="phones">
+  <!-- 1. Category form -->
+  <figure>
+    <div class="fit"><div class="phone">
+      <div class="sb"><span>8:41</span><span>▲ ● 64%</span></div>
+      <div class="bar"><span class="ico">‹</span><span class="t">Edit Category</span></div>
+      <div class="content">
+        <div class="ghost">🏋️ Workout · name, emoji, fields</div>
+        <div class="ghost">Rest timer · 1:30</div>
+        <div class="cbrow">
+          <div class="cbhead"><span class="cb">✓</span><div><div style="font-weight:500;color:var(--t2)">Muscles worked</div><div class="sub" style="color:var(--soft)">Tag behaviors with the muscles they train, so the Body screen knows when each one has recovered</div></div></div>
+          <div style="color:var(--t2);font-size:13px">Default for this category</div>
+          <div class="chips"><span class="m sm">None</span></div>
+          <div class="sub">Behaviors with no muscles of their own use this. Leave it empty when exercises differ.</div>
+          <div class="member"><span class="nm">🤸 Pseudo planche push-ups</span><div class="chips"><span class="m sm on">Chest</span><span class="m sm on">Shoulders</span><span class="m sm on">Triceps</span></div></div>
+          <div class="member"><span class="nm">🧗 Archer pull-ups</span><div class="chips"><span class="m sm on">Back</span><span class="m sm on">Biceps</span><span class="m sm on">Forearms</span></div></div>
+          <div class="member"><span class="nm">🦵 Pistol squats</span><div class="chips"><span class="m sm on">Quads</span><span class="m sm on">Glutes</span><span class="m sm on">Hamstrings</span></div></div>
+          <div class="member"><span class="nm">🚶 Walk</span><div class="chips"><span class="m sm">None</span></div></div>
+          <div class="sub">Tap a behavior to change its muscles.</div>
+        </div>
+      </div>
+      <div class="navbar"><i></i></div>
+    </div></div>
+    <figcaption><b>1. Category form.</b> One switch, "Muscles worked", next to the rest timer. Like the rest timer, the category can set a default and lists its behaviors, so you can tag every workout from one place.</figcaption>
+  </figure>
+
+  <!-- 2. Behavior form -->
+  <figure>
+    <div class="fit"><div class="phone">
+      <div class="sb"><span>8:41</span><span>▲ ● 64%</span></div>
+      <div class="bar"><span class="ico">‹</span><span class="t">Edit Behavior</span></div>
+      <div class="content">
+        <div class="ghost">🤸 Pseudo planche push-ups · Workout</div>
+        <div class="ghost">Cooldown · Stars · Track duration</div>
+        <div class="card">
+          <div class="lb">Rest timer</div>
+          <div class="hint">Count down after each log, same as Workout</div>
+          <div class="seg"><button class="on">Workout · 1:30</button><button>Custom</button><button class="off">Off</button></div>
+        </div>
+        <div class="card">
+          <div class="lb">Muscles worked</div>
+          <div class="hint" id="bhint">Each set starts the wait for Chest, Shoulders and Arm</div>
+          <div class="seg" id="bseg"><button data-m="inherit">Workout · none</button><button data-m="own" class="on">Custom</button><button data-m="off" class="off">None</button></div>
+          <div class="chips" id="bchips"></div>
+        </div>
+        <div class="ghost">Track XP · Private</div>
+      </div>
+      <div class="cta" style="background:#fff">Save</div>
+      <div class="navbar"><i></i></div>
+    </div></div>
+    <figcaption><b>2. Behavior form.</b> Same three choices as the rest timer: follow the category, pick its own muscles, or none. The hint says which tape measurements a set will hold back, so a wrong tag is easy to spot.</figcaption>
+  </figure>
+
+  <!-- 3. Body screen -->
+  <figure>
+    <div class="fit"><div class="phone">
+      <div class="sb"><span>8:41</span><span>▲ ● 64%</span></div>
+      <div class="bar"><span class="ico">‹</span><span class="t"></span><span class="ico" style="font-size:18px">⚙</span></div>
+      <div class="content">
+        <div class="hdr"><span class="e">📏</span><div>
+          <div class="tt">Body <span class="up">· 61.0 kg</span></div>
+          <div class="sub">Weighed today 7:12 AM · Goal 63 kg (gain)</div>
+        </div></div>
+        <div class="box" style="height:150px;display:grid;place-items:center;color:var(--faint);font-size:12px;opacity:.6">Weight chart from the Body screen design</div>
+        <div class="label">Ready to measure</div>
+        <div class="ready"><span class="dot no"></span><div style="flex:1"><b>2 of 6 ready now</b><div class="sub">All ready Mon 9:15 AM, if you rest until then</div></div></div>
+        <div class="lrow"><div class="label">Measurements</div><span class="action">Edit list ›</span></div>
+        <div class="list" id="blist"></div>
+      </div>
+      <div class="cta">＋ Log weigh-in</div>
+      <div class="navbar"><i></i></div>
+    </div></div>
+    <figcaption><b>3. Body screen.</b> Each tape row says whether it's ready, or when it will be and which workout is holding it back. The summary tells you the next time everything is ready at once, which is the best moment for a full tape session.</figcaption>
+  </figure>
+
+  <!-- 4. Log sheet -->
+  <figure>
+    <div class="fit"><div class="phone">
+      <div class="sb"><span>8:41</span><span>▲ ● 64%</span></div>
+      <div class="bar"><span class="ico">‹</span><span class="t"></span></div>
+      <div class="content" style="opacity:.9">
+        <div class="hdr"><span class="e">📏</span><div><div class="tt">Body <span class="up">· 61.0 kg</span></div><div class="sub">Weighed today 7:12 AM</div></div></div>
+        <div class="box" style="height:150px"></div>
+      </div>
+      <div class="scrim"></div>
+      <div class="sheet">
+        <div class="handle"></div>
+        <div class="lrow"><h3>Log body</h3><span class="pill">📅 Today 8:41 PM</span></div>
+        <div class="wfield"><span class="step">−</span><div class="wbox"><b>61.0</b><span>kg</span></div><span class="step">＋</span></div>
+        <div class="label" style="padding-top:2px">Tape measurements (optional)</div>
+        <div class="mgrid">
+          <div class="mf early"><span class="k">Arm, flexed <s>⏱ 22 h</s></span><span class="v">34.0 <em>cm</em></span></div>
+          <div class="mf"><span class="k">Chest <s>⏱ 22 h</s></span><span class="v"><i>93.5</i><em>cm</em></span></div>
+          <div class="mf"><span class="k">Shoulders <s>⏱ 22 h</s></span><span class="v"><i>112.0</i><em>cm</em></span></div>
+          <div class="mf typed"><span class="k">Waist <span class="up">Ready</span></span><span class="v">75.0 <em>cm</em></span></div>
+          <div class="mf"><span class="k">Thigh <s>⏱ 37 h</s></span><span class="v"><i>53.5</i><em>cm</em></span></div>
+          <div class="mf"><span class="k">Calf <span class="up">Ready</span></span><span class="v"><i>35.0</i><em>cm</em></span></div>
+        </div>
+        <div class="warn">Your triceps were trained 26 hours ago (push-ups), so this arm reading may run high. It's saved as an early reading: it shows on the chart but doesn't count toward your change.</div>
+        <div class="btns"><span class="btn g">Cancel</span><span class="btn w">Save</span></div>
+      </div>
+      <div class="navbar"><i></i></div>
+    </div></div>
+    <figcaption><b>4. Logging.</b> Fields that aren't ready show how long is left. You can still type one; it's kept but marked as early, so a pumped reading never spoils the trend. Weight isn't held back by workouts.</figcaption>
+  </figure>
+
+  <!-- 5. Edit list -->
+  <figure>
+    <div class="fit"><div class="phone">
+      <div class="sb"><span>8:41</span><span>▲ ● 64%</span></div>
+      <div class="bar"><span class="ico">‹</span><span class="t">Measurements</span></div>
+      <div class="content">
+        <div class="lrow" style="background:var(--input);border-radius:10px;padding:10px 12px">
+          <div><div style="font-weight:600">Wait after training</div><div class="sub">From the last set for any of its muscles</div></div>
+          <div class="stepper"><span>−</span><b>48 h</b><span>＋</span></div>
+        </div>
+        <div class="label">Each measurement</div>
+        <div class="list" id="elist"></div>
+        <div class="hint">Tap a row to change its muscles or give it its own wait. "Default" follows the setting at the top.</div>
+      </div>
+      <div class="navbar"><i></i></div>
+    </div></div>
+    <figcaption><b>5. Where the 48 hours lives.</b> In the Body screen's Edit list, because the wait is about when to measure. One default for all, and any measurement can have its own (calves often take longer, for example). Muscles map to measurements here too.</figcaption>
+  </figure>
+
+  <!-- 6. Measurement detail -->
+  <figure>
+    <div class="fit"><div class="phone">
+      <div class="sb"><span>8:41</span><span>▲ ● 64%</span></div>
+      <div class="bar"><span class="ico">‹</span><span class="t"></span><span class="ico" style="font-size:16px">ⓘ</span></div>
+      <div class="content">
+        <div class="hdr"><span class="e">💪</span><div><div class="tt">Arm, flexed <span class="up">· 33.0 cm</span></div><div class="sub">Right arm, widest point · Biceps, Triceps</div></div></div>
+        <div class="ready"><span class="dot no"></span><div style="flex:1"><b class="wait">Ready tomorrow 7:10 PM</b><div class="sub">Triceps: pseudo planche push-ups, yesterday 7:10 PM</div></div></div>
+        <div class="box"><svg id="armchart" width="360" height="150"></svg></div>
+        <div class="stats">
+          <div class="stat"><div class="k">Since start</div><div class="v up">+2.0 cm</div></div>
+          <div class="stat"><div class="k">Last 30 days</div><div class="v up">+0.5 cm</div></div>
+          <div class="stat"><div class="k">Early readings</div><div class="v">1</div></div>
+        </div>
+        <div class="label">Entries</div>
+        <div class="list" id="arment"></div>
+      </div>
+      <div class="navbar"><i></i></div>
+    </div></div>
+    <figcaption><b>6. One measurement.</b> The top line says when it's next ready and why. Early readings are hollow dots on the chart, marked in the list, and left out of the change numbers.</figcaption>
+  </figure>
+</div>
+
+<section class="notes">
+  <h2>What I chose</h2>
+  <ul>
+    <li><b>Why the wait:</b> a muscle is only measured once it has recovered from its last workout, so a pump doesn't inflate the number.</li>
+    <li><b>Muscles:</b> 11 groups: Chest, Shoulders, Back, Biceps, Triceps, Forearms, Abs, Glutes, Quads, Hamstrings, Calves.</li>
+    <li><b>Where you tag them:</b> on the category ("Muscles worked" switch, with an optional default) and on each behavior (follow category, custom, or none), the same way the rest timer works.</li>
+    <li><b>What starts the wait:</b> the last logged set of any behavior tagged with one of the measurement's muscles. Every log counts, sub-behaviors included.</li>
+    <li><b>The wait:</b> 48 hours by default, set in the Body screen's Edit list, with an optional own wait per measurement.</li>
+    <li><b>Too-soon readings:</b> you can still log them. They're kept, drawn hollow, marked "early" and left out of the change numbers. Nothing is blocked.</li>
+    <li><b>Stats card:</b> the Body card's second line becomes "Tape: 2 of 6 ready · all ready Mon 9:15 AM".</li>
+  </ul>
+  <h2>Which muscles hold back which measurement</h2>
+  <div class="map" id="map"></div>
+  <h2>Open questions</h2>
+  <div class="q"><p>Should the Body screen also show which muscles are rested enough to train again?</p><p class="def">The same data could show it as a small "Recovered" strip. Default for now: left out.</p></div>
+  <div class="q"><p>Should Recupero nudge you when every tape measurement is ready at once?</p><p class="def">Default for now: no nudge. The Body screen and Stats card show it.</p></div>
+  <div class="q"><p>Should sub-behaviors (for example push-up variants) get their own muscles?</p><p class="def">Default for now: no. The behavior's muscles cover all its sub-behaviors.</p></div>
+</section>
+
+<script>
+{
+  const fit=()=>{const w=Math.min(innerWidth-32,412);document.documentElement.style.setProperty('--s',(w/412).toFixed(4))};
+  addEventListener('resize',fit);fit();
+
+  const MUSCLES=['Chest','Shoulders','Back','Biceps','Triceps','Forearms','Abs','Glutes','Quads','Hamstrings','Calves'];
+  const MAP=[
+    {n:'Arm, flexed',m:['Biceps','Triceps']},
+    {n:'Chest',m:['Chest']},
+    {n:'Shoulders',m:['Shoulders','Back']},
+    {n:'Waist',m:['Abs']},
+    {n:'Thigh',m:['Quads','Hamstrings','Glutes']},
+    {n:'Calf',m:['Calves']},
+  ];
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
+  // Behavior form chips (tappable)
+  let picked=new Set(['Chest','Shoulders','Triceps']),mode='own';
+  const chips=document.getElementById('bchips'),hint=document.getElementById('bhint'),seg=document.getElementById('bseg');
+  const renderB=()=>{
+    chips.style.display=mode==='own'?'flex':'none';
+    chips.innerHTML=MUSCLES.map(m=>`<button class="m${picked.has(m)?' on':''}" data-m="${esc(m)}">${esc(m)}</button>`).join('');
+    for(const b of seg.children)b.classList.toggle('on',b.dataset.m===mode);
+    const held=MAP.filter(x=>x.m.some(m=>picked.has(m))).map(x=>x.n.split(',')[0]);
+    hint.textContent=mode==='off'?'Logs of this behavior never hold back a measurement'
+      :mode==='inherit'?'Workout has no default muscles, so nothing is held back'
+      :held.length?'Each set starts the wait for '+(held.length>1?held.slice(0,-1).join(', ')+' and '+held.at(-1):held[0]):'Pick the muscles this trains';
+  };
+  chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=b.dataset.m;picked.has(m)?picked.delete(m):picked.add(m);renderB()});
+  seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;renderB()});
+  renderB();
+
+  // Body screen rows
+  const ROWS=[
+    {n:'Arm, flexed',v:33.0,ok:false,d:'Ready tomorrow 7:10 PM · push-ups'},
+    {n:'Chest',v:93.5,ok:false,d:'Ready tomorrow 7:10 PM · push-ups'},
+    {n:'Shoulders',v:112.0,ok:false,d:'Ready tomorrow 7:10 PM · push-ups'},
+    {n:'Waist',v:75.0,ok:true,d:'Ready · measured 9 days ago'},
+    {n:'Thigh',v:53.5,ok:false,d:'Ready Mon 9:15 AM · pistol squats'},
+    {n:'Calf',v:35.0,ok:true,d:'Ready · measured 9 days ago'},
+  ];
+  document.getElementById('blist').innerHTML=ROWS.map(r=>`<div class="row"><span class="dot ${r.ok?'ok':'no'}"></span><div class="grow"><div class="n">${esc(r.n)}</div><div class="d ${r.ok?'up':'wait'}">${esc(r.d)}</div></div><div class="val">${r.v.toFixed(1)} cm</div><span class="action">›</span></div>`).join('');
+
+  // Edit list rows
+  const WAIT=['Default','Default','Default','Default','Default','72 h'];
+  document.getElementById('elist').innerHTML=MAP.map((x,i)=>`<div class="row"><div class="grow"><div class="n">${esc(x.n)}</div><div class="chips" style="margin-top:4px">${x.m.map(m=>`<span class="m sm on">${esc(m)}</span>`).join('')}</div></div><div class="ch ${WAIT[i]==='Default'?'flat':'wait'}">${esc(WAIT[i])}</div><span class="action">›</span></div>`).join('')
+    +`<div class="row"><div class="grow"><div class="n">Weight</div><div class="d flat">Not held back by workouts</div></div></div>`;
+
+  // Mapping table in notes
+  document.getElementById('map').innerHTML=MAP.map(x=>`<span>${esc(x.n.split(',')[0])}</span><span>${esc(x.m.join(', '))}</span>`).join('')+'<span>Weight</span><span>No muscles, never held back</span>';
+
+  // Arm chart with one early reading
+  const ns='http://www.w3.org/2000/svg';
+  const el=(n,a,t)=>{const e=document.createElementNS(ns,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e};
+  const arm=[['Sep 20',31.0],['Oct 4',31.5],['Oct 18',31.5],['Nov 1',32.0],['Nov 15',32.0],['Nov 29',32.5],['Dec 10',33.4,1],['Today',33.0]];
+  const svg=document.getElementById('armchart'),W=360,H=150,L=30,R=10,T=10,B=20,lo=30.5,hi=34;
+  const x=i=>L+i/(arm.length-1)*(W-L-R),y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+  for(let v=31;v<=33;v++){svg.append(el('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:'rgba(255,255,255,0.06)'}));svg.append(el('text',{x:L-6,y:y(v)+3,'text-anchor':'end','font-size':10,fill:'#666'},v))}
+  const fair=arm.map((p,i)=>[i,p]).filter(([,p])=>!p[2]);
+  svg.append(el('path',{d:fair.map(([i,p],k)=>(k?'L':'M')+x(i)+' '+y(p[1])).join(' '),fill:'none',stroke:'#4ade80','stroke-width':2.2}));
+  arm.forEach((p,i)=>svg.append(el('circle',p[2]?{cx:x(i),cy:y(p[1]),r:3.5,fill:'#2a2a2a',stroke:'#fbbf24','stroke-width':2}:{cx:x(i),cy:y(p[1]),r:3.5,fill:'#4ade80',stroke:'#2a2a2a','stroke-width':2})));
+  svg.append(el('text',{x:x(6),y:y(33.4)-8,'text-anchor':'middle','font-size':10,fill:'#fbbf24'},'early'));
+  svg.append(el('text',{x:L,y:H-4,'font-size':10,fill:'#666'},'Sep 20'));
+  svg.append(el('text',{x:W-R,y:H-4,'text-anchor':'end','font-size':10,fill:'#666'},'Today'));
+  const ent=[['Today','33.0',' +0.5 cm','up'],['Dec 10','33.4','Early · 20 h after pull-ups','wait'],['Nov 29','32.5','+0.5 cm','up'],['Nov 15','32.0','no change','flat']];
+  document.getElementById('arment').innerHTML=ent.map(e=>`<div class="row"><div class="grow"><div class="n">${esc(e[0])}</div></div><div class="ch ${e[3]}">${esc(e[2])}</div><div class="val">${esc(e[1])} cm</div></div>`).join('');
+}
+</script>
+</body>
+</html>

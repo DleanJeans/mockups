@@ -1,0 +1,60 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>REC-66 Sleep on the Timeline</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0b0b;color:#ddd;font:14px system-ui,sans-serif;padding:20px}
+h1{font-size:20px;margin:0 0 4px}p.s{color:#888;margin:0 0 18px;max-width:900px}
+.g{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start}
+.cap{font-size:13px;color:#aaa;margin-bottom:6px;max-width:412px}.cap b{color:#fff}
+.ph{width:412px;height:915px;background:#121212;border:2px solid #333;border-radius:26px;overflow:hidden;padding-top:36px}
+.tabs{display:flex;gap:8px;padding:0 16px 8px;font-weight:700;font-size:20px}.tabs span{color:#666}.tabs .on{color:#fff}
+.row{display:flex;align-items:stretch;padding:0 16px}
+.t{width:52px;flex:none;align-self:center;color:#aaa;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.rail{width:24px;display:flex;flex-direction:column;align-items:center}.ln{flex:1;width:2px;background:#333}.ln.h{background:transparent}
+.nd{width:12px;height:12px;border-radius:6px;background:#fff;border:2px solid #121212}
+.nd.sl{background:#5b6cff}
+.card{flex:1;min-width:0;display:flex;align-items:center;gap:10px;margin:4px 0 4px 8px;padding:10px 12px;border-radius:12px;background:#1e1e1e}
+.ic{font-size:20px;width:24px;text-align:center}.nm{flex:1;font-weight:600;font-size:15px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.du{flex:none;min-width:28px;text-align:right;color:#888;font-size:13px;font-weight:600;white-space:nowrap}
+.sc{flex:1;min-width:0;margin:4px 0 4px 8px;padding:10px 12px;border-radius:12px;background:#1e1e1e;display:flex;flex-direction:column;gap:8px}
+.sc.att{margin-top:-2px;border-top-left-radius:4px;border-top-right-radius:4px;background:#1a1d2a}
+.hd{display:flex;align-items:center;gap:10px}
+.bar{display:flex;height:6px;gap:2px;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:#888}.lg b{color:#ccc;font-weight:600}.lg u{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.m{font-size:13px;color:#888}.m b{color:#ccc}.m em{color:#fbbf24;font-style:normal;font-weight:600}
+.now{display:flex;align-items:center;height:32px;padding:0 16px}.now .t{color:#4a9eff}.now .d{width:14px;height:14px;border-radius:7px;background:#4a9eff;margin:0 5px}
+.now .l{margin-left:8px;color:#4a9eff;font-weight:700;font-size:13px}.now .r{flex:1;height:1px;margin-left:8px;background:#4a9eff55}
+.pill{flex:none;background:#2a2d44;color:#aab;border-radius:8px;padding:2px 7px;font-size:12px;font-weight:700}
+</style></head><body>
+<h1>REC-66 Fitbit sleep on the Routines Timeline</h1>
+<p class="s">Today's Timeline after the 07:12 Wake Up log. Sleep comes from the Fitbit-synced sleep behaviour. Last night's sleep started yesterday, so it is shown at wake time instead of its start. Rows use the existing Timeline look. Static mockup, nothing animates.</p>
+<div class="g">
+
+<div><div class="cap"><b>A. Sleep card under Wake Up</b> — one card, joined to the Wake Up row, with stage bar and quality. Tap opens the sleep log.</div>
+<div class="ph"><div class="tabs"><span>Behaviors</span><span class="on">Timeline</span></div>
+<div class="row"><div class="t">07:12</div><div class="rail"><div class="ln h"></div><div class="nd"></div><div class="ln"></div></div><div class="card"><span class="ic">⏰</span><span class="nm">Wake Up</span></div></div>
+<div class="row"><div class="t" style="align-self:flex-start;padding-top:14px">💤</div><div class="rail"><div class="ln"></div><div class="nd sl"></div><div class="ln"></div></div>
+<div class="sc att"><div class="hd"><span class="ic">😴</span><span class="nm">Sleep</span><span class="du">7h 12m</span></div>
+<div class="bar"><i style="flex:95;background:#5b6cff"></i><i style="flex:110;background:#b06cff"></i><i style="flex:230;background:#5ab0ff"></i><i style="flex:30;background:#f2795a"></i></div>
+<div class="lg"><span><u style="background:#5b6cff"></u>Deep <b>1h 35m</b></span><span><u style="background:#b06cff"></u>REM <b>1h 50m</b></span><span><u style="background:#5ab0ff"></u>Light <b>3h 50m</b></span></div>
+<div class="m">23:41 → 07:12 · quality <em>×1.05</em></div></div></div>
+<div class="row"><div class="t">08:05</div><div class="rail"><div class="ln"></div><div class="nd"></div><div class="ln"></div></div><div class="card"><span class="ic">🪥</span><span class="nm">Brush teeth</span><span class="du">3m</span></div></div>
+<div class="row"><div class="t">08:30</div><div class="rail"><div class="ln"></div><div class="nd"></div><div class="ln"></div></div><div class="card"><span class="ic">🍳</span><span class="nm">Breakfast</span></div></div>
+<div class="now"><div class="t">09:02</div><div class="rail"><div class="ln"></div><div class="d"></div><div style="flex:1"></div></div><span class="l">Now</span><div class="r"></div></div></div></div>
+
+<div><div class="cap"><b>B. Normal row</b> — Sleep is just another Timeline row (same height as the others) with the range and duration. Stages only in the log.</div>
+<div class="ph"><div class="tabs"><span>Behaviors</span><span class="on">Timeline</span></div>
+<div class="row"><div class="t">07:12</div><div class="rail"><div class="ln h"></div><div class="nd"></div><div class="ln"></div></div><div class="card"><span class="ic">⏰</span><span class="nm">Wake Up</span></div></div>
+<div class="row"><div class="t">23:41</div><div class="rail"><div class="ln"></div><div class="nd sl"></div><div class="ln"></div></div><div class="card"><span class="ic">😴</span><span class="nm">Sleep</span><span class="pill">+61%⚡</span><span class="du">7h 12m</span></div></div>
+<div class="row"><div class="t">08:05</div><div class="rail"><div class="ln"></div><div class="nd"></div><div class="ln"></div></div><div class="card"><span class="ic">🪥</span><span class="nm">Brush teeth</span><span class="du">3m</span></div></div>
+<div class="row"><div class="t">08:30</div><div class="rail"><div class="ln"></div><div class="nd"></div><div class="ln"></div></div><div class="card"><span class="ic">🍳</span><span class="nm">Breakfast</span></div></div>
+<div class="now"><div class="t">09:02</div><div class="rail"><div class="ln"></div><div class="d"></div><div style="flex:1"></div></div><span class="l">Now</span><div class="r"></div></div></div></div>
+
+<div><div class="cap"><b>C. Compact card</b> — a slim one-line card under Wake Up: duration, a thin stage bar and quality, no legend.</div>
+<div class="ph"><div class="tabs"><span>Behaviors</span><span class="on">Timeline</span></div>
+<div class="row"><div class="t">07:12</div><div class="rail"><div class="ln h"></div><div class="nd"></div><div class="ln"></div></div><div class="card"><span class="ic">⏰</span><span class="nm">Wake Up</span></div></div>
+<div class="row"><div class="t"></div><div class="rail"><div class="ln"></div><div class="nd sl" style="width:8px;height:8px;border-width:0"></div><div class="ln"></div></div>
+<div class="sc" style="gap:6px;padding:8px 12px"><div class="hd"><span class="m" style="flex:none">😴 <b>7h 12m</b></span><div class="bar" style="flex:1;height:8px"><i style="flex:95;background:#5b6cff"></i><i style="flex:110;background:#b06cff"></i><i style="flex:230;background:#5ab0ff"></i><i style="flex:30;background:#f2795a"></i></div><span class="m" style="flex:none"><em>×1.05</em></span></div></div></div>
+<div class="row"><div class="t">08:05</div><div class="rail"><div class="ln"></div><div class="nd"></div><div class="ln"></div></div><div class="card"><span class="ic">🪥</span><span class="nm">Brush teeth</span><span class="du">3m</span></div></div>
+<div class="row"><div class="t">08:30</div><div class="rail"><div class="ln"></div><div class="nd"></div><div class="ln"></div></div><div class="card"><span class="ic">🍳</span><span class="nm">Breakfast</span></div></div>
+<div class="now"><div class="t">09:02</div><div class="rail"><div class="ln"></div><div class="d"></div><div style="flex:1"></div></div><span class="l">Now</span><div class="r"></div></div></div></div>
+
+</div></body></html>

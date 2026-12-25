@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>85 · Wake-up XP multiplier chip (REC-22)</title>
+<meta name="claude:search" content="Design mockup of a wake-up XP bonus chip for a habit tracking app. Shows phone and web layouts of a header ring icon, a bonus XP chip above a Log button, log cards with multipliers and an explainer sheet with a curve. Play buttons fast-forward a day.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#121212;--card:#1e1e1e;--input:#2a2a2a;--mut:#888;--sec:#ccc;--green:#4ade80}
+*{box-sizing:border-box}
+body{margin:0;background:#0a0a0a;color:#fff;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;padding:24px}
+h1{font-size:22px;margin:0 0 6px}.lead{color:var(--sec);max-width:1100px;line-height:1.5;margin:0 0 10px;font-size:15px}
+h2{font-size:19px;margin:44px 0 4px}h3{font-size:14px;color:var(--mut);margin:18px 0 8px;font-weight:600}
+.why{color:var(--sec);font-size:14px;margin:0 0 12px;max-width:1100px;line-height:1.5}
+.rec{background:#1f3a24;color:var(--green);font-size:12px;padding:2px 8px;border-radius:99px;margin-left:8px;vertical-align:middle}
+.g{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.cap{font-size:13px;color:#aaa;margin-bottom:6px;max-width:412px;line-height:1.45;min-height:38px}.cap b{color:#fff}
+.playbar{display:flex;align-items:center;gap:10px;margin:0 0 8px;min-height:32px}
+.playbar button{background:#fff;color:#000;border:0;border-radius:99px;padding:7px 16px;font-weight:700;font-size:14px;cursor:pointer}
+.playbar span{color:var(--mut);font-size:13px}
+/* phone */
+.ph{width:412px;height:915px;background:var(--bg);border:2px solid #333;border-radius:26px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.sb{height:30px;flex:none;display:flex;align-items:center;padding:0 22px;font-size:13px;color:#ddd;font-weight:600}
+.hdr{display:flex;align-items:center;gap:10px;padding:6px 16px 10px;flex:none}
+.tabs{display:flex;gap:14px;font-weight:800;font-size:20px;white-space:nowrap}.tabs span{color:#666}.tabs .on{color:#fff}
+.hdr .sp{flex:1}
+.ib{width:36px;height:36px;border-radius:10px;background:#1e1e1e;display:grid;place-items:center;color:#bbb;flex:none}
+.body{flex:1;overflow:hidden;padding:0 16px;position:relative}
+.sec{color:var(--mut);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:14px 0 8px}
+.bc{background:var(--card);border-radius:14px;padding:12px;display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.bc .e{font-size:22px;width:28px;text-align:center}.bc .n{flex:1;min-width:0}.bc .n b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bc .n span{font-size:12px;color:var(--mut)}
+.lvl{height:4px;border-radius:2px;background:#333;margin-top:6px;overflow:hidden}.lvl i{display:block;height:100%;background:#4ade80}
+.nav{height:64px;flex:none;border-top:1px solid #222;display:flex;justify-content:space-around;align-items:center;color:#666;font-size:11px;padding-bottom:8px}
+.nav .on{color:#fff}
+/* chip */
+.wm{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:4px 10px 4px 8px;font-weight:800;font-size:13px;white-space:nowrap;flex:none;min-width:64px;justify-content:center;font-variant-numeric:tabular-nums;transition:background .3s,color .3s}
+.wm svg{flex:none}
+.wm.lg{font-size:15px;padding:7px 13px 7px 10px;min-width:84px}
+.wm.sm{font-size:11px;padding:2px 7px 2px 6px;min-width:50px;gap:3px}
+.t-g{background:#1d3524;color:#4ade80}.t-n{background:#2a2a2a;color:#ccc}.t-a{background:#3a2f12;color:#fbbf24}.t-r{background:#3a1a1a;color:#f87171}
+.wm.flt{position:absolute;right:16px;bottom:84px;box-shadow:0 4px 14px rgba(0,0,0,.5);font-size:15px;padding:9px 14px 9px 11px}
+/* log screen */
+.lc{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px}
+.lc .cp{color:var(--mut);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.lc .r{height:36px;border-radius:9px;background:var(--input);margin-top:6px;color:#aaa;font-size:13px;display:flex;align-items:center;padding:0 12px}
+.bar{position:absolute;left:0;right:0;bottom:0;padding:10px 16px 18px;background:linear-gradient(transparent,#121212 30%)}
+.btn{border:0;border-radius:12px;font-weight:600;font-size:16px;height:50px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.log{background:#fff;color:#000;flex:1}.btn.gh{background:#2a2a2a;color:#ddd;width:50px}
+.xp{display:inline-flex;align-items:center;background:#dcefdf;color:#1f5a2c;font-weight:700;border-radius:99px;padding:3px 10px;font-size:13px;white-space:nowrap}
+.xm{display:inline-flex;align-items:center;gap:3px;background:#1f5a2c;color:#dcefdf;font-weight:800;border-radius:99px;padding:3px 8px;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.btns{display:flex;gap:10px}
+.strip{display:flex;align-items:center;gap:10px;background:#181818;border:1px solid #262626;border-radius:12px;padding:8px 10px;margin-bottom:10px}
+.strip .tx{flex:1;min-width:0;font-size:12px;color:#aaa;line-height:1.35}.strip .tx b{color:#ddd;font-weight:600;white-space:nowrap}
+.strip .tx span{white-space:nowrap}
+/* log list */
+.li{background:var(--card);border-radius:14px;padding:12px;margin-bottom:8px;display:flex;gap:12px;align-items:center}
+.li .l{flex:1;min-width:0}.li .l b{display:block;font-size:14px;white-space:nowrap}.li .l span{font-size:12px;color:var(--mut);white-space:nowrap}
+.li .rw{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:none}
+.li .rx{color:#4ade80;font-weight:700;font-size:14px;white-space:nowrap}
+.li .base{font-size:11px;color:#777;white-space:nowrap}
+.day{color:var(--mut);font-size:12px;font-weight:700;margin:14px 0 8px}
+/* sheet */
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#1a1a1a;border-radius:20px 20px 0 0;padding:10px 18px 26px}
+.grab{width:40px;height:4px;border-radius:2px;background:#444;margin:0 auto 12px}
+.sheet h4{margin:0;font-size:18px;display:flex;align-items:center;gap:10px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:13px;margin:12px 0 4px}.kv dt{color:var(--mut);white-space:nowrap}.kv dd{margin:0;color:#ddd;white-space:nowrap;text-align:right}
+.chart{background:#141414;border-radius:12px;padding:8px;margin:12px 0}
+.note{font-size:12px;color:var(--mut);line-height:1.45}
+.lnk{color:#4a9eff;font-size:13px;font-weight:600;margin-top:10px}
+/* web */
+.win{border-radius:12px;overflow:hidden;border:1px solid #333;background:var(--bg);display:flex;flex-direction:column;position:relative}
+.chrome{height:30px;background:#202020;display:flex;align-items:center;gap:7px;padding:0 12px;flex:none}
+.chrome i{width:10px;height:10px;border-radius:50%;background:#555;display:block}
+.chrome .url{margin-left:14px;background:#2c2c2c;border-radius:6px;color:#999;font-size:11px;padding:3px 12px;width:300px}
+.app{flex:1;display:flex;min-height:0;position:relative}
+.side{width:176px;background:#161616;border-right:1px solid #262626;padding:14px 8px;flex:none;display:flex;flex-direction:column;gap:2px}
+.side.rail{width:56px}.side .it{padding:8px 10px;border-radius:9px;color:#aaa;font-size:13px;display:flex;gap:10px;align-items:center;white-space:nowrap;overflow:hidden}
+.side .it b{width:16px;height:16px;border-radius:5px;background:#333;flex:none}.side .it.on{background:#262626;color:#fff}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
+.top{display:flex;align-items:center;height:52px;flex:none;padding:0 20px;gap:12px}
+.srch{flex:0 1 360px;margin:0 auto;height:34px;border-radius:10px;background:#1e1e1e;color:#777;font-size:13px;display:flex;align-items:center;padding:0 12px}
+.cols{display:flex;gap:14px;padding:0 20px}.col{flex:1;min-width:0}
+.wbar{position:absolute;right:20px;bottom:16px;display:flex;gap:10px;align-items:center}
+.wbar .btn.log{flex:none;padding:0 20px}.wbar .btn.gh{width:auto;padding:0 14px;font-size:15px}
+.dlg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:420px;background:#1a1a1a;border-radius:18px;padding:18px 20px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.flexw{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.rh{display:flex;align-items:center;padding:8px 16px 0;height:62px;flex:none;border-bottom:1px solid #1c1c1c}
+.rtabs{display:flex;gap:24px;font-weight:800;font-size:23px;white-space:nowrap;position:relative}.rtabs span{color:#555;padding-bottom:10px}.rtabs .on{color:#fff;border-bottom:3px solid #fff}
+.ri{width:40px;height:40px;display:grid;place-items:center;flex:none}
+.ring{width:38px;height:40px;margin-left:6px;display:grid;place-items:center;flex:none}
+.wm.cmp{font-size:12px;padding:3px 8px 3px 6px;min-width:58px;gap:3px;margin:0 4px}
+.bx{display:inline-flex;align-items:center;gap:6px;background:#1d3524;color:#4ade80;font-weight:800;border-radius:99px;padding:6px 12px 6px 10px;font-size:14px;white-space:nowrap}
+.bx.t-a{background:#3a2f12;color:#fbbf24}.bx.t-r{background:#3a1a1a;color:#f87171}.bx.t-n{background:#2a2a2a;color:#ccc}
+.sync{font-size:12px;color:#888;margin:6px 0 0}
+</style></head><body>
+<h1>85 · Wake-up XP multiplier chip (REC-22)</h1>
+<p class="lead">Mockup only, nothing is built. The example morning: you woke at <b>07:12</b> after 8h 05m asleep (target 8h), and it is now <b>09:22</b>, so you have been awake 2h 10m and the multiplier is <b>×1.80</b>. Colours: green at ×1.25 or more, grey near ×1.0, amber under ×0.8, red under ×0.4. The chip always shows two decimals and never wraps. Phones are drawn at 412×915. Press <b>Play</b> next to a preview to run a day on fast-forward.</p>
+
+<div id="out"></div>
+
+<script>
+// ---- the multiplier rule from the plan (1h plateau, geometric to 0.5 at 16h, then to 0.1 at 24h, 0.05 steps) ----
+function mult(e){let v; if(e<=1)v=2; else if(e<=16)v=2*Math.pow(.25,(e-1)/15); else if(e<24)v=.5*Math.pow(.2,(e-16)/8); else v=.1; return Math.max(.1,Math.round(v*20)/20)}
+const tone=m=>m>=1.25?'t-g':m>=.8?'t-n':m>=.4?'t-a':'t-r';
+const SUN=(s=14)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>`;
+const chip=(m,cls='',id='')=>`<span class="wm ${tone(m)} ${cls}" ${id?`id="${id}"`:''}>${SUN(cls.includes('sm')?11:cls.includes('lg')||cls.includes('flt')?16:14)}<span>×${m.toFixed(2)}</span></span>`;
+const SORT='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg>';
+const BM='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
+const NOW=1.8, AW='2h 10m';
+
+const behaviors=[['🪥','Brush teeth','Rank B · 3d streak',62],['💪','Workout','Rank C · Leg day',35],['📚','Read','Rank A · 12m today',80],['🧘','Meditate','Rank D',20],['🍳','Cook a meal','Rank C',48],['💧','Water','Rank B',70]];
+const bcards=()=>`<div class="sec">Morning</div>`+behaviors.map(b=>`<div class="bc"><span class="e">${b[0]}</span><div class="n"><b>${b[1]}</b><span>${b[2]}</span><div class="lvl"><i style="width:${b[3]}%"></i></div></div></div>`).join('');
+const nav=`<div class="nav"><span class="on">● Routines</span><span>Tasks</span><span>Cues</span><span>Stats</span></div>`;
+const phone=(inner,id='')=>`<div class="ph" ${id?`id="${id}"`:''}><div class="sb">09:22<span style="flex:1"></span>●●● 82%</div>${inner}</div>`;
+const SORT2='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="2" stroke-linecap="round"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg>';
+const CLOUD='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4caf50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z"/><path d="M9.5 13.5l2 2 3.5-3.5"/></svg>';
+const CLOUDSYNC='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z"/><path d="M12 11v5M10 13l2-2 2 2"/></svg>';
+const DOTS='<svg width="6" height="22" viewBox="0 0 6 22"><circle cx="3" cy="3" r="2.6" fill="#ddd"/><circle cx="3" cy="11" r="2.6" fill="#ddd"/><circle cx="3" cy="19" r="2.6" fill="#ddd"/></svg>';
+const TONEC={'t-g':'#4ade80','t-n':'#bbb','t-a':'#fbbf24','t-r':'#f87171'};
+function ring(m,id=''){const c=TONEC[tone(m)],r=14,L=2*Math.PI*r,f=Math.min(1,m/2);return `<span class="ring" ${id?`id="${id}"`:''} data-ring="1"><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="${r}" fill="none" stroke="#2c2c2c" stroke-width="3"/><circle class="rg" cx="17" cy="17" r="${r}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(L*f).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 17 17)"/><text class="rt" x="17" y="21" text-anchor="middle" font-size="10.5" font-weight="800" fill="${c}" font-family="-apple-system,Roboto,sans-serif">${m.toFixed(2)}</text></svg></span>`}
+const realHdr=(slot,cloud=CLOUD)=>`<div class="rh"><div class="rtabs"><span class="on">Behaviors</span><span>Timeline</span></div><span class="sp"></span><span class="ri">${SORT2}</span>${slot==null?`<span class="ri">${cloud}</span>`:slot}<span class="ri" style="width:22px">${DOTS}</span></div>`;
+const routinesToday=()=>phone(`${realHdr(null)}<div class="body">${bcards()}</div>${nav}`);
+const routinesR=(id)=>phone(`${realHdr(`<span class="ri">${CLOUD}</span>`).replace('<span class="sp"></span>','<span class="sp"></span>'+ring(NOW,id))}<div class="body">${bcards()}</div>${nav}`);
+const routinesCloud=(id)=>phone(`${realHdr(chip(NOW,'cmp',id))}<div class="body">${bcards()}</div>${nav}`);
+const routinesB=(id)=>phone(`${realHdr(null)}<div class="body">${bcards()}</div>${chip(NOW,'flt',id)}${nav}`);
+
+
+const formCards=`<div class="lc"><div class="cp">When</div><div class="r">Today · 09:22</div><div class="r">Duration · 25m</div></div><div class="lc"><div class="cp">Cues</div><div class="r">At home</div><div class="r">Mood · calm</div></div><div class="lc"><div class="cp">Metadata</div><div class="r">Reps · 12</div><div class="r">Weight · 40 kg</div><div class="r">Sets · 3</div></div><div class="lc"><div class="cp">Notes</div><div class="r">Add a note…</div></div>`;
+const logTop=`<div class="hdr"><span style="font-size:22px;color:#bbb">‹</span><div class="tabs"><span class="on">💪 Workout</span></div></div>`;
+const logA=(id)=>phone(`${logTop}<div class="body">${formCards}</div><div class="bar"><div class="btns"><span class="btn gh">${BM}</span><span class="btn log">Log <span class="xp" id="${id}x">+45 XP</span><span class="xm" id="${id}">${SUN(11)}×1.80</span></span></div></div>`);
+const logB=(id)=>phone(`${logTop}<div class="body">${formCards}</div><div class="bar"><div style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:10px"><span style="font-size:11px;color:#666;align-self:center">late at night:</span><span class="bx t-a">${SUN(14)}<span>−10 XP</span></span><span class="bx" id="${id}">${SUN(14)}<span>+20 Bonus XP</span></span></div><div class="btns"><span class="btn gh">${BM}</span><span class="btn log">Log <span class="xp">+25 XP</span></span></div></div>`);
+
+// log list
+const logs=[
+ ['Today',[['09:22 – 09:47','25m · Leg day',25,1.8,''],['07:40 – 07:55','15m · Stretch',15,1.95,'']]],
+ ['Yesterday',[['22:10 – 22:40','30m · Late set',30,.6,''],['14:05 – 15:35','1h 30m',90,1.15,'avg'],['08:00 – 08:20','20m',20,2,'']]],
+ ['Mon 14 Dec · stayed up all night',[['04:30 – 04:50','20m',20,.2,'']]],
+ ['Sun 13 Dec · no sleep logged',[['10:00 – 10:30','30m',30,1,'none']]],
+];
+const logList=()=>logs.map(([d,rows])=>`<div class="day">${d}</div>`+rows.map(r=>{const xp=Math.round(r[2]*r[3]);const ch=r[4]==='none'?'':chip(r[3],'sm');return `<div class="li"><div class="l"><b>${r[0]}</b><span>${r[1]}</span></div><div class="rw"><div style="display:flex;gap:6px;align-items:center">${ch}<span class="rx">+${xp} XP</span></div><span class="base">${r[4]==='none'?'no wake data':(r[4]==='avg'?'avg over session · ':'')+(r[4]==='none'?'':r[2]+' XP before bonus')}</span></div></div>`}).join('')).join('');
+const details=phone(`${logTop}<div class="body"><div class="bc" style="margin-top:4px"><span class="e">💪</span><div class="n"><b>Workout</b><span>Rank C · 1,240 XP</span><div class="lvl"><i style="width:35%"></i></div></div></div>${logList()}</div>`);
+
+// chart svg for the explainer
+function chartSvg(w,h,nowE){const pad=24,W=w-pad-6,H=h-22;let d='';for(let i=0;i<=26*12;i++){const e=i/12;const x=pad+e/26*W,y=6+(1-mult(e)/2.1)*H;d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}
+ const nx=pad+nowE/26*W,ny=6+(1-mult(nowE)/2.1)*H,y1=6+(1-1/2.1)*H;
+ let ticks='';for(const t of [0,4,8,12,16,20,24]){ticks+=`<text x="${pad+t/26*W}" y="${h-4}" fill="#777" font-size="10" text-anchor="middle">${t}h</text>`}
+ return `<svg width="${w}" height="${h}"><rect x="${pad}" y="6" width="${1/26*W}" height="${H}" fill="#1d3524" opacity=".6"/><rect x="${pad+16/26*W}" y="6" width="${10/26*W}" height="${H}" fill="#3a1a1a" opacity=".6"/><line x1="${pad}" x2="${pad+W}" y1="${y1}" y2="${y1}" stroke="#555" stroke-dasharray="4 4"/><text x="2" y="${y1+3}" fill="#777" font-size="10">×1</text><text x="2" y="${6+(1-2/2.1)*H+3}" fill="#777" font-size="10">×2</text><path d="${d}" fill="none" stroke="#4ade80" stroke-width="2"/><circle cx="${nx}" cy="${ny}" r="5" fill="#fff"/><text x="${nx+8}" y="${ny-6}" fill="#fff" font-size="11" font-weight="700">now</text>${ticks}</svg>`}
+const kv=`<dl class="kv"><dt>Woke up</dt><dd>07:12 · awake ${AW}</dd><dt>Slept</dt><dd>8h 05m of 8h target · started at ×2.00</dd><dt>Nap</dt><dd>none yet · a 30m nap gives ~15m back</dd><dt>Next step</dt><dd>×1.75 at 09:29</dd><dt>Falls to ×1.00</dt><dd>around 15:25</dd></dl>`;
+function explainer(w){return `<h4>${chip(NOW,'lg')} Wake-up bonus</h4><div class="chart">${chartSvg(w,130,awakeClock())}</div>${kv}<p class="note">XP for a log is multiplied by the bonus at that time (timed sessions use the average). Sleep a full night to start at ×2.00. Logs with no sleep logged in the 48h before them stay at ×1.00.</p><div class="lnk">XP settings ›</div>`}
+function awakeClock(){return 2.17}
+const sheet=phone(`${realHdr(`<span class="ri">${CLOUD}</span>`).replace('<span class="sp"></span>','<span class="sp"></span>'+ring(NOW))}<div class="body">${bcards()}</div>${nav}<div class="dim"></div><div class="sheet"><div class="grab"></div>${explainer(372)}</div>`);
+
+// web
+const wsizes=[{w:1280,h:800,side:'full',lbl:'1280×800 web'},{w:915,h:412,side:'rail',lbl:'915×412 phone landscape'}];
+function win(s,inner,url){const sideH=s.side==='full'?`<div class="side"><div class="it on"><b></b>Routines</div><div class="it"><b></b>Tasks</div><div class="it"><b></b>Cues</div><div class="it"><b></b>Stats</div></div>`:`<div class="side rail"><div class="it on"><b></b></div><div class="it"><b></b></div><div class="it"><b></b></div></div>`;
+ const sc=s.w>1000?.78:1;return `<div style="width:${s.w*sc}px;height:${(s.h+30)*sc}px;overflow:hidden;flex:none"><div class="win" style="width:${s.w}px;height:${s.h+30}px;transform:scale(${sc});transform-origin:0 0"><div class="chrome"><i></i><i></i><i></i><div class="url">recupero.app/${url}</div></div><div class="app">${sideH}<div class="main">${inner(s)}</div></div></div></div>`}
+const wRoutines=(id)=>s=>`<div class="top"><div class="tabs" style="font-size:18px"><span class="on">Behaviors</span><span>Timeline</span></div><div class="srch">Search behaviors</div>${ring(NOW,id)}<span class="ri">${SORT2}</span><span class="ri">${CLOUD}</span><span class="ri" style="width:22px">${DOTS}</span></div><div class="cols">${[0,1,2].slice(0,s.w>1000?3:2).map(c=>`<div class="col">${(s.w>1000?behaviors.slice(c*2,c*2+2):behaviors.slice(c*3,c*3+3)).map(b=>`<div class="bc"><span class="e">${b[0]}</span><div class="n"><b>${b[1]}</b><span>${b[2]}</span><div class="lvl"><i style="width:${b[3]}%"></i></div></div></div>`).join('')}</div>`).join('')}</div>`;
+const wLog=(id)=>s=>`<div class="top"><span style="font-size:20px;color:#bbb">‹</span><div class="tabs" style="font-size:18px"><span class="on">💪 Workout</span></div></div><div class="cols"><div class="col"><div class="lc"><div class="cp">When</div><div class="r">Today · 09:22</div><div class="r">Duration · 25m</div></div></div><div class="col"><div class="lc"><div class="cp">Metadata</div><div class="r">Reps · 12</div><div class="r">Weight · 40 kg</div></div></div></div><div class="wbar"><span class="bx" id="${id}">${SUN(14)}<span>+20 Bonus XP</span></span><span class="btn gh">${BM} Save for later</span><span class="btn log">Log <span class="xp">+25 XP</span></span></div>`;
+const wDialog=s=>wRoutines('')(s)+`<div class="dim"></div><div class="dlg">${explainer(380)}</div>`;
+
+// fast-forward day
+function play(ids){let e=0;const t=setInterval(()=>{e+=.25;if(e>25){clearInterval(t);e=2.17}const m=mult(e);for(const id of ids){const el=document.getElementById(id);if(!el)continue;
+ if(el.dataset.ring){const c=TONEC[tone(m)],L=2*Math.PI*14;const g=el.querySelector('.rg');g.setAttribute('stroke',c);g.setAttribute('stroke-dasharray',(L*Math.min(1,m/2)).toFixed(1)+' '+L.toFixed(1));const t=el.querySelector('.rt');t.textContent=m.toFixed(2);t.setAttribute('fill',c)}
+ else if(el.classList.contains('bx')){const b=Math.round(25*m)-25;el.className='bx '+tone(m);el.querySelector('span').textContent=b>=0?'+'+b+' Bonus XP':'−'+(-b)+' XP'}
+ else if(el.classList.contains('wm')){el.className=el.className.replace(/t-[gnar]/,tone(m));el.querySelector('span').textContent='×'+m.toFixed(2)}
+ else{el.innerHTML=SUN(11)+'×'+m.toFixed(2);const x=document.getElementById(id+'x');if(x)x.textContent='+'+Math.round(25*m)+' XP'}
+ const x=document.getElementById(id+'x');if(x)x.textContent='+'+Math.round(25*m)+' XP';
+ const n=document.getElementById(id+'n');if(n){const hh=7.2+e;n.textContent='awake '+Math.floor(e)+'h · '+Math.round(25*m)+' XP vs 25 before bonus'}}},60)}
+const pb=(ids,lbl='a day on fast-forward')=>`<div class="playbar"><button onclick='play(${JSON.stringify(ids)})'>▶ Play</button><span>${lbl}</span></div>`;
+
+let h='';
+h+=`<h2>1 · Routines header (round 2)</h2><p class="why">Drawn on today's real header: Behaviors / Timeline tabs, Sort, cloud sync and ⋮. A plain “☀ ×1.80” chip is about 64 dp wide and does not fit next to them at 412 dp, so here are three ways to make room. Tap opens the explainer (section 4).</p><div class="g">`;
+h+=`<div><div class="cap"><b>Today</b><br>For comparison. About 25 dp is free between Timeline and Sort.</div><div class="playbar"></div>${routinesToday()}</div>`;
+h+=`<div><div class="cap"><b>A · Ring icon, same size as the other icons</b><span class="rec">recommended</span><br>A 34 dp ring that empties as the bonus fades, with the number inside. Fits beside Sort.</div>${pb(['ra'])}${routinesR('ra')}</div>`;
+h+=`<div><div class="cap"><b>B · Chip takes the cloud's spot</b><br>The cloud only shows while syncing or on an error; when synced it moves into ⋮, and the compact chip sits there.</div>${pb(['rc'])}${routinesCloud('rc')}</div>`;
+h+=`<div><div class="cap"><b>C · Floating pill above the tab bar</b><br>Header untouched, but it covers list rows and competes with the Search and Cook FABs.</div>${pb(['rb'])}${routinesB('rb')}</div></div>`;
+h+=`<h2>2 · Behavior Log screen</h2><p class="why">Both use the time being saved: editing the log to 22:00 shows that time's bonus.</p><div class="g">`;
+h+=`<div><div class="cap"><b>A · On the Log button</b><br>Compact: “Log +45 XP ×1.80”. No room for when it next drops.</div>${pb(['la'])}${logA('la')}</div>`;
+h+=`<div><div class="cap"><b>B · “+20 Bonus XP” chip above the Log button</b><span class="rec">recommended</span><br>Round 2: one short chip. The Log button keeps the base XP, so the two add up (25 + 20 = 45). Below ×1.00 it turns amber (red under ×0.4) and reads “−10 XP”. Tap the chip for the explainer.</div>${pb(['lb'])}${logB('lb')}</div></div>`;
+h+=`<h2>3 · Behavior Details: log cards</h2><p class="why">Each log shows the multiplier it was saved with, next to its multiplied XP, and the XP before the bonus underneath. A timed session shows its average. Logs with no wake data get no chip (×1.00).</p><div class="g"><div>${details}</div>`;
+h+=`<div><div class="cap" style="min-height:0"><b>4 · Explainer sheet (tap any chip)</b><br>Today's curve with a “now” dot, the sleep vs target result, naps, and when it next drops.</div>${sheet}</div></div>`;
+h+=`<h2>5 · Web and landscape</h2><p class="why">Same pieces. The Routines ring sits in the top bar after the search field. On the Log screen the Bonus XP chip joins the bottom-right button cluster. The explainer opens as a centred dialog instead of a sheet.</p>`;
+for(const s of wsizes){h+=`<h3>${s.lbl} · Routines</h3>${pb(['wr'+s.w])}${win(s,wRoutines('wr'+s.w),'routines')}`;h+=`<h3>${s.lbl} · Behavior Log</h3>${pb(['wl'+s.w])}${win(s,wLog('wl'+s.w),'behavior/log')}`}
+h+=`<h3>1280×800 web · explainer dialog</h3>${win(wsizes[0],wDialog,'routines')}`;
+document.getElementById('out').innerHTML=h;
+</script></body></html>

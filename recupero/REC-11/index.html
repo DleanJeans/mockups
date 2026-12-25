@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recupero feature usage mockup</title>
+<meta name="claude:search" content="A dark phone mockup for a habit tracker app's Feature usage screen. It ranks the app's screens and actions by how often they were used in the last 7 or 30 days, shows when each was last used, and lists features not used lately. Also called a usage analytics or feature telemetry design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--page:#0a0a0a;--ink:#efefef;--soft:#aaa;
+  --bg:#121212;--card:#1e1e1e;--input:#2a2a2a;--elev:#333;
+  --t1:#fff;--t2:#ccc;--muted:#888;--faint:#666;--dim:#555;
+  --b:#333;--green:#4ade80;--blue:#5ab0ff;--amber:#fbbf24;--pink:#f472b6;--red:#f87171}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 Roboto,system-ui,sans-serif;overflow-x:clip}
+header.top{max-width:1240px;margin:0 auto;padding:28px 16px 8px}
+h1{font-size:34px;line-height:1.1;margin:0 0 8px;font-weight:700}
+.lede{color:var(--soft);max-width:70ch;margin:0}
+.sample{color:var(--faint);font-size:13px;margin-top:6px}
+.phones{max-width:1760px;margin:0 auto;padding:20px 16px;display:flex;flex-wrap:wrap;gap:28px 24px;justify-content:center}
+figure{margin:0;display:flex;flex-direction:column;gap:10px;align-items:center}
+figcaption{max-width:412px;color:var(--soft);font-size:14px;line-height:1.45}
+figcaption b{color:var(--ink)}
+.fit{width:calc(412px * var(--s,1));height:calc(915px * var(--s,1))}
+.phone{width:412px;height:915px;transform:scale(var(--s,1));transform-origin:top left;background:var(--bg);border-radius:28px;overflow:hidden;position:relative;outline:6px solid #262626;font-size:14px;color:var(--t1)}
+.sb{height:28px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;color:var(--t2);font-size:12px}
+.navbar{position:absolute;left:0;right:0;bottom:0;height:18px;display:flex;justify-content:center;align-items:center}
+.navbar i{width:110px;height:4px;border-radius:2px;background:#555}
+.bar{display:flex;align-items:center;gap:4px;padding:0 8px;height:48px}
+.ico{width:40px;height:40px;display:grid;place-items:center;color:var(--t1);font-size:20px}
+.bar .t{flex:1;font-size:17px;font-weight:700}
+.content{padding:0 16px;display:flex;flex-direction:column;gap:8px}
+.label{color:var(--faint);font-size:12px;font-weight:700;padding:12px 4px 2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:6px 12px;border-radius:16px;background:var(--input);color:var(--t2);font-size:13px;white-space:nowrap}
+.chip.on{background:var(--amber);color:#121212;font-weight:700}
+.sum{display:flex;gap:8px}
+.tile{flex:1;background:var(--card);border-radius:12px;padding:10px 12px}
+.tile b{display:block;font-size:22px;line-height:1.2}
+.tile span{color:var(--muted);font-size:12px}
+.list{background:var(--card);border-radius:12px;overflow:hidden}
+.row{display:flex;align-items:center;gap:10px;padding:9px 12px;border-top:1px solid #262626}
+.row:first-child{border-top:0}
+.row .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--input);font-size:15px;flex-shrink:0}
+.row .mid{flex:1}
+.row .nm{font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.row .nm span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .ct{flex-shrink:0;min-width:34px;text-align:right;font-weight:700;white-space:nowrap}
+.track{height:4px;background:#2a2a2a;border-radius:2px;margin-top:5px}
+.track i{display:block;height:100%;border-radius:2px;background:var(--amber)}
+.row .last{color:var(--muted);font-size:11px;margin-top:3px}
+.row.cold .nm span:first-child{color:var(--t2)}
+.row.cold .ct{color:var(--red);font-weight:500;font-size:12px}
+.tag{font-size:10px;padding:1px 6px;border-radius:8px;background:#333;color:var(--t2);margin-left:6px;vertical-align:1px}
+.settings .srow{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--card);border-radius:12px}
+.settings .srow b{flex:1;font-size:15px;font-weight:600;color:var(--ink)}
+.settings .srow.hi{outline:2px solid var(--amber)}
+.spark{display:flex;align-items:flex-end;gap:3px;height:70px;padding:8px 12px 6px;background:var(--card);border-radius:12px}
+.spark i{flex:1;background:var(--amber);border-radius:2px 2px 0 0;min-height:2px}
+.spark i.z{background:#333}
+.axis{display:flex;justify-content:space-between;color:var(--faint);font-size:11px;padding:0 4px}
+.kv{display:flex;justify-content:space-between;padding:10px 12px;border-top:1px solid #262626;font-size:14px}
+.kv:first-child{border-top:0}.kv span{color:var(--muted)}
+.note{color:var(--muted);font-size:12px;line-height:16px;padding:4px}
+section.plan{max-width:1000px;margin:0 auto;padding:12px 16px 48px}
+section.plan h2{font-size:24px;margin:24px 0 8px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.step{background:#161616;border-radius:12px;padding:14px 16px;border-left:3px solid var(--amber)}
+.step b{display:block;margin-bottom:4px}
+.step p{margin:0;color:var(--soft);font-size:15px}
+@media(max-width:900px){.phones{--s:.82}}
+@media(max-width:380px){.phones{--s:.72}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Feature usage</h1>
+  <p class="lede">A Settings screen that shows which parts of Recupero you actually use, counted on this phone and on the web, so you can see what to polish and what to drop. Counts stay in your own cloud sync, nothing goes anywhere else.</p>
+  <p class="sample">Numbers below are made up for the mockup.</p>
+</header>
+
+<div class="phones">
+
+<figure>
+<div class="fit"><div class="phone settings">
+  <div class="sb"><span>9:41</span><span>▮▮ 82%</span></div>
+  <div class="bar"><div class="ico">‹</div><div class="t">Settings</div></div>
+  <div class="content">
+    <div class="label">App</div>
+    <div class="srow"><span>📰</span><b>Patch notes</b><span style="color:var(--faint)">›</span></div>
+    <div class="srow hi"><span>📊</span><b>Feature usage</b><span style="color:var(--faint)">›</span></div>
+    <div class="srow"><span>☁️</span><b>Cloud sync</b><span style="color:var(--faint)">›</span></div>
+    <div class="srow"><span>⬇️</span><b>Export / import data</b><span style="color:var(--faint)">›</span></div>
+  </div>
+  <div class="navbar"><i></i></div>
+</div></div>
+<figcaption><b>1. Entry point.</b> A new Feature usage row in Settings, next to Patch notes. No new tab or bottom-nav item.</figcaption>
+</figure>
+
+<figure>
+<div class="fit"><div class="phone">
+  <div class="sb"><span>9:41</span><span>▮▮ 82%</span></div>
+  <div class="bar"><div class="ico">‹</div><div class="t">Feature usage</div></div>
+  <div class="content">
+    <div class="chips" id="range"></div>
+    <div class="chips" id="src"></div>
+    <div class="sum">
+      <div class="tile"><b>23</b><span>features used</span></div>
+      <div class="tile"><b>1,284</b><span>uses</span></div>
+      <div class="tile"><b>15</b><span>not used</span></div>
+    </div>
+    <div class="label">Most used</div>
+    <div class="list" id="top"></div>
+    <div class="label">Not used in 30 days</div>
+    <div class="list" id="cold"></div>
+  </div>
+  <div class="navbar"><i></i></div>
+</div></div>
+<figcaption><b>2. The list.</b> Range 7 days, 30 days or all time, and Phone, Web or both. Screens and actions are ranked by uses with a bar and when each was last used. Below that, the features you haven't touched in 30 days.</figcaption>
+</figure>
+
+<figure>
+<div class="fit"><div class="phone">
+  <div class="sb"><span>9:41</span><span>▮▮ 82%</span></div>
+  <div class="bar"><div class="ico">‹</div><div class="t">Timer screen</div></div>
+  <div class="content">
+    <div class="label">Opens per day, last 30 days</div>
+    <div class="spark" id="spark"></div>
+    <div class="axis"><span>20 Nov</span><span>Today</span></div>
+    <div class="label">Totals</div>
+    <div class="list">
+      <div class="kv"><span>Last 7 days</span><b>41</b></div>
+      <div class="kv"><span>Last 30 days</span><b>187</b></div>
+      <div class="kv"><span>All time</span><b>2,410</b></div>
+      <div class="kv"><span>Phone / web</span><b>162 / 25</b></div>
+      <div class="kv"><span>First used</span><b>3 Aug</b></div>
+      <div class="kv"><span>Last used</span><b>Today, 9:12 AM</b></div>
+    </div>
+    <div class="label">Actions on this screen</div>
+    <div class="list">
+      <div class="row"><div class="ic">▶️</div><div class="mid"><div class="nm"><span>Timer started</span><span class="ct">96</span></div><div class="track"><i style="width:100%"></i></div></div></div>
+      <div class="row"><div class="ic">⏸️</div><div class="mid"><div class="nm"><span>Timer paused</span><span class="ct">31</span></div><div class="track"><i style="width:32%"></i></div></div></div>
+    </div>
+    <p class="note">Only counts are kept: that a screen was opened or an action was done, never what you logged.</p>
+  </div>
+  <div class="navbar"><i></i></div>
+</div></div>
+<figcaption><b>3. One feature.</b> Tap a row to see its daily opens, totals, phone and web split, and the actions that belong to it.</figcaption>
+</figure>
+
+</div>
+
+<section class="plan">
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="step"><b>What's counted</b><p>Every screen you open (all 38, from one place in the app), plus key actions: log saved, timer started, check-in, task done, checklist run, measurement added.</p></div>
+    <div class="step"><b>How it's kept</b><p>A count per feature per day per device. No raw event log and nothing about what you logged. 180 days kept, older days folded into the all-time total.</p></div>
+    <div class="step"><b>Where it goes</b><p>Your existing cloud sync, one record per day per device, so phone and web add up without clashes. Same Firestore rules, no new service.</p></div>
+    <div class="step"><b>Offline</b><p>Counts go up on the device right away and sync later with everything else.</p></div>
+  </div>
+</section>
+
+<script>
+{
+const range=['7 days','30 days','All time'],src=['Phone','Web','Both'];
+document.getElementById('range').innerHTML=range.map((r,i)=>`<span class="chip${i==1?' on':''}">${r}</span>`).join('');
+document.getElementById('src').innerHTML=src.map((r,i)=>`<span class="chip${i==2?' on':''}">${r}</span>`).join('');
+const top=[['⏱️','Timer screen',187,'Today, 9:12 AM'],['🏠','Home',164,'Today, 9:30 AM'],['✍️','Log saved','action',152,'Today, 9:28 AM'],['✅','Task done','action',88,'Today, 8:02 AM'],['😊','Mood log',61,'Yesterday'],['📏','Body measurements',22,'17 Dec']];
+const max=187;
+document.getElementById('top').innerHTML=top.map(r=>{const a=r[2]==='action';const [ic,nm]=r;const n=a?r[3]:r[2];const last=a?r[4]:r[3];return `<div class="row"><div class="ic">${ic}</div><div class="mid"><div class="nm"><span>${nm}${a?'<span class="tag">action</span>':''}</span><span class="ct">${n}</span></div><div class="track"><i style="width:${Math.round(n/max*100)}%"></i></div><div class="last">Last used ${last}</div></div></div>`}).join('');
+const cold=[['🧹','Tidiness','41 days ago'],['🗺️','Saved places','2 months ago'],['🛒','Shop','Never']];
+document.getElementById('cold').innerHTML=cold.map(([ic,nm,l])=>`<div class="row cold"><div class="ic">${ic}</div><div class="mid"><div class="nm"><span>${nm}</span><span class="ct">${l}</span></div></div></div>`).join('')+'<div class="row"><div class="mid" style="color:var(--muted);font-size:13px">12 more ›</div></div>';
+const d=[4,6,5,0,7,9,6,5,8,3,0,6,7,9,8,6,5,7,10,8,6,4,7,9,6,5,8,7,6,5];
+document.getElementById('spark').innerHTML=d.map(v=>`<i class="${v?'':'z'}" style="height:${v?v*10:3}%"></i>`).join('');
+}
+</script>
+</body>
+</html>

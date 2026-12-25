@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recupero journal mockup</title>
+<meta name="claude:search" content="A dark, working phone mockup of a journal screen for a habit tracker app, in the spirit of 750words. You can type in it: Markdown is styled as you write, square brackets become a checkbox, and @ links or creates a task, behavior or person. A second phone shows the same items in the rest of the app, and a list of design choices with defaults sits below.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--page:#0a0a0a;--ink:#efefef;--soft:#aaa;--bg:#121212;--card:#1e1e1e;--input:#2a2a2a;--elev:#333;
+--t1:#fff;--t2:#ccc;--muted:#8f8f8f;--faint:#777;--b:#333;--green:#4ade80;--amber:#fbbf24;--pink:#f472b6;--blue:#89ddff;--red:#f87171;--orange:#fb923c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 "Google Sans",Roboto,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+header.top,main{max-width:1240px;margin:0 auto;padding-inline:16px}
+header.top{padding-top:28px}
+h1{font-size:34px;line-height:1.1;margin:0 0 8px;font-weight:700}
+h2{font-size:24px;line-height:1.2;margin:40px 0 10px}
+.lede{color:var(--soft);max-width:68ch;margin:0}
+.try{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;align-items:center}
+.pill{background:#1b1b1b;border:1px solid #333;border-radius:22px;min-height:44px;padding:0 16px;font-size:14px;font-weight:500;color:var(--t2)}
+.pill:hover{border-color:#666}
+.pill.main{background:var(--ink);color:#111;border-color:var(--ink);display:none}
+@media(pointer:coarse){.pill.main{display:inline-block}}
+.sample{color:var(--faint);font-size:13px;margin:10px 0 0}
+.phones{max-width:1240px;margin:0 auto;padding:22px 16px 0;display:flex;flex-wrap:wrap;gap:32px 48px;justify-content:center}
+figure{margin:0;width:412px;max-width:100%}
+figcaption{color:var(--soft);font-size:14px;line-height:1.45;margin-bottom:12px;min-height:60px}
+figcaption b{color:var(--ink)}
+.phone{width:100%;height:915px;background:var(--bg);border-radius:30px;overflow:hidden;position:relative;outline:6px solid #262626;font-size:14px;color:var(--t1);display:flex;flex-direction:column}
+@media(max-width:460px){.phone{height:780px;outline-width:3px;border-radius:22px}}
+.sb{height:28px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 22px;color:var(--t2);font-size:12px}
+.hd{display:flex;align-items:center;flex:none;padding:4px 8px;gap:2px}
+.ib{width:44px;height:44px;display:grid;place-items:center;color:var(--t1);border-radius:10px;flex:none}
+.ib:hover{background:#222}.ib:disabled{opacity:.3}
+.hd .date{flex:1;text-align:center;font-weight:700;font-size:18px;white-space:nowrap}
+.hd .date small{display:block;font-weight:400;font-size:12px;color:var(--muted);line-height:1.2}
+.prog{flex:none;padding:4px 16px 10px;display:grid;gap:7px}
+.track{height:8px;border-radius:4px;background:var(--input);position:relative}
+.track i{position:absolute;inset:0 auto 0 0;background:var(--blue);border-radius:4px;transition:width .25s}
+.track.goal i{background:var(--green)}
+.track s{position:absolute;top:-3px;width:2px;height:14px;background:#666}
+.pl{display:flex;gap:10px;align-items:baseline;font-size:13px;color:var(--muted);white-space:nowrap}
+.pl b{color:var(--t1);font-size:16px}
+.pl .r{margin-left:auto;overflow:hidden;text-overflow:ellipsis}
+.stars{letter-spacing:1px;color:#3f3f3f}.stars .on{color:var(--amber)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;overflow:hidden;transition:max-height .2s;max-height:60px}
+.typing .week{max-height:0;margin-top:-7px}
+.week button{display:grid;gap:3px;justify-items:center;font-size:11px;color:var(--muted)}
+.week span{width:100%;height:30px;border-radius:7px;background:var(--input);position:relative;overflow:hidden;border:1px solid transparent}
+.week span i{position:absolute;inset:auto 0 0 0;background:#3b6675}
+.week .full i{background:#24603c}
+.week .sel{color:var(--t1)}.week .sel span{border-color:#aaa}
+#ed{flex:1;min-height:0;overflow:hidden;position:relative}
+#ed .cm-editor{height:100%;background:transparent}
+#ed .cm-editor.cm-focused{outline:none}
+#ed .cm-editor .cm-scroller{font-family:inherit;font-size:16px;line-height:1.6;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
+#ed .cm-editor .cm-content{padding:6px 16px 60px;caret-color:var(--blue);color:#e9e9e9}
+#ed .cm-editor .cm-line{padding:1px 0}
+#ed .cm-editor .cm-placeholder{color:#777}
+.L1{font-size:24px;font-weight:700;line-height:1.35}.L2{font-size:20px;font-weight:700}.L3{font-size:17px;font-weight:700}
+#ed .Lq{border-left:3px solid #555;padding-left:12px;color:#bbb}
+#ed .Li{padding-left:30px;text-indent:-30px}
+.Li>*{text-indent:0}
+.done{color:#8a8a8a;text-decoration:line-through}
+.mk{color:#777;font-weight:400}
+.sb1{font-weight:700;color:#fff}.si{font-style:italic}.ss{text-decoration:line-through}.sc{font-family:ui-monospace,monospace;font-size:.88em;background:var(--input);border-radius:4px;padding:1px 4px}
+.box{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;border:2px solid #666;margin-right:8px;vertical-align:-5px;cursor:pointer;position:relative;color:#000}
+.box::after{content:"";position:absolute;inset:-12px -10px -12px -14px}
+.box.on{background:var(--green);border-color:var(--green)}
+.box svg{width:15px;height:15px;stroke-width:3.4;visibility:hidden}.box.on svg{visibility:visible}
+.bul{display:inline-block;width:30px;text-align:center;color:#999}
+.chip{border-radius:7px;padding:2px 7px;cursor:pointer;box-decoration-break:clone;-webkit-box-decoration-break:clone;text-decoration:none;font-weight:500}
+.chip.person{background:#3d2032;color:#fbcfe3}.chip.task{background:#173524;color:#bbf7d0}.chip.behavior{background:#392c0d;color:#fde28e}
+.chip.tag{font-size:12px;padding:2px 7px;margin-left:2px;white-space:nowrap}
+.ctx{flex:none;display:flex;gap:8px;padding:6px 10px;background:#1a1a1a;border-top:1px solid #2b2b2b;align-items:center;font-size:13px;overflow-x:auto;scrollbar-width:none;color:var(--muted);white-space:nowrap}
+.ctx button{background:#173524;color:#bbf7d0;border-radius:18px;min-height:36px;padding:0 14px;font-weight:500;flex:none;max-width:230px;overflow:hidden;text-overflow:ellipsis}
+.ctx button.q{background:var(--input);color:var(--t2)}
+.pick{flex:none;max-height:246px;overflow-y:auto;background:#1a1a1a;border-top:1px solid #2b2b2b;scrollbar-width:thin}
+.pick .row{display:flex;width:100%;align-items:center;gap:10px;min-height:44px;padding:0 14px;text-align:left}
+.pick .row.sel,.pick .row:hover{background:#262626}
+.pick .em{width:24px;text-align:center;font-size:17px}
+.pick .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pick .hi{color:var(--muted);font-size:12px;white-space:nowrap}
+.mkrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 14px 10px;border-top:1px solid #2b2b2b}
+.mkrow p{margin:0;width:100%;color:var(--t2);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mkrow button{flex:1;min-height:40px;border-radius:10px;font-size:13px;font-weight:500;white-space:nowrap}
+.bar{flex:none;height:50px;display:flex;align-items:center;background:#1e1e1e;border-top:1px solid #2b2b2b;padding:0 4px}
+.bar button{flex:1;height:46px;display:grid;place-items:center;border-radius:10px;color:var(--t2);font-weight:700;font-size:17px}
+.bar button:hover{background:#2a2a2a}
+.bar .a{color:var(--green)}.bar .l{color:var(--pink)}
+.kb{flex:none;height:0;background:#17181a;overflow:hidden;display:grid;gap:7px;padding:0 5px;transition:height .18s;align-content:center}
+.kb.show{height:246px}
+.kb div{display:flex;gap:5px;justify-content:center}
+.kb span{flex:1;max-width:37px;height:44px;border-radius:7px;background:#34363a;display:grid;place-items:center;font-size:17px;color:#e6e6e6}
+.kb .w{max-width:54px;background:#26282b;font-size:13px}.kb .sp{max-width:210px;flex:5;font-size:12px;color:#888}
+.toast{position:absolute;left:16px;right:16px;top:150px;background:#2b2b2b;border:1px solid #444;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.4;box-shadow:0 8px 24px #0009;opacity:0;transform:translateY(-8px);transition:.2s;pointer-events:none;z-index:5}
+.toast.show{opacity:1;transform:none}
+.sheet{position:absolute;inset:auto 0 0 0;background:#232323;border-radius:18px 18px 0 0;padding:18px 16px 24px;box-shadow:0 -10px 30px #000a;display:none;gap:12px;z-index:6}
+.sheet.show{display:grid}
+.sheet h3{margin:0;font-size:18px}.sheet p{margin:-8px 0 0;color:var(--muted);font-size:13px}
+.sheet div{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.sheet button{background:var(--elev);border-radius:12px;min-height:46px;font-weight:500}
+.sheet .go{background:#fff;color:#111}
+.scr{flex:1;overflow-y:auto;padding:0 16px 16px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin}
+.ttl{font-size:26px;font-weight:700;padding:10px 0 4px}
+.card{background:var(--card);border:1px solid var(--b);border-radius:12px;padding:12px;display:grid;gap:8px;text-align:left;width:100%}
+.new{border-color:#4d7f90}
+.badge{font-size:12px;color:#0a1a20;background:var(--blue);border-radius:6px;padding:1px 7px;font-weight:700;margin-left:auto}
+.line{display:flex;align-items:center;gap:10px}
+.line b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sub{color:var(--muted);font-size:13px;line-height:1.45}
+.sub.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbl{color:var(--muted);font-size:13px;font-weight:700;padding:8px 4px 0}
+.ghost{background:none;border-style:dashed;color:var(--faint);font-size:13px}
+.trow{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--b);border-radius:12px;padding:12px}
+.trow .box{margin:0;vertical-align:0;flex:none;width:26px;height:26px}
+.trow .d{text-decoration:line-through;color:var(--muted)}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:110px;align-items:end;position:relative;font-size:11px;color:var(--muted);text-align:center}
+.bars div{display:grid;align-items:end;height:100%;grid-template-rows:1fr auto;gap:3px}
+.bars i{display:block;background:#3b6675;border-radius:4px 4px 0 0}.bars .full i{background:var(--green)}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+.pp{width:78px;flex:none;background:var(--card);border:1px solid var(--b);border-radius:12px;padding:10px 6px;display:grid;justify-items:center;gap:2px;font-size:13px;font-weight:500}
+.pp.sel{border-color:var(--pink)}.pp span{font-size:24px;line-height:1.3}.pp small{font-size:11px;color:var(--muted)}
+.men{display:grid;gap:2px;padding:10px 0;border-top:1px solid #2d2d2d;text-align:left;width:100%}
+.nav{flex:none;margin:0 16px 14px;background:var(--card);border:1px solid var(--b);border-radius:14px;padding:4px;display:grid;grid-template-columns:repeat(5,1fr)}
+.nav button{height:50px;border-radius:10px;display:grid;justify-items:center;align-content:center;gap:3px;font-size:11px;color:#8a8a8a;font-weight:500}
+.nav button.on{background:var(--input);color:#fff}.nav svg{width:21px;height:21px}
+.nav button em{font-style:normal}
+.choices{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.choice{background:#161616;border:1px solid #2c2c2c;border-radius:14px;padding:16px;display:grid;gap:8px;align-content:start;margin:0}
+.choice legend{float:left;font-weight:700;font-size:17px;line-height:1.3;padding:0}
+.opt{display:grid;grid-template-columns:28px 1fr;gap:10px;text-align:left;border:1px solid #2c2c2c;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45;color:var(--soft);cursor:pointer;clear:both}
+.opt b{color:var(--ink);font-weight:500}
+.opt:has(:checked){border-color:var(--blue);background:#14252b}
+.opt:has(:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt u{text-decoration:none;font-weight:700;color:var(--muted)}.opt:has(:checked) u{color:var(--blue)}
+.def{color:var(--blue);font-size:13px}
+.live{font-size:13px;color:var(--muted);margin:0}
+.picks{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#14252b;border-radius:14px;padding:14px 16px;margin-top:12px}
+.picks output{flex:1 1 260px;font-weight:500}
+.cols{display:grid;gap:12px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.cols ul{margin:0;padding-left:18px;color:var(--t2)}.cols li{margin:6px 0;max-width:62ch}.cols b{color:var(--ink)}
+.cols h3{font-size:17px;margin:0 0 4px}
+main{padding-bottom:70px}
+main a{color:var(--blue)}
+code{font-family:ui-monospace,monospace;font-size:.88em;background:#222;border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+#leave{display:none}
+body.solo{overflow:hidden}
+body.solo #p1{position:fixed;inset:0 0 auto 0;height:var(--h,56vh);z-index:50;border-radius:0;outline:0;width:100%}
+body.solo #p1 .sb,body.solo .kb{display:none}
+body.solo::before{content:"";position:fixed;inset:0;background:#0a0a0a;z-index:49}
+body.solo #leave{display:block;position:fixed;z-index:51;left:50%;bottom:16px;transform:translateX(-50%)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+<h1>Journal</h1>
+<p class="lede">One page a day, aiming for 750 words. Type in the left phone: Markdown is styled as you write, <code>[ ]</code> and a space make a checkbox, and <code>@</code> links or creates a task, behavior or person. The right phone is the rest of Recupero, and it follows along.</p>
+<div class="try">
+<button class="pill main" id="solo">Write on this phone</button>
+<button class="pill" id="jEmpty">Empty page</button>
+<button class="pill" id="jSample">Sample page</button>
+<button class="pill" id="j748">Almost at 750</button>
+</div>
+<p class="sample">All names, tasks and entries are made up, and the text on past days repeats. Nothing you type here is saved.</p>
+</header>
+
+<section class="phones">
+<figure>
+<figcaption><b>The Journal screen.</b> Tap a checkbox to tick it, and tap a colored name to open or unlink it. The bar above the keyboard has what is slow to type on a phone.</figcaption>
+<div class="phone" id="p1">
+<div class="sb"><span>9:41</span><span>82%</span></div>
+<div class="hd"><button class="ib" id="prev" aria-label="Previous day"></button><div class="date" id="date"></div><button class="ib" id="next" aria-label="Next day"></button></div>
+<div class="prog"><div class="pl"><span><b id="wc">0</b> <span id="goalT"></span></span><span class="stars" id="stars"></span><span class="r" id="meta"></span></div>
+<div class="track" id="track"><i></i><s id="tick"></s></div><div class="week" id="week"></div></div>
+<div id="ed"></div>
+<div class="pick" id="pick" hidden></div>
+<div class="ctx" id="ctx" hidden></div>
+<div class="bar" id="bar"></div>
+<div class="kb" id="kb" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="sheet" id="sheet"></div>
+</div>
+</figure>
+<figure>
+<figcaption><b>The rest of the app.</b> Use its tabs. Journal parts are marked New. Cravings has your people, with each day you mentioned them.</figcaption>
+<div class="phone" id="p2">
+<div class="sb"><span>9:41</span><span>82%</span></div>
+<div class="scr" id="scr"></div>
+<div class="nav" id="nav"></div>
+</div>
+</figure>
+</section>
+<button class="pill" id="leave" style="background:#efefef;color:#111">Back to the mockup</button>
+
+<main>
+<h2>Eight choices</h2>
+<p class="lede">A is what I suggest in each. Choices 1, 2 and 4 change the phones above right away.</p>
+<div class="choices" id="choices" style="margin-top:14px"></div>
+<div class="picks"><output id="picks"></output><button class="pill" id="copy">Copy my picks</button><button class="pill" id="send" hidden>Send to Claude</button><span id="note" class="live" role="status"></span></div>
+
+<h2>What comes from 750words</h2>
+<div class="cols">
+<div><h3>Kept</h3><ul>
+<li><b>750 words a day,</b> with a first reward at 100. Their FAQ gives 1 point from 100 words and 2 from 750, shown here as one and two stars.</li>
+<li><b>Days in a row</b> count from 100 words, so a short day still keeps the streak.</li>
+<li><b>One blank page per day.</b> No titles or tags, and it saves as you type.</li>
+<li><b>Markdown,</b> and opening any past day.</li>
+<li><b>Time and words</b> for each day, in Stats.</li></ul></div>
+<div><h3>Changed or left out</h3><ul>
+<li><b>Styled while you write.</b> Theirs formats an entry after midnight.</li>
+<li><b>The day ends at your own cutoff hour</b> in Settings, not at midnight.</li>
+<li><b>No mood guessing from your words.</b> Their FAQ says that part isn't very trustworthy, and Recupero already has your mood logs.</li>
+<li><b>No points table with other people,</b> and no animal badges.</li>
+<li><b>Lines like <code>SLEEP: 7</code></b> that they track as numbers could come later.</li></ul></div>
+</div>
+<p class="sample">From the 750words <a href="https://750words.com/faq">FAQ</a> and <a href="https://site.750words.com">welcome page</a>, read 24 Dec 2026.</p>
+
+<h2>How it would work underneath</h2>
+<div class="cols">
+<div><h3>Links</h3><ul>
+<li>Each link points at the item itself, so renaming a task or person updates the page. If the item is deleted, the name you wrote stays, in grey.</li>
+<li>A checkbox tied to a task ticks both ways: here and on the Tasks tab.</li>
+<li>If the words match a task you already have, the button offers to link that one before making a second.</li>
+<li>Private behaviors stay out of the list while Hide private behaviors is on.</li>
+<li>Mentioning someone doesn't count as contact, so it won't refill Social.</li></ul></div>
+<div><h3>Your text</h3><ul>
+<li>Sync today keeps one device's text when phone and web both changed it. Journal pages get their own rule that keeps both versions.</li>
+<li>Pages are stored by month, since Android limits how big one saved item can be (about 2 MB).</li>
+<li>The journal is added to Export data, as Markdown you can read anywhere.</li>
+<li>Usage stats only ever say that the screen was opened, never what you wrote.</li>
+<li>The stored rules let only your own account read your data. The text itself isn't scrambled, so whoever runs the Firebase project could read it.</li></ul></div>
+</div>
+</main>
+
+<script src="codemirror-lib.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const svg = (d, s = 22) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true">${d}</svg>`;
+const I = {
+  left:'<path d="M15 5l-7 7 7 7"/>', right:'<path d="M9 5l7 7-7 7"/>', check:'<path d="M5 12.5l4.5 4.5L19 7"/>',
+  box:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.2l2.6 2.6 4.6-5"/>',
+  at:'<circle cx="12" cy="12" r="3.6"/><path d="M15.6 8.4v4.8c0 3.2 4.9 2.8 4.9-1.2A8.5 8.5 0 1 0 17 18.8"/>',
+  list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01" stroke-width="3"/>',
+  quote:'<path d="M5 5v14M10 8h10M10 12h10M10 16h6"/>', undo:'<path d="M8 5L4 9l4 4"/><path d="M4 9h10a5 5 0 0 1 0 10h-4"/>',
+  down:'<path d="M5 9l7 7 7-7"/>', eye:'<path d="M2 12s4-6.5 10-6.5S22 12 22 12s-4 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/>',
+  flame:'<path d="M12 3c1 4 5.5 6 5.5 11a5.5 5.5 0 0 1-11 0c0-2.2 1.2-3.6 2.3-4.8C10 8 11.800 6 12 3z"/>',
+  repeat:'<path d="M4 11V9a3 3 0 0 1 3-3h12l-3-3M20 13v2a3 3 0 0 1-3 3H5l3 3"/>',
+  cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>', ok:'<circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16 9.600"/>'
+};
+
+/* ---------- made-up data ---------- */
+const EMO = {task:'✅', behavior:'⏱️', person:'🧑'}, KIND = {task:'Task', behavior:'Behavior', person:'Person'};
+const DAYS = ['2026-12-18','2026-12-19','2026-12-20','2026-12-21','2026-12-22','2026-12-23','2026-12-24'];
+const TODAY = DAYS[6];
+const fmtDay = d => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'});
+const POOL = [
+ 'Woke up before the alarm and lay there for a while listening to the street. It was one of those mornings where nothing is wrong and still nothing starts. I got up when the light reached the desk.',
+ 'Lunch with [Alex](rec:person/p1) went long. We talked about the trip and how neither of us wants to plan it, so we agreed to pick one place each and stop there.',
+ 'The part of the day I like best is the hour after dinner. I keep giving it to my phone. I want to try leaving the phone in the kitchen for a week and see what I do with the time instead.',
+ 'I finished the thing I was avoiding and it took twenty minutes. That is always the lesson and I never remember it. Maybe the trick is to write down how long it took, next to how long I was afraid it would take.',
+ 'It rained in the afternoon and I went for a [Walk](rec:behavior/b2) anyway. Wet shoes, good mood. I should notice that more often: the weather is almost never the reason.',
+ 'Called [Chris](rec:person/p2) in the evening. We mostly laughed about old jokes. I felt lighter after, and I had nearly skipped it because I was tired.',
+ 'Tomorrow I want a slower start. Water, window open, ten minutes here, and only then the list. If the list comes first it eats the whole morning.'];
+const pages = n => { const out = []; for (let i = 0; words(out.join(' ')) < n; i++) out.push(POOL[(i + n) % POOL.length]); return out.join('\n\n'); };
+const SAMPLE = `# Thursday
+Slept badly, but coffee with [Alex](rec:person/p1) helped. We moved the table closer to the window, so the desk gets the morning light now.
+
+Things I keep putting off:
+- [ ] Call the dentist
+- [ ] Buy rice and eggs [task](rec:task/t1)
+- [ ] [Running](rec:behavior/b1)
+
+I think I skip the run when I decide about it in the evening. **Shoes by the door** might be enough. I'll try it for three days and look at it again on Sunday.
+
+> Decide once, in the morning.
+
+`;
+let db, docs, day, pref = {box:'A', tick:'A', goal:750}, mins = 6, tab = 'Tasks', person = 'p1', nid = 1;
+function fresh() {
+  db = {task:[{id:'t1',name:'Buy rice and eggs',due:'Today'},{id:'t2',name:'Renew library card',due:'Today'},{id:'t3',name:'Send the signed form',due:'Tomorrow'}],
+    behavior:[{id:'b1',name:'Running',icon:'🏃',last:'3 days ago'},{id:'b2',name:'Walk',icon:'🚶',last:'yesterday'},{id:'b3',name:'Reading',icon:'📖',last:'yesterday'},{id:'b4',name:'Stretching',icon:'🤸',last:'5 days ago'}],
+    person:[{id:'p1',name:'Alex',icon:'👩',last:'today'},{id:'p2',name:'Chris',icon:'🧑',last:'2 days'},{id:'p3',name:'Robin',icon:'👧',last:'9 days'}]};
+}
+const find = (type, id) => db[type].find(x => x.id === id);
+
+/* ---------- text rules ---------- */
+const LINK = /\[([^\]\n]*)\]\(rec:(task|behavior|person)\/([\w-]+)\)/g;
+const BOX = /^(\s*)(?:[-*] )?\[([ xX]?)\] /;
+const links = s => [...s.matchAll(LINK)].map(m => ({at:m.index, len:m[0].length, label:m[1], type:m[2], id:m[3], tag:m[2] === 'task' && m[1] === 'task'}));
+const plain = s => s.replace(BOX, '').replace(LINK, (m, l, t) => t === 'task' && l === 'task' ? '' : l).replace(/^(#{1,3}|>|[-*]|\d+\.) /, '').replace(/[*_~`]/g, '').trim();
+function words(s) { return (s.split('\n').map(plain).join('\n').match(/[\p{L}\p{N}][\p{L}\p{N}\p{M}'’-]*/gu) || []).length; }
+const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase().trim();
+const boxLink = s => links(s).find(l => l.type !== 'person');
+
+/* ---------- the editor ---------- */
+const {EditorState, StateEffect, Prec, EditorView, ViewPlugin, Decoration, WidgetType, keymap, placeholder, history, historyKeymap, defaultKeymap, undo} = CM;
+const refresh = StateEffect.define();
+class Box extends WidgetType {
+  constructor(on) { super(); this.on = on; }
+  eq(o) { return o.on === this.on; }
+  toDOM(v) {
+    const e = document.createElement('span');
+    e.className = 'box' + (this.on ? ' on' : ''); e.innerHTML = svg(I.check);
+    e.setAttribute('role', 'checkbox'); e.setAttribute('aria-checked', this.on);
+    e.onmousedown = ev => ev.preventDefault();
+    e.onclick = () => toggleLine(v, v.posAtDOM(e));
+    return e;
+  }
+  ignoreEvent() { return true; }
+}
+class Bullet extends WidgetType {
+  eq() { return true; }
+  toDOM() { const e = document.createElement('span'); e.className = 'bul'; e.textContent = '•'; return e; }
+}
+class Chip extends WidgetType {
+  constructor(l) { super(); const it = find(l.type, l.id); this.l = l; this.text = l.tag ? (it ? (it.done ? '✓ Done' : '✅ ' + it.due) : 'Deleted') : (it ? it.name : l.label); this.gone = !it; this.icon = it && it.icon || EMO[l.type]; }
+  eq(o) { return o.text === this.text && o.l.id === this.l.id && o.l.tag === this.l.tag && o.gone === this.gone; }
+  toDOM(v) {
+    const e = document.createElement('span');
+    e.className = `chip ${this.l.type}${this.l.tag ? ' tag' : ''}`; if (this.gone) e.style.cssText = 'background:#2a2a2a;color:#999';
+    e.textContent = this.l.tag ? this.text : `${this.icon} ${this.text}`;
+    e.onmousedown = ev => ev.preventDefault();
+    e.onclick = () => openSheet(this.l, v.posAtDOM(e));
+    return e;
+  }
+  ignoreEvent() { return true; }
+}
+const INLINE = [[/\*\*([^*\n]+)\*\*/g, 2, 'sb1'], [/(?<![*\w])\*([^*\s][^*\n]*)\*(?!\*)/g, 1, 'si'], [/(?<![_\w])_([^_\n]+)_(?!\w)/g, 1, 'si'], [/~~([^~\n]+)~~/g, 2, 'ss'], [/`([^`\n]+)`/g, 1, 'sc']];
+function decorate(view) {
+  const out = [], atoms = [], {state} = view, sel = state.selection.main, hide = Decoration.replace({});
+  const near = (a, b) => view.hasFocus && sel.from <= b && sel.to >= a;
+  for (const {from, to} of view.visibleRanges) for (let p = from; p <= to;) {
+    const line = state.doc.lineAt(p), t = line.text, s = line.from; p = line.to + 1;
+    const used = [], rep = (a, b, d) => { out.push(d.range(s + a, s + b)); atoms.push(d.range(s + a, s + b)); used.push([a, b]); };
+    const ls = links(t); let m;
+    if ((m = t.match(BOX))) {
+      const l = boxLink(t), it = l && find(l.type, l.id);
+      const on = l && l.type === 'task' && it ? !!it.done : /x/i.test(m[2]);
+      out.push(Decoration.line({class:'Li'}).range(s));
+      rep(m[1].length, m[0].length, Decoration.replace({widget:new Box(on)}));
+      const cut = ls.find(x => x.tag); const end = cut ? t.slice(0, cut.at).trimEnd().length : t.length;
+      if (on && end > m[0].length) out.push(Decoration.mark({class:'done'}).range(s + m[0].length, s + end));
+    } else if ((m = t.match(/^(\s*)[-*] /))) {
+      out.push(Decoration.line({class:'Li'}).range(s)); rep(m[1].length, m[0].length, Decoration.replace({widget:new Bullet()}));
+    } else if ((m = t.match(/^(#{1,3}) /))) {
+      out.push(Decoration.line({class:'L' + m[1].length}).range(s));
+      if (near(s, line.to)) out.push(Decoration.mark({class:'mk'}).range(s, s + m[0].length)); else out.push(hide.range(s, s + m[0].length));
+      used.push([0, m[0].length]);
+    } else if ((m = t.match(/^> ?/))) {
+      out.push(Decoration.line({class:'Lq'}).range(s));
+      if (!near(s, line.to)) out.push(hide.range(s, s + m[0].length)); used.push([0, m[0].length]);
+    }
+    for (const l of ls) rep(l.at, l.at + l.len, Decoration.replace({widget:new Chip(l)}));
+    const free = (a, b) => !used.some(u => a < u[1] && b > u[0]);
+    for (const [re, n, cls] of INLINE) for (const x of t.matchAll(re)) {
+      const a = x.index, b = a + x[0].length;
+      if (!free(a, a + n) || !free(b - n, b)) continue;
+      out.push(Decoration.mark({class:cls}).range(s + a + n, s + b - n));
+      if (near(s + a, s + b)) out.push(Decoration.mark({class:'mk'}).range(s + a, s + a + n), Decoration.mark({class:'mk'}).range(s + b - n, s + b));
+      else out.push(hide.range(s + a, s + a + n), hide.range(s + b - n, s + b));
+      used.push([a, a + n], [b - n, b]);
+    }
+  }
+  return {deco:Decoration.set(out, true), atoms:Decoration.set(atoms, true)};
+}
+const live = ViewPlugin.fromClass(class {
+  constructor(v) { Object.assign(this, decorate(v)); }
+  update(u) { if (u.docChanged || u.selectionSet || u.viewportChanged || u.focusChanged || u.transactions.some(t => t.effects.some(e => e.is(refresh)))) Object.assign(this, decorate(u.view)); }
+}, {decorations:p => p.deco, provide:p => EditorView.atomicRanges.of(v => v.plugin(p)?.atoms || Decoration.none)});
+
+/** Enter keeps a checklist, list or quote going, and leaves it on an empty line. */
+function enter(v) {
+  if (pickOpen) return choose(pickSel);
+  const {head, empty} = v.state.selection.main, line = v.state.doc.lineAt(head);
+  if (!empty) return false;
+  const m = line.text.match(BOX) || line.text.match(/^(\s*)([-*]|\d+\.|>) /);
+  if (!m || head < line.from + m[0].length) return false;
+  if (!line.text.slice(m[0].length).trim()) { v.dispatch({changes:{from:line.from, to:line.to}, userEvent:'delete'}); return true; }
+  const next = BOX.test(line.text) ? m[1] + '- [ ] ' : /\d/.test(m[2]) ? `${m[1]}${parseInt(m[2]) + 1}. ` : m[0];
+  v.dispatch({changes:{from:head, insert:'\n' + next}, selection:{anchor:head + 1 + next.length}, scrollIntoView:true, userEvent:'input'});
+  return true;
+}
+const move = d => () => { if (!pickOpen) return false; pickSel = (pickSel + d + pickItems.length) % Math.max(1, pickItems.length); drawPick(); return true; };
+const keys = Prec.highest(keymap.of([{key:'Enter', run:enter}, {key:'Tab', run:() => pickOpen && choose(pickSel)}, {key:'ArrowDown', run:move(1)}, {key:'ArrowUp', run:move(-1)},
+  {key:'Escape', run:() => { if (!pickOpen) return false; dismissed = pickFrom; closePick(); return true; }}, {key:'Mod-b', run:v => wrap(v, '**')}, {key:'Mod-i', run:v => wrap(v, '*')}]));
+let lastLine = 1;
+const watch = EditorView.updateListener.of(u => {
+  if (u.docChanged) { docs[day] = u.state.doc.toString(); typed(); }
+  if (u.focusChanged) { $('p1').classList.toggle('typing', u.view.hasFocus); $('kb').classList.toggle('show', u.view.hasFocus && !matchMedia('(pointer:coarse)').matches); }
+  if (u.docChanged || u.selectionSet || u.focusChanged) {
+    const n = u.state.doc.lineAt(u.state.selection.main.head).number;
+    if (pref.box === 'B' && n !== lastLine && !(u.docChanged && n < lastLine)) { const k = lastLine; setTimeout(() => autoTask(k)); }
+    lastLine = n; lookForAt(); drawCtx(); drawProgress(); if (u.docChanged) draw2();
+  }
+});
+const view = new EditorView({parent:$('ed'), state:make('')});
+function make(doc) {
+  return EditorState.create({doc, selection:{anchor:doc.length}, extensions:[keys, history(), keymap.of([...historyKeymap, ...defaultKeymap]), EditorView.lineWrapping, live, watch,
+    placeholder('Write whatever is on your mind.'), EditorView.contentAttributes.of({'aria-label':'Journal page', autocapitalize:'sentences', spellcheck:'true', autocorrect:'on'})]});
+}
+
+/* ---------- checkboxes, tasks and links ---------- */
+function toggleLine(v, pos) {
+  const line = v.state.doc.lineAt(pos), m = line.text.match(BOX); if (!m) return;
+  const l = boxLink(line.text), it = l && find(l.type, l.id), on = it && l.type === 'task' ? !it.done : !/x/i.test(m[2]);
+  if (it && l.type === 'task') { it.done = on; toast(on ? `<b>${esc(it.name)}</b> is done on Tasks too.` : `<b>${esc(it.name)}</b> is open again.`); }
+  if (it && l.type === 'behavior' && pref.tick === 'A') {
+    if (on) { it.old = it.last; it.last = 'just now'; } else it.last = it.old || it.last;
+    toast(on ? `Logged <b>${esc(it.name)}</b>. Untick to remove the log.` : `Removed the <b>${esc(it.name)}</b> log.`);
+  }
+  v.dispatch({changes:{from:line.from, to:line.from + m[0].length, insert:`${m[1]}- [${on ? 'x' : ' '}] `}});
+  sync();
+}
+/** Ticks in the text follow their task, on every day's page. */
+function sync() {
+  const fix = s => s.split('\n').map(t => { const l = BOX.test(t) && boxLink(t), it = l && l.type === 'task' && find('task', l.id); return it ? t.replace(BOX, (m, i) => `${i}- [${it.done ? 'x' : ' '}] `) : t; }).join('\n');
+  for (const d in docs) if (d !== day) docs[d] = fix(docs[d]);
+  const now = view.state.doc.toString(), next = fix(now), a = now.split('\n'), b = next.split('\n'), changes = []; let at = 0;
+  a.forEach((t, i) => { if (t !== b[i]) changes.push({from:at, to:at + t.match(BOX)[0].length, insert:b[i].match(BOX)[0]}); at += t.length + 1; });
+  view.dispatch({changes, effects:refresh.of(null)}); draw2(); drawCtx();
+}
+function add(type, name) { const it = {id:'n' + nid++, name, fresh:true, icon:{person:'🧑', behavior:'⏱️'}[type], due:'Today', last:type === 'person' ? 'never' : 'not yet'}; db[type].push(it); return it; }
+const canTask = t => BOX.test(t) && !boxLink(t) && plain(t);
+function taskFrom(line, it) {
+  const name = plain(line.text), made = !it; it = it || add('task', name);
+  const gap = /\s$/.test(line.text) ? '' : ' ';
+  const tag = `${gap}[task](rec:task/${it.id})`, {head} = view.state.selection.main;
+  view.dispatch({changes:{from:line.to, insert:tag}, ...(head >= line.from && head <= line.to ? {selection:{anchor:line.to + tag.length}} : {})}); sync();
+  toast(made ? `<b>${esc(name)}</b> is on your Tasks for today.` : `Linked to your task <b>${esc(it.name)}</b>.`); show2('Tasks');
+}
+function autoTask(n) { if (n <= view.state.doc.lines) { const l = view.state.doc.line(n); if (canTask(l.text)) taskFrom(l, match(l.text)); } }
+/** An open task with the same words, or one that holds them. */
+function match(text) { const a = norm(plain(text)); return a.length > 3 && db.task.find(t => { const b = norm(t.name); return !t.done && (a === b || (a.length > 5 && (b.includes(a) || a.includes(b)))); }); }
+function drawCtx() {
+  const c = $('ctx'), line = view.state.doc.lineAt(view.state.selection.main.head); c.hidden = true;
+  if (pickOpen || !view.hasFocus || !canTask(line.text)) return;
+  c.hidden = false; const hit = match(line.text);
+  c.innerHTML = pref.box === 'B' ? 'Becomes a task when you leave this line' : `${hit ? `<button data-h>Link to ${esc(hit.name)}</button>` : ''}<button data-n class="${hit ? 'q' : ''}">Make it a task</button>`;
+  const h = c.querySelector('[data-h]'), n = c.querySelector('[data-n]');
+  if (h) h.onclick = () => taskFrom(line, hit); if (n) n.onclick = () => taskFrom(line);
+}
+$('ctx').onmousedown = $('pick').onmousedown = $('bar').onmousedown = e => e.preventDefault();
+
+/* ---------- the @ list ---------- */
+let pickOpen = false, pickFrom = 0, pickItems = [], pickSel = 0, pickQ = '', dismissed = -1;
+function lookForAt() {
+  const {head, empty} = view.state.selection.main, line = view.state.doc.lineAt(head), m = line.text.slice(0, head - line.from).match(/(?:^|[\s(])@([^@\n[\]()]{0,40})$/);
+  const from = m ? head - m[1].length - 1 : -1;
+  if (!m || !empty || !view.hasFocus || from === dismissed || m[1].startsWith(' ') || m[1].split(' ').length > 4 || /[.!?,] /.test(m[1])) { if (!m) dismissed = -1; return closePick(); }
+  const q = norm(m[1]), all = ['person', 'task', 'behavior'].flatMap(type => db[type].filter(x => !x.done).map(x => ({type, ...x})));
+  pickItems = q ? all.filter(x => norm(x.name).includes(q)).sort((a, b) => norm(b.name).startsWith(q) - norm(a.name).startsWith(q)) : ['person', 'task', 'behavior'].flatMap(t => all.filter(x => x.type === t).slice(0, 2));
+  if (m[1].endsWith(' ') && !pickItems.length) { if (m[1].trim().includes(' ')) return closePick(); }
+  if (m[1].trim() !== pickQ || from !== pickFrom) pickSel = 0;
+  pickOpen = true; pickFrom = from; pickQ = m[1].trim(); drawPick();
+}
+function closePick() { pickOpen = false; $('pick').hidden = true; }
+const hint = x => x.type === 'task' ? 'Task · ' + x.due : KIND[x.type];
+function drawPick() {
+  const same = pickItems.some(x => norm(x.name) === norm(pickQ));
+  $('pick').innerHTML = pickItems.map((x, i) => `<button class="row${i === pickSel ? ' sel' : ''}" data-i="${i}"><span class="em">${x.icon || EMO[x.type]}</span><span class="nm">${esc(x.name)}</span><span class="hi">${esc(hint(x))}</span></button>`).join('')
+    + (pickQ && !same ? `<div class="mkrow"><p>Create “${esc(pickQ)}” as</p>${['person', 'task', 'behavior'].map(t => `<button class="chip ${t}" data-t="${t}">${EMO[t]} ${KIND[t]}</button>`).join('')}</div>` : '');
+  $('pick').hidden = !pickItems.length && !pickQ;
+  $('pick').querySelector('.sel')?.scrollIntoView({block:'nearest'});
+  $('pick').querySelectorAll('[data-i]').forEach(b => b.onclick = () => choose(+b.dataset.i));
+  $('pick').querySelectorAll('[data-t]').forEach(b => b.onclick = () => { const it = add(b.dataset.t, pickQ); insertLink(b.dataset.t, it); toast(`New ${b.dataset.t}: <b>${esc(it.name)}</b>. The details can wait.`); });
+}
+function choose(i) { const x = pickItems[i]; if (!x) return false; insertLink(x.type, x); return true; }
+function insertLink(type, it) {
+  const text = `[${it.name.replace(/[[\]]/g, '')}](rec:${type}/${it.id}) `, from = pickFrom, to = view.state.selection.main.head; closePick();
+  view.dispatch({changes:{from, to, insert:text}, selection:{anchor:from + text.length}, userEvent:'input'}); view.focus(); sync();
+  if (type === 'person') person = it.id; show2({task:'Tasks', behavior:'Routines', person:'Cravings'}[type]);
+}
+function openSheet(l, pos) {
+  const it = find(l.type, l.id), s = $('sheet'), b = l.type === 'behavior'; view.contentDOM.blur();
+  s.innerHTML = `<h3>${it ? (it.icon || EMO[l.type]) + ' ' + esc(it.name) : 'Deleted ' + l.type}</h3><p>${it ? {task:'Task · ' + (it.done ? 'done' : it.due), behavior:'Behavior · last ' + it.last, person:'Person · last contact ' + it.last}[l.type] : 'It was deleted since you wrote this.'}</p>
+  <div>${it ? `<button class="go" data-a="open">Open</button>` : ''}${it && b ? '<button data-a="log">Log it now</button>' : ''}<button data-a="un">Unlink</button><button data-a="x">Close</button></div>`;
+  s.classList.add('show');
+  s.onclick = e => {
+    const a = e.target.dataset?.a; if (!a) return; s.classList.remove('show');
+    if (a === 'open') { if (l.type === 'person') person = l.id; show2({task:'Tasks', behavior:'Routines', person:'Cravings'}[l.type]); $('p2').scrollIntoView({behavior:'smooth', block:'nearest', inline:'nearest'}); }
+    if (a === 'log') { it.last = 'just now'; toast(`Logged <b>${esc(it.name)}</b>.`); show2('Routines'); }
+    if (a === 'un') { const line = view.state.doc.lineAt(pos), k = links(line.text).find(x => line.from + x.at === pos) || links(line.text).find(x => x.id === l.id); if (k) view.dispatch({changes:{from:line.from + k.at, to:line.from + k.at + k.len, insert:k.tag ? '' : (it ? it.name : k.label)}}); }
+  };
+}
+
+/* ---------- toolbar ---------- */
+function wrap(v, mark) { const {from, to} = v.state.selection.main, t = v.state.sliceDoc(from, to); v.dispatch({changes:{from, to, insert:mark + t + mark}, selection:{anchor:from + mark.length, head:to + mark.length}}); v.focus(); return true; }
+function prefix(p, re) {
+  const line = view.state.doc.lineAt(view.state.selection.main.head), old = line.text.match(/^(?:\s*(?:[-*] )?\[[ xX]?\] |#{1,3} |> |\s*[-*] )/)?.[0] || '', now = re.test(line.text) ? '' : p;
+  view.dispatch({changes:{from:line.from, to:line.from + old.length, insert:now}, selection:{anchor:Math.max(line.from + now.length, view.state.selection.main.head + now.length - old.length)}}); view.focus();
+}
+const TOOLS = [
+  ['Checkbox', svg(I.box, 24), 'a', () => prefix('- [ ] ', BOX)],
+  ['Link a task, behavior or person', svg(I.at, 24), 'l', () => { view.focus(); const {head} = view.state.selection.main, b = view.state.sliceDoc(head - 1, head), t = (b && /\S/.test(b) ? ' ' : '') + '@'; dismissed = -1; view.dispatch({changes:{from:head, insert:t}, selection:{anchor:head + t.length}}); }],
+  ['Heading', 'H', '', () => prefix('## ', /^#{1,3} /)], ['Bold', 'B', '', () => wrap(view, '**')], ['Italic', '<i>I</i>', '', () => wrap(view, '*')],
+  ['List', svg(I.list), '', () => prefix('- ', /^\s*[-*] (?!\[)/)], ['Quote', svg(I.quote), '', () => prefix('> ', /^> /)], ['Undo', svg(I.undo), '', () => { undo(view); view.focus(); }],
+  ['Hide keyboard', svg(I.down), '', () => view.contentDOM.blur()]];
+$('bar').innerHTML = TOOLS.map(([n, h, c], i) => `<button class="${c}" data-i="${i}" aria-label="${n}" title="${n}">${h}</button>`).join('');
+$('bar').onclick = e => { const b = e.target.closest('button'); if (b) TOOLS[b.dataset.i][3](); };
+$('kb').innerHTML = ['qwertyuiop', 'asdfghjkl', '⇧zxcvbnm⌫'].map(r => `<div>${[...r].map(k => `<span class="${/[⇧⌫]/.test(k) ? 'w' : ''}">${k}</span>`).join('')}</div>`).join('') + '<div><span class="w">?123</span><span>,</span><span class="sp">English</span><span>.</span><span class="w">↵</span></div>';
+
+/* ---------- progress ---------- */
+let hitGoal = false, t0 = 0, active = 0;
+function typed() { const n = Date.now(); if (n - t0 < 30000) active += n - t0; t0 = n; }
+const count = d => words(docs[d] || '');
+function streak() { let n = 0, i = 6; if (count(DAYS[6]) < 100) i = 5; for (; i >= 0 && count(DAYS[i]) >= 100; i--) n++; return n; }
+const starsOf = n => (n >= 100) + (n >= pref.goal);
+const starHtml = n => [1, 2].map(i => `<span class="${starsOf(n) >= i ? 'on' : ''}">★</span>`).join('');
+function drawProgress() {
+  const n = count(day), g = pref.goal, s = streak(), mi = mins + Math.floor(active / 60000);
+  $('wc').textContent = n; $('goalT').textContent = `of ${g} words`; $('stars').innerHTML = starHtml(n);
+  $('meta').textContent = day !== TODAY ? 'Saved' : n < 100 && s ? `${100 - n} more words for day ${s + 1}` : `${s} day${s === 1 ? '' : 's'} in a row · ${mi} min`;
+  $('track').firstChild.style.width = Math.min(100, n / g * 100) + '%'; $('track').classList.toggle('goal', n >= g); $('tick').style.left = 100 / g * 100 + '%';
+  if (day === TODAY) { if (n >= g && !hitGoal) toast(`<b>${g} words.</b> Second star. Stop here or keep going.`); hitGoal = n >= g; }
+  $('week').innerHTML = DAYS.map(d => { const c = count(d); return `<button data-d="${d}" class="${d === day ? 'sel' : ''}" aria-label="${fmtDay(d)}, ${c} words"><span class="${c >= g ? 'full' : ''}"><i style="height:${Math.min(100, c / g * 100)}%"></i></span>${fmtDay(d).slice(0, 2)}</button>`; }).join('');
+}
+$('week').onclick = e => { const b = e.target.closest('button'); if (b) open(b.dataset.d); };
+function open(d) {
+  day = d; hitGoal = count(d) >= pref.goal; view.setState(make(docs[d] || '')); lastLine = view.state.doc.lines; closePick(); $('sheet').classList.remove('show');
+  $('date').innerHTML = `${d === TODAY ? 'Today' : fmtDay(d)}<small>${d === TODAY ? fmtDay(d) : 'Past page'}</small>`;
+  $('next').disabled = d === TODAY; $('prev').disabled = d === DAYS[0]; drawProgress(); drawCtx(); draw2();
+}
+$('prev').innerHTML = svg(I.left); $('next').innerHTML = svg(I.right);
+$('prev').onclick = () => open(DAYS[DAYS.indexOf(day) - 1]); $('next').onclick = () => open(DAYS[DAYS.indexOf(day) + 1]);
+let tt; function toast(h) { $('toast').innerHTML = h; $('toast').classList.add('show'); clearTimeout(tt); tt = setTimeout(() => $('toast').classList.remove('show'), 2800); }
+
+/* ---------- the rest of the app ---------- */
+const NAV = [['Cues', I.eye], ['Cravings', I.flame], ['Routines', I.repeat], ['Stats', I.cal], ['Tasks', I.ok]];
+$('nav').innerHTML = NAV.map(([n, d]) => `<button data-n="${n}">${svg(d)}<em>${n}</em></button>`).join('');
+$('nav').onclick = e => { const b = e.target.closest('button'); if (b) show2(b.dataset.n); };
+function show2(t) { tab = t; draw2(); }
+const mentions = id => DAYS.slice().reverse().flatMap(d => (docs[d] || '').split('\n').filter(t => links(t).some(l => l.type === 'person' && l.id === id)).map(t => [d, plain(t)]));
+const jcard = extra => { const n = count(TODAY), s = streak(); return `<button class="card new" data-j><span class="line"><span style="font-size:22px">📓</span><b>Journal</b><span class="badge">New</span></span><span class="sub">${n ? `${n} of ${pref.goal} words today` : 'Today’s page is empty'} · ${s} day${s === 1 ? '' : 's'} in a row</span><span class="track${n >= pref.goal ? ' goal' : ''}"><i style="width:${Math.min(100, n / pref.goal * 100)}%"></i></span>${extra || ''}</button>`; };
+const SCR = {
+  Tasks: () => `<div class="lbl">Next up</div>` + db.task.map(t => `<div class="trow"><button class="box${t.done ? ' on' : ''}" data-tick="${t.id}" role="checkbox" aria-checked="${!!t.done}" aria-label="${esc(t.name)}">${svg(I.check)}</button><div><div class="${t.done ? 'd' : ''}">${esc(t.name)}</div><div class="sub">${t.due}${inDocs('task', t.id) ? ' · 📓 in your journal' : ''}</div></div>${t.fresh ? '<span class="badge">New</span>' : ''}</div>`).join(''),
+  Cues: () => `<div class="card"><div class="line"><b>Right now</b></div><div class="sub">Your mood and body check-in, as today</div></div>${jcard()}<div class="card ghost">Places, moods and body sensations, as today</div>`,
+  Stats: () => { const top = Math.max(pref.goal, ...DAYS.map(count)); return `<div class="card ghost">Body, daily goals and the rest, as today</div>${jcard()}<div class="card"><b>Words a day</b><div class="bars">${DAYS.map(d => { const c = count(d); return `<div class="${c >= pref.goal ? 'full' : ''}"><span style="align-self:end">${c || ''}<i style="height:${Math.round(c / top * 66)}px"></i></span><span>${fmtDay(d).slice(0, 2)}</span></div>`; }).join('')}</div><div class="sub">Green days reached ${pref.goal}.</div></div>`; },
+  Routines: () => db.behavior.map(b => `<div class="card"><div class="line"><span style="font-size:22px">${b.icon}</span><b>${esc(b.name)}</b>${b.fresh ? '<span class="badge">New</span>' : ''}</div><div class="sub">Last ${b.last}</div></div>`).join('') + (pick[5] === 'A' ? `<button class="card new" data-j><span class="line"><span style="font-size:22px">📓</span><b>Journaling</b><span class="badge">New</span></span><span class="sub">Logs itself: ${mins + Math.floor(active / 60000)} min · ${count(TODAY)} words today</span></button>` : ''),
+  Cravings: () => { const p = find('person', person) || db.person[0], ms = mentions(p.id); return `<div class="lbl">Social</div><div class="strip">${db.person.map(x => `<button class="pp${x.id === p.id ? ' sel' : ''}" data-p="${x.id}"><span>${x.icon}</span>${esc(x.name)}<small>${x.last}</small></button>`).join('')}</div><div class="card new"><div class="line"><span style="font-size:22px">${p.icon}</span><b>${esc(p.name)}</b><span class="badge">New</span></div><div class="sub">In your journal ${ms.length ? ms.length + (ms.length === 1 ? ' time' : ' times') : 'not yet'}</div><div>${ms.slice(0, 6).map(([d, t]) => `<button class="men" data-d="${d}"><b>${d === TODAY ? 'Today' : fmtDay(d)}</b><span class="sub">${esc(t.length > 110 ? t.slice(0, 108) + '…' : t)}</span></button>`).join('')}</div></div>`; }
+};
+const inDocs = (type, id) => Object.values(docs).some(s => links(s).some(l => l.type === type && l.id === id));
+function draw2() {
+  if (!db || !docs) return;
+  $('scr').innerHTML = `<div class="ttl">${tab}</div>` + SCR[tab]();
+  $('nav').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.n === tab));
+}
+$('scr').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return; const s = b.dataset;
+  if (s.tick) { const t = find('task', s.tick); t.done = !t.done; sync(); }
+  if (s.p) { person = s.p; draw2(); }
+  if (s.d) { open(s.d); }
+  if ('j' in s) { open(TODAY); view.focus(); }
+};
+
+/* ---------- choices ---------- */
+const CH = [
+ ['What a checkbox becomes', ['Just a checkbox, with a Make it a task button', 'Small things stay on the page, and one tap sends the real ones to Tasks.'], ['Always a task', 'It lands on Tasks when you leave the line. Nothing to tap, but Tasks fills up faster.']],
+ ['Ticking a box that names a behavior', ['Logs the behavior', 'Same as ticking it in a checklist. Unticking removes that log.'], ['Only ticks the box', 'You log it yourself from its name.']],
+ ['Where the journal opens from', ['A card on Cues and on Stats', 'Cues has your check-in, so writing sits next to it. The five tabs stay as they are.'], ['Its own sixth tab', 'Always one tap away, but every tab gets narrower.']],
+ ['Daily goal', ['750 words, first star at 100', 'As on 750words, and you can change the number in Settings.'], ['250 words, first star at 100', 'About a third of the writing, so more days end with two stars.']],
+ ['Levels and XP', ['Each day logs itself on a Journaling behavior', 'Gives it a level, XP for the time you wrote and a words goal, like your other behaviors.'], ['Keep it separate', 'Only words, stars and days in a row.']],
+ ['Where your text is kept', ['Synced like the rest of Recupero', 'Write on the phone or the web. Only your account can open it, but the text isn’t scrambled in Firebase.'], ['Synced, scrambled with a passphrase', 'Unreadable in Firebase too. If you forget the passphrase, the pages are lost.'], ['Only on the device you wrote it on', 'Never leaves it, so the web and phone have separate journals.']],
+ ['Hiding it from someone holding your phone', ['Use the Hide private behaviors switch', 'While it’s on, the journal cards and pages are hidden.'], ['Fingerprint lock', 'Asks each time you open the journal. Needs a new app install, not just an update.']],
+ ['The editor', ['The one on this page', 'Real checkboxes and names inside the text, the same on phone and web. It runs in a small web page inside the app, and comes as a normal update.'], ['A plain phone text box', 'Feels most like other apps, but [ ] and links stay visible as symbols while you write.']]];
+const pick = {}; CH.forEach((c, i) => pick[i + 1] = 'A');
+$('choices').innerHTML = CH.map(([t, ...o], i) => `<fieldset class="choice"><legend>${i + 1}. ${t}</legend>${o.map(([b, p], k) => { const L = 'ABC'[k]; return `<label class="opt"><input type="radio" name="c${i + 1}" id="c${i + 1}${L}" value="${L}"${k ? '' : ' checked'}><u>${L}</u><span><b>${b}</b>${k ? '' : ' <span class="def">Suggested</span>'}<br>${p}</span></label>`; }).join('')}</fieldset>`).join('');
+function readPicks() {
+  CH.forEach((c, i) => pick[i + 1] = document.querySelector(`[name=c${i + 1}]:checked`).value);
+  pref.box = pick[1]; pref.tick = pick[2]; pref.goal = pick[4] === 'A' ? 750 : 250; hitGoal = count(day) >= pref.goal;
+  const all = Object.values(pick).every(x => x === 'A'); $('picks').textContent = 'Journal: ' + (all ? 'all suggested, 1A to 8A' : Object.entries(pick).map(([n, l]) => n + l).join(', '));
+  drawProgress(); drawCtx(); draw2();
+}
+$('choices').onchange = readPicks;
+$('copy').onclick = () => navigator.clipboard.writeText($('picks').textContent).then(() => $('note').textContent = 'Copied.', () => $('note').textContent = 'Couldn’t copy. Select the words instead.');
+window.claude?.use?.('room').then(async room => {
+  const can = await room?.canSendToClaudeSession?.().catch(() => 'off'), b = $('send'); b.hidden = can !== 'available';
+  const deliver = 'userActivation' in MessageEvent.prototype ? 'send' : 'stage';
+  b.onclick = () => { $('note').textContent = ''; room.sendToClaudeSession({choice:$('picks').textContent}, {deliver}).then(() => { $('note').textContent = 'Check the channel.'; }).catch(() => { $('note').textContent = 'This may not have reached Claude.'; }); };
+}).catch(() => {});
+
+/* ---------- start ---------- */
+const past = () => ({[DAYS[0]]:pages(760), [DAYS[1]]:pages(752), [DAYS[2]]:pages(230), [DAYS[3]]:'', [DAYS[4]]:pages(755), [DAYS[5]]:pages(410)});
+$('jEmpty').onclick = () => { docs[TODAY] = ''; open(TODAY); };
+$('jSample').onclick = () => { fresh(); docs[TODAY] = SAMPLE; open(TODAY); };
+$('j748').onclick = () => { let s = SAMPLE; const src = (pages(900).replace(LINK, '$1') + ' ').split(/\s+/); for (let i = 0; words(s) < pref.goal - 2 && i < src.length; i++) s += (i && i % 45 === 0 ? '\n\n' : i ? ' ' : '') + src[i]; docs[TODAY] = s; open(TODAY); view.dispatch({effects:EditorView.scrollIntoView(s.length)}); };
+function solo(on) { document.body.classList.toggle('solo', on); if (on) { fit(); view.focus(); } }
+function fit() { const v = window.visualViewport, h = v && v.height < innerHeight * .85 ? v.height : innerHeight * .56; document.body.style.setProperty('--h', Math.round(h) + 'px'); }
+window.visualViewport?.addEventListener('resize', fit); $('solo').onclick = () => solo(true); $('leave').onclick = () => solo(false);
+function start(d) {
+  fresh(); docs = {...past(), [TODAY]:SAMPLE};
+  if (d?.docs) { docs = d.docs; db = d.db; nid = d.nid; for (const n in d.pick || {}) { const r = $('c' + n + d.pick[n]); if (r) r.checked = true; } }
+  open(d?.day || TODAY); readPicks();
+}
+window.claude?.hot?.snapshot?.(() => ({docs, db, nid, day, pick}));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>

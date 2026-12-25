@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>83 · Behavior Log Save/Log buttons on web landscape (REC-64)</title>
+<style>
+:root{--bg:#121212;--card:#1e1e1e;--input:#2a2a2a;--mut:#888;--sec:#ccc;--green:#4ade80}
+*{box-sizing:border-box}
+body{margin:0;background:#0a0a0a;color:#fff;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;padding:24px}
+h1{font-size:22px;margin:0 0 6px}.lead{color:var(--sec);max-width:1100px;line-height:1.5;margin:0 0 20px;font-size:15px}
+h2{font-size:19px;margin:44px 0 4px}h3{font-size:14px;color:var(--mut);margin:22px 0 8px;font-weight:600}
+.why{color:var(--sec);font-size:14px;margin:0 0 10px;max-width:1100px;line-height:1.5}
+.rec{background:#1f3a24;color:var(--green);font-size:12px;padding:2px 8px;border-radius:99px;margin-left:8px;vertical-align:middle}
+.playbar{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+.playbar button{background:#fff;color:#000;border:0;border-radius:99px;padding:7px 16px;font-weight:700;font-size:14px;cursor:pointer}
+.playbar span{color:var(--mut);font-size:13px}
+.win{border-radius:12px;overflow:hidden;border:1px solid #333;background:var(--bg);display:flex;flex-direction:column;position:relative}
+.chrome{height:30px;background:#202020;display:flex;align-items:center;gap:7px;padding:0 12px;flex:none}
+.chrome i{width:10px;height:10px;border-radius:50%;background:#555;display:block}
+.chrome .url{margin-left:14px;background:#2c2c2c;border-radius:6px;color:#999;font-size:11px;padding:3px 12px;width:300px}
+.app{flex:1;display:flex;min-height:0;position:relative}
+.side{width:176px;background:#161616;border-right:1px solid #262626;padding:14px 8px;flex:none;display:flex;flex-direction:column;gap:2px}
+.side.rail{width:56px;padding:14px 8px}.side .it{padding:8px 10px;border-radius:9px;color:#aaa;font-size:13px;display:flex;gap:10px;align-items:center;white-space:nowrap;overflow:hidden}
+.side .it b{width:16px;height:16px;border-radius:5px;background:#333;flex:none}.side .it.on{background:#262626;color:#fff}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
+.top{display:flex;align-items:center;height:44px;flex:none;padding:0 20px;font-weight:800;font-size:18px;gap:10px}
+.top .money{margin-left:auto;background:#1e1e1e;border-radius:99px;padding:5px 11px;font-size:12px;color:#ddd;font-weight:500}
+.scroll{flex:1;overflow:hidden;padding:4px 20px 0;min-height:0}
+.cols{display:flex;gap:16px;max-width:1100px;margin:0 auto}.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border-radius:14px;padding:14px}
+.card .cap{color:var(--mut);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.card .row{height:34px;border-radius:9px;background:var(--input);margin-top:6px;color:#aaa;font-size:13px;display:flex;align-items:center;padding:0 12px}
+.xp{display:inline-flex;align-items:center;background:#dcefdf;color:#1f5a2c;font-weight:700;border-radius:99px;padding:3px 10px;font-size:13px;white-space:nowrap}
+.xp.dk{background:#1d3524;color:var(--green)}
+.ico{width:34px;height:34px;border-radius:9px;background:#2a2a2a;display:grid;place-items:center;flex:none;color:#fff;font-size:16px;border:0}
+.btn{border:0;border-radius:12px;font-weight:600;font-size:16px;height:48px;white-space:nowrap;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:default}
+.btn.log{background:#fff;color:#000}.btn.ghost{background:#2a2a2a;color:#ddd}.btn.seg{background:#d9d9d9;color:#2a2a2a;width:52px;padding:0;border-left:1px solid #bbb}
+.split{display:inline-flex;border-radius:12px;overflow:hidden}.split .btn{border-radius:0}
+kbd{font-family:ui-monospace,Menlo,monospace;font-size:11px;background:rgba(0,0,0,.12);color:inherit;border-radius:5px;padding:2px 6px;font-weight:600;opacity:.8}
+.btn.ghost kbd{background:rgba(255,255,255,.1)}
+.toast{position:absolute;left:50%;top:14px;transform:translate(-50%,-80px);background:#1d3524;color:var(--green);padding:8px 16px;border-radius:99px;font-weight:700;font-size:14px;transition:transform .35s;z-index:5;white-space:nowrap}
+.toast.on{transform:translate(-50%,0)}
+.pressed{transform:scale(.97);opacity:.85}
+/* ---- bar variants ---- */
+/* A: centred floating pill, same width as the form (max 560) */
+.barA{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;pointer-events:none}
+.barA .in{width:min(560px,calc(100% - 40px));display:flex;gap:10px;pointer-events:auto}
+.barA .split{flex:1}.barA .split .log{flex:1}
+/* B: compact right-aligned cluster, labelled Save for later */
+.barB{position:absolute;right:20px;bottom:16px;display:flex;gap:10px;align-items:center}
+.barB .btn.log{padding:0 22px}.barB .btn.ghost{padding:0 16px;font-size:15px}
+/* C: sticky footer bar, summary left, actions right */
+.barC{position:absolute;left:0;right:0;bottom:0;height:72px;background:rgba(18,18,18,.92);border-top:1px solid #2a2a2a;display:flex;align-items:center;padding:0 20px;gap:14px;backdrop-filter:blur(6px)}
+.barC .sum{display:flex;flex-direction:column;line-height:1.25;min-width:0}.barC .sum b{font-size:14px;white-space:nowrap}.barC .sum span{color:var(--mut);font-size:12px;white-space:nowrap}
+.barC .acts{margin-left:auto;display:flex;gap:10px}.barC .btn.log{padding:0 20px}.barC .btn.ghost{padding:0 16px;font-size:15px}
+.tight .barC{height:60px}.tight .btn{height:42px}
+.cur{background:none;border:0}
+.note{color:var(--mut);font-size:13px;max-width:1100px;line-height:1.5;margin:8px 0 0}
+.flex{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+</style></head><body>
+<h1>83 · Behavior Log buttons on web landscape (REC-64)</h1>
+<p class="lead">Today (screenshot): a small bookmark button plus one white “Log +85 XP” bar stretched across the whole window. Below are three ways to fix it. Each option is shown at 1280×800 and 915×412 landscape, plus 820×1180 portrait wide window (unchanged from today's bar, capped at 760) and the phone is unchanged. Press <b>Play</b> next to each preview to see the Log press and the toast. Keyboard hints (Ctrl+Enter, Ctrl+S) would only show on web.</p>
+
+<div id="out"></div>
+
+<script>
+const BTN_LOG=(extra='')=>`<span class="btn log" ${extra}>Log <span class="xp">+85 XP</span></span>`;
+const BM='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
+const TIMER='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>';
+const cards=(n)=>{const c=(t,r)=>`<div class="card"><div class="cap">${t}</div>${'<div class="row">'+r.join('</div><div class="row">')+'</div>'}</div>`;
+ const a=[c('When',['Today · 8:40 AM','Duration · 25m']),c('Cues',['At home','Mood · calm']),c('Notes',['Add a note…'])];
+ const b=[c('Metadata',['Reps · 12','Weight · 40 kg','Sets · 3']),c('Stack',['+ Stretch','+ Water']),c('Links',['Task: Leg day'])];
+ return n==1?`<div class="col" style="max-width:560px;margin:0 auto">${a.concat(b).join('')}</div>`:`<div class="cols"><div class="col">${a.join('')}</div><div class="col">${b.join('')}</div></div>`};
+const bars={
+ today:`<div style="position:absolute;left:0;right:0;bottom:16px;display:flex;gap:12px;padding:0 16px"><span class="btn ghost" style="width:48px">${BM}</span><span class="btn log" style="flex:1" data-log>Log <span class="xp">+85 XP</span></span></div>`,
+ A:`<div class="barA"><div class="in"><span class="btn ghost" style="width:48px" title="Save for later">${BM}</span><div class="split"><span class="btn log" data-log>Log <span class="xp">+85 XP</span></span><span class="btn seg">${TIMER}</span></div></div></div>`,
+ B:`<div class="barB"><span class="btn ghost">${BM} Save for later <kbd>Ctrl S</kbd></span><div class="split"><span class="btn log" data-log>Log <span class="xp">+85 XP</span> <kbd>Ctrl ↵</kbd></span><span class="btn seg">${TIMER}</span></div></div>`,
+ C:`<div class="barC"><div class="sum"><b>Workout · Leg day</b><span>Rank C · +85 XP · $0.40</span></div><div class="acts"><span class="btn ghost">${BM} Save for later <kbd>Ctrl S</kbd></span><div class="split"><span class="btn log" data-log>Log <span class="xp">+85 XP</span> <kbd>Ctrl ↵</kbd></span><span class="btn seg">${TIMER}</span></div></div></div>`
+};
+const labels={today:'Today (for comparison)',A:'A · Centred pill in the form column',B:'B · Compact right-aligned cluster',C:'C · Sticky footer with summary and shortcuts'};
+const why={today:'Bar spans the whole window: the Log button gets 1000+ px wide and the bookmark is far from everything.',
+A:'Same split button as the phone, but capped at 560 px and centred over the form, with the bookmark beside it. Closest to the phone, least new UI. No keyboard hints.',
+B:'Buttons shrink to their content and sit at the bottom right, where the eye lands after filling the form. The bookmark gets a text label (“Save for later”) and the Ctrl hints appear on web only. Leaves the page uncluttered.',
+C:'A docked footer inside the content pane (not under the sidebar) with a one-line summary on the left (behavior, rank, XP, money) and the actions on the right. Stays visible while the form scrolls, and gives the reward a clear place.'};
+const sizes=[{w:1280,h:800,side:'full',lbl:'1280×800'},{w:915,h:412,side:'rail',lbl:'915×412 (phone landscape)',tight:1},{w:820,h:1180,side:'none',lbl:'820×1180 portrait, unchanged',port:1,scale:.55}];
+let id=0;
+function win(k,s){const i=++id;const bar=s.port?bars.today.replace(/left:0;right:0;bottom:16px;display:flex;gap:12px;padding:0 16px/,'left:0;right:0;bottom:16px;display:flex;gap:12px;padding:0 16px;max-width:760px;margin:0 auto'):bars[k];
+ const sc=s.scale||1;const sideH=s.side==='full'?`<div class="side"><div class="it"><b></b>Routines</div><div class="it on"><b></b>Behavior</div><div class="it"><b></b>Cues</div><div class="it"><b></b>Stats</div></div>`:s.side==='rail'?`<div class="side rail"><div class="it on"><b></b></div><div class="it"><b></b></div><div class="it"><b></b></div></div>`:'';
+ const cols=s.port?1:(s.w<1000?2:2);
+ return `<div style="width:${s.w*sc}px;height:${(s.h+30)*sc}px;overflow:hidden;flex:none"><div class="win ${s.tight?'tight':''}" id="w${i}" style="width:${s.w}px;height:${s.h+30}px;transform:scale(${sc});transform-origin:0 0"><div class="chrome"><i></i><i></i><i></i><div class="url">recupero.app/behavior/log</div></div><div class="app">${sideH}<div class="main"><div class="top">‹ &nbsp;Leg day <span class="money">$12.40</span></div><div class="scroll">${cards(cols)}</div>${bar}<div class="toast">Logged +85 XP ✓</div></div></div></div></div>`}
+function play(i){const w=document.getElementById('w'+i);const l=w.querySelector('[data-log]');const t=w.querySelector('.toast');l.classList.add('pressed');setTimeout(()=>{l.classList.remove('pressed');t.classList.add('on')},180);setTimeout(()=>t.classList.remove('on'),1800)}
+let html='';
+for(const k of ['today','A','B','C']){
+ html+=`<h2>${labels[k]}${k==='B'?'<span class="rec">recommended</span>':''}</h2><p class="why">${why[k]}</p>`;
+ for(const s of sizes){
+  if(k==='today'&&s.port) {}
+  const i=id+1;
+  html+=`<h3>${s.lbl}</h3><div class="playbar">${s.port?'':`<button onclick="play(${i})">▶ Play</button><span>press Log</span>`}</div>${win(k,s)}`;
+ }
+}
+document.getElementById('out').innerHTML=html;
+</script></body></html>

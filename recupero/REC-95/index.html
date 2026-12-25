@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adenosine Sleeps table options</title>
+<meta name="claude:search" content="Mockup of two table designs for a Sleeps list in a sleep-pressure tracking app. Dark phone-sized cards show day, sleep times, time asleep and buildup before and after each sleep. Also called a sleep log table.">
+<style>
+body{background:#111;color:#e5e5e5;font-family:system-ui,sans-serif;margin:0;padding:16px;display:flex;flex-wrap:wrap;gap:24px;justify-content:center}
+.phone{width:412px;max-width:100%;box-sizing:border-box}
+h2{font-size:13px;color:#888;margin:0 0 4px;font-weight:600}
+.lbl{font-size:11px;letter-spacing:1px;font-weight:700;color:#666;margin:14px 0 6px}
+.card{background:#1c1c1e;border:1px solid #333;border-radius:12px;padding:4px 12px 6px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{font-size:10.5px;letter-spacing:.8px;color:#666;font-weight:700;text-align:left;padding:8px 0 6px;border-bottom:1px solid #2e2e30;white-space:nowrap}
+td{padding:8px 0;border-bottom:1px solid #262628;white-space:nowrap;color:#d0d0d0}
+tr:last-child td{border-bottom:0}
+.r{text-align:right}th.c{text-align:center}th.r{text-align:right}
+.day{color:#fff;font-weight:700;width:38px}
+.mut{color:#999}.dash{padding:8px 4px;text-align:center}
+.g{color:#6ee7a0;font-weight:700}
+.amber{color:#fbbf24}.red{color:#f87171}
+td.n{font-variant-numeric:tabular-nums}
+</style></head><body>
+
+<div class="phone"><h2>Option A: 4 columns (time, asleep, buildup before → after)</h2>
+<div class="lbl">SLEEPS</div><div class="card"><table>
+<tr><th>DAY</th><th>SLEPT</th><th class="r">ASLEEP</th><th class="r">BUILDUP</th></tr>
+<tr><td class="day">Wed</td><td class="n">3:36 AM–1:02 PM</td><td class="r n">9h 18m</td><td class="r n mut"><span class="red">32h</span> → 13h</td></tr>
+<tr><td class="day">Tue</td><td class="n">6:27 PM–7:52 PM</td><td class="r n">1h 22m</td><td class="r n mut"><span class="red">27h</span> → 24h</td></tr>
+<tr><td class="day">Tue</td><td class="n">12:09 AM–6:38 AM</td><td class="r n">5h 57m</td><td class="r n mut"><span class="red">27h</span> → 15h</td></tr>
+<tr><td class="day">Mon</td><td class="n">1:57 PM–3:17 PM</td><td class="r n">1h 11m</td><td class="r n mut"><span class="red">20.5h</span> → 18h</td></tr>
+<tr><td class="day">Mon</td><td class="n">4:10 AM–9:30 AM</td><td class="r n">5h 13m</td><td class="r n mut"><span class="red">26.5h</span> → 16h</td></tr>
+</table></div></div>
+
+<div class="phone"><h2>Option B (updated): Slept split into From and To, with — between</h2>
+<div class="lbl">SLEEPS</div><div class="card"><table>
+<tr><th>DAY</th><th class="c">FROM</th><th></th><th class="c">TO</th><th class="r">ASLEEP</th><th class="r">BEFORE</th><th class="r">AFTER</th></tr>
+<tr><td class="day">Wed</td><td class="r n">3:36 AM</td><td class="mut dash">—</td><td class="r n">1:02 PM</td><td class="r n">9h 18m</td><td class="r n red">32h</td><td class="r n g">13h</td></tr>
+<tr><td class="day">Tue</td><td class="r n">6:27 PM</td><td class="mut dash">—</td><td class="r n">7:52 PM</td><td class="r n">1h 22m</td><td class="r n red">27h</td><td class="r n g">24h</td></tr>
+<tr><td class="day">Tue</td><td class="r n">12:09 AM</td><td class="mut dash">—</td><td class="r n">6:38 AM</td><td class="r n">5h 57m</td><td class="r n red">27h</td><td class="r n g">15h</td></tr>
+<tr><td class="day">Mon</td><td class="r n">1:57 PM</td><td class="mut dash">—</td><td class="r n">3:17 PM</td><td class="r n">1h 11m</td><td class="r n red">20.5h</td><td class="r n g">18h</td></tr>
+<tr><td class="day">Mon</td><td class="r n">4:10 AM</td><td class="mut dash">—</td><td class="r n">9:30 AM</td><td class="r n">5h 13m</td><td class="r n red">26.5h</td><td class="r n g">16h</td></tr>
+</table></div></div>
+</body></html>

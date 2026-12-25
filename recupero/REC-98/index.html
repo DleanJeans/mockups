@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Look-back control options</title>
+<meta name="claude:search" content="Interactive mockup of three controls for picking how many days a sleep tracking chart looks back: a slider, a slider with quick chips, and a draggable ruler. Dark phone-width cards with a live sample graph.">
+<style>
+body{background:#111;color:#e5e5e5;font-family:system-ui,sans-serif;margin:0;padding:16px;display:flex;flex-wrap:wrap;gap:24px;justify-content:center;user-select:none;-webkit-user-select:none}
+.phone{width:412px;max-width:100%;box-sizing:border-box}
+h2{font-size:13px;color:#888;margin:0 0 6px}
+.card{background:#1c1c1e;border:1px solid #333;border-radius:12px;padding:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lab{font-size:14px;color:#ccc;white-space:nowrap}
+.val{font-size:16px;font-weight:800;color:#fbbf24;min-width:92px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+button{background:#2a2a2c;color:#ddd;border:0;border-radius:17px;height:34px;min-width:34px;font-weight:700;font-size:13px}
+.pm{width:34px;font-size:18px}
+.hit{height:44px;position:relative;touch-action:none;cursor:pointer}
+.track{position:absolute;left:0;right:0;top:19px;height:6px;border-radius:3px;background:#2a2a2c;overflow:hidden}
+.fill{height:100%;background:#fbbf24}
+.thumb{position:absolute;top:10px;width:24px;height:24px;border-radius:12px;background:#fff;border:3px solid #1c1c1e;box-sizing:border-box;margin-left:-12px}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:#666;font-weight:600}
+.chips{display:flex;gap:6px;margin-top:8px}.chips button{flex:1}.chips .on{background:#3b6ea5;color:#fff}
+.ruler{height:58px;overflow:hidden;position:relative;touch-action:none;cursor:grab;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.ruler i{position:absolute;top:8px;width:1px;background:#555;height:14px}
+.ruler i.major{height:24px;background:#999}
+.ruler span{position:absolute;top:36px;font-size:11px;color:#888;transform:translateX(-50%);white-space:nowrap}
+.needle{position:absolute;left:50%;top:2px;width:3px;height:34px;margin-left:-1.5px;background:#fbbf24;border-radius:2px}
+svg{display:block;width:100%;height:90px;background:#161618;border-radius:8px;margin-bottom:10px}
+</style></head><body>
+<div class="phone" id="a"><h2>A: slider (any number of days, fine at the short end)</h2><div class="card"></div></div>
+<div class="phone" id="b"><h2>B: slider + quick chips for the old timeframes</h2><div class="card"></div></div>
+<div class="phone" id="c"><h2>C: drag ruler (scrolls under a fixed needle)</h2><div class="card"></div></div>
+<script>
+const MIN=3,MAX=365,L=Math.log(MAX/MIN);
+const toDays=p=>Math.round(MIN*Math.exp(Math.max(0,Math.min(1,p))*L)), toP=d=>Math.log(d/MIN)/L;
+const fmt=d=>d<60?d+' days':d>=365?'1 year':(Math.round(d/30.4*10)/10)+' months';
+const CH=[[7,'7d'],[30,'1mo'],[90,'3mo'],[180,'6mo'],[365,'1y']];
+function chart(d){let s='';for(let i=0;i<=120;i++){const t=i/120*d;const y=45-28*Math.sin((d-t)*6.28/1)*(d<20?1:0.25)-((1-t/d)*0)+10*Math.sin((d-t)/9);s+=(i?'L':'M')+(i/120*388).toFixed(1)+' '+y.toFixed(1)}return '<svg viewBox="0 0 388 90" preserveAspectRatio="none"><path d="'+s+'" fill="none" stroke="#fbbf24" stroke-width="2"/></svg>'}
+const head=d=>'<div class="row"><span class="lab">Look back for sleeps</span><span style="display:flex;align-items:center;gap:4px"><button class="pm" data-s="-1">−</button><span class="val">'+fmt(d)+'</span><button class="pm" data-s="1">+</button></span></div>';
+function make(id,kind){
+  const card=document.querySelector('#'+id+' .card');let d=30;
+  card.innerHTML='<div class="g"></div><div class="h"></div>'+(kind==='c'?'<div class="ruler"><div class="strip"></div><div class="needle"></div></div>':'<div class="hit"><div class="track"><div class="fill"></div></div><div class="thumb"></div></div><div class="ticks"><span>3 days</span><span>1 year</span></div>')+(kind==='b'?'<div class="chips">'+CH.map(c=>'<button data-d="'+c[0]+'">'+c[1]+'</button>').join('')+'</div>':'');
+  const g=card.querySelector('.g'),h=card.querySelector('.h');
+  const hit=card.querySelector('.hit'),ruler=card.querySelector('.ruler'),W=900;
+  if(ruler){let s='';for(let n=MIN;n<=MAX;n++){const major=[3,7,14,30,60,90,180,365].includes(n);if(n>30&&n%5&&!major)continue;const x=toP(n)*W;s+='<i class="'+(major?'major':'')+'" style="left:'+x+'px"></i>';if(major)s+='<span style="left:'+x+'px">'+(n<30?n+'d':n>=365?'1y':n/30+'mo').toString()+'</span>'}ruler.firstChild.innerHTML=s}
+  function set(v){d=Math.max(MIN,Math.min(MAX,v));g.innerHTML=chart(d);h.innerHTML=head(d);
+    if(hit){card.querySelector('.fill').style.width=toP(d)*100+'%';card.querySelector('.thumb').style.left=toP(d)*100+'%'}
+    else{const s=ruler.firstChild;s.style.position='absolute';s.style.left=(ruler.clientWidth/2-toP(d)*W)+'px';s.style.top=0;s.style.height='100%'}
+    card.querySelectorAll('.chips button').forEach(b=>b.classList.toggle('on',+b.dataset.d===d))}
+  card.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s)set(d+ +b.dataset.s);else set(+b.dataset.d)});
+  if(hit){const mv=e=>{const r=hit.getBoundingClientRect();set(toDays((e.clientX-r.left)/r.width))};hit.onpointerdown=e=>{hit.setPointerCapture(e.pointerId);mv(e)};hit.onpointermove=e=>{if(hit.hasPointerCapture(e.pointerId))mv(e)}}
+  else{let x0,p0;ruler.onpointerdown=e=>{ruler.setPointerCapture(e.pointerId);x0=e.clientX;p0=toP(d)};ruler.onpointermove=e=>{if(ruler.hasPointerCapture(e.pointerId))set(toDays(p0-(e.clientX-x0)/W))}}
+  set(d);
+}
+make('a','a');make('b','b');make('c','c');
+</script></body></html>

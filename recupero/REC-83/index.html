@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recupero body measurements mockup</title>
+<meta name="claude:search" content="A dark phone mockup of a body measurements screen for a habit and cooldown tracker app. It shows a weight trend chart with a weekly average line and a goal line, a list of tape measurements such as waist, chest and arm, a sheet for logging a weigh-in, and the history of one measurement. Also called a weight tracker or progress tracker design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--page:#0a0a0a;--ink:#efefef;--soft:#aaa;
+  --bg:#121212;--card:#1e1e1e;--input:#2a2a2a;--elev:#333;
+  --t1:#fff;--t2:#ccc;--muted:#888;--faint:#666;--dim:#555;
+  --b:#333;--green:#4ade80;--greenText:#86efac;--blue:#5ab0ff;--amber:#fbbf24;--red:#f87171}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 Roboto,system-ui,sans-serif;overflow-x:clip}
+header.top{max-width:1240px;margin:0 auto;padding:28px 16px 8px}
+h1{font-size:34px;line-height:1.1;margin:0 0 8px;font-weight:700}
+.lede{color:var(--soft);max-width:68ch;margin:0}
+.sample{color:var(--faint);font-size:13px;margin-top:6px}
+.phones{max-width:1760px;margin:0 auto;padding:20px 16px;display:flex;flex-wrap:wrap;gap:28px 24px;justify-content:center}
+figure{margin:0;display:flex;flex-direction:column;gap:10px;align-items:center}
+figcaption{max-width:412px;color:var(--soft);font-size:14px;line-height:1.45}
+figcaption b{color:var(--ink)}
+.fit{width:calc(412px * var(--s,1));height:calc(915px * var(--s,1))}
+.phone{width:412px;height:915px;transform:scale(var(--s,1));transform-origin:top left;background:var(--card);border-radius:28px;overflow:hidden;position:relative;outline:6px solid #262626;font-size:14px;color:var(--t1)}
+.sb{height:28px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;color:var(--t2);font-size:12px}
+.navbar{position:absolute;left:0;right:0;bottom:0;height:18px;display:flex;justify-content:center;align-items:center}
+.navbar i{width:110px;height:4px;border-radius:2px;background:#555}
+.bar{display:flex;align-items:center;gap:4px;padding:0 8px;height:48px}
+.ico{width:40px;height:40px;display:grid;place-items:center;color:var(--t1)}
+.bar .t{flex:1;font-size:17px;font-weight:700}
+.content{padding:0 16px;display:flex;flex-direction:column;gap:8px}
+.hdr{display:flex;align-items:center;gap:10px}
+.hdr .e{font-size:26px}
+.hdr .tt{font-size:18px;font-weight:700}
+.sub{color:var(--muted);font-size:12px;line-height:16px}
+.label{color:var(--faint);font-size:12px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;padding:8px 4px 0}
+.lrow{display:flex;justify-content:space-between;align-items:flex-end}
+.chips{display:flex;gap:4px}
+.chip{border:0;font:inherit;font-size:12px;font-weight:700;color:var(--muted);background:transparent;border-radius:12px;padding:3px 9px;cursor:pointer}
+.chip.on{background:var(--elev);color:var(--t1)}
+.box{background:var(--input);border-radius:10px;padding:10px}
+svg text{font-family:Roboto,sans-serif}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--input);border-radius:10px;padding:8px 10px}
+.stat .k{color:var(--faint);font-size:11px;white-space:nowrap}
+.stat .v{font-size:16px;font-weight:700;white-space:nowrap}
+.list{background:var(--bg);border-radius:12px;padding:4px 12px}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #262626}
+.row:last-child{border-bottom:0}
+.row .n{font-weight:600;font-size:14px}
+.row .d{color:var(--faint);font-size:11px}
+.row .grow{flex:1}
+.row .val{font-weight:700;font-size:14px;white-space:nowrap;text-align:right;min-width:62px}
+.row .ch{font-size:11px;font-weight:700;white-space:nowrap;text-align:right}
+.up{color:var(--green)}.flat{color:var(--muted)}.dn{color:var(--muted)}
+.action{color:var(--soft);font-size:12px;font-weight:700;padding:0 4px}
+.cta{position:absolute;left:16px;right:16px;bottom:34px;height:48px;border-radius:24px;background:#fff;color:#121212;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px}
+.tabbar{position:absolute;left:8px;right:8px;bottom:22px;height:60px;background:#191919;border:1px solid #2a2a2a;border-radius:18px;display:grid;grid-template-columns:repeat(5,1fr);padding:4px}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:var(--muted);gap:2px;border-radius:14px}
+.tab.on{background:var(--elev);color:var(--t1)}
+.ghost{background:var(--bg);border-radius:12px;height:120px;opacity:.45;display:grid;place-items:center;color:var(--faint);font-size:12px}
+.bodycard{background:var(--bg);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.bodycard .top{display:flex;align-items:center;gap:8px}
+.big{font-size:24px;font-weight:700;white-space:nowrap}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.6)}
+.sheet{position:absolute;left:0;right:0;top:28px;background:var(--card);border-radius:0 0 18px 18px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;border-top:1px solid #2c2c2c}
+.handle{width:36px;height:4px;border-radius:2px;background:#444;margin:0 auto 2px}
+.sheet h3{margin:0;font-size:17px}
+.pill{background:var(--input);border-radius:16px;padding:6px 12px;font-size:13px;font-weight:600;display:inline-flex;gap:6px;align-items:center;align-self:flex-start}
+.wfield{display:flex;align-items:center;gap:10px}
+.step{width:48px;height:48px;border-radius:24px;background:var(--input);display:grid;place-items:center;font-size:22px;color:var(--t1)}
+.wbox{flex:1;background:var(--input);border-radius:12px;height:64px;display:flex;align-items:baseline;justify-content:center;gap:6px;padding-top:10px;border:1px solid #4a4a4a}
+.wbox b{font-size:32px}
+.wbox span{color:var(--muted);font-size:15px}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mf{background:var(--input);border-radius:10px;padding:7px 10px;display:flex;flex-direction:column}
+.mf .k{font-size:11px;color:var(--faint)}
+.mf .v{font-size:16px;font-weight:600;display:flex;justify-content:space-between}
+.mf .v i{font-style:normal;color:var(--dim)}
+.mf.typed{outline:1px solid #555}
+.sec{color:var(--faint);font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;margin-bottom:-4px}
+.sname{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:600;margin-bottom:-6px}
+.sname .ready{color:var(--green);font-size:11px}
+.mf .v em{font-style:normal;color:var(--muted);font-size:12px;font-weight:400}
+.hint{color:var(--faint);font-size:12px;line-height:17px;padding:0 4px}
+.btns{display:flex;gap:8px}
+.btn{flex:1;height:46px;border-radius:23px;display:grid;place-items:center;font-weight:700}
+.btn.ghostb{background:var(--input)}
+.btn.main{background:#fff;color:#121212}
+.entries .row .val{min-width:0}
+
+/* Web landscape */
+.wides{max-width:1760px;margin:0 auto;padding:20px 16px 8px;display:flex;flex-direction:column;gap:28px;align-items:center}
+.wfit{width:calc(1280px * var(--w,1));height:calc(800px * var(--w,1))}
+.web{width:1280px;height:800px;transform:scale(var(--w,1));transform-origin:top left;background:var(--card);border-radius:12px;overflow:hidden;outline:6px solid #262626;display:flex;font-size:14px;color:var(--t1)}
+.side{width:232px;flex:none;background:#191919;border-right:1px solid #2a2a2a;padding:18px 12px;display:flex;flex-direction:column;gap:4px}
+.side .app{font-weight:700;font-size:16px;padding:0 10px 14px}
+.side .it{padding:9px 10px;border-radius:10px;color:var(--muted);font-size:14px}
+.side .it.on{background:var(--elev);color:var(--t1)}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.wbar{display:flex;align-items:center;gap:10px;height:64px;padding:0 24px;border-bottom:1px solid #262626}
+.wbar .back{font-size:22px;color:var(--t1);width:28px}
+.wbar .e{font-size:24px}
+.wbar .tt{font-size:18px;font-weight:700;white-space:nowrap}
+.wbar .grow{flex:1;min-width:0}
+.wbar .sub{white-space:nowrap}
+.pill{height:36px;padding:0 18px;border-radius:18px;background:#fff;color:#121212;font-weight:700;display:inline-flex;align-items:center;white-space:nowrap}
+.gear{width:36px;height:36px;border-radius:18px;display:grid;place-items:center;color:var(--soft);font-size:17px}
+.panes{flex:1;display:flex;gap:24px;padding:16px 24px 24px;min-height:0}
+.pl{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+.pr{width:380px;flex:none;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.wl .row .val{min-width:0}
+.lr{display:flex;gap:14px;flex:none}
+.lr div{text-align:right;min-width:62px}
+.lr .s{color:var(--faint);font-size:10px;font-weight:700}
+.sec2{color:var(--faint);font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;padding:10px 0 2px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--soft);padding:2px 4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.tbl{background:var(--bg);border-radius:12px;padding:4px 14px}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) 84px 84px;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #262626;font-size:14px}
+.tr:last-child{border-bottom:0}
+.tr.h{color:var(--faint);font-size:11px;font-weight:700;padding:6px 0}
+.tr .n{text-align:right;font-weight:700}
+.tr .n em{display:block;font-style:normal;font-size:11px;color:var(--green);font-weight:700}
+.howto{background:var(--input);border-radius:10px;padding:10px 12px;color:var(--t2);font-size:13px;line-height:18px}
+section.notes{max-width:1000px;margin:0 auto;padding:12px 16px 56px}
+section.notes h2{font-size:24px;margin:28px 0 8px}
+section.notes ul{padding-left:20px;margin:0}
+section.notes li{margin:6px 0;color:#d6d6d6}
+section.notes li b{color:var(--ink)}
+.q{background:#161616;border-radius:12px;padding:14px 16px;margin-top:10px}
+.q p{margin:0 0 4px}
+.q .def{color:var(--soft);font-size:14px}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Body measurements for Recupero</h1>
+  <p class="lede">Weigh-ins and tape measurements on one screen, reached from the Stats tab. The weekly average line hides the daily water swings, so you can see whether you're really gaining.</p>
+  <p class="sample">Sample numbers. Web windows drawn at 1280 × 800 with the sidebar. Phones drawn at 412 × 915 dp in the app's dark colors. Tap 1M, 3M or All on the chart.</p>
+</header>
+
+
+<div class="wides">
+  <figure>
+    <div class="wfit"><div class="web">
+      <div class="side"><div class="app">Recupero</div>
+        <div class="it">Cues</div><div class="it">Cravings</div><div class="it">Routines</div><div class="it on">Stats</div><div class="it">Tasks</div></div>
+      <div class="main">
+        <div class="wbar"><span class="back">‹</span><span class="e">📏</span>
+          <div class="grow"><div class="tt">Body <span style="color:#5ab0ff">· 61.0 kg</span></div><div class="sub">Weighed today 7:12 AM · Goal 63 kg (gain)</div></div>
+          <div class="chips" id="wranges"><button class="chip" data-r="30">1M</button><button class="chip on" data-r="90">3M</button><button class="chip" data-r="999">All</button></div>
+          <span class="gear">⚙</span><span class="pill">＋ Log weigh-in</span></div>
+        <div class="panes">
+          <div class="pl">
+            <div class="label">Weight</div>
+            <div class="box"><svg id="wchart" width="780" height="360"></svg></div>
+            <div class="stats">
+              <div class="stat"><div class="k">Weekly avg</div><div class="v" id="wAvg">60.7 kg</div></div>
+              <div class="stat"><div class="k">Per week</div><div class="v up" id="wRate">+0.22 kg</div></div>
+              <div class="stat"><div class="k">To goal</div><div class="v" id="wGoal">2.3 kg</div></div>
+            </div>
+            <div class="hint">Dots are weigh-ins, the line is the 7-day average. Click a dot to edit it.</div>
+          </div>
+          <div class="pr">
+            <div class="lrow"><div class="label">Measurements</div><span class="action">Edit list ›</span></div>
+            <div class="list wl" id="wlist"></div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+    <figcaption style="max-width:900px"><b>5. Body on a wide window.</b> Two columns: weight on the left with a taller chart, measurements on the right in the log sheet's sections. Arms and legs take one row each, with Left and Right side by side. Range, settings and Log move up into the header, so nothing floats over the list.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="wfit"><div class="web">
+      <div class="side"><div class="app">Recupero</div>
+        <div class="it">Cues</div><div class="it">Cravings</div><div class="it">Routines</div><div class="it on">Stats</div><div class="it">Tasks</div></div>
+      <div class="main">
+        <div class="wbar"><span class="back">‹</span><span class="e">💪</span>
+          <div class="grow"><div class="tt">Arm, flexed <span class="up">· L 32.5 · R 33.0 cm</span></div><div class="sub">Biceps, Triceps · 7 entries since Sep 20</div></div>
+          <span class="gear">ⓘ</span><span class="pill">＋ Log arm, flexed</span></div>
+        <div class="panes">
+          <div class="pl">
+            <div class="box"><svg id="lrchart" width="780" height="380"></svg>
+              <div class="legend"><span><i style="background:#4ade80"></i>Left</span><span><i style="background:#5ab0ff"></i>Right</span></div></div>
+            <div class="stats">
+              <div class="stat"><div class="k">Left since start</div><div class="v up">+1.5 cm</div></div>
+              <div class="stat"><div class="k">Right since start</div><div class="v up">+2.0 cm</div></div>
+              <div class="stat"><div class="k">Measured</div><div class="v">Today</div></div>
+            </div>
+          </div>
+          <div class="pr">
+            <div class="label">Entries</div>
+            <div class="tbl" id="lrent"></div>
+            <div class="howto">Same arm each time, flexed hard, around the widest point.</div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+    <figcaption style="max-width:900px"><b>6. One body part on a wide window.</b> Left and right share one screen: two lines on the chart, and the entries as a table with Left and Right columns. Click a row to edit it. How to measure sits under the entries.</figcaption>
+  </figure>
+</div>
+
+<div class="phones">
+  <figure>
+    <div class="fit"><div class="phone">
+      <div class="sb"><span>7:14</span><span>▲ ● 82%</span></div>
+      <div class="bar" style="padding:0 16px"><span class="t" style="font-size:22px">Stats</span></div>
+      <div class="content">
+        <div class="lrow" style="padding:2px 4px"><span class="action">‹</span><span style="font-weight:700">Sat, Dec 19</span><span class="action">›</span></div>
+        <div class="label">Body</div>
+        <div class="bodycard">
+          <div class="top">
+            <div style="flex:1">
+              <div class="big">61.0 kg</div>
+              <div class="sub">Weekly avg 60.7 · <span class="up">+0.9 kg in 30 days</span></div>
+            </div>
+            <svg id="spark0" width="120" height="44"></svg>
+          </div>
+          <div class="sub">Weighed today 7:12 AM · Tape 9 days ago</div>
+        </div>
+        <div class="label">Range</div>
+        <div class="ghost">Existing range selector, totals and goal cards stay below</div>
+        <div class="ghost" style="height:200px"></div>
+      </div>
+      <div class="tabbar" id="tabs"></div>
+      <div class="navbar"><i></i></div>
+    </div></div>
+    <figcaption><b>1. Entry point.</b> A small Body card at the top of the Stats tab. Tap it to open the screen. The weight in "Your body" for the calorie balance also updates from the newest weigh-in.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="fit"><div class="phone">
+      <div class="sb"><span>7:14</span><span>▲ ● 82%</span></div>
+      <div class="bar"><span class="ico">‹</span><span class="t"></span><span class="ico" style="font-size:18px">⚙</span></div>
+      <div class="content">
+        <div class="hdr"><span class="e">📏</span><div>
+          <div class="tt">Body <span class="up">· 61.0 kg</span></div>
+          <div class="sub">Weighed today 7:12 AM · Goal 63 kg (gain)</div>
+        </div></div>
+        <div class="lrow"><div class="label">Weight</div>
+          <div class="chips" id="ranges"><button class="chip" data-r="30">1M</button><button class="chip on" data-r="90">3M</button><button class="chip" data-r="999">All</button></div></div>
+        <div class="box"><svg id="chart" width="360" height="190"></svg></div>
+        <div class="stats">
+          <div class="stat"><div class="k">Weekly avg</div><div class="v" id="sAvg">60.7 kg</div></div>
+          <div class="stat"><div class="k">Per week</div><div class="v up" id="sRate">+0.22 kg</div></div>
+          <div class="stat"><div class="k">To goal</div><div class="v" id="sGoal">2.3 kg</div></div>
+        </div>
+        <div class="lrow"><div class="label">Measurements</div><span class="action">Edit list ›</span></div>
+        <div class="list" id="mlist"></div>
+      </div>
+      <div class="cta">＋ Log weigh-in</div>
+      <div class="navbar"><i></i></div>
+    </div></div>
+    <figcaption><b>2. The screen.</b> Dots are single weigh-ins, the blue line is the 7-day average, the dashed line is your goal. Each tape measurement shows its latest value and change over the chosen range. Green means a move toward your goal.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="fit"><div class="phone">
+      <div class="sb"><span>7:14</span><span>▲ ● 82%</span></div>
+      <div class="bar"><span class="ico">‹</span><span class="t"></span></div>
+      <div class="content" style="opacity:.9">
+        <div class="hdr"><span class="e">📏</span><div><div class="tt">Body <span class="up">· 60.8 kg</span></div><div class="sub">Weighed yesterday 7:05 AM</div></div></div>
+        <div class="box" style="height:210px"></div>
+      </div>
+      <div class="scrim"></div>
+      <div class="sheet">
+                <div class="lrow"><h3>Log body</h3><span class="pill">📅 Today 7:12 AM</span></div>
+        <div class="wfield"><span class="step">−</span><div class="wbox"><b>61.0</b><span>kg</span></div><span class="step">＋</span></div>
+        <div class="hint">Starts at your last weight. − and ＋ move 0.1 kg, or tap the number to type.</div>
+        <div class="label" style="padding-top:0;text-transform:none;letter-spacing:0;color:var(--t2);font-size:13px">Tape measurements (optional)</div>
+        <div class="sec">Arms and legs</div>
+        <div class="sname">Arm, flexed <span class="ready">Ready</span></div>
+        <div class="mgrid">
+          <div class="mf typed"><span class="k">Left</span><span class="v">32.5 <em>cm</em></span></div>
+          <div class="mf typed"><span class="k">Right</span><span class="v">33.0 <em>cm</em></span></div>
+        </div>
+        <div class="sname">Thigh</div>
+        <div class="mgrid">
+          <div class="mf"><span class="k">Left</span><span class="v"><i>53.5</i><em>cm</em></span></div>
+          <div class="mf"><span class="k">Right</span><span class="v"><i>53.0</i><em>cm</em></span></div>
+        </div>
+        <div class="sname">Calf</div>
+        <div class="mgrid">
+          <div class="mf"><span class="k">Left</span><span class="v"><i>35.0</i><em>cm</em></span></div>
+          <div class="mf"><span class="k">Right</span><span class="v"><i>35.5</i><em>cm</em></span></div>
+        </div>
+        <div class="sec">Torso</div>
+        <div class="mgrid">
+          <div class="mf"><span class="k">Chest</span><span class="v"><i>93.5</i><em>cm</em></span></div>
+          <div class="mf"><span class="k">Shoulders</span><span class="v"><i>112.0</i><em>cm</em></span></div>
+        </div>
+        <div class="mgrid">
+          <div class="mf"><span class="k">Waist</span><span class="v"><i>75.0</i><em>cm</em></span></div>
+        </div>
+        <div class="hint">Grey numbers are last time's and aren't saved. Only what you type is logged.</div>
+        <div class="btns"><span class="btn ghostb">Cancel</span><span class="btn main">Save</span></div>
+      </div>
+      <div class="navbar"><i></i></div>
+    </div></div>
+    <figcaption><b>3. Logging.</b> One sheet for both. Weight is a big number with ± steps, prefilled from last time, so a daily weigh-in is two taps. Tape fields are optional, here only the arms were typed. Arms and legs always show Left and Right side by side, and the rest sit under Torso. The sheet sits at the top of the screen.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="fit"><div class="phone">
+      <div class="sb"><span>7:14</span><span>▲ ● 82%</span></div>
+      <div class="bar"><span class="ico">‹</span><span class="t"></span><span class="ico" style="font-size:16px">ⓘ</span></div>
+      <div class="content">
+        <div class="hdr"><span class="e">💪</span><div><div class="tt">Arm, flexed <span class="up">· 33.0 cm</span></div><div class="sub">Right arm, widest point · 7 entries since Sep 20</div></div></div>
+        <div class="box"><svg id="armchart" width="360" height="150"></svg></div>
+        <div class="stats">
+          <div class="stat"><div class="k">Since start</div><div class="v up">+2.0 cm</div></div>
+          <div class="stat"><div class="k">Last 30 days</div><div class="v up">+0.5 cm</div></div>
+          <div class="stat"><div class="k">Measured</div><div class="v">Today</div></div>
+        </div>
+        <div class="label">Entries</div>
+        <div class="list entries" id="arment"></div>
+        <div class="hint">Tap an entry to change or delete it.</div>
+      </div>
+      <div class="navbar"><i></i></div>
+    </div></div>
+    <figcaption><b>4. One measurement.</b> Tap any row on the Body screen to see its own chart and entries. The ⓘ button shows how to measure it the same way each time.</figcaption>
+  </figure>
+</div>
+
+<section class="notes">
+  <h2>What I chose</h2>
+  <ul>
+    <li><b>What you log:</b> weight, plus tape measurements you pick: arm (flexed), chest, shoulders, waist, thigh and calf to start. Neck, hips, forearm and body fat % can be switched on in Edit list, and you can add your own.</li>
+    <li><b>Trend:</b> weight shows each weigh-in as a dot and a 7-day average line, because daily weight moves 0.5 to 1 kg with water and food. "Per week" is the slope of that average.</li>
+    <li><b>Goal:</b> a goal weight with a direction (gain, lose or keep). Changes toward the goal are green, changes away from it are grey, never red.</li>
+    <li><b>Units:</b> kg and cm, with lb and in as a setting. Values are stored in kg and cm.</li>
+    <li><b>Where it lives:</b> a new Body screen (opened from a card on the Stats tab), styled like the Sunlight and Adenosine screens. Its route is named Measurements so it doesn't clash with the Body sensations log.</li>
+    <li><b>Data:</b> a new store synced to Firestore like the others. The newest weigh-in fills the weight in "Your body" on the Hunger screen.</li>
+  </ul>
+  <h2>Wide windows (web, landscape)</h2>
+  <ul>
+    <li><b>Body:</b> weight takes the left column with a taller chart, measurements sit in a 380 px column on the right, in Upper body and Lower body like the log sheet.</li>
+    <li><b>Left and right in one row:</b> arms and legs show both sides together with their change, so the list is half as long.</li>
+    <li><b>Header actions:</b> range, settings and Log move into the header on wide windows. The floating Log button stays on phones.</li>
+    <li><b>One screen per body part:</b> opening Arm, flexed shows both sides, two lines on the chart and a Left and Right table. I'd do this on phones too, so there's one screen per arm or leg instead of one per side.</li>
+  </ul>
+  <h2>Open questions</h2>
+  <div class="q"><p>Should a weigh-in also be a Routine with a cooldown, so the app can nudge you after a few days without one?</p><p class="def">Default for now: no. The screen and card show "Weighed 3 days ago", and nothing nudges you.</p></div>
+  <div class="q"><p>Should weight come in automatically from Google Health, for a Fitbit or other smart scale?</p><p class="def">Default for now: manual only. Recupero already connects to Google Health for sleep and Cardio, so this can be added later.</p></div>
+  <div class="q"><p>Progress photos next to the measurements?</p><p class="def">Default for now: left out, to keep the first version small.</p></div>
+</section>
+
+<script>
+{
+  // Scale phones to fit narrow screens
+  const fit=()=>{const w=Math.min(innerWidth-32,412);document.documentElement.style.setProperty('--s',(w/412).toFixed(4))};
+  addEventListener('resize',fit);fit();
+
+  // Seeded sample data: ~240 days, flat then a steady gain
+  let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+  const DAY=864e5,today=new Date(2026,11,19,7,12).getTime(),N=240,pts=[];
+  for(let i=N-1;i>=0;i--){
+    if(i>0&&rnd()<0.28)continue;
+    const t=N-1-i, base=t<130?58.3+Math.sin(t/14)*0.25:58.3+(t-130)*0.026;
+    pts.push({t:today-i*DAY,w:+(base+(rnd()-0.5)*0.9).toFixed(1)});
+  }
+  pts[pts.length-1].w=61.0;
+  const avgAt=t=>{const s=pts.filter(p=>p.t<=t&&p.t>t-7*DAY);return s.reduce((a,p)=>a+p.w,0)/s.length};
+  const GOAL=63;
+  const ns='http://www.w3.org/2000/svg';
+  const el=(n,a,txt)=>{const e=document.createElementNS(ns,n);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e};
+
+  function draw(range){
+    const svg=document.getElementById('chart');svg.innerHTML='';
+    const W=360,H=190,L=30,R=6,T=8,B=20;
+    const from=range>N?pts[0].t:today-(range-1)*DAY;
+    const sel=pts.filter(p=>p.t>=from);
+    const vals=sel.map(p=>p.w).concat([GOAL]);
+    let lo=Math.floor(Math.min(...vals)-0.3),hi=Math.ceil(Math.max(...vals)+0.3);
+    const x=t=>L+(t-from)/(today-from)*(W-L-R),y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+    const step=hi-lo>4?2:1;
+    for(let v=lo;v<=hi;v+=step){svg.append(el('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:'rgba(255,255,255,0.06)'}));svg.append(el('text',{x:L-6,y:y(v)+3,'text-anchor':'end','font-size':10,fill:'#666'},v))}
+    svg.append(el('line',{x1:L,x2:W-R,y1:y(GOAL),y2:y(GOAL),stroke:'rgba(255,255,255,0.35)','stroke-dasharray':'4 4'}));
+    svg.append(el('text',{x:W-R,y:y(GOAL)-4,'text-anchor':'end','font-size':10,fill:'#aaa'},'Goal 63'));
+    for(const p of sel)svg.append(el('circle',{cx:x(p.t),cy:y(p.w),r:range>N?1.6:2.4,fill:'rgba(90,176,255,0.35)'}));
+    const line=sel.map((p,i)=>(i?'L':'M')+x(p.t).toFixed(1)+' '+y(avgAt(p.t)).toFixed(1)).join(' ');
+    svg.append(el('path',{d:line,fill:'none',stroke:'#5ab0ff','stroke-width':2.2,'stroke-linejoin':'round'}));
+    const last=sel[sel.length-1];svg.append(el('circle',{cx:x(last.t),cy:y(avgAt(last.t)),r:4,fill:'#5ab0ff',stroke:'#2a2a2a','stroke-width':2}));
+    const fmt=t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+    svg.append(el('text',{x:L,y:H-4,'font-size':10,fill:'#666'},fmt(from)));
+    svg.append(el('text',{x:W-R,y:H-4,'text-anchor':'end','font-size':10,fill:'#666'},'Today'));
+    const a0=avgAt(sel[0].t),a1=avgAt(last.t),weeks=(last.t-sel[0].t)/(7*DAY);
+    const rate=(a1-a0)/weeks;
+    document.getElementById('sAvg').textContent=a1.toFixed(1)+' kg';
+    const r=document.getElementById('sRate');r.textContent=(rate>=0?'+':'−')+Math.abs(rate).toFixed(2)+' kg';r.className='v '+(rate>0.02?'up':'flat');
+    document.getElementById('sGoal').textContent=(GOAL-a1).toFixed(1)+' kg';
+    drawList(range);
+  }
+
+  const M=[
+    {n:'Arm, flexed',d:'Today',v:33.0,c:{30:0.5,90:1.5,999:2.0},good:1},
+    {n:'Chest',d:'9 days ago',v:93.5,c:{30:0.5,90:2.0,999:2.5},good:1},
+    {n:'Shoulders',d:'9 days ago',v:112.0,c:{30:0,90:1.5,999:2.0},good:1},
+    {n:'Waist',d:'9 days ago',v:75.0,c:{30:0,90:0.5,999:0.5},good:0},
+    {n:'Thigh',d:'9 days ago',v:53.5,c:{30:0.5,90:1.0,999:1.0},good:1},
+  ];
+  function drawList(range){
+    const label={30:'30 days',90:'3 months',999:'since start'}[range];
+    document.getElementById('mlist').innerHTML=M.map(m=>{
+      const c=m.c[range];const cls=c===0?'flat':(m.good?'up':'flat');
+      const txt=c===0?'no change':(c>0?'+':'−')+Math.abs(c).toFixed(1)+' cm';
+      return `<div class="row"><div class="grow"><div class="n">${m.n}</div><div class="d">${m.d}</div></div><div><div class="val">${m.v.toFixed(1)} cm</div><div class="ch ${cls}">${txt} · ${label}</div></div><span class="action">›</span></div>`;
+    }).join('');
+  }
+
+  document.getElementById('ranges').addEventListener('click',e=>{
+    const b=e.target.closest('.chip');if(!b)return;
+    for(const c of document.querySelectorAll('#ranges .chip'))c.classList.toggle('on',c===b);
+    draw(+b.dataset.r);
+  });
+  draw(90);
+
+  // Sparkline on the Stats card (last 30 days of the 7-day average)
+  {
+    const svg=document.getElementById('spark0'),W=120,H=44;
+    const s=pts.filter(p=>p.t>today-30*DAY),a=s.map(p=>avgAt(p.t));
+    const lo=Math.min(...a)-0.1,hi=Math.max(...a)+0.1;
+    const d=s.map((p,i)=>(i?'L':'M')+(i/(s.length-1)*(W-4)+2).toFixed(1)+' '+(4+(hi-a[i])/(hi-lo)*(H-8)).toFixed(1)).join(' ');
+    svg.append(el('path',{d,fill:'none',stroke:'#5ab0ff','stroke-width':2}));
+  }
+
+  // Arm chart and entries
+  const arm=[['Sep 20',31.0],['Oct 4',31.5],['Oct 18',31.5],['Nov 1',32.0],['Nov 15',32.0],['Nov 29',32.5],['Today',33.0]];
+  {
+    const svg=document.getElementById('armchart'),W=360,H=150,L=30,R=10,T=10,B=20,lo=30.5,hi=33.5;
+    const x=i=>L+i/(arm.length-1)*(W-L-R),y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+    for(let v=31;v<=33;v++){svg.append(el('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:'rgba(255,255,255,0.06)'}));svg.append(el('text',{x:L-6,y:y(v)+3,'text-anchor':'end','font-size':10,fill:'#666'},v))}
+    svg.append(el('path',{d:arm.map((p,i)=>(i?'L':'M')+x(i)+' '+y(p[1])).join(' '),fill:'none',stroke:'#4ade80','stroke-width':2.2}));
+    arm.forEach((p,i)=>svg.append(el('circle',{cx:x(i),cy:y(p[1]),r:3.5,fill:'#4ade80',stroke:'#2a2a2a','stroke-width':2})));
+    svg.append(el('text',{x:L,y:H-4,'font-size':10,fill:'#666'},'Sep 20'));
+    svg.append(el('text',{x:W-R,y:H-4,'text-anchor':'end','font-size':10,fill:'#666'},'Today'));
+    document.getElementById('arment').innerHTML=arm.slice().reverse().slice(0,5).map((p,i,a)=>{
+      const prev=a[i+1]?.[1]??30.5,c=p[1]-prev;
+      return `<div class="row"><div class="grow"><div class="n">${p[0]}</div></div><div class="ch ${c>0?'up':'flat'}">${c>0?'+'+c.toFixed(1)+' cm':'no change'}</div><div class="val">${p[1].toFixed(1)} cm</div></div>`;
+    }).join('');
+  }
+
+
+  // ── Web landscape ──
+  const wfit=()=>{const w=Math.min(innerWidth-32,1280);document.documentElement.style.setProperty('--w',(w/1280).toFixed(4))};
+  addEventListener('resize',wfit);wfit();
+  function wdraw(range){
+    const svg=document.getElementById('wchart');svg.innerHTML='';
+    const W=780,H=360,L=34,R=8,T=10,B=22;
+    const from=range>N?pts[0].t:today-(range-1)*DAY;
+    const sel=pts.filter(p=>p.t>=from);
+    const vals=sel.map(p=>p.w).concat([GOAL]);
+    const lo=Math.floor(Math.min(...vals)-0.3),hi=Math.ceil(Math.max(...vals)+0.3);
+    const x=t=>L+(t-from)/(today-from)*(W-L-R),y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+    for(let v=lo;v<=hi;v+=1){svg.append(el('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:'rgba(255,255,255,0.06)'}));svg.append(el('text',{x:L-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:'#666'},v))}
+    svg.append(el('line',{x1:L,x2:W-R,y1:y(GOAL),y2:y(GOAL),stroke:'rgba(255,255,255,0.35)','stroke-dasharray':'5 5'}));
+    svg.append(el('text',{x:W-R,y:y(GOAL)-5,'text-anchor':'end','font-size':11,fill:'#aaa'},'Goal 63'));
+    for(const p of sel)svg.append(el('circle',{cx:x(p.t),cy:y(p.w),r:3,fill:'rgba(90,176,255,0.35)'}));
+    svg.append(el('path',{d:sel.map((p,i)=>(i?'L':'M')+x(p.t).toFixed(1)+' '+y(avgAt(p.t)).toFixed(1)).join(' '),fill:'none',stroke:'#5ab0ff','stroke-width':2.6}));
+    const fmt=t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+    for(let k=0;k<=4;k++){const t=from+(today-from)*k/4;svg.append(el('text',{x:x(t),y:H-5,'text-anchor':k===0?'start':k===4?'end':'middle','font-size':11,fill:'#666'},k===4?'Today':fmt(t)))}
+    const a0=avgAt(sel[0].t),a1=avgAt(sel[sel.length-1].t),rate=(a1-a0)/((sel[sel.length-1].t-sel[0].t)/(7*DAY));
+    document.getElementById('wAvg').textContent=a1.toFixed(1)+' kg';
+    document.getElementById('wRate').textContent=(rate>=0?'+':'−')+Math.abs(rate).toFixed(2)+' kg';
+    document.getElementById('wGoal').textContent=(GOAL-a1).toFixed(1)+' kg';
+    const label={30:'30 days',90:'3 months',999:'since start'}[range];
+    const W2=[
+      {sec:'Upper body'},
+      {n:'Shoulders',d:'9 days ago',v:112.0,c:{30:0,90:1.5,999:2.0}},
+      {n:'Chest',d:'9 days ago',v:93.5,c:{30:0.5,90:2.0,999:2.5}},
+      {n:'Arm, flexed',d:'Today',l:32.5,r:33.0,c:{30:0.5,90:1.0,999:1.5}},
+      {n:'Arm, relaxed',d:'Today',l:30.0,r:30.5,c:{30:0,90:0.5,999:1.0}},
+      {sec:'Lower body'},
+      {n:'Waist',d:'9 days ago',v:75.0,c:{30:0,90:0.5,999:0.5},neutral:1},
+      {n:'Thigh',d:'9 days ago',l:53.5,r:53.0,c:{30:0.5,90:1.0,999:1.0}},
+      {n:'Calf',d:'9 days ago',l:35.0,r:35.5,c:{30:0,90:0.5,999:0.5}},
+    ];
+    const ch=(c,neutral)=>c===0?'<span class="ch flat">no change</span>':`<span class="ch ${neutral?'flat':'up'}">+${c.toFixed(1)}</span>`;
+    document.getElementById('wlist').innerHTML=W2.map(m=>m.sec?`<div class="sec2">${m.sec}</div>`:
+      `<div class="row"><div class="grow"><div class="n">${m.n}</div><div class="d">${m.d} · ${label}</div></div>`+
+      (m.v!=null?`<div class="lr"><div><div class="val">${m.v.toFixed(1)} cm</div>${ch(m.c[range],m.neutral)}</div></div>`:
+      `<div class="lr"><div><div class="s">LEFT</div><div class="val">${m.l.toFixed(1)}</div>${ch(m.c[range])}</div><div><div class="s">RIGHT</div><div class="val">${m.r.toFixed(1)}</div>${ch(m.c[range])}</div></div>`)+
+      `<span class="action">›</span></div>`).join('');
+  }
+  document.getElementById('wranges').addEventListener('click',e=>{
+    const b=e.target.closest('.chip');if(!b)return;
+    for(const c of document.querySelectorAll('#wranges .chip'))c.classList.toggle('on',c===b);
+    wdraw(+b.dataset.r);
+  });
+  wdraw(90);
+  {
+    const L2=[['Sep 20',31.0,31.0],['Oct 4',31.5,31.5],['Oct 18',31.5,32.0],['Nov 1',32.0,32.0],['Nov 15',32.0,32.5],['Nov 29',32.0,32.5],['Today',32.5,33.0]];
+    const svg=document.getElementById('lrchart'),W=780,H=380,L=34,R=12,T=12,B=22,lo=30.5,hi=33.5;
+    const x=i=>L+i/(L2.length-1)*(W-L-R),y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+    for(let v=31;v<=33;v+=0.5){svg.append(el('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:'rgba(255,255,255,0.06)'}));svg.append(el('text',{x:L-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:'#666'},v.toFixed(1)))}
+    [[1,'#4ade80'],[2,'#5ab0ff']].forEach(([k,c])=>{
+      svg.append(el('path',{d:L2.map((p,i)=>(i?'L':'M')+x(i)+' '+y(p[k])).join(' '),fill:'none',stroke:c,'stroke-width':2.4}));
+      L2.forEach((p,i)=>svg.append(el('circle',{cx:x(i),cy:y(p[k]),r:4,fill:c,stroke:'#2a2a2a','stroke-width':2})));
+    });
+    L2.forEach((p,i)=>{if(i%2===0||i===L2.length-1)svg.append(el('text',{x:x(i),y:H-5,'text-anchor':i===0?'start':i===L2.length-1?'end':'middle','font-size':11,fill:'#666'},p[0]))});
+    const rows=L2.slice().reverse();
+    document.getElementById('lrent').innerHTML='<div class="tr h"><span>Date</span><span style="text-align:right">LEFT</span><span style="text-align:right">RIGHT</span></div>'+
+      rows.map((p,i)=>{const prev=rows[i+1];const d=(a,b)=>b==null||a===b?'':`<em>+${(a-b).toFixed(1)}</em>`;
+        return `<div class="tr"><span>${p[0]==='Today'?'Today':p[0]}</span><span class="n">${p[1].toFixed(1)}${d(p[1],prev?.[1])}</span><span class="n">${p[2].toFixed(1)}${d(p[2],prev?.[2])}</span></div>`}).join('');
+  }
+  // Bottom tabs on the Stats phone
+  const tabs=[['Cues','◉'],['Cravings','🔥'],['Routines','↻'],['Stats','▦'],['Tasks','✓']];
+  document.getElementById('tabs').innerHTML=tabs.map(([n,i])=>`<div class="tab${n==='Stats'?' on':''}"><span style="font-size:16px">${i}</span>${n}</div>`).join('');
+}
+</script>
+</body>
+</html>

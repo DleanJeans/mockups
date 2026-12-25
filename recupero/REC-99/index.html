@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recupero urges screen mockup</title>
+<meta name="claude:search" content="A dark phone mockup for a habit tracker app that redesigns the Urges list as a screen like the Needs screen. Tapping an urge opens its own page where you set how strong the urge is with one tap, start a ride-out timer from a button, and see a chart of the urge building up. The app learns how fast each urge builds from those check-ins, and a small calculator shows how one check-in changes the learned rate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--page:#0a0a0a;--ink:#efefef;--soft:#aaa;
+  --bg:#121212;--card:#1e1e1e;--input:#2a2a2a;--elev:#333;
+  --t1:#fff;--t2:#ccc;--muted:#888;--faint:#666;--dim:#555;
+  --b:#333;--green:#4ade80;--amber:#fbbf24;--orange:#fb923c;--red:#f87171;--blue:#5ab0ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 Roboto,system-ui,sans-serif;overflow-x:clip}
+header.top{max-width:1240px;margin:0 auto;padding:28px 16px 8px}
+h1{font-size:34px;line-height:1.1;margin:0 0 8px;font-weight:700}
+h2{font-size:24px;line-height:1.2;margin:30px 0 10px}
+h3{font-size:17px;margin:18px 0 6px}
+.lede{color:var(--soft);max-width:72ch;margin:0}
+.sample{color:var(--faint);font-size:13px;margin-top:6px}
+.phones{max-width:1760px;margin:0 auto;padding:20px 16px;display:flex;flex-wrap:wrap;gap:28px 24px;justify-content:center}
+figure{margin:0;display:flex;flex-direction:column;gap:10px;align-items:center}
+figcaption{max-width:412px;color:var(--soft);font-size:14px;line-height:1.45}
+figcaption b{color:var(--ink)}
+.fit{width:calc(412px * var(--s,1));height:calc(915px * var(--s,1))}
+.phone{width:412px;height:915px;transform:scale(var(--s,1));transform-origin:top left;background:var(--bg);border-radius:28px;overflow:hidden;position:relative;outline:6px solid #262626;font-size:14px;color:var(--t1);display:flex;flex-direction:column}
+.sb{height:28px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 22px;color:var(--t2);font-size:12px}
+.navbar{height:18px;flex:none;display:flex;justify-content:center;align-items:center}
+.navbar i{width:110px;height:4px;border-radius:2px;background:#555}
+.scrollv{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
+.tabh{padding:6px 16px 10px;font-size:26px;font-weight:700}
+.tabs{flex:none;height:58px;border-top:1px solid var(--b);display:flex;justify-content:space-around;align-items:center;color:var(--faint);font-size:11px}
+.tabs span{display:flex;flex-direction:column;align-items:center;gap:2px}
+.tabs .on{color:var(--t1)}
+.content{padding:0 16px 16px;display:flex;flex-direction:column;gap:8px}
+.shdr{display:flex;justify-content:space-between;align-items:flex-end;padding:8px 4px 0}
+.lbl{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;white-space:nowrap}
+.acts{display:flex;gap:16px;color:var(--soft);font-size:12px;font-weight:700;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--b);border-radius:12px;padding:6px 12px}
+.urow{display:flex;align-items:center;gap:10px;padding:7px 0;cursor:pointer;border-radius:8px}
+.urow:hover{background:#252525}
+.urow:focus-visible,button:focus-visible,.chip:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.uico{width:26px;height:26px;border-radius:6px;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.umain{flex:1;display:flex;flex-direction:column;gap:3px}
+.utop{display:flex;align-items:center;gap:8px}
+.uname{width:112px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{flex:1;height:10px;border-radius:5px;background:var(--input);position:relative;overflow:hidden}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,.14) 0 5px,transparent 5px 10px)}
+.tick{position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.4)}
+.pct{min-width:40px;text-align:right;font-weight:700;font-size:13px;white-space:nowrap}
+.det{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nrow{display:flex;flex-direction:column;gap:2px;padding:6px 0}
+.ntop{display:flex;align-items:center;gap:8px}
+.nemo{width:22px;text-align:center}
+.nlab{width:92px;font-weight:600;white-space:nowrap}
+.ndet{color:var(--faint);font-size:11px;margin-left:30px;white-space:nowrap}
+.toast{position:absolute;left:16px;right:16px;bottom:86px;background:#2b2b2b;border:1px solid #444;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,.5);opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+.toast b{color:var(--t1)}
+.toast .s{color:var(--soft)}
+.bar{display:flex;align-items:center;gap:6px;padding:0 8px;height:48px;flex:none}
+.ico{width:40px;height:40px;display:grid;place-items:center;font-size:20px;color:var(--t1)}
+.bar .t{flex:1;font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px}
+.hero{display:flex;flex-direction:column;gap:8px;padding:4px 0 2px}
+.bigrow{display:flex;align-items:baseline;gap:10px}
+.bigpct{font-size:40px;font-weight:700;line-height:1}
+.tone{font-size:14px;font-weight:600}
+.hero .track{height:14px;border-radius:7px}
+.sub{color:var(--muted);font-size:12.5px;line-height:1.45}
+.btns{display:flex;gap:8px}
+.btn{border:0;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;min-height:48px;padding:0 14px;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.btn.ride{flex:1;background:#7f1d1d;color:#fecaca;font-size:16px}
+.btn.gave{background:var(--input);color:var(--t2);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.chip{background:var(--input);border:1px solid transparent;border-radius:10px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;color:var(--t1);font:inherit}
+.chip:hover{border-color:#555}
+.chip .cl{font-size:13px;font-weight:600;white-space:nowrap}
+.chip .cv{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.chip.sel{border-color:var(--orange)}
+.sec{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:10px 4px 0;white-space:nowrap}
+svg text{font-family:Roboto,sans-serif}
+.legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:11px;padding:2px 2px 4px}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.ins{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 0}
+.ins .l{color:var(--green);font-size:12px}
+.ins .c{background:#14532d;color:#bbf7d0;border-radius:8px;padding:4px 8px;font-size:12px;font-weight:600;white-space:nowrap}
+.log{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #2a2a2a;font-size:13px}
+.log:last-child{border-bottom:0}
+.log .n{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log .a{font-weight:700;white-space:nowrap}
+.log .w{color:var(--faint);font-size:12px;white-space:nowrap}
+.log .x{color:var(--faint);cursor:pointer;width:18px;text-align:center}
+.mini{display:flex;gap:6px;flex-wrap:wrap}
+.mini .chip{flex-direction:row;padding:6px 10px;gap:4px}
+.mini .chip.sel{border-color:var(--orange);background:#3a2516}
+.danger{color:var(--red);font-size:13px;font-weight:700;padding:10px 4px;cursor:pointer;background:none;border:0;font-family:inherit;text-align:left}
+.ltext{color:var(--muted);font-size:12px;line-height:1.45;padding:0 4px}
+.sbtn{background:var(--input);color:var(--t2);border:0;border-radius:8px;padding:7px 12px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.ride-scr{display:none;position:absolute;inset:28px 0 18px;background:var(--bg);flex-direction:column}
+.ride-scr.show{display:flex}
+.clock{font-size:64px;font-weight:700;text-align:center;margin:40px 0 6px;font-variant-numeric:tabular-nums}
+/* page */
+main.plan{max-width:1240px;margin:0 auto;padding:0 16px 60px}
+.plan p,.plan li{max-width:72ch;color:var(--t2)}
+.plan li{margin:4px 0}
+.plan b{color:var(--ink)}
+.choices{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));margin-top:10px}
+.choice{background:#161616;border:1px solid #2c2c2c;border-radius:12px;padding:12px 14px}
+.choice h4{margin:0 0 4px;font-size:15px}
+.choice .d{color:var(--orange);font-weight:700;font-size:13px}
+.choice p{margin:4px 0 0;font-size:14px;color:var(--soft)}
+.calc{background:#161616;border:1px solid #2c2c2c;border-radius:12px;padding:14px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));align-items:end}
+.calc label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--soft)}
+.calc input{font:inherit;font-size:16px;background:#222;color:var(--ink);border:1px solid #3a3a3a;border-radius:8px;padding:8px 10px;min-height:44px}
+.calc .out{grid-column:1/-1;font-size:15px;color:var(--t2);background:#1d1d1d;border-radius:8px;padding:10px 12px}
+.calc .out b{color:var(--orange)}
+.steps{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.steps div{display:flex;gap:10px;align-items:baseline}
+.steps span{flex:none;width:26px;height:26px;border-radius:50%;background:#2a2a2a;display:grid;place-items:center;font-size:13px;font-weight:700}
+@media (max-width:460px){.phones{--s:.84}}
+@media (max-width:380px){.phones{--s:.76}}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Urges, set by hand like Needs</h1>
+  <p class="lede">Tapping an urge now opens its own screen instead of starting a timer. One tap on how strong it feels sets the bar, and each check-in teaches the app how fast that urge builds. The ride-out timer sits on that screen as a big button.</p>
+  <p class="sample">Sample data. Tap an urge on the left phone, then try the strength buttons on the right one.</p>
+</header>
+
+<section class="phones">
+  <figure>
+    <div class="fit"><div class="phone" id="p1">
+      <div class="sb"><span>9:41</span><span>▲ ◼ 82%</span></div>
+      <div class="scrollv">
+        <div class="tabh">Cravings</div>
+        <div class="content">
+          <div class="shdr"><span class="lbl">Urges</span><span class="acts"><span>☰ Board</span><span>+ Add</span></span></div>
+          <div class="card" id="urgeList"></div>
+          <div class="shdr"><span class="lbl">Needs</span><span class="acts"><span>↕ Manual</span><span>History ›</span><span>⚙</span></span></div>
+          <div class="card" id="needList"></div>
+        </div>
+      </div>
+      <div class="toast" id="toast"></div>
+      <div class="tabs"><span>◷<b style="font-weight:400">Today</b></span><span>✓<b style="font-weight:400">Habits</b></span><span class="on">◎<b style="font-weight:400">Cravings</b></span><span>☰<b style="font-weight:400">More</b></span></div>
+      <div class="navbar"><i></i></div>
+    </div></div>
+    <figcaption><b>Cravings tab.</b> Rows look the same, but a tap opens the urge's screen. The detail line now says when you last did it ("done 5h ago") and drops the doubled "ago". After a check-in you come back here with a short note on what the app learned.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="fit"><div class="phone" id="p2">
+      <div class="sb"><span>9:41</span><span>▲ ◼ 82%</span></div>
+      <div class="bar"><span class="ico">‹</span><span class="t"><span class="uico" id="hIco"></span><span id="hName"></span></span><span class="ico">⋮</span></div>
+      <div class="scrollv">
+        <div class="content">
+          <div class="hero">
+            <div class="bigrow"><span class="bigpct" id="hPct"></span><span class="tone" id="hTone"></span></div>
+            <div class="track"><div class="fill" id="hFill"></div><div class="tick" id="hTick"></div></div>
+            <div class="sub" id="hSub"></div>
+          </div>
+          <div class="btns">
+            <button class="btn ride" id="rideBtn">⏱ Ride it out</button>
+            <button class="btn gave" id="gaveBtn">I gave in</button>
+          </div>
+
+          <div class="sec">How strong is the urge?</div>
+          <div class="grid" id="chips"></div>
+
+          <div class="sec">Last 3 days</div>
+          <div class="card" style="padding:8px 8px 4px">
+            <svg id="chart" width="100%" height="150" role="img" aria-label="Urge level over the last 3 days"></svg>
+            <div class="legend"><span><i style="background:var(--orange)"></i>You checked in</span><span><i style="background:var(--green)"></i>Rode it out</span><span><i style="background:var(--red)"></i>Gave in</span></div>
+          </div>
+
+          <div class="sec" id="copesLbl">Copes for</div>
+          <div class="card" id="copes"></div>
+
+          <div class="sec">Recent</div>
+          <div class="card" id="logs"></div>
+
+          <div class="sec">How it learned</div>
+          <div class="card" style="padding:8px 8px 4px"><svg id="learn" width="100%" height="90" role="img" aria-label="Learned build-up time after each change"></svg></div>
+          <div class="ltext" id="learnText"></div>
+          <div class="btns" style="gap:6px"><button class="sbtn">Set rate</button><button class="sbtn" id="resetLearn">Reset to auto</button></div>
+
+          <div class="sec">Your line</div>
+          <div class="mini" id="lineChips"></div>
+          <div class="sec">Riding it out lowers it by</div>
+          <div class="mini" id="dropChips"></div>
+          <div class="sec">Copes for</div>
+          <div class="mini" id="needChips"></div>
+          <button class="danger">Remove from Urges</button>
+        </div>
+      </div>
+      <div class="ride-scr" id="rideScr">
+        <div class="bar"><span class="ico" id="rideBack" style="cursor:pointer">‹</span><span class="t">Ride it out</span></div>
+        <div class="clock" id="clock">0:00</div>
+        <p style="text-align:center;color:var(--soft);margin:0 24px">This is today's Ride it out screen, unchanged. The timer starts the moment you press the button.</p>
+        <div style="padding:24px 16px"><button class="btn gave" style="width:100%" id="rideBack2">Back to the urge</button></div>
+      </div>
+      <div class="navbar"><i></i></div>
+    </div></div>
+    <figcaption><b>New urge screen.</b> Big bar on top, then <b>Ride it out</b> and <b>I gave in</b>. The strength buttons work like a need's check-in: tap one and it saves and goes back. Under them: a 3-day chart, the need it copes for, recent entries, how the build-up was learned, and the settings that used to sit behind a long-press.</figcaption>
+  </figure>
+</section>
+
+<main class="plan">
+  <h2>How the build-up learns</h2>
+  <p>Each urge rises at a steady rate from its last known point: a give-in (0%), a check-in (the level you picked) or the end of a ride-out (the level minus the drop). When you check in, the app compares what you picked with how much the urge rose since that last point, and moves the rate part of the way toward it. That is the same rule Needs use for decay, just pointed upward.</p>
+  <ul>
+    <li><b>Step size:</b> 25% of the way toward what your check-in implies, and never more than 15% in one check-in.</li>
+    <li><b>Too soon:</b> a check-in less than 30 minutes after the last point only sets the level and teaches nothing.</li>
+    <li><b>At 100%:</b> a check-in at 100% can only speed the rate up, since the bar can't show how far past full it went.</li>
+    <li><b>Starting point:</b> each urge starts from today's rate (the usual gap between give-ins), so nothing jumps when this ships.</li>
+    <li><b>Ride it out:</b> the first strength rating in a ride counts as a check-in. Later ratings in the same ride only set the level.</li>
+    <li><b>Health bars:</b> urges don't feed the Mind and Body bars from REC-96, matching your call there that give-ins and ride-outs don't touch health.</li>
+  </ul>
+
+  <h3>Try one check-in</h3>
+  <div class="calc">
+    <label for="cRate">Builds 0 to 100% in (hours)<input id="cRate" type="number" min="1" max="1440" value="30"></label>
+    <label for="cFrom">Level at the last point (%)<input id="cFrom" type="number" min="0" max="100" value="40"></label>
+    <label for="cHours">Hours since then<input id="cHours" type="number" min="0" step="0.5" value="3"></label>
+    <label for="cTo">You check in at (%)<input id="cTo" type="number" min="0" max="100" value="80"></label>
+    <div class="out" id="cOut"></div>
+  </div>
+
+  <h2>Choices, with my defaults</h2>
+  <p>Reply with the numbers you'd change. Anything you don't mention stays on the default.</p>
+  <div class="choices" id="choices"></div>
+
+  <h2>What changes in the app</h2>
+  <div class="steps" id="steps"></div>
+</main>
+
+<script>
+{
+const H = 3600e3;
+const NEEDS = {fun:{e:'🎮',l:'Fun',v:34,line:30},social:{e:'💬',l:'Social',v:58,line:30},energy:{e:'🧠',l:'Brain Energy',v:71,line:25},thirst:{e:'💧',l:'Thirst',v:46,line:30}};
+const URGES = [
+  {id:'dl',name:'Chess',ico:'C',bg:'#1f3b2c',fg:'#9fe0b5',line:70,drop:40,copes:'fun',
+   hist:[24,26.2,28.1,29.4,30],
+   ev:[{t:-66,k:'gave'},{t:-44,k:'chk',v:70},{t:-41,k:'ride'},{t:-22,k:'chk',v:60},{t:-14,k:'gave'},{t:-5,k:'gave'},{t:-2,k:'chk',v:20}]},
+  {id:'ds',name:'Doomscrolling',ico:'S',bg:'#2d2440',fg:'#c7b4f0',line:70,drop:40,copes:'social',
+   hist:[18,16.6,15.4],
+   ev:[{t:-70,k:'gave'},{t:-52,k:'chk',v:95},{t:-50,k:'ride'},{t:-30,k:'gave'},{t:-12,k:'chk',v:80},{t:-11,k:'ride'}]}
+];
+const LEVELS = [['None',0],['Faint',20],['Mild',40],['Steady',60],['Strong',80],['Intense',100]];
+const TONE = {past:['var(--red)','Past your line'],near:['var(--orange)','Near your line'],calm:['var(--amber)','Calm']};
+let cur = URGES[0], sel = null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtH = h => h < 48 ? `${Math.round(h*10)/10}h`.replace('.0h','h') : `${Math.floor(h/24)}d ${Math.round(h%24)}h`;
+const tone = (v,line) => v >= line ? 'past' : v >= line-25 ? 'near' : 'calm';
+const rate = u => 100 / u.hist[u.hist.length-1];
+
+// Replay events into a curve sampled every 0.5h over the last 72h, plus the anchor at "now".
+function sim(u){
+  const ev = [...u.ev].sort((a,b)=>a.t-b.t);
+  let lvl = 0, t = -72, pts = [], i = 0, r = rate(u);
+  for (let x = -72; x <= 0.001; x += 0.5){
+    while (i < ev.length && ev[i].t <= x){
+      lvl = Math.min(100, lvl + (ev[i].t - t) * r); t = ev[i].t;
+      if (ev[i].k==='gave') lvl = 0; else if (ev[i].k==='chk') lvl = ev[i].v; else lvl = Math.max(0, lvl - u.drop);
+      ev[i].lvl = lvl; i++;
+    }
+    pts.push([x, Math.min(100, lvl + (x - t) * r)]);
+  }
+  const level = Math.min(100, lvl + (0 - t) * r);
+  return {pts, level, anchorT: t, anchorV: lvl, ev};
+}
+function lastGave(u){ const g = u.ev.filter(e=>e.k==='gave').map(e=>e.t); return g.length ? Math.max(...g) : null; }
+function ago(h){ h = -h; return h < 1 ? `${Math.round(h*60)}m ago` : h < 24 ? `${Math.floor(h)}h ${Math.round((h%1)*60)}m ago`.replace(' 0m','') : `${Math.floor(h/24)}d ${Math.round(h%24)}h ago`; }
+function clockAt(hFromNow){ const d = new Date(2026,11,23,21,41); d.setTime(d.getTime()+hFromNow*H); const day = hFromNow > 24 - 21.7 ? d.toLocaleDateString('en-US',{weekday:'short'})+' ' : ''; return day + '~' + d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}); }
+function detail(u, s){
+  const g = lastGave(u), done = g == null ? 'not done yet' : `done ${ago(g)}`;
+  if (s.level >= u.line) return `Past your line · ${done}`;
+  return `Hits line ${clockAt((u.line - s.level)/rate(u))} · ${done}`;
+}
+function urgeRow(u){
+  const s = sim(u), tn = tone(s.level,u.line), c = TONE[tn][0];
+  return `<div class="urow" tabindex="0" role="button" data-id="${u.id}" aria-label="Open ${esc(u.name)}">
+    <span class="uico" style="background:${u.bg};color:${u.fg}">${u.ico}</span>
+    <div class="umain"><div class="utop"><span class="uname">${esc(u.name)}</span>
+      <div class="track"><div class="fill" style="width:${Math.max(2,s.level)}%;background-color:${c}"></div><div class="tick" style="left:${u.line}%"></div></div>
+      <span class="pct" style="color:${c}">${Math.round(s.level)}%</span></div>
+      <div class="det" style="${tn==='past'?`color:${c}`:''}">${esc(detail(u,s))}</div></div></div>`;
+}
+function needRow(k){
+  const n = NEEDS[k], c = n.v < n.line ? 'var(--red)' : n.v < 50 ? 'var(--amber)' : 'var(--green)';
+  return `<div class="nrow"><div class="ntop"><span class="nemo">${n.e}</span><span class="nlab">${n.l}</span>
+    <div class="track"><div style="position:absolute;inset:0 auto 0 0;width:${n.v}%;background:${c};border-radius:5px"></div><div class="tick" style="left:${n.line}%"></div></div>
+    <span class="pct" style="color:${c}">${n.v}%</span></div></div>`;
+}
+function renderList(){
+  $('urgeList').innerHTML = URGES.map(urgeRow).join('');
+  $('needList').innerHTML = Object.keys(NEEDS).map(needRow).join('');
+  document.querySelectorAll('.urow').forEach(r => {
+    const open = () => { cur = URGES.find(u=>u.id===r.dataset.id); sel = null; renderScreen(); };
+    r.onclick = open; r.onkeydown = e => { if (e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } };
+  });
+}
+function chart(s, u){
+  const svg = $('chart'), W = svg.clientWidth || 360, Hh = 150, pl = 26, pr = 6, pt = 8, pb = 20;
+  const x = t => pl + (t+72)/72 * (W-pl-pr), y = v => pt + (100-v)/100 * (Hh-pt-pb);
+  let g = '';
+  [0,50,100].forEach(v => g += `<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="#2a2a2a"/><text x="${pl-4}" y="${y(v)+4}" fill="#666" font-size="10" text-anchor="end">${v}</text>`);
+  g += `<line x1="${pl}" x2="${W-pr}" y1="${y(u.line)}" y2="${y(u.line)}" stroke="#888" stroke-dasharray="4 4"/><text x="${W-pr}" y="${y(u.line)-4}" fill="#888" font-size="10" text-anchor="end">your line</text>`;
+  [-72,-48,-24,0].forEach(t => g += `<text x="${x(t)}" y="${Hh-5}" fill="#666" font-size="10" text-anchor="${t===0?'end':t===-72?'start':'middle'}">${t===0?'now':(-t/24)+'d ago'}</text>`);
+  // Break the line at jumps so drops read as drops.
+  let d = '', prev = null;
+  for (const p of s.pts){ d += (prev && Math.abs(p[1]-prev[1]) > 8 ? 'M' : (d?'L':'M')) + x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1); prev = p; }
+  g += `<path d="${d}" fill="none" stroke="var(--orange)" stroke-width="2" stroke-linejoin="round"/>`;
+  for (const e of s.ev){
+    if (e.t < -72) continue;
+    const col = e.k==='chk' ? 'var(--orange)' : e.k==='ride' ? 'var(--green)' : 'var(--red)';
+    g += e.k==='gave' ? `<line x1="${x(e.t)}" x2="${x(e.t)}" y1="${pt}" y2="${Hh-pb}" stroke="${col}" stroke-opacity=".55" stroke-width="2"/>` : `<circle cx="${x(e.t)}" cy="${y(e.lvl)}" r="4" fill="${col}" stroke="#1e1e1e" stroke-width="1.5"/>`;
+  }
+  svg.setAttribute('viewBox', `0 0 ${W} ${Hh}`); svg.innerHTML = g;
+}
+function learnChart(u){
+  const svg = $('learn'), W = svg.clientWidth || 360, Hh = 90, p = 10, h = u.hist;
+  const lo = Math.min(...h), hi = Math.max(...h), sp = Math.max(1, hi-lo);
+  const x = i => p + i/(Math.max(1,h.length-1)) * (W-2*p), y = v => p + (hi+sp*.25 - v)/(sp*1.5) * (Hh-2*p);
+  let g = `<line x1="${p}" x2="${W-p}" y1="${y(h[0])}" y2="${y(h[0])}" stroke="#888" stroke-dasharray="4 4"/>`;
+  g += `<path d="${h.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('')}" fill="none" stroke="var(--orange)" stroke-width="2"/>`;
+  g += h.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="var(--orange)"/>`).join('');
+  svg.setAttribute('viewBox', `0 0 ${W} ${Hh}`); svg.innerHTML = g;
+  const n = h.length - 1;
+  $('learnText').textContent = n < 1 ? `Still on the starting rate of ${fmtH(h[0])} from empty to full. Each check-in can move it by up to 15%.`
+    : `Started at ${fmtH(h[0])} from your gaps between give-ins (dashed). Now it builds 0 to 100% in ${fmtH(h[n])}, after ${n} check-in${n===1?'':'s'} changed it.`;
+}
+function minis(id, items, on, pick){
+  $(id).innerHTML = items.map(([l,v]) => `<button class="chip${v===on?' sel':''}" data-v="${v}">${l}</button>`).join('');
+  $(id).querySelectorAll('button').forEach(b => b.onclick = () => { pick(b.dataset.v); renderScreen(); renderList(); });
+}
+function renderScreen(){
+  const u = cur, s = sim(u), tn = tone(s.level,u.line), c = TONE[tn][0];
+  $('hIco').textContent = u.ico; $('hIco').style.background = u.bg; $('hIco').style.color = u.fg;
+  $('hName').textContent = u.name;
+  $('hPct').textContent = Math.round(s.level)+'%'; $('hPct').style.color = c;
+  $('hTone').textContent = TONE[tn][1]; $('hTone').style.color = c;
+  $('hFill').style.width = Math.max(2,s.level)+'%'; $('hFill').style.backgroundColor = c;
+  $('hTick').style.left = u.line+'%';
+  const n = u.hist.length-1;
+  $('hSub').textContent = `${s.level>=u.line?'Past your line':'Hits your line '+clockAt((u.line-s.level)/rate(u))} · builds 0 to 100% in ~${fmtH(u.hist[n])} · ${n?`learned from ${n} check-in${n===1?'':'s'}`:'from give-in gaps'}`;
+  $('chips').innerHTML = LEVELS.map(([l,v]) => `<button class="chip${sel===v?' sel':''}" data-v="${v}"><span class="cl">${l}</span><span class="cv">${v}%</span></button>`).join('')
+    + `<button class="chip" id="custom"><span class="cl">✎</span><span class="cv">Custom</span></button>`;
+  $('chips').querySelectorAll('button[data-v]').forEach(b => b.onclick = () => checkIn(+b.dataset.v));
+  $('custom').onclick = () => { const b = $('custom'); b.querySelector('.cv').textContent = 'Opens a % box'; };
+  chart(s,u);
+  const nd = NEEDS[u.copes];
+  $('copesLbl').textContent = nd ? `Copes for ${nd.l}` : 'Copes for';
+  $('copes').innerHTML = nd ? needRow(u.copes) + `<div class="ins"><span class="l">Do instead</span><span class="c">🎸 Guitar</span><span class="c">🚶 Walk</span><span class="c">📞 Text a friend</span></div>` : '<div class="det" style="padding:8px 0">Not linked to a need.</div>';
+  const rows = [...s.ev].reverse().slice(0,5).map(e => {
+    const lab = e.k==='chk' ? 'You checked in' : e.k==='ride' ? 'Rode it out' : 'Gave in';
+    const col = e.k==='chk' ? 'var(--orange)' : e.k==='ride' ? 'var(--green)' : 'var(--red)';
+    const amt = e.k==='chk' ? `${e.v}%` : e.k==='ride' ? `−${u.drop}%` : '0%';
+    return `<div class="log"><span class="n">${lab}</span><span class="a" style="color:${col}">${amt}</span><span class="w">${e.t===0?'just now':ago(e.t)}</span><span class="x">${e.k==='chk'?'×':''}</span></div>`;
+  });
+  $('logs').innerHTML = rows.join('');
+  learnChart(u);
+  minis('lineChips', [50,60,70,80,90].map(v=>[v+'%',v]), u.line, v => u.line = +v);
+  minis('dropChips', [[ '20%',20],['40%',40],['60%',60],['All',100]], u.drop, v => u.drop = +v);
+  minis('needChips', [['None','none'], ...Object.entries(NEEDS).map(([k,n])=>[n.e+' '+n.l,k])], u.copes || 'none', v => u.copes = v==='none'?null:v);
+}
+// The learning rule, same shape as learnEmptyHours for needs.
+function learn(fullIn, fromV, hours, toV){
+  if (hours < 0.5) return {next: fullIn, why: 'less than 30 minutes since the last point, so it only sets the level'};
+  const r = 100/fullIn, predicted = fromV + r*hours;
+  if (toV >= 100 && predicted >= 100) return {next: fullIn, why: 'the bar was already expected to be full'};
+  let implied = Math.max(0, toV - fromV) / hours;
+  if (toV >= 100) implied = Math.max(implied, r);
+  const target = r + 0.25*(implied - r);
+  const nr = Math.min(r*1.15, Math.max(r*0.85, target));
+  const next = Math.round(Math.min(1440, Math.max(1, 100/nr))*10)/10;
+  return {next, predicted: Math.min(100, predicted), implied};
+}
+function checkIn(v){
+  const u = cur, s = sim(u), last = u.hist[u.hist.length-1];
+  const res = learn(last, s.anchorV, -s.anchorT, v);
+  u.ev.forEach(e => e.t -= 0.0001);
+  u.ev.push({t:0,k:'chk',v});
+  if (res.next !== last) u.hist.push(res.next);
+  sel = v; renderScreen(); renderList();
+  const msg = res.next === last ? `<span class="s">It ${res.why || 'matched what was expected'}, so the rate stays at ${fmtH(last)}.</span>`
+    : `<span class="s">It builds ${res.next < last ? 'faster' : 'slower'} now: 0 to 100% in ${fmtH(res.next)}, was ${fmtH(last)}.</span>`;
+  const t = $('toast'); t.innerHTML = `<b>${esc(u.name)} set to ${v}%.</b> ${msg}`; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 4200);
+}
+let timer;
+$('rideBtn').onclick = () => { $('rideScr').classList.add('show'); let s0 = Date.now(); clearInterval(timer); timer = setInterval(()=>{ const s = Math.floor((Date.now()-s0)/1000); $('clock').textContent = `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; }, 250); };
+const back = () => { $('rideScr').classList.remove('show'); clearInterval(timer); $('clock').textContent = '0:00'; };
+$('rideBack').onclick = back; $('rideBack2').onclick = back;
+$('gaveBtn').onclick = () => { cur.ev.forEach(e => e.t -= 0.0001); cur.ev.push({t:0,k:'gave'}); sel = null; renderScreen(); renderList(); };
+$('resetLearn').onclick = () => { cur.hist = [cur.hist[0]]; renderScreen(); renderList(); };
+
+function calc(){
+  const f = +$('cRate').value || 30, a = +$('cFrom').value || 0, h = +$('cHours').value || 0, b = +$('cTo').value || 0;
+  const r = learn(f, a, h, b);
+  $('cOut').innerHTML = r.why ? `Nothing learned: ${r.why}.`
+    : `Expected about <b>${Math.round(r.predicted)}%</b>. Your check-in says it rose ${(r.implied).toFixed(1)}%/h. New rate: 0 to 100% in <b>${fmtH(r.next)}</b> (was ${fmtH(f)}).`;
+}
+['cRate','cFrom','cHours','cTo'].forEach(id => $(id).addEventListener('input', calc));
+
+const CHOICES = [
+  ['Tapping an urge row','Opens the urge screen','Like a need row. The other option is a small sheet with just the strength buttons and Ride it out, which is one tap quicker but hides the chart and settings.'],
+  ['Strength buttons','None 0, Faint 20, Mild 40, Steady 60, Strong 80, Intense 100, plus Custom','These line up with the 1 to 5 scale on Ride it out, so a rating there and a tap here mean the same level.'],
+  ['After tapping a strength','Saves and goes back to Cravings','Same as a need check-in, with a short note on what was learned. The other option is to stay on the screen.'],
+  ['How fast it learns','Same as Needs: 25% toward each check-in, at most 15% per check-in','Faster learning follows you more closely but swings more after one odd day.'],
+  ['What teaches the rate','Check-ins only, starting from today\'s give-in gaps','The gap between give-ins stops changing the rate once this ships. The other option is to keep using it as a second, weaker signal.'],
+  ['Ratings during Ride it out','The first rating of a ride counts as a check-in','Later ratings in the same ride only set the level, since they show the ride, not the build-up.'],
+  ['Finishing a ride without giving in','Still lowers it by your setting (40%)','The other option is to ask "How strong is it now?" when the ride ends and use that as a check-in.'],
+  ['Long-press on an urge row','Opens the same screen','The old long-press sheet goes away, and its settings live at the bottom of the screen.'],
+];
+$('choices').innerHTML = CHOICES.map(([h,d,p],i) => `<div class="choice"><h4>${i+1}. ${h}</h4><div class="d">${d}</div><p>${p}</p></div>`).join('');
+const STEPS = [
+  'New Urge screen (route Urge, by behaviour), with the parts shown above. Ride it out opens today\'s timer screen.',
+  'Urge check-ins stored like need check-ins, with a rate history per urge for the How it learned chart.',
+  'The urge level replays check-ins, ride-outs and give-ins, and the rate learns from check-ins with the rule above.',
+  'Urge row: tap and long-press open the screen; the detail line says "done 5h ago" and the doubled "ago" is fixed.',
+  'Tests for the learning rule, the replay and the row text, then a web check of both screens.',
+];
+$('steps').innerHTML = STEPS.map((s,i) => `<div><span>${i+1}</span><p style="margin:0">${s}</p></div>`).join('');
+
+renderList(); renderScreen(); calc();
+const ro = new ResizeObserver(() => { chart(sim(cur), cur); learnChart(cur); }); ro.observe($('chart'));
+}
+</script>
+</body>
+</html>

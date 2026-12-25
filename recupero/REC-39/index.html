@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>80 · Timer: split time across sub-behaviors</title>
+<style>
+  :root { --bg:#121212; --card:#1e1e1e; --input:#2a2a2a; --el:#333; --mut:#888; --sec:#ccc; --green:#4ade80; --amber:#e0a96d; --red:#f87171; --line:#333; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#0a0a0a; color:#fff; font-family:-apple-system,"Segoe UI",Roboto,sans-serif; padding:24px; }
+  h1 { font-size:22px; margin:0 0 6px; }
+  .lead { color:var(--sec); max-width:1100px; line-height:1.5; margin:0 0 24px; font-size:15px; }
+  h2 { font-size:19px; margin:36px 0 4px; }
+  .why { color:var(--sec); font-size:14px; margin:0 0 10px; max-width:1100px; line-height:1.5; }
+  .rec { background:#1f3a24; color:var(--green); font-size:12px; padding:2px 8px; border-radius:99px; margin-left:8px; vertical-align:middle; }
+  .playbar { display:flex; align-items:center; gap:10px; margin:0 0 8px; }
+  .playbar button { background:#fff; color:#000; border:0; border-radius:99px; padding:7px 16px; font-weight:700; font-size:14px; cursor:pointer; }
+  .playbar span { color:var(--mut); font-size:13px; }
+  /* browser window */
+  .win { width:1280px; height:800px; border-radius:12px; overflow:hidden; border:1px solid #333; background:var(--bg); display:flex; flex-direction:column; }
+  .chrome { height:34px; background:#202020; display:flex; align-items:center; gap:7px; padding:0 12px; flex:none; }
+  .chrome i { width:11px; height:11px; border-radius:50%; background:#555; display:block; }
+  .chrome .url { margin-left:16px; background:#2c2c2c; border-radius:6px; color:#999; font-size:12px; padding:4px 12px; width:360px; }
+  .app { flex:1; display:flex; min-height:0; }
+  .side { width:200px; background:#161616; border-right:1px solid #262626; padding:18px 10px; flex:none; display:flex; flex-direction:column; gap:2px; }
+  .side .brand { font-weight:800; font-size:17px; padding:0 10px 16px; }
+  .side .it { padding:9px 12px; border-radius:10px; color:#aaa; font-size:14px; display:flex; gap:10px; align-items:center; }
+  .side .it b { width:18px; height:18px; border-radius:5px; background:#333; display:block; }
+  .side .it.on { background:#262626; color:#fff; }
+  .side .acct { margin-top:auto; color:#888; font-size:12px; padding:10px 12px; }
+  .main { flex:1; min-width:0; display:flex; flex-direction:column; padding:14px 28px 20px; overflow:hidden; }
+  .top { display:flex; align-items:center; height:44px; position:relative; flex:none; }
+  .top .back { font-size:26px; color:#fff; width:30px; }
+  .top .title { position:absolute; left:0; right:0; text-align:center; font-size:22px; font-weight:800; pointer-events:none; }
+  .top .money { margin-left:auto; background:#1e1e1e; border-radius:99px; padding:6px 12px; font-size:13px; color:#ddd; white-space:nowrap; }
+  /* shared bits */
+  .chip { display:inline-flex; align-items:center; gap:10px; background:#1c1c1c; border:1px solid #333; border-radius:99px; padding:8px 18px 8px 12px; white-space:nowrap; }
+  .ico { width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg,#3b82f6,#a855f7); display:grid; place-items:center; font-size:15px; flex:none; }
+  .chip .nm { font-weight:700; font-size:16px; }
+  .chip .st { color:var(--green); font-size:13px; font-weight:700; }
+  .chip .cat { color:var(--mut); font-size:12px; }
+  .btn { border:0; border-radius:14px; font-weight:700; font-size:16px; height:52px; padding:0 22px; white-space:nowrap; font-family:inherit; }
+  .btn.pri { background:#fff; color:#000; }
+  .btn.sec { background:#2a2a2a; color:#ddd; }
+  .btn.small { height:38px; font-size:14px; border-radius:11px; padding:0 14px; }
+  .btn.danger { color:#ef8a8a; }
+  .xp { display:inline-block; background:#1d3524; color:var(--green); font-weight:700; border-radius:99px; padding:5px 12px; font-size:14px; white-space:nowrap; }
+  .cap { color:var(--mut); font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; white-space:nowrap; }
+  .card { background:var(--card); border-radius:16px; padding:16px; }
+  .sess { display:flex; align-items:center; gap:10px; padding:11px 14px; border-radius:12px; background:#1a1a1a; font-size:14px; white-space:nowrap; }
+  .sess.now { border:1px solid #2f6b3d; }
+  .sess .dot { width:9px; height:9px; border-radius:50%; background:#fff; flex:none; }
+  .sess.now .dot { background:var(--green); }
+  .sess .dur { margin-left:auto; color:var(--green); font-weight:700; }
+  .sess.past .dur { color:#ddd; }
+  .sess .t { color:#ddd; }
+  .ringwrap { position:relative; display:grid; place-items:center; }
+  .ringwrap svg { display:block; }
+  .ringc { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; }
+  .rank { background:#2a2a2a; color:#bbb; font-weight:800; border-radius:7px; padding:3px 9px; font-size:15px; }
+  .clock { font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.02em; white-space:nowrap; }
+  .next { color:var(--amber); font-weight:700; font-size:15px; white-space:nowrap; }
+  .since { color:var(--mut); font-size:13px; display:flex; align-items:center; gap:8px; white-space:nowrap; }
+  .since b { background:#262626; color:#fff; border-radius:9px; padding:5px 10px; font-size:17px; }
+  .since b small { font-size:11px; color:#aaa; margin-left:2px; }
+  .other { display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:12px; background:#1a1a1a; white-space:nowrap; }
+  .other .ico { width:30px; height:30px; }
+  .other .n { font-weight:600; font-size:14px; }
+  .other .s { color:var(--mut); font-size:12px; }
+  .other .tm { margin-left:auto; font-weight:700; font-variant-numeric:tabular-nums; }
+  .add { border:1px dashed #444; border-radius:12px; color:#bbb; text-align:center; padding:12px; font-weight:600; font-size:14px; white-space:nowrap; }
+  .bar { height:8px; border-radius:99px; background:#2a2a2a; overflow:hidden; }
+  .bar i { display:block; height:100%; background:var(--amber); border-radius:99px; }
+  .note { color:var(--mut); font-size:13px; margin-top:8px; max-width:1280px; line-height:1.5; }
+  .ann { outline:2px dashed #f59e0b; outline-offset:4px; border-radius:14px; }
+
+
+  .subs { overflow:hidden; display:flex; align-items:center; gap:8px; flex:none; }
+  .subs .lbl { color:var(--mut); font-size:13px; font-weight:600; }
+  .sc { display:inline-flex; align-items:center; gap:6px; height:36px; padding:0 12px; border-radius:18px; border:1px solid #333; background:transparent; color:#fff; font:700 14px inherit; font-family:inherit; cursor:pointer; white-space:nowrap; }
+  .sc .d { width:12px; height:12px; border-radius:50%; flex:none; }
+  .tag { display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:700; border-radius:99px; padding:2px 9px; white-space:nowrap; }
+  .tag i { width:8px; height:8px; border-radius:50%; display:block; }
+  .strip { position:relative; height:26px; background:#2a2a2a; border-radius:8px; margin-top:10px; }
+  .strip span { position:absolute; top:0; bottom:0; border-radius:4px; }
+  .grid { flex:1; display:grid; grid-template-columns:400px 1fr 1fr; grid-template-rows:auto auto 1fr; gap:14px; margin-top:12px; min-height:0; }
+  .ringcard { grid-row:span 3; display:grid; place-items:center; }
+  .span2 { grid-column:span 2; }
+  .phone { width:412px; height:915px; border-radius:34px; border:1px solid #333; background:var(--bg); overflow:hidden; padding:14px 16px; display:flex; flex-direction:column; gap:12px; position:relative; }
+  .phone .sb { display:flex; justify-content:space-between; color:#aaa; font-size:12px; padding:0 6px; flex:none; }
+  .sec-note { color:var(--sec); font-size:14px; line-height:1.5; max-width:1100px; margin:6px 0 10px; }
+  .row { display:flex; gap:28px; align-items:flex-start; flex-wrap:wrap; }
+  .ghost { color:#ef8a8a; font-size:14px; font-weight:600; }
+  .xpnone { background:#262626; color:#aaa; }
+</style></head><body>
+<h1>80 · Timer: split time across sub-behaviors</h1>
+<p class="lead">Built on the REC-38 layout (C + Today bar). Same idea as app usage: a behaviour with subs shows one chip per sub under the header. Tap a chip while the timer runs and the time so far is saved for the old sub, then a new segment starts for the new one (like Pause + Resume, no gap). Press <b>Play</b> beside each preview, then tap the chips. Behaviours without subs show nothing new.</p>
+
+<h2>Wide web <span class="rec">proposal</span></h2>
+<div class="sec-note">The chip row sits between the header bar and the grid. Every chip shows its full name when they all fit on one line (they do here); otherwise only the picked one does (icons come from the shared icon component). The Today bar colours each block by sub, Sessions rows get a sub tag, the XP pill and Level card follow the picked sub. A time-only sub (Others) shows "time only" instead of XP.</div>
+<div class="playbar"><button data-play="W">▶ Play</button><span>Live preview: wide web. Tap a chip to switch sub; Play also switches by itself at 10 and 20 min.</span></div>
+<div class="win" id="W">
+  <div class="chrome"><i></i><i></i><i></i><div class="url">recupero.app/timer</div></div>
+  <div class="app">
+    <div class="side"><div class="brand">Recupero</div><div class="it"><b></b>Cues</div><div class="it"><b></b>Cravings</div><div class="it on"><b></b>Routines</div><div class="it"><b></b>Stats</div><div class="it"><b></b>Tasks</div><div class="acct">Demo · synced</div></div>
+    <div class="main">
+      <div class="top"><span class="back">‹</span><span class="title">Timer</span><span class="money">💰 $12.40</span></div>
+      <div class="card" style="display:flex;align-items:center;gap:14px;margin-top:8px;padding:12px 16px">
+        <span class="ico">🤖</span><div style="white-space:nowrap"><span style="font-weight:700;font-size:17px">Claude</span> <span style="color:var(--green);font-weight:700;font-size:13px">Running</span><div style="color:#888;font-size:12px">💻 Work</div></div>
+        <span class="xp" data-xp style="margin-left:14px">+0.4 XP</span>
+        <div style="margin-left:auto;display:flex;gap:8px"><button class="btn sec small">↺ Restart</button><button class="btn sec small danger">✕ Discard</button><button class="btn sec" style="height:44px;width:120px">Pause</button><button class="btn pri" style="height:44px;width:160px">Stop</button></div>
+      </div>
+      <div class="subs" data-subs style="justify-content:center;margin-top:12px"></div>
+      <div class="grid">
+        <div class="card ringcard"><div class="ringwrap" data-ring="W" data-size="330"></div></div>
+        <div class="card span2">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;white-space:nowrap"><span class="cap" data-todaycap>Today · 1h 12m</span><span style="color:#888;font-size:13px">7-day avg <b style="color:#fff">1h 40m</b></span></div>
+          <div class="strip" data-strip></div>
+          <div style="display:flex;justify-content:space-between;color:#666;font-size:11px;margin-top:5px"><span>4a</span><span>10a</span><span>4p</span><span>10p</span><span>4a</span></div>
+        </div>
+        <div class="card"><div class="cap" data-levelcap>Level · Recupero</div><div style="display:flex;align-items:center;gap:10px;margin-top:12px"><span class="rank" data-rank>F</span><div style="flex:1"><div class="bar"><i data-bar style="width:5%"></i></div></div><span class="next" data-next>E in 25m</span></div><div style="color:#888;font-size:13px;margin-top:10px" data-lvlfoot>Total 342 XP</div></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:8px"><div class="cap">Other timers</div><div class="other"><span class="ico" style="background:#14532d">🎮</span><div><div class="n">Chess</div><div class="s">Paused</div></div><span class="tm">0:42:10</span></div><div class="add">+ Start another timer</div></div>
+        <div class="card span2" style="display:flex;flex-direction:column;gap:8px"><div class="cap">Sessions</div><div data-sessions style="display:flex;flex-direction:column;gap:8px"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h2 style="margin-top:44px">Phone (412 × 915 dp) <span class="rec">proposal</span></h2>
+<div class="sec-note">Same row under the behaviour chip. Five chips still fit one line; more scroll sideways. When every full name fits on one line they all show (412 dp, wide web); when they would not (360 dp), only the picked chip shows its name and the others are icon-only, so nothing wraps.</div>
+<div class="playbar"><button data-play="P">▶ Play</button><span>Live preview: phone. Tap a chip to switch sub; Play also switches by itself.</span><span style="margin-left:18px;color:#ccc">Phone width</span><button data-pw="412" style="background:#2a2a2a;color:#ddd;border:0;border-radius:99px;padding:6px 12px;font-weight:600;cursor:pointer">412 dp</button><button data-pw="360" style="background:#2a2a2a;color:#ddd;border:0;border-radius:99px;padding:6px 12px;font-weight:600;cursor:pointer">360 dp</button></div>
+<div class="phone" id="P">
+  <div class="sb"><span>7:18</span><span>▮▮▮ 92%</span></div>
+  <div class="top"><span class="back">‹</span><span class="title">Timer</span><span class="money">💰 $12.40</span></div>
+  <div style="display:flex;justify-content:center"><div class="chip"><span class="ico">🤖</span><div><div style="color:#888;font-size:12px">💻 Work</div><span class="nm">Claude</span> <span class="st" style="margin-left:6px">Running</span></div></div></div>
+  <div class="subs" data-subs style="justify-content:center"></div>
+  <div style="display:grid;place-items:center;padding-top:4px"><div class="ringwrap" data-ring="P" data-size="270"></div></div>
+  <div style="text-align:center"><span class="xp" data-xp>+0.4 XP</span></div>
+  <div style="display:flex;gap:10px"><button class="btn sec" style="flex:1">Pause</button><button class="btn pri" style="flex:2">Stop</button></div>
+  <div style="display:flex;justify-content:center;gap:28px"><span style="color:#ccc;font-size:14px;font-weight:600">Restart</span><span class="ghost">Discard</span></div>
+  <div style="display:flex;flex-direction:column;gap:8px;min-height:0;overflow:hidden"><div class="cap">Sessions</div><div data-sessions style="display:flex;flex-direction:column;gap:8px"></div></div>
+</div>
+
+<h2 style="margin-top:44px">Finishing: the log form</h2>
+<div class="sec-note">Stop opens the normal log form with "For" preselected to the picked sub (the row from the Claude screen design, 68 B). Earlier segments were already saved as their own logs with their sub, so they show in the log list with sub tags and in each sub's rank and XP. Without subs, nothing changes.</div>
+
+<script>
+const NS='http://www.w3.org/2000/svg', NEED=25, START=0.05;
+const SUBS=[{id:'r',name:'Recupero',ico:'🛠',col:'#4ADE80',xp:true,tot:342,rk:'F'},{id:'l',name:'Lyricsionary',ico:'🎵',col:'#C084FC',xp:true,tot:120,rk:'G'},{id:'o',name:'Others',ico:'•',col:'#A3A3A3',xp:false}];
+const sub=id=>SUBS.find(s=>s.id===id);
+const past=[{t:'02:05 PM – 02:52 PM',min:47,sub:'r',a:27,w:3.3},{t:'10:30 AM – 10:55 AM',min:25,sub:'l',a:42,w:1.7}];
+const st={};
+function ring(el){const size=+el.dataset.size,r=size/2-8,cx=size/2,svg=document.createElementNS(NS,'svg');svg.setAttribute('width',size);svg.setAttribute('height',size);const ts=[];
+ for(let i=0;i<60;i++){const a=i/60*Math.PI*2-Math.PI/2,l=document.createElementNS(NS,'line'),r1=r-(i%15?12:16);l.setAttribute('x1',cx+Math.cos(a)*r1);l.setAttribute('y1',cx+Math.sin(a)*r1);l.setAttribute('x2',cx+Math.cos(a)*r);l.setAttribute('y2',cx+Math.sin(a)*r);l.setAttribute('stroke-width',4);l.setAttribute('stroke-linecap','round');l.setAttribute('stroke','#3a3a3a');svg.appendChild(l);ts.push(l)}
+ el.appendChild(svg);const c=document.createElement('div');c.className='ringc';c.innerHTML=`<span class="rank" data-rank>F</span><span class="clock" style="font-size:${Math.round(size*.2)}px" data-clock>00:25</span><span class="next" data-next>E in 25m</span><span class="since">since <b>07:18<small>PM</small></b></span>`;el.appendChild(c);return ts}
+const fmtC=s=>{const m=Math.floor(s/60),x=Math.floor(s%60);return String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')};
+const fmtD=m=>{m=Math.floor(m);const h=Math.floor(m/60);return h?`${h}h ${m%60}m`:`${m}m`};
+const tag=s=>`<span class="tag" style="background:${s.col}22;color:${s.col}"><i style="background:${s.col}"></i>${s.name}</span>`;
+function chips(id,all){const S=st[id];return `<span class="lbl">For</span>`+SUBS.map(s=>{const on=s.id===S.cur,nm=on||all;return `<button class="sc" data-sub="${s.id}" style="${on?`border-color:${s.col};background:${s.col}24;color:${s.col}`:''}"><span class="d" style="background:${s.col}"></span>${nm?s.name:''}</button>`}).join('')}
+function render(id){const S=st[id],el=document.getElementById(id),sec=S.sec,min=sec/60,cur=sub(S.cur);
+ const row=el.querySelector('[data-subs]');row.innerHTML=chips(id,true);if(row.scrollWidth>row.clientWidth+1)row.innerHTML=chips(id,false);
+ const ranked=min>=NEED,frac=ranked?(min-NEED)/60:START+(1-START)*(min/NEED);
+ S.ticks.forEach((t,i)=>t.setAttribute('stroke',i<Math.round(frac*60)?(ranked?'#c4b5fd':'#e0a96d'):'#3a3a3a'));
+ const segMin=(sec-S.segStart)/60;
+ el.querySelectorAll('[data-clock]').forEach(e=>e.textContent=fmtC(sec));
+ el.querySelectorAll('[data-rank]').forEach(e=>e.textContent=cur.xp?(ranked?'E':cur.rk):'–');
+ el.querySelectorAll('[data-next]').forEach(e=>e.textContent=cur.xp?(ranked?`D in ${Math.ceil(60-(min-NEED))}m`:`E in ${Math.ceil(NEED-min)}m`):'time only');
+ el.querySelectorAll('[data-bar]').forEach(e=>{e.style.width=cur.xp?frac*100+'%':'0';e.style.background=cur.col});
+ el.querySelectorAll('[data-xp]').forEach(e=>{e.textContent=cur.xp?`+${segMin.toFixed(1)} XP`:'time only';e.className='xp'+(cur.xp?'':' xpnone')});
+ el.querySelectorAll('[data-levelcap]').forEach(e=>e.textContent='Level · '+cur.name);
+ el.querySelectorAll('[data-lvlfoot]').forEach(e=>e.textContent=cur.xp?`Total ${Math.floor(cur.tot+S.segs.filter(g=>g.sub===cur.id).reduce((a,g)=>a+(g.end??sec)/60-g.start/60,0))} XP`:'No XP for this sub');
+ el.querySelectorAll('[data-todaycap]').forEach(e=>e.textContent='Today · '+fmtD(72+min));
+ const strip=el.querySelector('[data-strip]');if(strip)strip.innerHTML=past.map(p=>`<span style="left:${p.a}%;width:${p.w}%;background:${sub(p.sub).col}"></span>`).join('')+S.segs.map(g=>`<span style="left:${63.7+g.start/60/1440*100}%;width:${Math.max(.3,((g.end??sec)-g.start)/60/1440*100)}%;background:${sub(g.sub).col}"></span>`).join('')+`<span style="left:${63.7+min/1440*100}%;top:-4px;bottom:-4px;width:2px;background:#fff;opacity:.5"></span>`;
+ const rows=[...S.segs].reverse().map(g=>{const live=g.end==null,d=((g.end??sec)-g.start)/60;return `<div class="sess ${live?'now':'past'}"><span class="dot" style="background:${sub(g.sub).col}"></span><span class="t">${live?'Now':'07:'+String(18+Math.floor(g.start/60)).padStart(2,'0')+' PM'}</span>${tag(sub(g.sub))}<span class="dur">${fmtD(d)}</span></div>`});
+ past.forEach(p=>rows.push(`<div class="sess past"><span class="dot" style="background:${sub(p.sub).col}"></span><span class="t">${p.t}</span>${tag(sub(p.sub))}<span class="dur">${p.min}m</span></div>`));
+ el.querySelector('[data-sessions]').innerHTML=rows.slice(0,id==='P'?4:5).join('')}
+function pick(id,subId){const S=st[id];if(S.cur===subId)return;if((S.sec-S.segStart)>=5){S.segs[S.segs.length-1].end=S.sec;S.segs.push({start:S.sec,end:null,sub:subId});S.segStart=S.sec}else S.segs[S.segs.length-1].sub=subId;S.cur=subId;render(id)}
+['W','P'].forEach(id=>{const el=document.getElementById(id);st[id]={sec:25,cur:'r',segStart:0,segs:[{start:0,end:null,sub:'r'}],ticks:ring(el.querySelector('[data-ring]'))};
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(b)pick(id,b.dataset.sub)});render(id)});
+document.querySelectorAll('[data-pw]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('P').style.width=b.dataset.pw+'px';render('P')}));
+const timers={};
+document.querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.play;clearInterval(timers[id]);const S=st[id];S.sec=25;S.cur='r';S.segStart=0;S.segs=[{start:0,end:null,sub:'r'}];b.textContent='↺ Replay';
+ timers[id]=setInterval(()=>{S.sec+=12;if(S.sec>=600&&S.sec<612)pick(id,'l');if(S.sec>=1200&&S.sec<1212)pick(id,'r');render(id);if(S.sec>=1800)clearInterval(timers[id])},40)}));
+</script></body></html>

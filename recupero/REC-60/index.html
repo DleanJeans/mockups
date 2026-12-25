@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>REC-60 One column system for every screen</title>
+<style>
+  :root { --bg:#0f1115; --card:#1a1d24; --card2:#232733; --line:#2e3340; --text:#e8eaf0; --dim:#9aa1b2; --acc:#6cc3a0; --warn:#e3a857; --bad:#e36b6b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; padding:24px; }
+  h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:17px; margin:28px 0 8px; }
+  p.sub { color:var(--dim); margin:0 0 16px; max-width:900px; }
+  table { border-collapse:collapse; font-size:13px; }
+  th, td { border:1px solid var(--line); padding:6px 9px; text-align:center; white-space:nowrap; }
+  th { background:var(--card2); font-weight:600; } td.l { text-align:left; }
+  .one { color:var(--bad); font-weight:600; } .ok { color:var(--acc); font-weight:600; } .pt { color:var(--warn); font-weight:600; }
+  .rules { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; max-width:1200px; }
+  .rule { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+  .rule b { color:var(--acc); }
+  .pick { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 14px; }
+  .pick button { background:var(--card2); color:var(--text); border:1px solid var(--line); border-radius:999px; padding:6px 12px; cursor:pointer; font:inherit; }
+  .pick button.on { background:var(--acc); color:#0b1a13; border-color:var(--acc); font-weight:600; }
+  .gallery { display:flex; flex-wrap:wrap; gap:22px; align-items:flex-start; }
+  .frame-wrap { display:flex; flex-direction:column; gap:6px; }
+  .cap { font-size:12px; color:var(--dim); white-space:nowrap; } .cap b { color:var(--text); }
+  .win { position:relative; background:#14171d; border:2px solid #3a4050; border-radius:10px; overflow:hidden; display:flex; }
+  .win.phone { border-radius:22px; }
+  .nav { background:#191c23; border-right:1px solid var(--line); flex:0 0 auto; display:flex; flex-direction:column; gap:6px; padding:8px 6px; }
+  .nav i { display:block; height:8px; border-radius:4px; background:#2f3542; }
+  .nav.rail i { width:100%; height:16px; border-radius:6px; }
+  .bottombar { position:absolute; left:0; right:0; bottom:0; height:22px; background:#191c23; border-top:1px solid var(--line); display:flex; justify-content:space-around; align-items:center; }
+  .bottombar i { width:14px; height:8px; background:#2f3542; border-radius:3px; display:block; }
+  .content { flex:1; padding:8px; overflow:hidden; display:flex; flex-direction:column; gap:6px; min-width:0; }
+  .hdr { height:14px; border-radius:4px; background:#262b36; flex:0 0 auto; }
+  .cols { display:flex; gap:6px; flex:1; min-height:0; margin:0 auto; width:100%; }
+  .col { flex:1; display:flex; flex-direction:column; gap:6px; min-width:0; }
+  .box { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:4px 6px; font-size:10px; color:var(--dim); overflow:hidden; white-space:nowrap; text-overflow:ellipsis; flex:0 0 auto; }
+  .box.tall { flex:1 1 auto; min-height:30px; }
+  .box.hero { background:#1f2a26; border-color:#2f4a3f; color:#bfe6d3; }
+  .grid { display:grid; gap:5px; }
+  .badge { position:absolute; right:6px; top:6px; background:var(--acc); color:#0b1a13; font-weight:700; font-size:11px; border-radius:999px; padding:2px 8px; }
+  .live { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; display:inline-flex; flex-direction:column; gap:10px; }
+  .ctl { display:flex; gap:14px; align-items:center; flex-wrap:wrap; font-size:13px; }
+  .ctl input[type=range] { width:220px; }
+  .ctl output { display:inline-block; min-width:44px; font-variant-numeric:tabular-nums; }
+  code { background:var(--card2); padding:1px 5px; border-radius:4px; font-size:12px; }
+  ul { margin:6px 0; padding-left:20px; } li { margin:3px 0; }
+</style>
+</head>
+<body>
+<h1>REC-60 · One column system for every screen</h1>
+<p class="sub">Portrait windows always get one column. Landscape windows always get at least two. Every screen asks one shared hook for its column count, so the breakpoints are the same everywhere. Android phones are locked to portrait, so landscape means web windows and tablets.</p>
+
+<h2>Why they differ today</h2>
+<table>
+  <tr><th class="l">Screen (landscape window →)</th><th>915×412<br><span class="cap">rail · 847 px</span></th><th>1024×768<br><span class="cap">rail · 956 px</span></th><th>1280×800<br><span class="cap">sidebar · 1048 px</span></th><th>1440×900<br><span class="cap">sidebar · 1208 px</span></th><th>Rule in code today</th></tr>
+  <tr><td class="l">Need, Sunlight, Adenosine, Cravings, Cues, Settings, Behavior details, Log form, Behavior form, Tidiness</td><td class="one">1</td><td>2</td><td>2</td><td>2</td><td class="l">two panes from 900 px</td></tr>
+  <tr><td class="l">Tasks (Today | Shopping + Later)</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td>2</td><td class="l">side panel from 1100 px</td></tr>
+  <tr><td class="l">Timer (running)</td><td>2</td><td>3</td><td>3</td><td>3</td><td class="l">2 from 520, 3 from 900 px</td></tr>
+  <tr><td class="l">Routines behavior cards</td><td>2</td><td>2</td><td>3</td><td>3</td><td class="l">as many 320 px cards as fit</td></tr>
+  <tr><td class="l">Day tiles, Tidiness rooms, Timer picker</td><td>3</td><td>3–4</td><td>3–4</td><td>3–5</td><td class="l">230 / 230 / 220 px cards</td></tr>
+  <tr><td class="l">Routines timeline, Day logs, Cue logs, Patch notes, Projects, Saved places, Shop, Needs history</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="l">one column, capped at 760 px</td></tr>
+  <tr><td class="l">Forms: Category, Cue, Checklist, Project, Meal batch, Mood / Body / Money log, Place edit, Needs settings</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="one">1</td><td class="l">no wide layout yet</td></tr>
+</table>
+<p class="sub" style="margin-top:8px">Portrait is not respected either: "wide" means "window at least 600 px wide", so a portrait tablet (e.g. 820×1180) gets the rail <span class="pt">and</span> 2 columns on Routines and Timer, and two panes on every 900 px screen when it is 1024×1366.</p>
+
+<h2>Proposed rules (one hook: <code>useColumns()</code>)</h2>
+<div class="rules">
+  <div class="rule"><b>Portrait → 1 column.</b> Any window taller than wide, phone or tablet. Content centred, capped at 760 px so lines stay readable.</div>
+  <div class="rule"><b>Landscape → 2 columns minimum.</b> Every screen, from the smallest landscape window. Panes share the width (side pane 2 : main 3) instead of a fixed 380 px side.</div>
+  <div class="rule"><b>3 columns from 1000 px of content.</b> One breakpoint for all screens that have three things to show: Timer (ring | cards | cards), Tasks (Today | Shopping | Later), Settings sections.</div>
+  <div class="rule"><b>Card grids</b> (Routines cards, Day tiles, rooms, Timer picker): as many as fit by card width, never fewer than 2 in landscape, never more than the screen's max.</div>
+  <div class="rule"><b>Lists</b> (timeline, logs, patch notes, projects…): sections flow into 2 columns (3 from 1000 px), filled top to bottom, then the next column.</div>
+  <div class="rule"><b>Forms</b>: fields in 2 columns in landscape, like the Behavior form already does. Dialogs stay centred at 560 px.</div>
+</div>
+
+<h2>Same screen at four window sizes</h2>
+<div class="pick" id="pick"></div>
+<div class="gallery" id="gallery"></div>
+
+<h2>Try any window size</h2>
+<div class="live">
+  <div class="ctl">
+    <label>Width <input id="w" type="range" min="360" max="1920" value="1280"> <output id="wo"></output></label>
+    <label>Height <input id="h" type="range" min="360" max="1400" value="800"> <output id="ho"></output></label>
+    <span id="info" class="cap"></span>
+  </div>
+  <div id="liveFrame"></div>
+</div>
+
+<h2>Code plan (after your OK)</h2>
+<ul>
+  <li><code>src/utils/wide-layout-utils.ts</code>: <code>getColumns(kind, window, contentWidth)</code> with the rules above and one constant <code>THREE_COLUMN_MIN = 1000</code>. <code>TWO_PANE_MIN</code>, <code>TASKS_SIDE_PANEL_MIN</code>, <code>TIMER_*_COLUMN_MIN</code> go away.</li>
+  <li><code>src/hooks/use-columns.ts</code>: <code>useColumns(kind)</code> reads the window (orientation) and the measured content width; <code>useGridColumns(cardMin, max)</code> for grids. Every screen above switches to it.</li>
+  <li>Step 1: switch the screens that already have wide layouts (no new UI). Step 2: two-column layouts for the lists and forms that have none (new UI, one screen group at a time).</li>
+  <li>The rail / sidebar thresholds stay with REC-59.</li>
+</ul>
+
+<script>
+const SCREENS = {
+  need:     { label:'Need (2 panes)', kind:'pane' },
+  tasks:    { label:'Tasks', kind:'pane3' },
+  timer:    { label:'Timer', kind:'pane3' },
+  routines: { label:'Routines cards', kind:'grid', min:320, max:3 },
+  day:      { label:'Day tiles', kind:'grid', min:230, max:5 },
+  logs:     { label:'Patch notes / logs (list)', kind:'list' },
+  form:     { label:'Category form', kind:'form' },
+};
+const FRAMES = [
+  { w:412, h:915, name:'Phone portrait', phone:true },
+  { w:820, h:1180, name:'Tablet portrait' },
+  { w:915, h:412, name:'Small landscape window' },
+  { w:1280, h:800, name:'Laptop browser' },
+];
+const RAIL=68, SIDEBAR=232, CAP=1180, THREE=1000;
+function navOf(w){ return w>=1100 ? 'sidebar' : w>=600 ? 'rail' : 'bottom'; }
+function navW(n){ return n==='sidebar'?SIDEBAR : n==='rail'?RAIL : 0; }
+function columns(s, w, h){
+  const landscape = w > h;
+  const content = w - navW(navOf(w));
+  if (!landscape) return 1;
+  if (s.kind==='pane') return 2;
+  if (s.kind==='pane3' || s.kind==='list') return content >= THREE ? 3 : 2;
+  if (s.kind==='form') return 2;
+  if (s.kind==='grid') {
+    const usable = Math.min(content, CAP) - 32, gap = 11;
+    const fit = Math.floor((usable + gap) / (s.min + gap));
+    return Math.max(2, Math.min(s.max, fit));
+  }
+  return 1;
+}
+const box = (t, cls='') => `<div class="box ${cls}">${t}</div>`;
+function body(key, n){
+  if (key==='need') {
+    const side = box('Need bar + refill','hero') + box('Decay settings') + box('Effects','tall');
+    const main = box('History chart','tall') + box('Recent logs','tall');
+    return n===1 ? `<div class="cols"><div class="col">${side}${main}</div></div>`
+      : `<div class="cols"><div class="col" style="flex:2">${side}</div><div class="col" style="flex:3">${main}</div></div>`;
+  }
+  if (key==='tasks') {
+    const a = box('Today','hero') + box('Task')+box('Task')+box('Task')+box('Task','tall');
+    const b = box('Shopping','hero')+box('Item')+box('Item','tall');
+    const c = box('Later','hero')+box('Task')+box('Task','tall');
+    if (n===1) return `<div class="cols"><div class="col">${a}</div></div>`;
+    if (n===2) return `<div class="cols"><div class="col">${a}</div><div class="col">${b}${c}</div></div>`;
+    return `<div class="cols"><div class="col">${a}</div><div class="col">${b}</div><div class="col">${c}</div></div>`;
+  }
+  if (key==='timer') {
+    const ring = box('Ring 12:34 · Pause / Stop','hero tall');
+    const today = box('Today strip'), lvl = box('Level card'), other = box('Other timers'), ses = box('Sessions','tall');
+    if (n===1) return `<div class="cols"><div class="col">${ring}${today}${lvl}${ses}</div></div>`;
+    if (n===2) return `<div class="cols"><div class="col">${ring}</div><div class="col">${today}${lvl}${other}${ses}</div></div>`;
+    return `<div class="cols"><div class="col">${ring}</div><div class="col">${today}${lvl}</div><div class="col">${other}${ses}</div></div>`;
+  }
+  if (key==='routines' || key==='day') {
+    const items = key==='routines' ? 9 : 12;
+    let cells=''; for (let i=1;i<=items;i++) cells += box((key==='routines'?'Behavior ':'Goal ')+i, i<=n?'hero':'');
+    return `<div class="grid" style="grid-template-columns:repeat(${n},1fr)">${cells}</div>`;
+  }
+  if (key==='logs') {
+    const secs = ['Dec 16','Dec 15','Dec 14','Dec 13','Dec 12','Dec 11'];
+    const cols = Array.from({length:n},()=>[]);
+    const per = Math.ceil(secs.length/n);
+    secs.forEach((d,i)=>cols[Math.floor(i/per)].push(box(d,'hero')+box('entry')+box('entry')));
+    return `<div class="cols">${cols.map(c=>`<div class="col">${c.join('')}</div>`).join('')}</div>`;
+  }
+  if (key==='form') {
+    const a = box('Name + icon','hero')+box('Colour')+box('XP mode');
+    const b = box('Metadata fields','tall')+box('Save','hero');
+    return n===1 ? `<div class="cols"><div class="col">${a}${b}</div></div>` : `<div class="cols"><div class="col">${a}</div><div class="col">${b}</div></div>`;
+  }
+}
+function frame(key, w, h, scale, phone){
+  const s = SCREENS[key], nav = navOf(w), n = columns(s, w, h), landscape = w>h;
+  const navHtml = nav==='bottom' ? '' : `<div class="nav ${nav}" style="width:${navW(nav)*scale}px">${'<i></i>'.repeat(5)}</div>`;
+  const cap = !landscape ? `max-width:${760*scale}px;margin:0 auto;width:100%` : `max-width:${CAP*scale}px;margin:0 auto;width:100%`;
+  return `<div class="win ${phone?'phone':''}" style="width:${w*scale}px;height:${h*scale}px">${navHtml}
+    <div class="content" style="padding-bottom:${nav==='bottom'?30:8}px"><div style="${cap};display:flex;flex-direction:column;gap:6px;flex:1;min-height:0">
+      <div class="hdr"></div>${body(key,n)}</div></div>
+    ${nav==='bottom'?'<div class="bottombar">'+'<i></i>'.repeat(5)+'</div>':''}
+    <div class="badge">${n} col</div></div>`;
+}
+let cur = 'need';
+function renderGallery(){
+  document.getElementById('gallery').innerHTML = FRAMES.map(f=>{
+    const scale = f.phone ? 0.42 : f.w>1000 ? 0.38 : 0.42;
+    const nav = navOf(f.w);
+    return `<div class="frame-wrap"><div class="cap"><b>${f.name}</b> · ${f.w}×${f.h} · ${nav}</div>${frame(cur,f.w,f.h,scale,f.phone)}</div>`;
+  }).join('');
+}
+function renderLive(){
+  const w=+document.getElementById('w').value, h=+document.getElementById('h').value;
+  document.getElementById('wo').textContent=w; document.getElementById('ho').textContent=h;
+  const nav=navOf(w), content=w-navW(nav);
+  document.getElementById('info').innerHTML = `${w>h?'landscape':'portrait'} · ${nav} · content ${content} px · <b>${columns(SCREENS[cur],w,h)} column(s)</b>`;
+  const scale = Math.min(0.5, 760/w, 520/h);
+  document.getElementById('liveFrame').innerHTML = frame(cur,w,h,scale,false);
+}
+document.getElementById('pick').innerHTML = Object.entries(SCREENS).map(([k,s])=>`<button data-k="${k}" class="${k===cur?'on':''}">${s.label}</button>`).join('');
+document.getElementById('pick').addEventListener('click',e=>{
+  const k=e.target.dataset.k; if(!k) return; cur=k;
+  document.querySelectorAll('#pick button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  renderGallery(); renderLive();
+});
+['w','h'].forEach(id=>document.getElementById(id).addEventListener('input',renderLive));
+renderGallery(); renderLive();
+</script>
+</body>
+</html>

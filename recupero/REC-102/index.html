@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REC-102 Chat and project tracking mockup</title>
+<meta name="claude:search" content="A dark phone mockup for a habit tracker app that notices which chat or project is open in Messenger, WhatsApp, Claude and Claude Duet, and logs time by it. Three phone screens show per-app switches, a list where new names are matched to people or projects, and the day's time split by person and project. Below are a table of what each app is known to show, a card for a ten-minute reading test, and eight numbered design choices with defaults.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--page:#0a0a0a;--ink:#efefef;--soft:#aaa;--bg:#121212;--card:#1e1e1e;--input:#2a2a2a;--b:#333;--t2:#ccc;--muted:#8f8f8f;--faint:#777;--green:#4ade80;--amber:#fbbf24;--red:#f87171;--blue:#5ab0ff;--purple:#c084fc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 Roboto,system-ui,sans-serif;overflow-x:clip}
+header,main{max-width:1240px;margin:0 auto;padding:28px 16px 8px}
+main{padding-bottom:60px}
+h1{font-size:34px;line-height:1.1;margin:0 0 8px}
+h2{font-size:24px;line-height:1.2;margin:34px 0 8px}
+p{margin:0 0 10px;color:var(--t2);max-width:70ch}
+.sample{color:var(--faint);font-size:13px}
+.phones{max-width:1500px;margin:0 auto;padding:20px 16px;display:flex;flex-wrap:wrap;gap:28px 24px;justify-content:center}
+figure{margin:0;display:flex;flex-direction:column;gap:10px;align-items:center}
+figcaption{max-width:calc(412px*var(--s,1));color:var(--soft);font-size:14px;line-height:1.45}
+figcaption b{color:var(--ink)}
+.fit{width:calc(412px*var(--s,1));height:calc(915px*var(--s,1))}
+.phone{width:412px;height:915px;transform:scale(var(--s,1));transform-origin:top left;background:var(--bg);border-radius:28px;overflow:hidden;position:relative;outline:6px solid #262626;font-size:14px;display:flex;flex-direction:column}
+.sb{height:28px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 22px;color:var(--t2);font-size:12px}
+.bar{display:flex;align-items:center;gap:6px;padding:0 8px;height:48px;flex:none;font-size:17px;font-weight:700}
+.bar i{width:40px;text-align:center;font-style:normal;font-size:22px}
+.view{flex:1;overflow-y:auto;padding:0 16px 24px;display:flex;flex-direction:column;gap:8px;scrollbar-width:thin}
+.nav{height:18px;flex:none;display:grid;place-items:center}.nav i{width:110px;height:4px;border-radius:2px;background:#555}
+.lbl{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.5px;padding:10px 4px 0}
+.card{background:var(--card);border-radius:12px;padding:4px 12px}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #2a2a2a;min-height:52px}
+.row:last-child{border:0}
+.ico{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-weight:700;font-size:15px;flex:none;color:#fff}
+.ico.r{border-radius:50%}
+.grow{flex:1}.grow b,.grow small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grow b{font-weight:600}small{color:var(--muted);font-size:12px}
+.val{font-weight:700;font-size:13px;white-space:nowrap}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.sw{width:44px;height:26px;border-radius:13px;background:#444;position:relative;flex:none;padding:0}
+.sw::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .15s}
+.sw[aria-checked=true]{background:#2E7D32}.sw[aria-checked=true]::after{left:21px}
+.tabs{display:flex;gap:6px;padding:4px 0}
+.tabs button{flex:1;min-height:40px;border-radius:10px;background:var(--input);font-weight:600;color:var(--soft)}
+.tabs button.on{background:#efefef;color:#111}
+.chip{border-radius:9px;background:var(--input);padding:7px 11px;font-size:13px;font-weight:600;white-space:nowrap;min-height:36px;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.chip.new{background:#1e3a5f;color:#cfe6ff}.chip.ok{background:#14532d;color:#bbf7d0}.chip.off{color:var(--faint)}
+.sheet{position:absolute;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end}
+.sheet.on{display:flex}
+.sheet>div{background:#1e1e1e;border-radius:18px 18px 0 0;width:100%;padding:16px 16px 30px;display:flex;flex-direction:column;gap:8px}
+.sheet h3{margin:0 0 4px;font-size:17px}
+.opt{display:flex;gap:10px;align-items:center;background:var(--input);border-radius:10px;padding:8px 12px;min-height:48px;text-align:left}
+.note{color:var(--muted);font-size:12.5px;line-height:1.45;padding:0 4px;margin:0}
+.split{height:12px;border-radius:6px;display:flex;gap:2px;overflow:hidden;margin:4px 0 6px}
+.split i{display:block}
+.line{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:13.5px}
+.line span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.head{display:flex;align-items:center;gap:10px;padding:8px 0 4px}
+.pill{align-self:center;display:flex;align-items:center;gap:8px;background:#0d0d0d;border:1px solid #3a3a3a;border-radius:22px;padding:7px 14px;font-weight:700}
+.apps{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.apps>div,.choices>div,.test{background:#161616;border:1px solid #2c2c2c;border-radius:12px;padding:14px}
+.apps h3{margin:0 0 4px;font-size:16px}.apps p,.choices p{font-size:14px;margin:4px 0 0;color:var(--soft)}
+.sure{font-weight:700;font-size:13px}
+.choices{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.choices h3{margin:0 0 4px;font-size:15px}.choices strong{color:var(--green);font-size:14px}
+.two{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));align-items:start}
+.test{background:var(--card);border:0;font-size:14px;display:flex;flex-direction:column;gap:9px;max-width:380px;width:100%}
+.test p{margin:0;font-size:14px}.test em{font-style:normal;font-weight:600}.ok{color:var(--green)}
+.fake{background:#fff;color:#111;border-radius:8px;text-align:center;font-weight:600;padding:8px}
+ol{margin:0;padding-left:22px;color:var(--t2)}li{margin:6px 0}
+@media(max-width:460px){.phones{--s:.84}}@media(max-width:380px){.phones{--s:.76}}
+@media(prefers-reduced-motion:reduce){.sw::after{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Time by person and by project</h1>
+  <p>Recupero reads the name at the top of a chat, a Claude project or a Duet channel, and logs your time under it. You match each new name once. Claude's sub-behaviours, which you pick by hand on the floating timer today, then switch by themselves.</p>
+  <p class="sample">Names and times are samples. Tap the switches, the tabs and the blue Match buttons.</p>
+</header>
+
+<section class="phones">
+  <figure>
+    <div class="fit"><div class="phone">
+      <div class="sb"><span>4:20</span><span>82%</span></div>
+      <div class="bar"><i>‹</i>Chats and projects</div>
+      <div class="view">
+        <div class="lbl">TRACK NAMES IN</div>
+        <div class="card" id="apps"></div>
+        <p class="note">Reads the name in the top bar, and the grey hint in an empty message box. Skips messages and anything you type.</p>
+        <div class="lbl">NAMES</div>
+        <div class="card">
+          <div class="row"><span class="ico" style="background:#1e3a5f">?</span><span class="grow"><b id="newCount"></b><small>Kept on this phone until you match them</small></span><span class="val">›</span></div>
+          <div class="row"><span class="grow"><b>Forget unmatched names</b><small>Deletes them and their time</small></span><button class="chip" type="button">Delete</button></div>
+        </div>
+        <div class="lbl">COUNT A CHAT AS CONTACT</div>
+        <div class="card"><div class="row"><span class="grow"><b>After 1 minute in the chat</b><small>Fills Social like a message does today</small></span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Count a chat as contact"></button></div></div>
+      </div>
+      <div class="nav"><i></i></div>
+    </div></div>
+    <figcaption><b>Settings, Chats and projects.</b> Each app has its own switch, and all four start off.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="fit"><div class="phone">
+      <div class="sb"><span>4:20</span><span>82%</span></div>
+      <div class="bar"><i>‹</i>Names</div>
+      <div class="view">
+        <div class="tabs"><button type="button" id="tPeople">People</button><button type="button" id="tProjects">Projects</button></div>
+        <div class="card" id="names"></div>
+        <p class="note" id="namesNote"></p>
+      </div>
+      <div class="sheet" id="sheet"><div id="sheetIn" role="dialog" aria-label="Match a name"></div></div>
+      <div class="nav"><i></i></div>
+    </div></div>
+    <figcaption><b>Names.</b> A new name shows up here with its time. Match it to someone in People, to one of Claude's sub-behaviours, or ignore it. The time it already has moves along.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="fit"><div class="phone">
+      <div class="sb"><span>4:20</span><span>82%</span></div>
+      <div class="bar"><i>‹</i>Today</div>
+      <div class="view">
+        <div class="lbl">OVER THE CLAUDE APP</div>
+        <div class="pill"><span class="dot" style="background:var(--green)"></span>Recupero <span style="color:var(--soft);font-variant-numeric:tabular-nums">24:10</span></div>
+        <p class="note" style="text-align:center">The floating timer follows the project you open. Tapping another chip still works and wins.</p>
+        <div class="lbl">CLAUDE</div>
+        <div class="card" id="claude"></div>
+        <div class="lbl">CHATS</div>
+        <div class="card" id="chats"></div>
+      </div>
+      <div class="nav"><i></i></div>
+    </div></div>
+    <figcaption><b>What you get.</b> Claude and Duet time split by project with their usual XP, and chat time split by person.</figcaption>
+  </figure>
+</section>
+
+<main>
+  <h2>What each app shows, as far as I can tell</h2>
+  <p>None of this was checked on your phone yet. It comes from public code and notes by people who read these apps the same way.</p>
+  <div class="apps">
+    <div><h3>WhatsApp</h3><span class="sure" style="color:var(--green)">Very likely works</span><p>The chat title has its own label, the same one in a recording of version 2.26.38 from this autumn. Groups look different, so they can be told apart.</p></div>
+    <div><h3>Messenger</h3><span class="sure" style="color:var(--green)">Likely works</span><p>The title button reads "Name, Active 2 hours ago, Thread details" in older sample screens. The wording depends on the app's language.</p></div>
+    <div><h3>Claude Duet</h3><span class="sure" style="color:var(--amber)">Good chance</span><p>On the Mac, a channel's empty message box says "Message #channel". Whether Android does the same is a guess.</p></div>
+    <div><h3>Claude</h3><span class="sure" style="color:var(--amber)">Unknown</span><p>Text in the app can be read, but I found nothing on whether a chat shows its project's name. Choice 7 covers the case where it doesn't.</p></div>
+  </div>
+
+  <h2>First, a ten-minute test on your phone</h2>
+  <div class="two">
+    <div class="test">
+      <small>SCREEN READING TEST</small>
+      <p>For 10 minutes, notes the top bar of WhatsApp, Messenger, Claude and Claude Duet. Skips the message list and anything you type.</p>
+      <div class="fake" style="background:#2a2a2a;color:#fff">Stop (07:42 left)</div>
+      <div><em>WhatsApp</em><br><span class="ok">✓ Jordan Lee</span></div>
+      <div><em>Messenger</em><br><span class="ok">✓ Sam</span><br><span class="ok">✓ Board game night</span></div>
+      <div><em>Claude</em><br><small>Saw: Overlay bug</small></div>
+      <div><em>Claude Duet</em><br><span class="ok">✓ recupero</span></div>
+      <div style="display:flex;gap:8px"><span class="chip">Copy report</span><span class="chip">Delete</span></div>
+    </div>
+    <div>
+      <ol>
+        <li>Install the new build, then in Settings tap <b>Start test</b>.</li>
+        <li>Open one chat and one group in WhatsApp and in Messenger.</li>
+        <li>In Claude, open a project, then a chat inside it, then a chat outside any project.</li>
+        <li>In Claude Duet, open the main channel and one other channel.</li>
+        <li>Back in Recupero, tap <b>Copy report</b> and paste it in this task.</li>
+      </ol>
+      <p style="margin-top:12px">The copied report hides people's names and numbers and keeps Claude's titles, so read it before you paste it. The results stay on the phone, Delete removes them, and ones older than a day go when you open Settings.</p>
+    </div>
+  </div>
+
+  <h2>Eight choices, with my defaults</h2>
+  <p>Send the numbers you'd change. The rest stay on the default.</p>
+  <div class="choices" id="choices"></div>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const APPS=[['Messenger','#0a84ff','M','Chats by person',true],['WhatsApp','#1fa855','W','Chats by person',true],['Claude','#c96442','C','Time by project',true],['Claude Duet','#8b6bd9','D','Time by channel',false]];
+$('apps').innerHTML=APPS.map(([n,c,l,s,on])=>`<div class="row"><span class="ico" style="background:${c}">${l}</span><span class="grow"><b>${n}</b><small>${s}</small></span><button class="sw" type="button" role="switch" aria-checked="${on}" aria-label="Track names in ${n}"></button></div>`).join('');
+document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>b.setAttribute('aria-checked',b.getAttribute('aria-checked')!=='true'));
+
+const DATA={people:[
+ {n:'Jordan Lee',a:'Messenger, WhatsApp',m:52,to:'Jordan Lee'},
+ {n:'Sam Park',a:'Messenger',m:18},
+ {n:'Board game night',a:'Messenger',m:31,to:'Group'},
+ {n:'Chris (work)',a:'WhatsApp',m:9},
+ {n:'Pizza Corner',a:'Messenger',m:3,to:'Ignored'}],
+projects:[
+ {n:'recupero',a:'Claude Duet',m:46,to:'Recupero'},
+ {n:'Recupero app',a:'Claude',m:64,to:'Recupero'},
+ {n:'App Lyricsionary',a:'Claude',m:38,to:'Lyricsionary'},
+ {n:'new-job',a:'Claude Duet',m:12}]};
+const OPTS={people:[['Jordan Lee','👩','In People'],['Sam','🧋','In People'],['Add as a new person','＋','Opens the person form'],['Group','👥','Own row, no contact for its members'],['Ignored','🚫','Never logged again']],
+projects:[['Recupero','🌰','Claude sub-behaviour'],['Lyricsionary','🎵','Claude sub-behaviour'],['Add as a new sub-behaviour','＋','Under Claude'],['Ignored','🚫','Counts as Other']]};
+let tab='people';
+const dur=m=>m>=60?`${Math.floor(m/60)}h ${m%60}m`:`${m}m`;
+const draw=()=>{
+  $('tPeople').className=tab==='people'?'on':'';$('tProjects').className=tab==='projects'?'on':'';
+  $('names').innerHTML=DATA[tab].map((x,i)=>`<div class="row"><span class="grow"><b>${esc(x.n)}</b><small>${esc(x.a)} · ${dur(x.m)} this week</small></span><button type="button" class="chip ${!x.to?'new':x.to==='Ignored'?'off':'ok'}" data-i="${i}">${x.to?esc(x.to):'Match'}</button></div>`).join('');
+  $('namesNote').textContent=tab==='people'?'Names that are already in People, or are a nickname there, match by themselves.':'Projects and channels with the same name as a sub-behaviour match by themselves.';
+  const n=[...DATA.people,...DATA.projects].filter(x=>!x.to).length;
+  $('newCount').textContent=n?`${n} new name${n>1?'s':''} to match`:'No new names';
+  $('names').querySelectorAll('button').forEach(b=>b.onclick=()=>open(+b.dataset.i));
+};
+const open=i=>{
+  const x=DATA[tab][i];
+  $('sheetIn').innerHTML=`<h3>${esc(x.n)}</h3>`+OPTS[tab].map(([n,e,s],k)=>`<button type="button" class="opt" data-k="${k}"><span style="width:26px;text-align:center">${e}</span><span class="grow"><b>${n}</b><small>${s}</small></span></button>`).join('');
+  $('sheet').classList.add('on');
+  $('sheetIn').querySelectorAll('button').forEach(b=>b.onclick=()=>{const o=OPTS[tab][+b.dataset.k][0];x.to=o.startsWith('Add')?x.n:o;$('sheet').classList.remove('on');draw()});
+  $('sheetIn').querySelector('button').focus();
+};
+$('sheet').onclick=e=>{if(e.target===$('sheet'))$('sheet').classList.remove('on')};
+$('tPeople').onclick=()=>{tab='people';draw()};$('tProjects').onclick=()=>{tab='projects';draw()};
+draw();
+
+const block=(ico,bg,name,parts)=>{const t=parts.reduce((s,p)=>s+p[1],0);return `<div class="head"><span class="ico" style="background:${bg}">${ico}</span><span class="grow"><b>${name}</b></span><span class="val">${dur(t)}</span></div><div class="split">${parts.map(p=>`<i style="width:${p[1]/t*100}%;background:${p[2]}"></i>`).join('')}</div>`+parts.map(p=>`<div class="line"><i class="dot" style="background:${p[2]}"></i><span>${p[0]}</span><b class="val">${dur(p[1])}</b></div>`).join('')};
+$('claude').innerHTML=block('C','#c96442','Claude and Claude Duet',[['Recupero',74,'#4ade80'],['Lyricsionary',38,'#c084fc'],['Other',12,'#a3a3a3']]);
+$('chats').innerHTML=block('M','#0a84ff','Messenger and WhatsApp',[['Jordan Lee',26,'#38bdf8'],['Board game night (group)',14,'#fbbf24'],['Sam',8,'#f472b6']]);
+
+$('choices').innerHTML=[
+ ['What it reads','The name in the top bar and the empty message box\'s hint, never messages or typing','Reading messages is possible too, but nothing here needs them.'],
+ ['Where names are kept','New names stay on this phone. A name you match syncs as that person or sub-behaviour','People already syncs through Firebase, so a matched person adds only time. The other option keeps all chat time on the phone, so the web app won\'t show it.'],
+ ['New people','You match each name once','The other option adds everyone to People by themselves, which would fill it with shops and one-off chats.'],
+ ['What a chat logs','Time under the person, plus one Message contact after a minute','Today only messages you receive count as contact. This also catches chats you start. The app\'s own time log, if you track one, stays as it is.'],
+ ['Group chats','One row per group, and it fills no one\'s contact','WhatsApp groups are spotted by themselves. In Messenger you may have to pick Group once.'],
+ ['Claude and Duet projects','They switch Claude\'s sub-behaviour, and a chip you tap yourself wins until you open another project','The other option gives every project its own behaviour with its own XP.'],
+ ['A Claude chat that hides its project','Remember which project you opened that chat from','If that fails too, the time goes to Other. Staying on the last project is simpler but guesses wrong more often.'],
+ ['Which apps start on','None, you switch each one on','The Accessibility description will also list exactly what is read in which app.'],
+].map(([h,d,p],i)=>`<div><h3>${i+1}. ${h}</h3><strong>${d}</strong><p>${p}</p></div>`).join('');
+}
+</script>
+</body>
+</html>

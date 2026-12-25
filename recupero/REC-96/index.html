@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recupero health bars mockup</title>
+<meta name="claude:search" content="A dark phone mockup for a habit tracker app that adds two game-style health bars, Mind and Body, with 1000 HP each, above the need bars. Low needs and short sleep deal damage over time, sleep, calm hours and sunlight heal, and workouts cost Body HP that a good night pays back with interest. Needs can be paused. Includes a pause sheet, detail screens with a week chart and a damage breakdown, a settings screen, and a day simulator to try the numbers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--page:#0a0a0a;--ink:#efefef;--soft:#aaa;
+  --bg:#121212;--card:#1e1e1e;--input:#2a2a2a;--elev:#333;
+  --t1:#fff;--t2:#ccc;--muted:#888;--faint:#666;--dim:#555;
+  --b:#333;--green:#4ade80;--amber:#fbbf24;--red:#f87171;--blue:#5ab0ff;--mind:#c792ea;--body:#f78c6c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 Roboto,system-ui,sans-serif;overflow-x:clip}
+header.top{max-width:1240px;margin:0 auto;padding:28px 16px 8px}
+h1{font-size:34px;line-height:1.1;margin:0 0 8px;font-weight:700}
+h2{font-size:24px;line-height:1.2;margin:28px 0 10px}
+h3{font-size:17px;margin:18px 0 6px}
+.lede{color:var(--soft);max-width:72ch;margin:0}
+.sample{color:var(--faint);font-size:13px;margin-top:6px}
+.phones{max-width:1760px;margin:0 auto;padding:20px 16px;display:flex;flex-wrap:wrap;gap:28px 24px;justify-content:center}
+figure{margin:0;display:flex;flex-direction:column;gap:10px;align-items:center}
+figcaption{max-width:412px;color:var(--soft);font-size:14px;line-height:1.45}
+figcaption b{color:var(--ink)}
+.fit{width:calc(412px * var(--s,1));height:calc(915px * var(--s,1))}
+.phone{width:412px;height:915px;transform:scale(var(--s,1));transform-origin:top left;background:var(--bg);border-radius:28px;overflow:hidden;position:relative;outline:6px solid #262626;font-size:14px;color:var(--t1)}
+.sb{height:28px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;color:var(--t2);font-size:12px}
+.navbar{position:absolute;left:0;right:0;bottom:0;height:18px;display:flex;justify-content:center;align-items:center}
+.navbar i{width:110px;height:4px;border-radius:2px;background:#555}
+.tabh{padding:6px 16px 10px;font-size:26px;font-weight:700}
+.bar{display:flex;align-items:center;gap:4px;padding:0 8px;height:48px}
+.ico{width:40px;height:40px;display:grid;place-items:center;color:var(--t1);font-size:20px}
+.bar .t{flex:1;font-size:17px;font-weight:700}
+.content{padding:0 16px;display:flex;flex-direction:column;gap:8px}
+.week{color:var(--muted);font-size:13px;white-space:nowrap}
+.week .g{color:var(--green)}.week .r{color:var(--red)}
+.shdr{display:flex;justify-content:space-between;align-items:flex-end;padding:8px 4px 0}
+.label{color:var(--faint);font-size:12px;font-weight:700;letter-spacing:.7px;text-transform:uppercase}
+.acts{display:flex;gap:16px;align-items:center}
+.action{color:var(--soft);font-size:12px;font-weight:700;white-space:nowrap}
+.ncard{background:var(--card);border-radius:12px;padding:8px 12px}
+.nrow{padding:6px 0;display:flex;flex-direction:column;gap:2px}
+.nmain{display:flex;align-items:center;gap:8px}
+.em{width:22px;text-align:center;font-size:16px;flex:none}
+.nl{width:92px;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;flex:none}
+.track{flex:1;height:10px;border-radius:5px;background:var(--input);position:relative;overflow:hidden}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.tick{position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.35)}
+.pct{min-width:40px;text-align:right;font-size:13px;font-weight:700;flex:none}
+.det{color:var(--faint);font-size:11px;margin-left:30px;white-space:nowrap}
+.hp{padding:8px 0 6px;display:flex;flex-direction:column;gap:3px}
+.hp .track{height:14px;border-radius:7px}
+.hp .fill{border-radius:7px}
+.seg{position:absolute;top:0;bottom:0;width:1px;background:rgba(0,0,0,.45)}
+.ghost{position:absolute;top:0;bottom:0;background:rgba(251,191,36,.55)}
+.hpv{min-width:68px;text-align:right;font-size:14px;font-weight:700;flex:none;white-space:nowrap}
+.hpv small{color:var(--faint);font-weight:500;font-size:11px}
+.divider{height:1px;background:#262626;margin:4px 0}
+.exp{font-size:10px;font-weight:700;color:var(--amber);border:1px solid #5a4a1a;border-radius:8px;padding:0 6px;margin-left:6px;vertical-align:2px;letter-spacing:.3px}
+.bnav{position:absolute;left:0;right:0;bottom:18px;height:60px;background:var(--card);border-top:1px solid #262626;display:flex}
+.bnav div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--faint);font-size:11px;gap:2px}
+.bnav div b{font-size:18px;font-weight:400}
+.bnav .on{color:var(--t1)}
+.big{display:flex;align-items:baseline;gap:8px}
+.big .n{font-size:40px;font-weight:700;line-height:1}
+.big .of{color:var(--faint);font-size:16px}
+.chg{font-size:13px;font-weight:700}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.m{border:1px solid #3a3a3a;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:600;border-radius:16px;padding:5px 11px;min-height:32px}
+.m.on{background:#13314f;border-color:#13314f;color:#8cc8ff}
+.box{background:var(--card);border-radius:12px;padding:10px 12px}
+.chart{width:100%;height:150px;display:block}
+.br{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:13px}
+.br .k{width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+.br .w{flex:1;height:8px;position:relative}
+.br .w i{position:absolute;top:0;bottom:0;border-radius:4px}
+.br .v{width:44px;text-align:right;font-weight:700;flex:none}
+.log{display:flex;gap:10px;font-size:13px;padding:5px 0;border-bottom:1px solid #262626}
+.log:last-child{border-bottom:0}
+.log .tm{color:var(--faint);width:62px;flex:none}
+.log .tx{flex:1}
+.log .v{font-weight:700;flex:none}
+.srow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #262626;gap:8px}
+.srow:last-child{border-bottom:0}
+.srow .l{font-size:14px}
+.srow .s{color:var(--faint);font-size:11px}
+.val{color:var(--t2);font-weight:700;font-size:14px;white-space:nowrap}
+.sw{width:40px;height:22px;border-radius:11px;background:#14532d;position:relative;flex:none}
+.sw::after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:8px;background:var(--green)}
+.pill{font-size:12px;font-weight:700;border-radius:10px;padding:2px 9px;white-space:nowrap}
+.pill.mind{background:#3a2350;color:var(--mind)}.pill.body{background:#4a2a1e;color:var(--body)}.pill.off{background:var(--input);color:var(--faint)}
+.mapgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+.mapgrid div{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:4px 0}
+.g{color:var(--green)}.r{color:var(--red)}.a{color:var(--amber)}.mu{color:var(--muted)}
+/* below the phones */
+main{max-width:1240px;margin:0 auto;padding:0 16px 48px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px 32px}
+.panel{background:var(--card);border-radius:14px;padding:16px 18px}
+.panel p,.panel li{color:var(--t2);font-size:15px}
+.panel ul{padding-left:20px;margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #2a2a2a}
+th{color:var(--muted);font-weight:500}
+.sim{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 32px;align-items:start}
+.sim label{display:flex;justify-content:space-between;font-size:14px;color:var(--t2);margin-top:10px}
+.sim label b{color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--amber);height:32px}
+input[type=range]:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.out .hp{padding:10px 0}
+.out .line{font-size:13px;color:var(--soft);margin:2px 0 0 30px}
+.q{counter-reset:q;list-style:none;padding:0}
+.q li{counter-increment:q;padding:10px 0 10px 36px;position:relative;border-bottom:1px solid #2a2a2a}
+.q li::before{content:counter(q);position:absolute;left:0;top:10px;width:24px;height:24px;border-radius:12px;background:#3a2f12;color:var(--amber);font-size:13px;font-weight:700;display:grid;place-items:center}
+.q b{color:var(--ink)}
+.q .def{color:var(--green)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.pill.both{background:#3a3020;color:var(--amber)}.pill.heal{background:#14321f;color:var(--green)}
+.nrow.paused .nl,.nrow.paused .em{opacity:.5}
+.nrow.paused .track{background:repeating-linear-gradient(135deg,#2a2a2a 0 6px,#232323 6px 12px)}
+.nrow.paused .fill{background:#555!important}
+.ppill{font-size:10px;font-weight:700;color:var(--soft);background:var(--elev);border-radius:8px;padding:1px 6px;margin-left:4px}
+.tight{line-height:1.3}.tight .srow{padding:5px 0}.tight .mapgrid div{padding:2px 0}
+.tight .l{font-size:13px}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.6)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:20px 20px 0 0;padding:10px 16px 34px;display:flex;flex-direction:column;gap:10px}
+.grab{width:40px;height:4px;border-radius:2px;background:#555;margin:0 auto 4px}
+.opt{display:flex;align-items:center;gap:12px;background:var(--input);border-radius:12px;padding:12px;border:1px solid transparent}
+.opt.on{border-color:#2b5d8a;background:#13314f}
+.opt .oi{font-size:18px;width:24px;text-align:center}
+.opt .ot{font-size:14px;font-weight:600}
+.opt .os{font-size:12px;color:var(--muted)}
+.btn{background:var(--blue);color:#06223d;font-weight:700;text-align:center;border-radius:12px;padding:12px;font-size:15px}
+.note{font-size:12px;color:var(--muted);line-height:1.4}
+.tonight{display:flex;gap:6px}
+.tonight div{flex:1;background:var(--input);border-radius:10px;padding:6px 8px;text-align:center;font-size:12px;color:var(--muted)}
+.tonight b{display:block;font-size:15px}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Two health bars: Mind and Body</h1>
+  <p class="lede">Each bar holds 1000 HP and sits at the top of the Needs card on the Cravings tab. Low needs chip away at it every hour and short sleep drains it until you make the sleep up. Sleep, calm hours and sunlight heal it. A workout costs Body HP now and pays back more that night if you sleep enough. You can pause a need that doesn't apply, like Tidiness away from home. Cravings don't change health for now, but each give-in is marked on the chart.</p>
+  <p class="sample">All names, times and numbers on the phones are sample data. Version 5, all choices settled on 23 Dec. Nothing is built yet.</p>
+</header>
+
+<div class="phones">
+  <figure>
+    <div class="fit"><div class="phone">
+      <div class="sb"><span>6:40 PM</span><span>▮▮ 82%</span></div>
+      <div class="tabh">Cravings</div>
+      <div class="content">
+        <div class="week">This week: <span class="g">4 beaten</span> · <span class="r">2 gave in</span></div>
+        <div class="shdr"><span class="label">Needs</span><span class="acts"><span class="action">↕ By %</span><span class="action">History ›</span><span class="action">⚙</span></span></div>
+        <div class="ncard" id="needsCard"></div>
+      </div>
+      <div class="bnav"><div><b>◉</b>Cues</div><div class="on"><b>🔥</b>Cravings</div><div><b>↻</b>Routines</div><div><b>▦</b>Stats</div><div><b>✓</b>Tasks</div></div>
+      <div class="navbar"><i></i></div>
+    </div></div>
+    <figcaption><b>Cravings tab.</b> The two bars lead the Needs card, with a notch every 100 HP and an amber trail for what you lost in the last hour. Body shows what tonight's sleep will pay back for today's workout. Tidiness is paused, so it's greyed out and does no damage.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="fit"><div class="phone">
+      <div class="sb"><span>12:15 PM</span><span>▮▮ 90%</span></div>
+      <div class="bar"><span class="ico">‹</span><span class="t">🍽️ Hunger</span><span class="ico">⋯</span></div>
+      <div class="content">
+        <div class="nrow"><div class="nmain"><span class="em">🍽️</span><span class="nl">Hunger</span><div class="track"><div class="fill" style="width:48%;background:var(--green)"></div><div class="tick" style="left:30%"></div></div><span class="pct g">48%</span></div><div class="det">Craves at 3:40 PM</div></div>
+      </div>
+      <div class="dim"></div>
+      <div class="sheet">
+        <div class="grab"></div>
+        <div style="font-size:18px;font-weight:700">Pause Hunger</div>
+        <div class="note">While paused, Hunger stays at 48%, sends no nudges and doesn't hurt your health bars.</div>
+        <div class="opt on"><span class="oi">📍</span><div><div class="ot">Until I leave here</div><div class="os">Drops a pin here, like pausing Sunlight</div></div></div>
+        <div class="opt"><span class="oi">🏠</span><div><div class="ot">Until I'm home</div><div class="os">Resumes when you reach Home</div></div></div>
+        <div class="opt"><span class="oi">🕗</span><div><div class="ot">Until tomorrow, 8:00 AM</div><div class="os">Tap to pick another time</div></div></div>
+        <div class="opt"><span class="oi">⏸</span><div><div class="ot">Until I resume</div><div class="os">Stays paused until you tap Resume</div></div></div>
+        <div class="btn">Pause</div>
+      </div>
+      <div class="navbar"><i></i></div>
+    </div></div>
+    <figcaption><b>Pausing a need</b>, from the need's own screen. Visiting your parents, you pause Hunger until you leave. Resuming picks up from the paused level, so the bars don't take a hit for the hours it didn't apply.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="fit"><div class="phone">
+      <div class="sb"><span>6:40 PM</span><span>▮▮ 82%</span></div>
+      <div class="bar"><span class="ico">‹</span><span class="t">Health<span class="exp">EXPERIMENTAL</span></span><span class="ico">⚙</span></div>
+      <div class="content">
+        <div class="chips"><span class="m on">🧠 Mind</span><span class="m">🫀 Body</span></div>
+        <div class="big"><span class="n">742</span><span class="of">/ 1000</span><span class="chg g">+113 today</span></div>
+        <div class="det" style="margin-left:0;color:var(--red)">−10/h now · Social low since 11:40 AM</div>
+        <div class="box">
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="label">Last 7 days</span><span class="chips"><span class="m on" style="min-height:24px;padding:1px 9px;font-size:12px">Week</span><span class="m" style="min-height:24px;padding:1px 9px;font-size:12px">Month</span></span></div>
+          <svg class="chart" id="chart" role="img" aria-label="Mind and Body health over the last 7 days"></svg>
+          <div style="display:flex;gap:14px;font-size:12px;color:var(--soft)"><span><b style="color:var(--mind)">━</b> Mind</span><span><b style="color:var(--body)">━</b> Body</span><span><b class="r">▾</b> gave in</span><span><b class="a">◆</b> workout</span></div>
+        </div>
+        <div class="shdr"><span class="label">What moved it today</span></div>
+        <div class="box" id="breakdown"></div>
+        <div class="shdr"><span class="label">Log</span></div>
+        <div class="box" id="log"></div>
+      </div>
+      <div class="navbar"><i></i></div>
+    </div></div>
+    <figcaption><b>Health screen, Mind</b>, opened by tapping a bar. The week chart marks give-ins in red and workouts in amber. "What moved it today" sums each cause, then the log lists each event.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="fit"><div class="phone">
+      <div class="sb"><span>6:40 PM</span><span>▮▮ 82%</span></div>
+      <div class="bar"><span class="ico">‹</span><span class="t">Health<span class="exp">EXPERIMENTAL</span></span><span class="ico">⚙</span></div>
+      <div class="content">
+        <div class="chips"><span class="m">🧠 Mind</span><span class="m on">🫀 Body</span></div>
+        <div class="big"><span class="n">865</span><span class="of">/ 1000</span><span class="chg g">+228 today</span></div>
+        <div class="det" style="margin-left:0;color:var(--green)">+8/h now · healing, nothing low</div>
+        <div class="shdr"><span class="label">Tonight: Push day pays back</span></div>
+        <div class="box">
+          <div class="note" style="margin-bottom:8px">Push day (40 min) cost 80. Your sleep tonight decides how much comes back.</div>
+          <div class="tonight"><div>8 h or more<b class="g">+120</b></div><div>7 h<b class="g">+80</b></div><div>Less<b class="a">+40</b></div></div>
+        </div>
+        <div class="shdr"><span class="label">What moved it today</span></div>
+        <div class="box" id="breakdown2"></div>
+        <div class="shdr"><span class="label">Log</span></div>
+        <div class="box" id="log2"></div>
+      </div>
+      <div class="navbar"><i></i></div>
+    </div></div>
+    <figcaption><b>Health screen, Body.</b> Yesterday's 45 min workout came back in full overnight because you slept 7 of 8 hours. Today's Push day shows what tonight's sleep is worth.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="fit"><div class="phone">
+      <div class="sb"><span>6:41 PM</span><span>▮▮ 82%</span></div>
+      <div class="bar"><span class="ico">‹</span><span class="t">Health bars</span></div>
+      <div class="content tight">
+        <div class="box">
+          <div class="srow"><div><div class="l">Health bars<span class="exp">EXPERIMENTAL</span></div><div class="s">Shows Mind and Body on the Needs card</div></div><span class="sw"></span></div>
+          <div class="srow"><div class="l">Max health</div><span class="val">1000</span></div>
+          <div class="srow"><div><div class="l">Starting health</div><div class="s">Worked out from everything you've logged</div></div><span class="val">Full history</span></div>
+          <div class="srow"><div><div class="l">Sleep target</div><div class="s">Same as Wake bonus</div></div><span class="val">8 h</span></div>
+        </div>
+        <div class="shdr"><span class="label">Which bar each need hits</span></div>
+        <div class="box"><div class="mapgrid" id="mapgrid"></div></div>
+        <div class="shdr"><span class="label">Damage and healing</span></div>
+        <div class="box">
+          <div class="srow"><div><div class="l">Need low</div><div class="s">Below line · below nudge · at 0%</div></div><span class="val r">−10 · −20 · −30/h</span></div>
+          <div class="srow"><div><div class="l">Sleep debt</div><div class="s">Per hour short, while awake</div></div><span class="val r">−4/h</span></div>
+          <div class="srow"><div class="l">Asleep</div><span class="val g">+25/h</span></div>
+          <div class="srow"><div><div class="l">Awake, nothing low</div><div class="s">Per bar</div></div><span class="val g">+8/h</span></div>
+          <div class="srow"><div><div class="l">☀️ Sunlight</div><div class="s">Both bars, up to 45 a day</div></div><span class="val g">+1/min</span></div>
+        </div>
+        <div class="shdr"><span class="label">Workouts</span></div>
+        <div class="box">
+          <div class="srow"><div><div class="l">Counts as a workout</div><div class="s">Behaviours with Muscles worked, and Cardio</div></div><span class="val">5 ›</span></div>
+          <div class="srow"><div><div class="l">Workout cost</div><div class="s">Body, up to 120 per workout</div></div><span class="val r">−2/min</span></div>
+          <div class="srow"><div><div class="l">Paid back that night</div><div class="s">Enough sleep · 1 h short · less</div></div><span class="val g">150 · 100 · 50%</span></div>
+        </div>
+      </div>
+      <div class="navbar"><i></i></div>
+    </div></div>
+    <figcaption><b>Needs settings, Health bars section.</b> Off by default. Tap a need's pill to move it between Mind, Body, Both or Off. Every rate is editable, so you can tune it as you go.</figcaption>
+  </figure>
+</div>
+
+<main>
+  <h2>Try a day</h2>
+  <div class="panel sim">
+    <div>
+      <p style="margin:0;color:var(--soft);font-size:14px">Move the sliders to see where both bars end a day that starts at 700. This is a rough model of the rules below.</p>
+      <label for="sleep">Slept last night <b id="sleepV"></b></label><input type="range" id="sleep" min="3" max="10" step="0.5" value="6">
+      <label for="nap">Nap <b id="napV"></b></label><input type="range" id="nap" min="0" max="3" step="0.5" value="0">
+      <label for="mlow">Hours Mind needs were low <b id="mlowV"></b></label><input type="range" id="mlow" min="0" max="16" step="1" value="5">
+      <label for="blow">Hours Body needs were low <b id="blowV"></b></label><input type="range" id="blow" min="0" max="16" step="1" value="2">
+      <label for="sun">Sunlight <b id="sunV"></b></label><input type="range" id="sun" min="0" max="90" step="5" value="20">
+      <label for="work">Workout today <b id="workV"></b></label><input type="range" id="work" min="0" max="90" step="5" value="40">
+      <label for="tonight">Sleep tonight <b id="tonightV"></b></label><input type="range" id="tonight" min="4" max="10" step="0.5" value="8">
+    </div>
+    <div class="out" id="simOut"></div>
+  </div>
+
+  <h2>The rules</h2>
+  <div class="cols">
+    <div class="panel">
+      <h3 style="margin-top:0">Two bars, 1000 HP each</h3>
+      <ul>
+        <li>🧠 <b>Mind</b> for mental health, 🫀 <b>Body</b> for physical health.</li>
+        <li>They already have values when the update arrives, worked out from everything you've logged. They never go above 1000 and stop at 0, where the bar shows "Knocked out".</li>
+        <li>Colour follows the need tones: green above 600, amber 250 to 600, red below 250.</li>
+        <li>Off by default, in Needs settings under Health bars (experimental).</li>
+      </ul>
+      <h3>Starting health</h3>
+      <ul>
+        <li>The app replays all your sleep, need, workout, Cardio and Sunlight history through these rules. It starts full at your very first entry and ends at today's number.</li>
+        <li>A need only counts from its first log or check-in, so one you started late doesn't drain a bar before that. Sunlight and Cardio count as far back as they were saved.</li>
+        <li>The week and month charts are filled from day one.</li>
+      </ul>
+      <h3>Which needs hit which bar</h3>
+      <table><tr><th>🧠 Mind</th><th>🫀 Body</th></tr>
+        <tr><td>🧠 Brain Energy</td><td>💪 Body Energy</td></tr>
+        <tr><td>🎮 Fun</td><td>🍽️ Hunger</td></tr>
+        <tr><td>👥 Social</td><td>💧 Thirst</td></tr>
+        <tr><td>🏠 Tidiness</td><td>🚶 Movement</td></tr>
+        <tr><td>🛋️ Comfort</td><td>🛋️ Comfort</td></tr>
+        <tr><td>🧼 Hygiene</td><td>🧼 Hygiene</td></tr>
+      </table>
+      <p style="font-size:13px;color:var(--muted)">Comfort and Hygiene hit both bars at the full rate. Custom needs go to Mind until you move them.</p>
+      <h3>Pausing a need</h3>
+      <ul>
+        <li>Pause from the need's screen: until you leave here (a pin, like pausing Sunlight), until you're home, until a time, or until you resume.</li>
+        <li>While paused the need keeps its level, sends no nudges, isn't shown as a craving and does no damage. It doesn't block calm-hour healing.</li>
+        <li>Logging still refills a paused need.</li>
+        <li>Resuming carries on from the level it was paused at, with no check-in.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3 style="margin-top:0">Tick damage from low needs</h3>
+      <ul>
+        <li>Each need below its craving line hits its bar every hour: <b class="r">−10/h</b>. Below its nudge line <b class="r">−20/h</b>, at 0% <b class="r">−30/h</b>.</li>
+        <li>Damage adds up: two low Mind needs is −20/h on Mind.</li>
+        <li>No tick damage while you're asleep.</li>
+      </ul>
+      <h3>Sleep debt</h3>
+      <ul>
+        <li>When you wake, debt is your sleep target (8 h, shared with Wake bonus) minus what you slept, plus any debt left from before. It stops at 8 h.</li>
+        <li>While awake, each hour of debt costs <b class="r">−4/h</b> on both bars. Sleeping 5 of 8 hours is −12/h, about −230 over the 19 hours you're awake.</li>
+        <li>A nap or the next sleep pays it back hour for hour.</li>
+      </ul>
+      <h3>Workouts and Cardio</h3>
+      <ul>
+        <li>A workout is a behaviour with Muscles worked switched on. When its log ends it costs Body <b class="r">−2 per minute</b>, up to −120.</li>
+        <li>Your next main sleep pays it back: <b class="g">150%</b> if you reach your sleep target, <b class="g">100%</b> if you're within 1 h of it, <b class="a">50%</b> if you're shorter.</li>
+        <li>A 45 min workout costs 90. Sleep 8 h and you get 135 back, sleep 6 h and you get 45.</li>
+        <li>Naps don't pay a workout back, only the main sleep does.</li>
+        <li>Cardio works the same way: Fitbit Active Zone Minutes cost −2 each, up to −120 a day. Minutes inside a logged workout count once.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3 style="margin-top:0">Sunlight</h3>
+      <ul>
+        <li>Each minute outside in daylight heals both bars <b class="g">+1</b>, up to +45 a day each.</li>
+      </ul>
+      <h3>Healing</h3>
+      <ul>
+        <li>Asleep: <b class="g">+25/h</b> on both bars, up to your sleep target, so oversleeping doesn't farm HP.</li>
+        <li>Awake: <b class="g">+8/h</b> on a bar while none of its needs is low and you have no sleep debt.</li>
+        <li>A good day heals about +350. A short night with a few low needs costs about −200 to −350.</li>
+      </ul>
+      <h3>Coping mechanisms</h3>
+      <ul>
+        <li>Giving in to a craving and riding one out don't change health, at least for now.</li>
+        <li>A cope still refills the need it copes for, so that need's tick damage stops.</li>
+        <li>Each give-in gets a red mark on the chart, so you can see what the bars did around it.</li>
+      </ul>
+      <h3>Over time</h3>
+      <ul>
+        <li>Week and month charts of both bars, with marks for give-ins and workouts.</li>
+        <li>"What moved it today" sums damage and healing by cause.</li>
+        <li>Damage counts while the app is closed, worked out from need levels, like "While you were away".</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Your picks</h2>
+  <div class="panel">
+    <ul style="margin:0">
+      <li>Emoji: 🧠 Mind and 🫀 Body.</li>
+      <li>Comfort and Hygiene hit both bars.</li>
+      <li>Workouts cost Body first and heal back more with enough sleep. Cardio works like workouts.</li>
+      <li>Sunlight heals both bars a little.</li>
+      <li>Needs can be paused.</li>
+      <li>Cravings don't change health yet.</li>
+      <li>Kept as suggested, since you didn't change them: tick damage 10, 20, 30 per hour; sleep debt −4/h on both bars; healing 25 asleep and 8 awake; only a "Knocked out" label at 0.</li>
+      <li>Starting health comes from your full history, not a full bar.</li>
+      <li>Resuming a paused need carries on from the paused level.</li>
+      <li>Workouts cost Body −2 per minute up to −120, and the next main sleep pays back 150%, 100% or 50%. Naps don't.</li>
+      <li>A workout is any behaviour with Muscles worked switched on.</li>
+      <li>Sunlight gives +1 per minute on both bars, up to +45 a day.</li>
+      <li>Comfort and Hygiene count at the full rate on each bar.</li>
+    </ul>
+  </div>
+
+</main>
+
+<script>
+{
+const NEED_TONE = l => l >= 30 ? 'var(--green)' : l >= 15 ? 'var(--amber)' : 'var(--red)';
+const HP_TONE = v => v >= 600 ? 'var(--green)' : v >= 250 ? 'var(--amber)' : 'var(--red)';
+const segs = () => Array.from({length:9},(_,i)=>`<i class="seg" style="left:${(i+1)*10}%"></i>`).join('');
+const hpRow = (emoji, name, hp, ghost, line, lineColor) => `
+  <div class="hp">
+    <div class="nmain"><span class="em">${emoji}</span><span class="nl">${name}</span>
+      <div class="track"><div class="fill" style="width:${hp/10}%;background:${HP_TONE(hp)}"></div>${ghost?`<div class="ghost" style="left:${hp/10}%;width:${ghost/10}%"></div>`:''}${segs()}</div>
+      <span class="hpv" style="color:${HP_TONE(hp)}">${Math.round(hp)} <small>/1000</small></span></div>
+    <div class="det" style="color:${lineColor}">${line}</div>
+  </div>`;
+
+const needs = [
+  ['👥','Social',22,30,'Low now'],
+  ['🍽️','Hunger',41,30,'Craves at 8:55 PM'],
+  ['🧠','Brain Energy',46,25,'Craves at 11:10 PM'],
+  ['🎮','Fun',52,30,'Craves at 9:30 PM'],
+  ['💧','Thirst',63,30,'Craves at 8:40 PM'],
+  ['💪','Body Energy',58,25,'Craves at 1:20 AM'],
+  ['🚶','Movement',88,30,'Craves at 10:15 PM'],
+  ['🏠','Tidiness',35,30,'Paused until you\'re home','paused'],
+];
+document.getElementById('needsCard').innerHTML =
+  hpRow('🧠','Mind',742,10,'−10/h · Social low since 11:40 AM','var(--red)') +
+  hpRow('🫀','Body',865,0,'+8/h · tonight\'s sleep pays back up to +120','var(--green)') +
+  '<div class="divider"></div>' +
+  needs.map(([e,n,l,line,d,p]) => `
+  <div class="nrow ${p||''}"><div class="nmain"><span class="em">${e}</span><span class="nl">${n}</span>
+    <div class="track"><div class="fill" style="width:${l}%;background:${NEED_TONE(l)}"></div><div class="tick" style="left:${line}%"></div></div>
+    <span class="pct" style="color:${p?'var(--faint)':NEED_TONE(l)}">${p?'⏸':l+'%'}</span></div>
+    <div class="det" ${!p&&l<line?'style="color:var(--red)"':''}>${d}</div></div>`).join('');
+
+const breakdown = (id, rows) => {
+  const max = Math.max(...rows.map(r => Math.abs(r[1])));
+  document.getElementById(id).innerHTML = rows.map(([k,v]) => `
+  <div class="br"><span class="k">${k}</span><span class="w"><i style="width:${Math.abs(v)/max*100}%;background:${v>0?'var(--green)':'var(--red)'}"></i></span><span class="v ${v>0?'g':'r'}">${v>0?'+':'−'}${Math.abs(v)}</span></div>`).join('');
+};
+const logList = (id, rows) => {
+  document.getElementById(id).innerHTML = rows.map(([t,x,v,c]) => `<div class="log"><span class="tm">${t}</span><span class="tx">${x}</span><span class="v ${c}">${v}</span></div>`).join('');
+};
+breakdown('breakdown', [
+  ['Slept 7 h of 8', 175], ['Nap 1 h', 25], ['Sunlight 22 min', 22],
+  ['Sleep debt 1 h (until nap)', -26], ['Fun low', -13], ['Social low', -70],
+]);
+logList('log', [
+  ['4:30 PM','Gave in: Chess, Fun refilled','','mu'],
+  ['3:10 PM','Fun dropped below its line','−10/h','r'],
+  ['2:00 PM','Woke from nap, sleep debt cleared','','mu'],
+  ['1:20 PM','Sunlight, 22 min','+22','g'],
+  ['11:40 AM','Social dropped below its line','−10/h','r'],
+  ['6:30 AM','Woke, 1 h sleep debt','−4/h','r'],
+]);
+breakdown('breakdown2', [
+  ['Slept 7 h of 8', 175], ['Yesterday\'s workout back', 90], ['Calm hours', 37], ['Nap 1 h', 25], ['Sunlight 22 min', 22],
+  ['Push day, 40 min', -80], ['Sleep debt 1 h (until nap)', -26], ['Thirst low', -15],
+]);
+logList('log2', [
+  ['5:40 PM','Push day, 40 min','−80','r'],
+  ['2:00 PM','Woke from nap, healing again','+8/h','g'],
+  ['10:30 AM','Thirst back above its line','','mu'],
+  ['6:30 AM','Woke: 7 of 8 h paid back the 45 min workout in full','+90','g'],
+]);
+
+const map = [['🧠','Brain Energy','mind'],['💪','Body Energy','body'],['🎮','Fun','mind'],['🍽️','Hunger','body'],['👥','Social','mind'],['💧','Thirst','body'],['🏠','Tidiness','mind'],['🚶','Movement','body'],['🛋️','Comfort','both'],['🧼','Hygiene','both']];
+const pillText = {mind:'Mind', body:'Body', both:'Both', off:'Off'};
+document.getElementById('mapgrid').innerHTML = map.map(([e,n,b]) => `<div><span>${e} ${n}</span><span class="pill ${b}">${pillText[b]}</span></div>`).join('');
+
+// 7-day sample curve: sleep heals at night, the day drifts down, workouts cost Body and come back at night.
+const days = [
+  {sleep:7.5, mlow:3, blow:1, cope:[], work:45},
+  {sleep:5, mlow:6, blow:3, cope:[15], work:0},
+  {sleep:6, mlow:7, blow:2, cope:[14,20], work:40},
+  {sleep:8, mlow:2, blow:0, cope:[], work:0},
+  {sleep:7, mlow:4, blow:2, cope:[], work:50},
+  {sleep:8.5, mlow:1, blow:1, cope:[], work:45},
+  {sleep:7, mlow:7, blow:0, cope:[16], work:40, partial:true},
+];
+const payback = slept => slept >= 8 ? 1.5 : slept >= 7 ? 1 : 0.5;
+const pts = {mind:[], body:[]}, copes = [], works = [];
+let m = 820, b = 900, debt = 0, owed = 0;
+days.forEach((d, di) => {
+  const target = 8, slept = Math.min(d.sleep, target), back = owed * payback(d.sleep);
+  for (let h = 0; h < 24; h++) {
+    const t = di*24 + h;
+    if (d.partial && h > 18) break;
+    if (h < d.sleep) { if (h < slept) { m += 25; b += 25 + back/Math.ceil(slept); } }
+    else {
+      if (h === Math.ceil(d.sleep)) { debt = Math.max(0, target - d.sleep); owed = 0; }
+      const mLow = h >= 11 && h < 11 + d.mlow, bLow = h >= 9 && h < 9 + d.blow;
+      m -= debt*4 + (mLow ? 10 : 0); b -= debt*4 + (bLow ? 10 : 0);
+      if (!mLow && !debt) m += 8; if (!bLow && !debt) b += 8;
+      if (h === 13) { m += 20; b += 20; }
+      if (d.work && h === 17) { const c = Math.min(120, d.work*2); b -= c; owed = c; works.push(t); }
+      if (d.cope.includes(h)) copes.push(t);
+    }
+    m = Math.max(0, Math.min(1000, m)); b = Math.max(0, Math.min(1000, b));
+    pts.mind.push([t, m]); pts.body.push([t, b]);
+  }
+});
+const svg = document.getElementById('chart');
+const draw = () => {
+  const W = svg.clientWidth || 360, H = 150, pad = 4, n = 7*24;
+  const x = t => pad + t/n*(W-2*pad), y = v => H - 16 - v/1000*(H-24);
+  const path = arr => arr.map(([t,v],i)=>`${i?'L':'M'}${x(t).toFixed(1)},${y(v).toFixed(1)}`).join('');
+  const lab = ['Thu','Fri','Sat','Sun','Mon','Tue','Wed'];
+  const at = (arr, t) => arr.find(p => p[0] === t)?.[1] ?? 500;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML =
+    [250,600,1000].map(v=>`<line x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#2a2a2a"/>`).join('') +
+    lab.map((l,i)=>`<text x="${x(i*24+12)}" y="${H-2}" fill="#666" font-size="10" text-anchor="middle">${l}</text>`).join('') +
+    `<path d="${path(pts.body)}" fill="none" stroke="#f78c6c" stroke-width="1.6"/>` +
+    `<path d="${path(pts.mind)}" fill="none" stroke="#c792ea" stroke-width="1.6"/>` +
+    copes.map(t=>`<text x="${x(t)}" y="${y(at(pts.mind,t))-5}" fill="#f87171" font-size="10" text-anchor="middle">▾</text>`).join('') +
+    works.map(t=>`<text x="${x(t)}" y="${y(at(pts.body,t))+12}" fill="#fbbf24" font-size="9" text-anchor="middle">◆</text>`).join('');
+};
+const chartObserver = new ResizeObserver(draw); chartObserver.observe(svg);
+
+// Simulator
+const ids = ['sleep','nap','mlow','blow','sun','work','tonight'];
+const $ = id => document.getElementById(id);
+const fmt = v => (v>0?'+':v<0?'−':'') + Math.abs(Math.round(v));
+const hrs = v => v + ' h', mins = v => v + ' min';
+const sim = () => {
+  const s = +$('sleep').value, nap = +$('nap').value, ml = +$('mlow').value, bl = +$('blow').value;
+  const sun = +$('sun').value, work = +$('work').value, tonight = +$('tonight').value;
+  $('sleepV').textContent = hrs(s); $('napV').textContent = hrs(nap); $('mlowV').textContent = hrs(ml); $('blowV').textContent = hrs(bl);
+  $('sunV').textContent = mins(sun); $('workV').textContent = mins(work); $('tonightV').textContent = hrs(tonight);
+  const target = 8, awake = Math.max(0, 24 - s - nap);
+  const sleepHeal = Math.min(s + nap, target)*25;
+  const debt = Math.max(0, target - s), half = awake/2, debtLeft = Math.max(0, debt - nap);
+  const debtDmg = 4*debt*half + 4*debtLeft*half;
+  const debtHours = debt ? (debtLeft ? awake : half) : 0;
+  const mLowDmg = Math.min(ml, awake)*10, bLowDmg = Math.min(bl, awake)*10;
+  const mRegen = Math.max(0, awake - Math.max(Math.min(ml,awake), debtHours))*8;
+  const bRegen = Math.max(0, awake - Math.max(Math.min(bl,awake), debtHours))*8;
+  const sunHeal = Math.min(45, sun);
+  const workCost = Math.min(120, work*2), workBack = workCost * payback(tonight);
+  const mind = sleepHeal - debtDmg - mLowDmg + mRegen + sunHeal;
+  const body = sleepHeal - debtDmg - bLowDmg + bRegen + sunHeal - workCost;
+  const end = d => Math.max(0, Math.min(1000, 700 + d));
+  $('simOut').innerHTML =
+    `<p style="margin:0 0 4px;color:var(--soft);font-size:14px">Both start the day at 700.</p>` +
+    hpRow('🧠','Mind', end(mind), 0, `${fmt(mind)} today`, mind>=0?'var(--green)':'var(--red)') +
+    `<div class="line">Sleep ${fmt(sleepHeal)} · sleep debt ${fmt(-debtDmg)} · low needs ${fmt(-mLowDmg)} · calm hours ${fmt(mRegen)} · sunlight ${fmt(sunHeal)}</div>` +
+    hpRow('🫀','Body', end(body), 0, `${fmt(body)} today`, body>=0?'var(--green)':'var(--red)') +
+    `<div class="line">Sleep ${fmt(sleepHeal)} · sleep debt ${fmt(-debtDmg)} · low needs ${fmt(-bLowDmg)} · calm hours ${fmt(bRegen)} · sunlight ${fmt(sunHeal)} · workout ${fmt(-workCost)}</div>` +
+    (workCost ? `<div class="line" style="color:var(--green)">Tonight's ${tonight} h sleep pays the workout back ${fmt(workBack)}, so Body wakes at about ${Math.round(Math.min(1000, end(body) + Math.min(tonight,target)*25 + workBack))}.</div>` : '');
+};
+ids.forEach(id => $(id).addEventListener('input', sim));
+sim();
+
+// Scale phones to fit narrow screens
+const fitPhones = () => { const s = Math.min(1, (window.innerWidth - 32) / 412); document.querySelectorAll('.fit,.phone').forEach(e => e.style.setProperty('--s', s)); };
+window.addEventListener('resize', fitPhones); fitPhones();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
