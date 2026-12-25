@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="mockup-date" content="2026-12-25T14:50:00+07:00"><meta name="mockup-tag" content="Meals"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fridge and meals mockup</title>
+<meta name="claude:search" content="Interactive phone mockup of a food tracker in a dark habit app. A drawn freezer, fridge and pantry show each stored food with how much is left, and the top card says how many days of calories and macros are at home. A Meals tab builds meals from ingredients, shows how many times each can be made, and logging one takes the food off the shelves.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--g:#4ade80;--y:#fbbf24;--m:#888;--card:#1e1e1e;--in:#2a2a2a;--ln:#333}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0b0b0b;color:#fff;font:15px/1.45 "Google Sans",Roboto,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+button:focus-visible,input:focus-visible{outline:2px solid #5ab0ff;outline-offset:2px}
+svg.i{width:1em;height:1em;display:block;flex:none}
+.page{max-width:1080px;margin:auto;padding:28px 20px;display:grid;grid-template-columns:412px minmax(0,1fr);gap:44px;align-items:start}
+h1{font-size:32px;line-height:1.1;margin:0 0 10px;letter-spacing:-.5px}
+.lead{color:#bbb;margin:0 0 20px;max-width:56ch}
+.jump{display:grid;gap:8px;max-width:520px}
+.jump button{background:#191919;border:1px solid #2c2c2c;border-radius:14px;padding:12px 16px}
+.jump button:hover{background:#202020}.jump button[aria-current=true]{border-color:var(--g);background:#14201a}
+.jump b{display:block;font-size:16px}.jump span{color:#aaa;font-size:14px}
+.small{color:#888;font-size:13px;max-width:56ch;margin-top:18px}
+/* phone */
+.phone{width:412px;height:915px;background:#121212;border-radius:34px;box-shadow:0 0 0 8px #232323,0 0 0 9px #3a3a3a;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.stat{height:30px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:4px 22px 0;font-size:13px;font-weight:600;color:#ddd}
+.head{flex:none;display:flex;align-items:center;gap:4px;padding:6px 8px 8px 6px}
+.head h2{flex:1;margin:0;font-size:24px;letter-spacing:-.3px;white-space:nowrap}
+.ib{width:44px;height:44px;border-radius:22px;display:grid;place-items:center;font-size:22px;color:#ccc;flex:none}
+.seg{display:flex;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:3px}
+.seg button{flex:1;text-align:center;height:36px;border-radius:9px;color:#999;font-weight:600;font-size:14px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:#3a3a3a;color:#fff}
+.body{flex:1;overflow-y:auto;padding:4px 14px 96px;display:flex;flex-direction:column;gap:12px;scrollbar-width:none}.body::-webkit-scrollbar,.sheet::-webkit-scrollbar{display:none}
+.body>*{flex:none}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:14px}
+.hero .top{display:flex;align-items:baseline;gap:8px;white-space:nowrap}.hero .top b{font-size:34px;line-height:1;letter-spacing:-1px}.hero .top span{font-size:16px;color:#ccc;flex:1}
+.hero .why{color:#aaa;font-size:13px;margin:6px 0 12px}
+.hero .seg{background:#161616;margin-bottom:12px}.hero .seg button{height:32px;font-size:13px}
+.mac{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px;height:25px}
+.mac .v{white-space:nowrap;min-width:126px;text-align:right;color:#999}.mac .v b{color:#fff;font-weight:600}.mac .v.s b{color:var(--y)}
+.trk{height:8px;border-radius:4px;background:#333;overflow:hidden}.trk i{display:block;height:100%;border-radius:4px}
+.verd{display:flex;gap:7px;align-items:flex-start;font-size:13px;margin-top:8px;font-weight:500}.verd svg{font-size:17px;margin-top:1px}
+.ok{color:var(--g)}.warn{color:var(--y)}
+.soon{display:flex;align-items:center;gap:10px;background:#2b2411;border:1px solid #54431a;border-radius:14px;padding:10px 12px;width:100%}
+.soon .e{font-size:22px;white-space:nowrap}.soon div{flex:1;font-size:13px;color:#d9c795}.soon b{display:block;color:#fff;font-size:14px}.soon svg{color:var(--y);font-size:18px}
+/* the fridge */
+.unit{background:linear-gradient(100deg,#4a5055,#383d41 40%,#2f3336);border-radius:20px;padding:8px;position:relative;display:grid;gap:8px;box-shadow:inset 0 1px 0 #727a80}
+.zone{border-radius:13px;overflow:hidden;position:relative;box-shadow:inset 0 0 0 1px #0006}
+.zone.fz{background:linear-gradient(#35566d,#233b4c)}
+.zone.fr{background:radial-gradient(120% 60% at 50% 0,#6d8790,#3a4b53 55%,#28353b)}
+.zone.pa{background:linear-gradient(#5a4433,#3f2f24);}
+.pantry{background:#6b4f39;border-radius:18px;padding:8px;box-shadow:inset 0 1px 0 #93714f}
+.zh{display:flex;justify-content:space-between;padding:9px 12px 0;font-size:13px;color:#fff;font-weight:600;white-space:nowrap}.zh span{color:#ffffffb8;font-weight:400}
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px 6px 0;position:relative}
+.it{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 0 0}
+.it.w{grid-column:span 2}
+.it .em{height:48px;display:flex;align-items:flex-end;font-size:35px;line-height:1.12;filter:drop-shadow(0 4px 2px #0005)}
+.it .tag{width:100%;background:#d9eef624;border-top:2px solid #e8f7fc99;padding:5px 3px 7px;font-size:12px;line-height:1.3}
+.pa .tag{background:#2c1f16aa;border-color:#b98d63}
+.it .tag b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .tag span{color:#ffffffc9;white-space:nowrap}
+.lv{display:block;height:4px;border-radius:2px;background:#0006;margin:4px 9px 0;overflow:hidden}.lv i{display:block;height:100%;background:var(--g)}
+.it.x .tag span{color:var(--y);font-weight:600}.it.x .lv i{background:var(--y)}
+.it:active .em{transform:translateY(-3px)}
+.empty{grid-column:1/-1;color:#ffffffb0;font-size:13px;padding:14px 8px;text-align:center}
+.pot{position:relative;width:100px;height:46px;display:block}
+/* rows */
+.rows{padding:0}.row{display:flex;align-items:center;gap:11px;padding:9px 12px;min-height:56px;width:100%;border-bottom:1px solid #2c2c2c}.row:last-child{border:0}
+.row .e{font-size:25px;width:32px;text-align:center;flex:none}
+.row .t{flex:1;font-size:12px;color:#999}.row .t b{display:block;font-size:15px;color:#fff;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row .t .warn{white-space:nowrap}
+.row .r{text-align:right;font-size:12px;color:#999;white-space:nowrap}.row .r b{display:block;color:#fff;font-size:14px}
+.sec{display:flex;justify-content:space-between;color:#aaa;font-size:13px;font-weight:600;margin:4px 4px -6px}
+/* meals */
+.meal{padding:0;overflow:hidden}.meal .a{display:flex;gap:12px;align-items:center;padding:13px 14px 8px;width:100%}
+.meal .a .e{font-size:32px}.meal .a .t{flex:1;font-size:13px;color:#aaa}.meal .a b{display:block;font-size:17px;color:#fff}
+.make{font-size:13px;font-weight:600;border-radius:999px;padding:4px 10px;background:#1f3d2b;color:var(--g);white-space:nowrap}.make.no{background:#33290f;color:var(--y)}
+.ings{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 12px}.ings span{background:var(--in);border-radius:8px;padding:4px 8px;font-size:12px;color:#ccc;white-space:nowrap}.ings .miss{background:#33290f;color:var(--y)}
+.meal .f{display:flex;border-top:1px solid #2c2c2c}.meal .f button{flex:1;height:44px;text-align:center;font-weight:600;font-size:14px;color:#ccc}.meal .f button+button{border-left:1px solid #2c2c2c}.meal .f .go{color:var(--g)}
+.fab{position:absolute;right:16px;bottom:24px;background:#fff;color:#000;border-radius:999px;height:50px;padding:0 20px 0 14px;display:flex;align-items:center;gap:6px;font-weight:600;box-shadow:0 6px 18px #000a}.fab svg{font-size:23px}
+/* sheets */
+.ov{position:absolute;inset:0;background:#000a;display:flex;align-items:flex-end;z-index:3}
+.sheet{background:#1a1a1a;border-radius:22px 22px 0 0;width:100%;max-height:92%;overflow-y:auto;padding:16px 16px 28px;display:flex;flex-direction:column;gap:14px;scrollbar-width:none}.sheet>*{flex:none}
+.sheet.full{height:100%;max-height:100%;border-radius:0;padding-top:34px;background:#121212}
+.st{display:flex;align-items:center;gap:12px}.st .e{font-size:38px;line-height:1.1}.st .t{flex:1;color:#aaa;font-size:13px}.st .t b,.st input{display:block;font-size:20px;color:#fff;font-weight:700;line-height:1.25}
+.st input{width:100%;background:none;border:0;border-bottom:1px solid #444;padding:4px 0}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}.nums b{display:block;font-size:19px}.nums span{color:#999;font-size:12px}
+.ln{display:flex;align-items:center;gap:8px;min-height:44px}.ln>span{flex:1;color:#ccc}
+.step{display:flex;align-items:center;background:var(--in);border-radius:12px;flex:none}.step button{width:44px;height:44px;display:grid;place-items:center;font-size:20px;color:#ccc}
+.step input{width:56px;height:44px;background:none;border:0;text-align:right;font-weight:700;font-size:16px}.step em{font-style:normal;color:#999;font-size:13px;padding:0 0 0 4px;min-width:26px;white-space:nowrap}
+.acts{display:flex;gap:8px}.acts button{flex:1;height:48px;border-radius:12px;background:#333;text-align:center;font-weight:600;white-space:nowrap}.acts .p{background:#fff;color:#000}.acts button:disabled{opacity:.4}.acts .d{color:#ef9a9a}
+.sw{width:48px;height:28px;border-radius:14px;background:#444;position:relative;flex:none}.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:11px;background:#ccc;transition:left .15s}.sw[aria-checked=true]{background:#2e7d32}.sw[aria-checked=true]::after{left:23px;background:#fff}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.chips button{border:1px solid #555;border-radius:10px;height:48px;text-align:center;font-size:12px;color:#999;line-height:1.3}.chips b{display:block;color:#fff;font-size:14px}.chips button:disabled{background:#1f3d2b;border-color:#2f6b45;text-decoration:line-through;color:var(--g)}.chips button:disabled b{color:var(--g)}
+.amt{display:flex;align-items:center;background:var(--in);border-radius:9px;padding-right:8px;flex:none;color:#999;font-size:12px}.amt input{width:50px;height:40px;border:0;background:none;text-align:right;font-weight:700;font-size:16px;margin-right:4px;color:#fff}
+.link{color:var(--g);font-weight:600;min-height:44px;padding:0 12px;display:flex;align-items:center;gap:8px}
+.toast{position:absolute;left:14px;right:14px;bottom:88px;background:#eee;color:#111;border-radius:14px;padding:4px 6px 4px 16px;display:flex;align-items:center;gap:8px;z-index:5;font-size:14px;min-height:50px}.toast span{flex:1}.toast button{font-weight:700;padding:0 12px;min-height:44px;color:#14532d}
+.srch{background:var(--in);border:0;border-radius:12px;height:44px;padding:0 14px;width:100%;font-size:16px}
+.mini{display:flex;gap:12px;align-items:center;width:100%}.mini .fr2{width:44px;height:58px;border-radius:9px;background:linear-gradient(100deg,#6d777d,#454c51);position:relative;flex:none}.mini .fr2::before{content:"";position:absolute;left:0;right:0;top:19px;height:2px;background:#22272a}.mini .fr2::after{content:"";position:absolute;right:6px;top:25px;width:3px;height:14px;border-radius:2px;background:#d5dde1;box-shadow:0 -18px 0 -0px #d5dde1}
+.mini .t{flex:1;font-size:13px;color:#aaa}.mini .t b{display:block;font-size:17px;color:#fff}
+@media(max-width:900px){.page{grid-template-columns:minmax(0,1fr);gap:28px;justify-items:center;padding:20px 12px}.info{width:100%;max-width:520px;order:-1}.phone{width:100%;max-width:412px}.jump{grid-template-columns:1fr 1fr}.jump span,.small.k{display:none}.jump b{font-size:14px}h1{font-size:26px}.lead{margin-bottom:14px}}
+@media(max-width:400px){.phone{border-radius:24px}.mac .v{min-width:112px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="page">
+<div class="phone" id="phone"></div>
+<div class="info">
+<h1>Fridge and meals</h1>
+<p class="lead">See whether there is enough food at home for tomorrow or the week. Logging a meal takes its ingredients off the shelves. The phone works, so tap around.</p>
+<div class="jump" id="jump"></div>
+<p class="small">Foods, amounts and daily goals are samples. Reload to start over.</p>
+</div>
+</div>
+<script>
+{
+const IC={"chevron-back":"<svg class=\"i\" viewBox=\"0 0 512 512\" fill=\"currentColor\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"48\" d=\"M328 112L184 256l144 144\"/></svg>","chevron-forward":"<svg class=\"i\" viewBox=\"0 0 512 512\" fill=\"currentColor\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"48\" d=\"M184 112l144 144-144 144\"/></svg>","list":"<svg class=\"i\" viewBox=\"0 0 512 512\" fill=\"currentColor\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"48\" d=\"M160 144h288M160 256h288M160 368h288\"/><circle cx=\"80\" cy=\"144\" r=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><circle cx=\"80\" cy=\"256\" r=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><circle cx=\"80\" cy=\"368\" r=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/></svg>","grid-outline":"<svg class=\"i\" viewBox=\"0 0 512 512\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"48\" y=\"48\" width=\"176\" height=\"176\" rx=\"20\" ry=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><rect x=\"288\" y=\"48\" width=\"176\" height=\"176\" rx=\"20\" ry=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><rect x=\"48\" y=\"288\" width=\"176\" height=\"176\" rx=\"20\" ry=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><rect x=\"288\" y=\"288\" width=\"176\" height=\"176\" rx=\"20\" ry=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/></svg>","add":"<svg class=\"i\" viewBox=\"0 0 512 512\" fill=\"currentColor\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M256 112v288M400 256H112\"/></svg>","remove":"<svg class=\"i\" viewBox=\"0 0 512 512\" fill=\"currentColor\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M400 256H112\"/></svg>","close":"<svg class=\"i\" viewBox=\"0 0 512 512\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M289.94 256l95-95A24 24 0 00351 127l-95 95-95-95a24 24 0 00-34 34l95 95-95 95a24 24 0 1034 34l95-95 95 95a24 24 0 0034-34z\"/></svg>","cart-outline":"<svg class=\"i\" viewBox=\"0 0 512 512\" fill=\"currentColor\" aria-hidden=\"true\"><circle cx=\"176\" cy=\"416\" r=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><circle cx=\"400\" cy=\"416\" r=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M48 80h64l48 272h256\"/><path d=\"M160 288h249.44a8 8 0 007.85-6.43l28.8-144a8 8 0 00-7.85-9.57H128\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/></svg>","checkmark-circle":"<svg class=\"i\" viewBox=\"0 0 512 512\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M256 48C141.31 48 48 141.31 48 256s93.31 208 208 208 208-93.31 208-208S370.69 48 256 48zm108.25 138.29l-134.4 160a16 16 0 01-12 5.71h-.27a16 16 0 01-11.89-5.3l-57.6-64a16 16 0 1123.78-21.4l45.29 50.32 122.59-145.91a16 16 0 0124.5 20.58z\"/></svg>","alert-circle-outline":"<svg class=\"i\" viewBox=\"0 0 512 512\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M448 256c0-106-86-192-192-192S64 150 64 256s86 192 192 192 192-86 192-192z\" fill=\"none\" stroke=\"currentColor\" stroke-miterlimit=\"10\" stroke-width=\"32\"/><path d=\"M250.26 166.05L256 288l5.73-121.95a5.74 5.74 0 00-5.79-6h0a5.74 5.74 0 00-5.68 6z\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path d=\"M256 367.91a20 20 0 1120-20 20 20 0 01-20 20z\"/></svg>"};
+const ic=n=>IC[n];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const $=s=>document.querySelector(s);
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const r1=n=>Math.round(n*10)/10;
+const MAC=[['k','Calories','kcal','#f78c6c'],['p','Protein','g','#5ab0ff'],['c','Carbs','g','#f2b84b'],['f','Fat','g','#c792ea']];
+const GOAL={k:2100,p:140,c:220,f:70};
+const F=(id,name,e,u,b,k,p,c,f,place,amt,full,by,x={})=>({id,name,e,u,b,k,p,c,f,place,amt,full,by,count:true,...x});
+const start=()=>({view:'fridge',tab:'food',look:'shelves',days:7,sheet:null,toast:null,undo:null,
+foods:[
+F('bowl','Chicken rice bowl','🍲','g',100,148,10.5,17,4,'fridge',960,1280,3,{pot:[[320,1],[320,0],[320,0],[320,0]],cooked:'Dec 24'}),
+F('soup','Pumpkin soup','🥣','g',100,52,3.8,5,1.9,'fridge',600,1200,2,{pot:[[300,1],[300,1],[300,0],[300,0]],cooked:'Dec 23'}),
+F('egg','Eggs','🥚','pc',1,72,6.3,.4,4.8,'fridge',8,10,12),
+F('milk','Milk','🥛','ml',100,62,3.2,4.8,3.3,'fridge',700,1000,4),
+F('yog','Greek yogurt','🍨','g',100,97,9,3.9,5,'fridge',350,500,6),
+F('chz','Cheddar','🧀','g',100,402,25,1.3,33,'fridge',120,200,20),
+F('tofu','Tofu','🧈','g',100,120,12.5,2.5,7,'fridge',300,300,1),
+F('spin','Spinach','🥬','g',100,23,2.9,3.6,.4,'fridge',150,250,1),
+F('chk','Chicken','🍗','g',100,120,22.5,0,2.6,'freezer',800,1000,60),
+F('sal','Salmon','🐟','g',100,208,20,0,13,'freezer',250,500,45),
+F('ber','Berries','🫐','g',100,50,.8,11,.4,'freezer',400,500,90),
+F('rice','Rice','🍚','g',100,360,7,79,.6,'pantry',900,2000,200),
+F('oat','Oats','🌾','g',100,380,13,60,7,'pantry',450,1000,120),
+F('brd','Bread','🍞','pc',1,85,3,16,1,'pantry',5,10,3),
+F('ban','Bananas','🍌','pc',1,105,1.3,27,.4,'pantry',4,6,4),
+F('pb','Peanut butter','🥜','g',100,598,22,22,50,'pantry',200,350,150),
+F('oil','Olive oil','🫒','ml',100,884,0,0,100,'pantry',400,500,200,{count:false}),
+F('coco','Coconut milk','🥥','ml',100,180,1.7,3,18,'pantry',0,400,300),
+F('app','Apples','🍎','pc',1,95,.5,25,.3,'fridge',0,6,21),
+F('prk','Pork mince','🥩','g',100,212,19,0,15,'fridge',0,500,2)],
+meals:[
+{id:'m1',name:'Tofu spinach scramble',e:'🍳',ing:[['tofu',150],['spin',75],['egg',2],['brd',1]]},
+{id:'m2',name:'Peanut banana oats',e:'🥣',ing:[['oat',60],['milk',200],['ban',1],['pb',15]]},
+{id:'m3',name:'Salmon and rice',e:'🍣',ing:[['sal',125],['rice',75],['spin',75]]},
+{id:'m4',name:'Berry yogurt bowl',e:'🫐',ing:[['yog',175],['ber',100],['oat',30]]},
+{id:'m5',name:'Coconut chicken curry',e:'🍛',ing:[['chk',600],['rice',300],['coco',400]],pot:4}],
+bought:[['app',6],['prk',500]]});
+let S=start(),timer;
+const food=id=>S.foods.find(f=>f.id===id);
+const val=(f,a,m)=>f[m]*a/f.b;
+const sum=(list,m)=>list.reduce((t,[f,a])=>t+val(f,a,m),0);
+const stored=()=>S.foods.filter(f=>f.amt>0&&f.count).map(f=>[f,f.amt]);
+const byTxt=d=>d<=0?'use today':d===1?'use by tomorrow':d<14?d+' days left':d<60?Math.round(d/7)+' weeks left':Math.round(d/30)+' months left';
+const uTxt=(f,a)=>`${r1(a)} ${f.u}`;
+const isSoon=f=>f.by<=1;
+const can=m=>m.ing.length?Math.min(...m.ing.map(([id,a])=>a>0?Math.floor(food(id).amt/a+1e-9):99)):0;
+const seg=(name,opts,cur)=>`<div class="seg" role="group">${opts.map(([v,l])=>`<button data-a="${name}" data-v="${v}" aria-pressed="${v==cur}">${l}</button>`).join('')}</div>`;
+const nums=list=>`<div class="nums">${MAC.map(([m,l])=>`<div><b>${fmt(sum(list,m))}</b><span>${m==='k'?'kcal':l+' g'}</span></div>`).join('')}</div>`;
+
+function hero(){
+ const st=stored(),d=S.days,tot=Object.fromEntries(MAC.map(([m])=>[m,sum(st,m)]));
+ const lasts=MAC.map(([m,l])=>[tot[m]/GOAL[m],l]).sort((a,b)=>a[0]-b[0]);
+ const short=MAC.filter(([m])=>tot[m]<GOAL[m]*d*.995);
+ const span=d==1?'tomorrow':d==3?'3 days':'a week';
+ const pots=S.foods.filter(f=>f.pot).reduce((n,f)=>n+f.pot.filter(p=>!p[1]).length,0);
+ return `<div class="card hero"><div class="top"><b>${r1(tot.k/GOAL.k).toFixed(1)}</b><span>days of food at home</span></div>
+ <p class="why">${pots?`${pots} cooked portion${pots>1?'s':''} ready to eat. `:''}${lasts[0][1]} run${lasts[0][1]==='Protein'||lasts[0][1]==='Fat'?'s':''} out first, after ${r1(lasts[0][0]).toFixed(1)} days.</p>
+ ${seg('days',[[1,'Tomorrow'],[3,'3 days'],[7,'Week']],d)}
+ ${MAC.map(([m,l,u,c])=>{const need=GOAL[m]*d;return `<div class="mac"><span>${l}</span><span class="trk"><i style="width:${Math.min(100,tot[m]/need*100)}%;background:${c}"></i></span><span class="v${tot[m]<need*.995?' s':''}"><b>${fmt(tot[m])}</b> / ${fmt(need)} ${u}</span></div>`}).join('')}
+ <div class="verd ${short.length?'warn':'ok'}">${ic(short.length?'cart-outline':'checkmark-circle')}<span>${short.length?`For ${span}, buy about ${short.map(([m,l,u])=>`${fmt(GOAL[m]*d-tot[m])} ${m==='k'?'kcal':u+' '+l.toLowerCase()}`).join(', ').replace(/, ([^,]*( [a-z]+)?)$/,' and $1')} more.`:`Enough for ${span}.`}</span></div></div>`;
+}
+function tile(f){
+ const pt=f.pot&&f.pot.filter(p=>!p[1]).length;
+ return `<button class="it${f.pot?' w':''}${isSoon(f)?' x':''}" data-a="item" data-v="${f.id}" aria-label="${esc(f.name)}, ${uTxt(f,f.amt)} left"><span class="em">${f.pot?potSvg(f):f.e}</span><span class="tag"><b>${esc(f.name)}</b><span>${isSoon(f)?(f.by<=0?'Today':'Tomorrow'):f.pot?`${pt} portion${pt===1?'':'s'} left`:uTxt(f,f.amt)}</span><span class="lv"><i style="width:${Math.min(100,f.amt/f.full*100)}%"></i></span></span></button>`;
+}
+/* a glass food box, filled to the level that is left */
+function potSvg(f){const q=Math.min(1,f.amt/f.full),h=30*q,col=f.id==='soup'?['#f0932b','#d9731a']:['#d8a95c','#b57f3a'];
+ return `<svg class="pot" viewBox="0 0 100 46" aria-hidden="true"><path d="M10 11h80l-5 31q-1 4-5 4H20q-4 0-5-4z" fill="#dff3fa33"/><clipPath id="cp-${f.id}"><path d="M12 11h76l-5 30q-1 3-4 3H21q-3 0-4-3z"/></clipPath><g clip-path="url(#cp-${f.id})"><rect x="8" y="${44-h}" width="84" height="${h}" fill="${col[0]}"/><rect x="58" y="${44-h}" width="34" height="${h}" fill="${col[1]}"/><rect x="8" y="${44-h}" width="84" height="3" fill="#fff5"/></g><path d="M20 16l3 22" stroke="#fff9" stroke-width="3" stroke-linecap="round"/><rect x="5" y="4" width="90" height="8" rx="3" fill="${f.id==='soup'?'#5fb7a5':'#5f94c9'}"/><rect x="5" y="4" width="90" height="3" rx="1.5" fill="#fff5"/></svg>`}
+function shelves(place){
+ const l=S.foods.filter(f=>f.place===place&&f.amt>0).sort((a,b)=>(b.pot?1:0)-(a.pot?1:0)||a.by-b.by),rows=[];
+ let row=[],w=0;for(const f of l){const n=f.pot?2:1;if(w+n>4){rows.push(row);row=[];w=0}row.push(f);w+=n}if(row.length)rows.push(row);
+ return rows.length?rows.map(r=>`<div class="shelf">${r.map(tile).join('')}${(n=>n?`<span class="it" style="grid-column:span ${n}"><span class="em"></span><span class="tag" style="flex:1"></span></span>`:'')(4-r.reduce((t,f)=>t+(f.pot?2:1),0))}</div>`).join(''):`<div class="empty">Nothing in here</div>`;
+}
+const zone=(cls,place,l)=>{const k=sum(S.foods.filter(f=>f.place===place&&f.count).map(f=>[f,f.amt]),'k');return `<div class="zone ${cls}"><div class="zh">${l}<span>${fmt(k)} kcal</span></div>${shelves(place)}</div>`};
+function listView(){return [['fridge','Fridge'],['freezer','Freezer'],['pantry','Pantry']].map(([p,l])=>{const a=S.foods.filter(f=>f.place===p&&f.amt>0).sort((x,y)=>x.by-y.by);
+ return a.length?`<div class="sec">${l}</div><div class="card rows">${a.map(f=>`<button class="row" data-a="item" data-v="${f.id}"><span class="e">${f.e}</span><span class="t"><b>${esc(f.name)}</b><span class="${isSoon(f)?'warn':''}">${byTxt(f.by)}${f.count?'':', not counted'}</span></span><span class="r"><b>${uTxt(f,f.amt)}</b>${fmt(val(f,f.amt,'k'))} kcal, ${fmt(val(f,f.amt,'p'))} g protein</span></button>`).join('')}</div>`:''}).join('')}
+function soon(){
+ const l=S.foods.filter(f=>f.amt>0&&isSoon(f));if(!l.length)return '';
+ const m=S.meals.filter(m=>can(m)>0).map(m=>[m,m.ing.filter(([id])=>l.some(f=>f.id===id)).length]).sort((a,b)=>b[1]-a[1])[0];
+ const names=l.map(f=>esc(f.name)).join(' and ');
+ return `<button class="soon" data-a="${m&&m[1]?'meal':'item'}" data-v="${m&&m[1]?m[0].id:l[0].id}"><span class="e">${l.map(f=>f.e).join('')}</span><div><b>${names}: use by tomorrow</b>${m&&m[1]?`${esc(m[0].name)} uses ${m[1]>1?'both':'it'}`:'Tap to eat or freeze'}</div>${ic('chevron-forward')}</button>`;
+}
+function mealCard(m){
+ const n=can(m),miss=m.ing.filter(([id,a])=>food(id).amt<a),l=m.ing.map(([id,a])=>[food(id),a]),per=m.pot||1;
+ return `<div class="card meal"><button class="a" data-a="meal" data-v="${m.id}"><span class="e">${m.e}</span><span class="t"><b>${esc(m.name)}</b>${fmt(sum(l,'k')/per)} kcal, ${fmt(sum(l,'p')/per)} g protein${m.pot?' a portion':''}</span><span class="make${n?'':' no'}">${n?`Can make ${n}`:`${miss.length} missing`}</span></button>
+ <div class="ings">${l.map(([f,a])=>`<span class="${f.amt<a?'miss':''}">${f.e} ${uTxt(f,a)}${f.amt<a?` ${esc(f.name)}`:''}</span>`).join('')}</div>
+ <div class="f">${n?`<button data-a="meal" data-v="${m.id}">Change amounts</button><button class="go" data-a="${m.pot?'cook':'logmeal'}" data-v="${m.id}">${m.pot?`Cook ${m.pot} portions`:'Log meal'}</button>`:`<button data-a="meal" data-v="${m.id}">Open</button><button class="go" data-a="buy" data-v="${m.id}">Add missing to buy</button>`}</div></div>`;
+}
+function main(){
+ if(S.view==='hunger')return `<div class="head"><button class="ib" data-a="noop" aria-label="Back">${ic('chevron-back')}</button><h2>Hunger</h2></div><div class="body">
+ <div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><b>🍽️ 58%</b><span style="color:#999">1,220 / 2,100 kcal today</span></div><div class="trk" style="height:12px;border-radius:6px"><i style="width:58%;background:#f2b84b"></i></div></div>
+ <button class="card mini" data-a="open"><span class="fr2"></span><span class="t"><b>${r1(sum(stored(),'k')/GOAL.k).toFixed(1)} days of food at home</b>${S.foods.filter(f=>f.amt>0&&isSoon(f)).length} foods to use by tomorrow</span><span style="font-size:20px;color:#888">${ic('chevron-forward')}</span></button>
+ <div class="card"><b>Calorie balance</b><div style="display:flex;align-items:baseline;gap:8px;margin:8px 0 10px;color:var(--g)"><b style="font-size:28px">-310 kcal</b>deficit</div>${[['Eaten','1,220',58,'#5ab0ff'],['Burned','1,530',73,'#f2b84b']].map(([l,v,w,c])=>`<div class="mac"><span>${l}</span><span class="trk"><i style="width:${w}%;background:${c}"></i></span><span class="v" style="min-width:70px"><b>${v}</b></span></div>`).join('')}</div></div>`;
+ return `<div class="head"><button class="ib" data-a="hunger" aria-label="Back to Hunger">${ic('chevron-back')}</button><h2>Fridge</h2>${S.tab==='food'?`<button class="ib" data-a="look" aria-label="${S.look==='shelves'?'Show as list':'Show shelves'}">${ic(S.look==='shelves'?'list':'grid-outline')}</button>`:''}</div>
+ <div style="padding:0 14px 8px">${seg('tab',[['food','Food'],['meals','Meals']],S.tab)}</div>
+ <div class="body" id="scr">${S.tab==='food'?hero()+soon()+(S.look==='shelves'?`<div class="unit">${zone('fz','freezer','Freezer')}${zone('fr','fridge','Fridge')}</div><div class="pantry">${zone('pa','pantry','Pantry')}</div>`:listView()):S.meals.slice().sort((a,b)=>(can(b)>0)-(can(a)>0)).map(mealCard).join('')}</div>
+ <button class="fab" data-a="${S.tab==='food'?'add':'newmeal'}">${ic('add')}${S.tab==='food'?'Add food':'New meal'}</button>`;
+}
+const stepper=(a,v,u,st)=>`<div class="step"><button data-a="${a}" data-v="${-st}" aria-label="Less">${ic('remove')}</button><input id="in-${a}" data-c="${a}" inputmode="decimal" value="${r1(v)}" aria-label="Amount"><em>${u}</em><button data-a="${a}" data-v="${st}" aria-label="More">${ic('add')}</button></div>`;
+const stp=f=>f.u==='pc'?1:f.full>=1000?100:50;
+const PL=[['fridge','Fridge'],['freezer','Freezer'],['pantry','Pantry']];
+function sheet(){
+ const s=S.sheet;if(!s)return '';
+ let h='';
+ if(s.t==='item'){const f=food(s.id);
+  h=`<div class="st"><span class="e">${f.e}</span><span class="t"><b>${esc(f.name)}</b>${f.pot?`Cooked ${f.cooked}, `:''}<span class="${isSoon(f)?'warn':''}">${byTxt(f.by)}</span></span><button class="ib" data-a="close" aria-label="Close">${ic('close')}</button></div>
+  <div class="card">${nums([[f,f.amt]])}<div class="trk" style="margin-top:12px"><i style="width:${Math.min(100,f.amt/f.full*100)}%;background:var(--g)"></i></div><div style="color:#999;font-size:13px;margin-top:6px">${r1(f.amt)} of ${uTxt(f,f.full)} left</div></div>
+  ${f.pot?`<div class="chips">${f.pot.map(([a,e],i)=>`<button data-a="portion" data-v="${i}" ${e?'disabled':''}><b>${a} g</b>${e?'eaten':'log'}</button>`).join('')}</div>`
+  :`<div class="ln"><span>Eat now</span>${stepper('eat',s.eat,f.u,stp(f)/(f.u==='pc'?1:2))}</div><div class="acts"><button class="p" data-a="doeat" ${s.eat>0&&s.eat<=f.amt?'':'disabled'}>Log ${uTxt(f,s.eat)}, ${fmt(val(f,s.eat,'k'))} kcal</button></div>
+  <div class="ln"><span>Really left</span>${stepper('left',f.amt,f.u,stp(f)/(f.u==='pc'?1:2))}</div>`}
+  <div class="ln"><span>Use within</span>${stepper('by',f.by,f.by===1?'day':'days',1)}</div>
+  ${seg('place',PL,f.place)}
+  <div class="ln"><span>Count in totals</span><button class="sw" role="switch" aria-checked="${f.count}" data-a="count" aria-label="Count in totals"></button></div>
+  <div class="acts"><button class="d" data-a="toss">Throw away</button><button data-a="restock">Buy again</button></div>`}
+ if(s.t==='meal'){const m=s.m,l=m.ing.map(([id,a])=>[food(id),a]),bad=l.filter(([f,a])=>f.amt<a),per=m.pot||1;
+  h=`<div class="st"><button class="ib" data-a="close" aria-label="Back">${ic('chevron-back')}</button><span class="t">${s.neu?`<input id="mname" data-c="mname" value="${esc(m.name)}" placeholder="Meal name" aria-label="Meal name">`:`<b>${esc(m.name)}</b>`}</span><span class="e">${m.e}</span></div>
+  <div class="card">${l.length?nums(l.map(([f,a])=>[f,a/per])):'<span style="color:#999">Add ingredients to see the macros.</span>'}${l.length?`<div style="color:#999;font-size:13px;text-align:center;margin-top:8px">${m.pot?`per portion, ${m.pot} portions`:'whole meal'}</div>`:''}</div>
+  <div class="sec">Ingredients</div>
+  <div class="card rows">${l.map(([f,a],i)=>`<div class="row"><span class="e">${f.e}</span><span class="t"><b>${esc(f.name)}</b><span class="${f.amt<a?'warn':''}">${f.amt<a?(f.amt?`Only ${uTxt(f,f.amt)} left`:'None at home'):`${uTxt(f,f.amt-a)} left after`}</span></span><span class="amt"><input id="ing-${i}" data-c="ing" data-i="${i}" inputmode="decimal" value="${r1(a)}" aria-label="${esc(f.name)} amount">${f.u}</span><button class="ib" style="width:32px;font-size:18px;color:#888" data-a="ding" data-v="${i}" aria-label="Remove ${esc(f.name)}">${ic('close')}</button></div>`).join('')}<button class="link" data-a="pick">${ic('add')}Add ingredient</button></div>
+  ${m.pot?`<div class="ln"><span>Portions</span>${stepper('pots',m.pot,'',1)}</div>`:''}
+  ${bad.length?`<div class="verd warn">${ic('alert-circle-outline')}<span>Not enough ${bad.map(([f])=>esc(f.name).toLowerCase()).join(' or ')}. You can still log it, and that food goes to 0.</span></div>`:''}
+  <div class="acts" style="margin-top:auto"><button data-a="savemeal" ${l.length&&m.name.trim()?'':'disabled'}>Save meal</button><button class="p" data-a="${m.pot?'cook':'logmeal'}" data-v="cur" ${l.length&&m.name.trim()?'':'disabled'}>${m.pot?'Cook a pot':'Log meal'}</button></div>`}
+ if(s.t==='pick'){const q=(s.q||'').toLowerCase();
+  h=`<div class="st"><span class="t"><b>${s.back?'Add ingredient':'Add food'}</b></span><button class="ib" data-a="${s.back?'unpick':'close'}" aria-label="Close">${ic('close')}</button></div><input class="srch" id="q" placeholder="Search your foods" value="${esc(s.q||'')}" aria-label="Search your foods">
+  ${!s.back&&S.bought.length&&!q?`<div class="sec">Just bought, from Got it</div><div class="card rows">${S.bought.map(([id,a])=>{const f=food(id);return `<button class="row" data-a="picked" data-v="${id}" data-n="${a}"><span class="e">${f.e}</span><span class="t"><b>${esc(f.name)}</b>${uTxt(f,a)}</span><span class="ok" style="font-weight:600">Put away</span></button>`}).join('')}</div><div class="sec">All foods</div>`:''}
+  <div class="card rows" id="found">${found(q)}</div>`}
+ if(s.t==='add'){const f=food(s.id);
+  h=`<div class="st"><span class="e">${f.e}</span><span class="t"><b>${esc(f.name)}</b>${f.amt?uTxt(f,f.amt)+' already at home':'none at home'}</span><button class="ib" data-a="close" aria-label="Close">${ic('close')}</button></div>
+  <div class="card">${nums([[f,s.n]])}</div><div class="ln"><span>Amount</span>${stepper('addn',s.n,f.u,stp(f))}</div><div class="ln"><span>Use within</span>${stepper('addby',s.by,s.by===1?'day':'days',1)}</div>${seg('addplace',PL,s.place)}
+  <div class="acts"><button class="p" data-a="doadd" ${s.n>0?'':'disabled'}>Put away</button></div>`}
+ return `<div class="ov" data-a="bg"><div class="sheet${s.t==='meal'?' full':''}" id="sheet" role="dialog" aria-modal="true">${h}</div></div>`;
+}
+const found=q=>S.foods.filter(f=>!f.pot&&f.name.toLowerCase().includes(q)&&!(S.sheet.back&&S.sheet.back.m.ing.some(([id])=>id===f.id))).map(f=>`<button class="row" data-a="picked" data-v="${f.id}"><span class="e">${f.e}</span><span class="t"><b>${esc(f.name)}</b>${f.k} kcal, ${f.p} g protein per ${f.b===1?'piece':f.b+' '+f.u}</span><span class="r">${f.amt?uTxt(f,f.amt):'none left'}</span></button>`).join('')||'<div class="row" style="color:#999">No food matches.</div>';
+const scenes=[['Is there enough food?','The top card adds up everything stored and compares it with your goals for tomorrow, 3 days or a week.',()=>{S.tab='food';S.look='shelves'}],
+['Same food as a list','Sorted by what to use first, with calories and protein per food.',()=>{S.tab='food';S.look='list'}],
+['One food','Eat some, correct what is left, move it to the freezer, or leave it out of the totals.',()=>{S.tab='food';S.look='shelves';S.sheet={t:'item',id:'tofu',eat:150}}],
+['Meals from ingredients','Each meal adds up its foods and says how many times you can make it now.',()=>{S.tab='meals'}],
+['Inside a meal','Change an amount and the macros and shelves follow.',()=>{S.tab='meals';openMeal('m1')}],
+['Put shopping away','Items you ticked as bought are ready to go on a shelf.',()=>{S.tab='food';S.sheet={t:'pick'}}],
+['How you get here','A fridge card on the Hunger screen. The five bottom tabs stay as they are.',()=>{S.view='hunger'}]];
+let cur=0;
+function draw(top){
+ const a=$('#scr')?.scrollTop||0,b=$('#sheet')?.scrollTop||0,fid=document.activeElement?.id;
+ $('#phone').innerHTML=`<div class="stat"><span>2:50</span><span>84%</span></div>${main()}${sheet()}${S.toast?`<div class="toast" role="status"><span>${esc(S.toast)}</span>${S.undo?'<button data-a="undo">Undo</button>':''}</div>`:''}`;
+ if(!top){if($('#scr'))$('#scr').scrollTop=a;if($('#sheet'))$('#sheet').scrollTop=b}
+ if(fid&&fid!=='q')document.getElementById(fid)?.focus({preventScroll:true});
+ $('#jump').innerHTML=scenes.map(([t,d],i)=>`<button data-j="${i}" aria-current="${i===cur}"><b>${t}</b><span>${d}</span></button>`).join('');
+}
+const say=(t,keep)=>{S.toast=t;if(!keep)S.undo=null;clearTimeout(timer);timer=setTimeout(()=>{S.toast=S.undo=null;$('.toast')?.remove()},6000)};
+const mark=()=>{S.undo=JSON.stringify({foods:S.foods,meals:S.meals,bought:S.bought})};
+const openMeal=id=>{S.sheet={t:'meal',m:JSON.parse(JSON.stringify(S.meals.find(m=>m.id===id)))}};
+const getMeal=v=>v==='cur'?S.sheet.m:S.meals.find(m=>m.id===v);
+const take=m=>m.ing.forEach(([id,a])=>{const f=food(id);f.amt=Math.max(0,r1(f.amt-a))});
+const A={
+ noop(){},open(){S.view='fridge'},hunger(){S.view='hunger'},look(){S.look=S.look==='shelves'?'list':'shelves'},
+ tab(v){S.tab=v},days(v){S.days=+v},close(){S.sheet=null},
+ item(v){const f=food(v);S.sheet={t:'item',id:v,eat:Math.min(f.amt,f.u==='pc'?1:100)}},
+ meal:openMeal,
+ eat(v){S.sheet.eat=Math.max(0,Math.min(food(S.sheet.id).amt,S.sheet.eat+ +v))},
+ left(v){const f=food(S.sheet.id);f.amt=Math.max(0,f.amt+ +v);S.sheet.eat=Math.min(S.sheet.eat,f.amt)},
+ by(v){const f=food(S.sheet.id);f.by=Math.max(0,f.by+ +v)},
+ place(v){const f=food(S.sheet.id);if(v==='freezer'&&f.place!=='freezer')f.by=Math.max(f.by,60);f.place=v},
+ count(){const f=food(S.sheet.id);f.count=!f.count},
+ doeat(){const f=food(S.sheet.id);mark();f.amt=r1(f.amt-S.sheet.eat);say(`Logged ${uTxt(f,S.sheet.eat)} ${f.name.toLowerCase()}`,1);S.sheet=null},
+ portion(v){const f=food(S.sheet.id);mark();f.pot[v][1]=1;f.amt-=f.pot[v][0];say(`Logged a portion of ${f.name.toLowerCase()}`,1);if(f.amt<=0)S.sheet=null},
+ toss(){const f=food(S.sheet.id);mark();f.amt=0;if(f.pot)f.pot.forEach(p=>p[1]=1);S.sheet=null;say(`${f.name} thrown away, nothing logged`,1)},
+ restock(){say(food(S.sheet.id).name+' added to To buy');S.sheet=null},
+ buy(v){const m=getMeal(v);say(m.ing.filter(([id,a])=>food(id).amt<a).map(([id])=>food(id).name).join(', ')+' added to To buy')},
+ logmeal(v){const m=getMeal(v);mark();take(m);S.sheet=null;say(`${m.name} logged, ingredients taken off the shelves`,1)},
+ cook(v){const m=getMeal(v);mark();const l=m.ing.map(([id,a])=>[food(id),a]),w=Math.round(l.reduce((t,[,a])=>t+a,0)/m.pot/5)*5,full=w*m.pot,x={};MAC.forEach(([k])=>x[k]=sum(l,k)/full*100);take(m);
+  S.foods.unshift(F('pot'+Date.now(),m.name,m.e,'g',100,x.k,x.p,x.c,x.f,'fridge',full,full,3,{pot:Array.from({length:m.pot},()=>[w,0]),cooked:'Dec 25'}));S.sheet=null;S.tab='food';say(`Cooked ${m.pot} portions, now in the fridge`,1)},
+ pots(v){S.sheet.m.pot=Math.max(1,S.sheet.m.pot+ +v)},
+ ding(v){S.sheet.m.ing.splice(+v,1)},
+ pick(){S.sheet={t:'pick',back:S.sheet}},unpick(){S.sheet=S.sheet.back},
+ picked(v,el){const f=food(v);if(S.sheet.back){const b=S.sheet.back;b.m.ing.push([v,f.u==='pc'?1:100]);S.sheet=b}else S.sheet={t:'add',id:v,n:+(el.dataset.n||f.full),by:Math.max(f.by,2),place:f.place}},
+ add(){S.sheet={t:'pick'}},
+ addn(v){S.sheet.n=Math.max(0,S.sheet.n+ +v)},addby(v){S.sheet.by=Math.max(0,S.sheet.by+ +v)},addplace(v){S.sheet.place=v},
+ doadd(){const s=S.sheet,f=food(s.id);mark();f.by=f.amt>0?Math.min(f.by,s.by):s.by;f.amt+=s.n;f.full=Math.max(f.full,f.amt);f.place=s.place;S.bought=S.bought.filter(([id])=>id!==s.id);S.sheet=null;say(`${f.name} put in the ${s.place}`,1)},
+ newmeal(){S.sheet={t:'meal',neu:true,m:{id:'n'+Date.now(),name:'',e:'🍽️',ing:[]}}},
+ savemeal(){const m=S.sheet.m,i=S.meals.findIndex(x=>x.id===m.id);mark();if(i<0)S.meals.unshift(m);else S.meals[i]=m;S.sheet=null;S.tab='meals';say(m.name+' saved',1)},
+ undo(){Object.assign(S,JSON.parse(S.undo));S.undo=S.toast=null}
+};
+$('#phone').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||(b.dataset.a==='bg'&&e.target!==b))return;
+ const a=b.dataset.a==='bg'?'close':b.dataset.a;(A[a]||(()=>{}))(b.dataset.v,b);draw(['tab','look','open','hunger'].includes(a))});
+$('#phone').addEventListener('change',e=>{const i=e.target,c=i.dataset.c;if(!c)return;const n=Math.max(0,parseFloat(i.value.replace(',','.'))||0),s=S.sheet;if(!s)return;
+ if(c==='mname')s.m.name=i.value;else if(c==='ing')s.m.ing[i.dataset.i][1]=n;else if(c==='eat')s.eat=Math.min(n,food(s.id).amt);else if(c==='left'){food(s.id).amt=n;s.eat=Math.min(s.eat,n)}else if(c==='by')food(s.id).by=Math.round(n);else if(c==='addn')s.n=n;else if(c==='addby')s.by=Math.round(n);else if(c==='pots')s.m.pot=Math.max(1,Math.round(n));
+ setTimeout(draw,120)});
+$('#phone').addEventListener('input',e=>{if(e.target.id==='q'){S.sheet.q=e.target.value;$('#found').innerHTML=found(e.target.value.toLowerCase())}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&S.sheet){S.sheet=S.sheet.back||null;draw()}});
+$('#jump').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b)return;cur=+b.dataset.j;S.view='fridge';S.sheet=S.toast=S.undo=null;scenes[cur][2]();draw(true)});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S:{...S,toast:null,undo:null},cur}));
+const boot=d=>{if(d?.S){S=d.S;cur=d.cur}draw(true)};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script></body></html>
