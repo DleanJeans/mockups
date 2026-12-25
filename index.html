@@ -32,6 +32,7 @@ iframe{position:absolute;top:0;left:0;width:1000px;height:700px;border:0;transfo
 .name{margin:12px 12px 0;overflow-wrap:anywhere}
 .meta{margin:2px 12px 0;color:#9a9a9a;font-size:14px}
 .code{color:#9a9a9a;margin-right:.45em}
+.code:empty{display:none}
 .list{grid-template-columns:1fr;gap:4px}
 .list .card{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;padding:12px 4px;border-bottom:1px solid #2c2c2c}
 .list .card:hover{background:#242424}
@@ -104,7 +105,8 @@ function name(item, title) {
     .replace(/\s{2,}/g, ' ').replace(/^[\s:·—-]+|[\s:·—-]+$/g, '')
   text = text.charAt(0).toUpperCase() + text.slice(1)
   item.name = text
-  item.title.replaceChildren(el('span', 'code', ticket), text)
+  item.lead = el('span', 'code', ticket || item.day)
+  item.title.replaceChildren(item.lead, text)
 }
 
 // Each page says when it was made: <meta name="mockup-date" content="2026-12-25T10:22:00+07:00">
@@ -112,6 +114,9 @@ function when(item, page) {
   const d = new Date(page.querySelector('meta[name="mockup-date"]')?.content)
   if (isNaN(d)) return
   const year = d.getFullYear() === new Date().getFullYear() ? undefined : 'numeric'
+  // Without a ticket code, the day takes its place and the second line is left out.
+  item.day = d.toLocaleString('en-US', { month: 'short', day: 'numeric', year })
+  if (!item.number && item.lead) item.lead.textContent = item.day
   item.date = d.toLocaleString('en-US', { month: 'short', day: 'numeric', year, hour: 'numeric', minute: '2-digit' })
 }
 
@@ -125,7 +130,7 @@ function show() {
   for (const i of list) {
     i.where.hidden = !!project
     i.when.textContent = (project || !i.date ? '' : ' · ') + i.date
-    i.meta.hidden = !!project && !i.date
+    i.meta.hidden = !i.number || (!!project && !i.date)
   }
   // Cards are ordered with CSS: moving one in the page would reload its preview.
   $('cards').querySelector('.empty')?.remove()
