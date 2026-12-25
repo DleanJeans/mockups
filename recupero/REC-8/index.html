@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="mockup-date" content="2026-12-25T14:42:00+07:00">
+<meta name="mockup-tag" content="Timer">
+<title>Rank-up and cooldown notifications</title>
+<meta name="claude:search" content="Mobile app UI mockup in a dark theme: Android notifications with a live level bar, a rank-up alert, cooldown reached alerts, and an on-launch screen listing what cooled down, drawn on phone frames with play buttons.">
+<style>
+:root{color-scheme:dark;--g:#4ade80;--r:#f87171;--y:#F9A825;--c:#4ade80;--mut:#8f8f8f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0b0b0b;color:#fff;font:16px/1.5 Roboto,system-ui,-apple-system,sans-serif;overflow-x:clip}
+main{max-width:1320px;margin:auto;padding:28px 16px 60px}
+h1{font-size:32px;line-height:1.1;margin:0 0 6px;font-weight:800}
+.lead{color:#bbb;margin:0;max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:52px 28px;margin-top:32px}
+section{display:flex;flex-direction:column;max-width:412px;width:100%;margin-inline:auto}
+h2{font-size:20px;line-height:1.25;margin:0;font-weight:800}
+h2 small{color:var(--mut);font-size:14px;font-weight:600;margin-left:6px}
+.say{color:#bbb;font-size:15px;margin:6px 0 12px}
+.ctl{display:flex;gap:8px;align-items:center;margin:auto 0 12px;flex-wrap:wrap}
+.ctl[hidden]{display:none}.ctl button{height:44px;border:0;border-radius:22px;padding:0 18px;font:700 14px/1 inherit;font-family:inherit;background:#2a2a2a;color:#ddd;cursor:pointer;display:flex;align-items:center;gap:8px}
+.ctl button.play,.ctl button[aria-pressed=true]{background:#fff;color:#000}
+.ctl button:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+.fit{width:100%}
+.phone{width:412px;height:915px;border-radius:44px;overflow:hidden;position:relative;background:#121212;box-shadow:0 0 0 2px #3a3a3a,0 0 0 9px #191919,0 0 0 10px #333;margin:10px}
+.phone.wall{background:radial-gradient(120% 60% at 20% 10%,#3d5a80,transparent 70%),radial-gradient(100% 60% at 90% 90%,#6d3b5e,transparent 70%),#1b2438}
+.phone.shade{background:linear-gradient(#10131a,#0c0d12)}
+.sb{height:36px;display:flex;justify-content:space-between;align-items:center;padding:0 24px;font-size:14px;font-weight:600}
+.cam{position:absolute;left:50%;top:10px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#000}
+.nav{z-index:2;position:absolute;bottom:10px;left:50%;width:120px;height:4px;margin-left:-60px;border-radius:2px;background:#fff9}
+.clock{padding:14px 26px 16px;display:flex;align-items:baseline;gap:12px}
+.clock b{font-size:40px;font-weight:400;line-height:1}.clock span{color:#c9c9c9;font-size:15px}
+.qs{display:flex;justify-content:space-between;padding:0 24px 20px}
+.qs i{width:48px;height:48px;border-radius:50%;background:#2b2e37;display:grid;place-items:center}
+.qs i.on{background:#3e7bfa}.qs svg{width:22px;height:22px}
+.stack{display:flex;flex-direction:column;gap:8px;padding:0 10px}
+.n{background:#26282f;border-radius:26px;padding:14px 16px 14px 14px;display:grid;grid-template-columns:38px 1fr auto;column-gap:12px}
+.app{width:38px;height:38px;border-radius:50%;background:#fbbf24;display:grid;place-items:center}
+.app::after{content:"";width:22px;height:22px;background:#1d1500;-webkit-mask:url(data:image/png;base64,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) center/contain no-repeat;mask:url(data:image/png;base64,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) center/contain no-repeat}
+.n .h{color:#a9abb3;font-size:13px;line-height:18px}
+.n .t{font-size:16px;font-weight:700;line-height:21px;margin-top:1px}
+.n .b{font-size:14.5px;color:#d2d3d8;line-height:20px}
+.big{width:42px;height:42px;border-radius:12px;background:#383b45;display:grid;place-items:center;font-size:23px}
+.full{grid-column:2/-1}
+.bar{display:flex;align-items:center;gap:8px;margin-top:10px}
+.track{flex:1;height:8px;border-radius:4px;background:#ffffff1f;overflow:hidden;position:relative}
+.fill{height:100%;border-radius:4px;background:var(--c)}
+.pill{font-size:12px;font-weight:800;line-height:15px;padding:2px 6px;border-radius:6px;min-width:24px;text-align:center;flex:none;color:var(--c);background:color-mix(in srgb,var(--c) 17%,transparent)}
+.pill.lg{font-size:16px;line-height:20px;padding:3px 10px;border-radius:8px}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#b9bac0;margin-top:5px;white-space:nowrap}
+.acts{display:flex;gap:26px;margin-top:12px;font-size:14.5px;font-weight:700}
+.other{opacity:.45}.other .app::after{content:"25";background:none;-webkit-mask:none;mask:none;color:#fff;font:700 15px/22px Roboto,sans-serif;text-align:center}
+.home{position:absolute;left:0;right:0;bottom:44px;display:grid;grid-template-columns:repeat(4,1fr);gap:26px 0;padding:0 18px;justify-items:center}
+.home i{width:58px;height:58px;border-radius:18px;background:#ffffff26}
+.hclock{position:absolute;top:290px;left:0;right:0;text-align:center}
+.hclock b{font-size:76px;font-weight:300;line-height:1;display:block}.hclock span{color:#ffffffcc}
+.hun{position:absolute;top:42px;left:8px;right:8px}
+.hun .n{box-shadow:0 10px 34px #0009}
+.items{margin-top:7px;display:grid;gap:7px}
+.items div{display:flex;gap:9px;align-items:center;font-size:14.5px}
+.items div span:nth-child(2){flex:1;font-weight:600}.items em{font-style:normal;color:#a9abb3;font-size:13px;white-space:nowrap}
+/* launch */
+.hd{display:flex;align-items:center;gap:12px;padding:16px 18px 0}
+.hi{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none}
+.hd b{font-size:19px;font-weight:800;line-height:24px;display:block}.hd span{font-size:13px;color:#888;line-height:18px;display:block}
+.hd>div:nth-child(2){flex:1}
+.tabs{display:flex;gap:6px;padding:12px 18px 0;overflow:hidden}
+.tabs span{height:32px;border-radius:16px;padding:0 12px;font-size:13px;font-weight:700;line-height:32px;background:#2a2a2a;color:#aaa;flex:none}.tabs span:first-child{background:#fff;color:#000}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px 0}
+.chips span{height:28px;line-height:28px;border-radius:14px;padding:0 11px;font-size:13px;font-weight:700;background:#f8717121;color:var(--r)}
+.chips .gr{background:#4ade8022;color:var(--g)}
+.list{padding:0 12px 6px}
+.sec{display:flex;justify-content:space-between;padding:12px 4px 8px;font-size:12px;color:#777;line-height:16px}
+.sec b{letter-spacing:1px}
+.row{height:62px;margin-bottom:8px;background:#2a2a2a;border-radius:14px;display:flex;align-items:center;gap:11px;padding:0 12px}
+.row .ic{width:30px;text-align:center;font-size:23px;flex:none}
+.row .bd{flex:1;display:grid;gap:6px}
+.ln{display:flex;align-items:center;gap:7px;line-height:18px}
+.nm{flex:1;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt{font-size:13px;font-weight:800;white-space:nowrap}
+.ln .track{height:6px;background:#3a3a3a}
+.xp{font-size:12px;font-weight:700;color:#ccc;min-width:44px;text-align:right;white-space:nowrap}
+.go{width:40px;height:40px;border-radius:50%;background:#4ade8024;display:grid;place-items:center;flex:none}
+.need{height:40px;border-radius:11px;margin-bottom:4px;gap:8px;padding:0 10px}
+.need .ic{width:22px;font-size:16px}.need .nm{flex:none;width:80px;font-size:14px}.need .track{height:10px;border-radius:5px;background:#3a3a3a}
+.ft{padding:12px 16px 16px;border-top:1px solid #262626}
+.btn{height:48px;border-radius:12px;background:#fff;color:#000;font-weight:800;font-size:15px;display:grid;place-items:center}
+.away{position:absolute;inset:36px 0 0;display:flex;flex-direction:column}.away .list{flex:1;overflow-y:auto;scrollbar-width:none}.away .row{background:#1e1e1e}.away .hd{padding-top:10px}.away .ft{padding-bottom:28px;background:#121212}
+/* form */
+.card{background:#1e1e1e;border-radius:14px;padding:16px;margin:0 16px 12px}
+.card h3{margin:0 0 12px;font-size:15px}
+.f{display:flex;align-items:center;gap:12px}
+.seg{display:flex;gap:8px;margin-bottom:12px}.seg span{flex:1;height:40px;border-radius:10px;background:#2a2a2a;color:#888;font-weight:700;font-size:14px;display:grid;place-items:center}
+.inp{background:#2a2a2a;border-radius:10px;height:44px;padding:0 14px;line-height:44px;font-size:15px}
+.sw{width:48px;height:28px;border-radius:14px;background:#4ade80;position:relative;flex:none}.sw::after{content:"";position:absolute;right:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff}
+.sw.off{background:#444}.sw.off::after{right:23px;background:#aaa}
+.f b{font-size:15px;display:block;line-height:20px}.f small{font-size:13px;color:#999;line-height:18px;display:block}.f>div:first-child{flex:1}
+hr{border:0;border-top:1px solid #2e2e2e;margin:14px 0}
+.bar2{padding:14px 18px 16px;font-size:20px;font-weight:800}
+.short{height:auto;padding-bottom:26px;border-radius:32px}
+.note{margin-top:52px;padding-top:24px;border-top:1px solid #2a2a2a;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px 36px}
+.note p{margin:4px 0 0;color:#bbb;font-size:15px}.note h2{font-size:17px}
+.sample{color:#8f8f8f;font-size:14px;margin-top:32px}
+@keyframes pop{0%{opacity:0;transform:scale(.9)}60%{opacity:1;transform:scale(1.03)}100%{transform:none}}
+@keyframes drop{0%{opacity:0;transform:translateY(-120px)}100%{opacity:1;transform:none}}
+@keyframes grow{from{width:0}}
+@keyframes bump{0%{transform:scale(0)}60%{transform:scale(1.5)}100%{transform:none}}
+.pop{animation:pop .32s both;animation-delay:calc(var(--i,0)*.14s)}
+.pop .fill{animation:grow .7s both;animation-delay:calc(var(--i,0)*.14s + .15s)}
+.drop{animation:drop .42s cubic-bezier(.2,.9,.3,1.1) both}
+.drop .bump{animation:bump .6s .4s both}.drop .fill{animation:grow .7s .4s both}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style></head><body><main>
+<h1>Rank-up and cooldown notifications</h1>
+<p class="lead">REC-8, REC-1 and REC-2. Press a button above a phone to see it move.</p>
+<div class="grid" id="grid"></div>
+<div class="note">
+<div><h2>New install or over the air</h2><p>The level bar (1) and the bar inside the rank-up alert (2) are custom drawn, like the Sunlight notification, so they need a new APK. Cooldown alerts, the launch screen and a text-only rank-up can go out over the air.</p></div>
+<div><h2>When rank-up fires</h2><p>When a running timer crosses into the next rank, or when app time is logged while Recupero is closed. With the app open you get the existing Rank up dialog instead. Habits to break never fire it.</p></div>
+<div><h2>When cooldown fires</h2><p>Once, when the cooldown ends. Logging again moves it. Anything that ends while you sleep waits and arrives as one alert at your usual wake-up time.</p></div>
+</div>
+<p class="sample">Behaviors, times and XP are made-up samples.</p>
+</main>
+<script>{
+const RC={F:'#a3a3ad',E:'#d4a373',D:'#60a5fa',C:'#4ade80',B:'#e2e8f0',A:'#b388ff'};
+const $=i=>document.getElementById(i);
+const svg=(p,c='currentColor',s=20)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const I={bat:'<path d="M7 7H4.5A1.5 1.5 0 0 0 3 8.500v7A1.500 1.500 0 0 0 4.500 17H6M14 7h3.500A1.500 1.500 0 0 1 19 8.500v7a1.500 1.500 0 0 1-1.500 1.500H13M22 11v2M11.500 6 8 12.500h5L9.500 18"/>',down:'<path d="m3 7 6 6 4-4 8 8M21 11v6h-6"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',play:'<path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/>',wifi:'<path d="M3 9.500a13 13 0 0 1 18 0M6.500 13a8 8 0 0 1 11 0M10 16.500a3 3 0 0 1 4 0"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10 21h4"/>',bt:'<path d="m7 7 10 10-5 4V3l5 4L7 17"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500 19 19M19 5l-1.500 1.500M6.500 17.500 5 19"/>'};
+const pill=(r,c='')=>`<span class="pill ${c}" style="--c:${RC[r]}">${r}</span>`;
+const bar=(w,c)=>`<div class="track"><div class="fill" style="width:${w}%;--c:${c}"></div></div>`;
+const n=o=>`<div class="n ${o.cls||''}"><div class="app"></div><div><div class="h">Recupero · ${o.when||'now'}</div><div class="t">${o.t}</div>${o.b?`<div class="b">${o.b}</div>`:''}</div>${o.e?`<div class="big">${o.e}</div>`:'<i></i>'}<div class="full">${o.x||''}${o.a?`<div class="acts">${o.a.map(a=>`<span>${a}</span>`).join('')}</div>`:''}</div></div>`;
+const sb=t=>`<div class="sb"><span>${t}</span><span>82%</span></div><div class="cam"></div>`;
+const shade=(t,d,b)=>`${sb(t)}<div class="clock"><b>${t}</b><span>${d}</span></div><div class="qs">${['wifi','bt','bell','sun'].map((k,i)=>`<i class="${i<2?'on':''}">${svg(I[k],'#fff')}</i>`).join('')}</div><div class="stack">${b}</div><div class="nav"></div>`;
+const other='<div class="n other"><div class="app" style="background:#5b8def"></div><div><div class="h">Calendar · 1h</div><div class="t">Dinner at 7:30 PM</div></div></div>';
+const clock=m=>{const h=Math.floor(m/60);return `${(h+11)%12+1}:${String(m%60).padStart(2,'0')} ${h<12?'AM':'PM'}`};
+
+// 1 live level bar: starts 2:02 PM at 38/100 XP in C, 1 XP a minute
+const live=m=>{const xp=38+m,up=xp>=100,cur=up?xp-100:xp,req=up?145:100,r=up?'B':'C',nx=up?'A':'B',l=req-cur;
+ return shade(clock(842+m),'Fri, Dec 25',n({when:`since 2:02 PM`,t:`German · ${m<60?m+'m':'1h '+(m-60)+'m'}`,e:'🇩🇪',
+ x:`<div class="bar">${pill(r)}${bar(cur/req*100,RC[r])}${pill(nx)}</div><div class="meta"><span>${cur}/${req} XP</span><span>${nx} in ${l<60?l+'m':Math.floor(l/60)+'h '+l%60+'m'}</span></div>`,a:['Stop']})+other)};
+// 2 rank up
+const rank=()=>`${sb('3:04 PM')}<div class="hclock"><b>3:04</b><span>Friday, December 25</span></div><div class="home">${'<i></i>'.repeat(8)}</div><div class="hun">${n({cls:'drop',t:'Rank up! German is now B',b:'+62 XP this session',e:'🇩🇪',x:`<div class="bar">${pill('C')}${svg('<path d="M5 12h14M13 6l6 6-6 6"/>','#999',16)}<span class="bump" style="display:inline-flex">${pill('B','lg')}</span>${bar(2,RC.B)}</div><div class="meta"><span>Next rank: A</span><span>0/145 XP</span></div>`,a:['Open','Stop timer']})}</div><div class="nav"></div>`;
+// 3 cooldown
+const cd={now:()=>shade('6:10 PM','Fri, Dec 25',n({cls:'drop',t:'Gym is ready again',b:'2 days of rest done',e:'🏋️',a:['Start timer','Log','Later']})+n({cls:'pop',when:'25m',t:'Bubble tea limit is over',b:'You held off for 3 days',e:'🧋'})+other),
+ wake:()=>shade('7:05 AM','Fri, Dec 25',n({cls:'drop',t:'3 cooled down while you slept',x:`<div class="items">${[['🎤','Vocal practice','ready 4:05 AM'],['🤸','Stretch','ready 6:30 AM'],['🍫','Chocolate','limit over 1:00 AM']].map(a=>`<div><span>${a[0]}</span><span>${a[1]}</span><em>${a[2]}</em></div>`).join('')}</div>`,a:['Open']}))};
+// 4, 5 launch
+const cool=(e,nm,r,len,lim,i)=>`<div class="row pop" style="--i:${i}"><div class="ic">${e}</div><div class="bd"><div class="ln"><span class="nm">${nm}</span><span class="rt" style="color:var(--g)">${r}</span></div><div class="ln">${svg(I.bat,'#4ade80',15)}${bar(100,'#4ade80')}<span class="xp">${len}</span></div></div>${lim?'':`<div class="go">${svg(I.play,'#4ade80',18)}</div>`}</div>`;
+const rows=k=>[cool('🤸','Stretch','2h ago','1 day',0,k),cool('🎤','Vocal practice','5h ago','12h',0,k+1)].join('');
+const lim=k=>cool('🍫','Chocolate','Limit over','2 days',1,k);
+const need=(e,l,p,d,c,i)=>`<div class="row need pop" style="--i:${i}"><div class="ic">${e}</div><span class="nm">${l}</span>${bar(p,c)}<span class="rt" style="color:${c}">${p}%</span><span class="rt" style="color:var(--r);font-size:12px">−${d}%</span></div>`;
+const A=()=>`${sb('9:10 AM')}<div class="away"><div class="hd"><div class="hi" style="background:#f8717124">${svg(I.down,'#f87171',22)}</div><div><b>While you were away</b><span>Since yesterday, 11:42 PM</span></div>${svg(I.x,'#888',22)}</div>
+<div class="tabs"><span>Last opened (9h)</span><span>1h</span><span>3h</span><span>6h</span><span>12h</span><span>1d</span></div>
+<div class="chips"><span class="gr">3 cooled down</span><span>−30 XP</span><span>1 rank drop</span><span style="background:#F9A82524;color:var(--y)">2 decaying soon</span></div>
+<div class="list"><div class="sec"><b style="color:var(--g)">COOLED DOWN</b><span>newest first</span></div>${rows(0)}${lim(2)}
+<div class="sec"><b>NEEDS</b><span>down 5% or more</span></div>${need('💬','Social',41,12,'#fbbf24',3)}${need('🎮','Fun',58,9,'#4ade80',4)}
+<div class="sec"><b>BEHAVIORS</b><span>1 decayed</span></div><div class="row pop" style="--i:5"><div class="ic">📖</div><div class="bd"><div class="ln"><span class="nm">Read</span><span class="rt" style="color:var(--r)">−30 XP</span></div><div class="ln">${pill('D')}${bar(78,RC.D)}<span class="xp">116 XP</span></div></div></div>
+<div class="sec"><b>DECAYING SOON</b><span>soonest first</span></div><div class="row pop" style="--i:6"><div class="ic">🎸</div><div class="bd"><div class="ln"><span class="nm">Guitar</span><span class="rt" style="color:var(--y);background:#F9A82526;border-radius:8px;padding:0 7px;font-size:12px">−25 XP in 5h</span></div><div class="ln">${pill('C')}${bar(64,RC.C)}<span class="xp">194 XP</span></div></div></div>
+<div class="row pop" style="--i:7"><div class="ic">🏃</div><div class="bd"><div class="ln"><span class="nm">Run</span><span class="rt" style="color:var(--y);background:#F9A82526;border-radius:8px;padding:0 7px;font-size:12px">−30 XP in 11h</span></div><div class="ln">${pill('E')}${bar(75,RC.E)}<span class="xp">55 XP</span></div></div></div></div>
+<div class="ft"><div class="btn">Got it</div></div></div><div class="nav"></div>`;
+const form=()=>`<div class="bar2">Edit behavior</div><div class="card"><h3>Cooldown</h3><div class="seg"><span style="background:#2E7D32;color:#fff">Rest</span><span>Limit</span></div><div class="inp">2 days</div><hr><div class="f"><div><b>Notify when it ends</b><small>On for Rest, off for Limit by default</small></div><div class="sw"></div></div></div>
+<div class="card" style="margin-bottom:0"><h3>Rank</h3><div class="f"><div><b>Level bar on timer</b><small>In the timer notification</small></div><div class="sw"></div></div><hr><div class="f"><div><b>Notify on rank up</b><small>Only while Recupero is closed</small></div><div class="sw"></div></div></div>`;
+const S=[
+['live','1. Level bar while a timer runs','REC-8','Replaces the plain “running since” timer notification. The bar and countdown move on their own.',[['Play','play']],'shade'],
+['rank','2. Rank-up alert','REC-8','Pops over whatever app you are in. Tapping it opens the Rank up dialog you already have.',[['Play','play']],'wall'],
+['cd','3. Cooldown reached','REC-1','A rest offers to start. A limit only tells you, with no button nudging you to do it.',[['As it ends','now'],['After sleep','wake']],'shade'],
+['A','4. On launch: “While you were away” as a screen','REC-2','Now a full screen instead of a dialog, with what cooled down on top. It scrolls, and Got it goes to Home.',[['Play','play']],''],
+['form','5. Turning them on','per behavior','New switches in the behavior form, under Cooldown and Rank.',[],'short']];
+$('grid').innerHTML=S.map(s=>`<section><h2>${s[1]}<small>${s[2]}</small></h2><p class="say">${s[3]}</p><div class="ctl"${s[4].length?"":" hidden"}>${s[4].map((b,i)=>`<button id="${s[0]}-${b[1]}" class="${b[1]}" data-s="${s[0]}" data-m="${b[1]}"${b[1]=='play'?'':` aria-pressed="${!i}"`}>${b[1]=='play'?svg(I.play,'currentColor',16):''}${b[0]}</button>`).join('')}</div><div class="fit"><div class="phone ${s[5]}" id="p-${s[0]}"></div></div></section>`).join('');
+const put=(k,h)=>{$('p-'+k).innerHTML=h};
+let tm=0;const draw={live:m=>{clearInterval(tm);if(!m)return put('live',live(24));let t=24;put('live',live(t));tm=setInterval(()=>{t++;put('live',live(t));if(t>=74)clearInterval(tm)},130)},rank:()=>put('rank',rank()),cd:m=>put('cd',cd[m||'now']()),A:()=>put('A',A()),form:()=>put('form',form())};
+for(const s of S)draw[s[0]]();
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;if(b.dataset.m!='play')b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw[b.dataset.s](b.dataset.m)});
+const fit=()=>document.querySelectorAll('.fit').forEach(f=>{f.firstElementChild.style.zoom=Math.min(1,f.clientWidth/432)});
+const fro=new ResizeObserver(fit);fro.observe($('grid'));fit();
+}</script></body></html>
