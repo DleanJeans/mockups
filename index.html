@@ -47,6 +47,7 @@ iframe{position:absolute;top:0;left:0;width:1000px;height:700px;border:0;transfo
   <nav class="tabs" id="tabs"></nav>
   <div class="tools">
     <input id="search" type="search" placeholder="Search" aria-label="Search mockups">
+    <select id="tag" aria-label="Screen or feature"></select>
     <select id="sort" aria-label="Sort"><option value="ticket">Newest ticket</option><option value="name">Name</option></select>
     <div class="views">
       <button id="grid" aria-label="Grid" aria-pressed="true"><svg viewBox="0 0 20 20"><path d="M3 3h5v5H3zM12 3h5v5h-5zM3 12h5v5H3zM12 12h5v5h-5z"/></svg></button>
@@ -59,7 +60,7 @@ iframe{position:absolute;top:0;left:0;width:1000px;height:700px;border:0;transfo
 const $ = (id) => document.getElementById(id)
 const el = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls || '', textContent: text || '' })
 const cap = (s) => s[0].toUpperCase() + s.slice(1)
-let items = [], project = ''
+let items = [], project = '', label = ''
 
 const scale = new ResizeObserver((entries) => {
   for (const { target, contentRect } of entries) {
@@ -89,8 +90,6 @@ function card(item) {
   screen.dataset.src = item.href
   item.title = a.appendChild(el('div', 'name'))
   item.meta = a.appendChild(el('div', 'meta'))
-  item.where = item.meta.appendChild(el('span', '', cap(item.project)))
-  item.when = item.meta.appendChild(el('span'))
   name(item, '')
   item.node = a
   seen.observe(screen)
@@ -111,6 +110,7 @@ function name(item, title) {
 
 // Each page says when it was made: <meta name="mockup-date" content="2026-12-25T10:22:00+07:00">
 function when(item, page) {
+  item.tag = page.querySelector('meta[name="mockup-tag"]')?.content || ''
   const d = new Date(page.querySelector('meta[name="mockup-date"]')?.content)
   if (isNaN(d)) return
   const year = d.getFullYear() === new Date().getFullYear() ? undefined : 'numeric'
@@ -120,17 +120,32 @@ function when(item, page) {
   item.date = item.day
 }
 
+// The labels on offer are those of the project being viewed.
+function labels(shown) {
+  const counts = {}
+  for (const i of shown) if (i.tag) counts[i.tag] = (counts[i.tag] || 0) + 1
+  if (label && !counts[label]) counts[label] = 0
+  const options = [['', 'All screens'], ...Object.keys(counts).sort().map((t) => [t, `${t} (${counts[t]})`])]
+  const key = JSON.stringify(options)
+  if ($('tag').dataset.key === key) return
+  $('tag').dataset.key = key
+  $('tag').replaceChildren(...options.map(([value, text]) => new Option(text, value, false, value === label)))
+}
+
 function show() {
   const q = $('search').value.trim().toLowerCase()
   const byTicket = (a, b) => (b.number - a.number) || a.code.localeCompare(b.code)
   const byName = (a, b) => (a.name || a.code).localeCompare(b.name || b.code)
-  const list = items
-    .filter((i) => (!project || i.project === project) && `${i.code} ${i.name}`.toLowerCase().includes(q))
+  const inProject = items.filter((i) => !project || i.project === project)
+  labels(inProject)
+  const list = inProject
+    .filter((i) => (!label || i.tag === label) && `${i.code} ${i.name} ${i.tag || ''}`.toLowerCase().includes(q))
     .sort($('sort').value === 'name' ? byName : byTicket)
+  // Second line: project (All tab) · date · label. Without a ticket code the date is already in the name.
   for (const i of list) {
-    i.where.hidden = !!project
-    i.when.textContent = (project || !i.date ? '' : ' · ') + i.date
-    i.meta.hidden = !i.number || (!!project && !i.date)
+    const line = [!project && i.number ? cap(i.project) : '', i.number ? i.date : '', i.tag].filter(Boolean)
+    i.meta.textContent = line.join(' · ')
+    i.meta.hidden = !line.length
   }
   // Cards are ordered with CSS: moving one in the page would reload its preview.
   $('cards').querySelector('.empty')?.remove()
@@ -153,6 +168,7 @@ function tabs(names) {
 
 $('search').oninput = show
 $('sort').onchange = show
+$('tag').onchange = () => { label = $('tag').value; show() }
 for (const id of ['grid', 'rows']) $(id).onclick = () => {
   $('cards').classList.toggle('list', id === 'rows')
   $('grid').setAttribute('aria-pressed', id === 'grid')
