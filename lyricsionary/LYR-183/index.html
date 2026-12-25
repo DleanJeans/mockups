@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lyricsionary UI elements audit</title>
+<meta name="claude:search" content="An audit of every repeated UI element in the Lyricsionary app: switches, filter chips, tabs, add buttons, outlined and filled buttons, tiles, icon buttons, badges, section labels and cards. Each kind shows its current variants drawn side by side in the app's dark colours, where each is used, how they differ, and a suggested single style to pick. A design system review or component inventory.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0F0F1A;--s:#1A1A2E;--sl:#25253D;--b:#2D2D44;--p:#6C5CE7;--pl:#A29BFE;--t:#fff;--t2:#A0A0B8;--tm:#6C6C80;--ok:#00B894}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.55 'Google Sans Flex','Google Sans','Product Sans',system-ui,sans-serif;overflow-x:clip}
+main{max-width:1000px;margin:0 auto;padding:0 16px 80px}
+header{background:var(--p);color:#fff;padding:36px 16px 30px}
+header div{max-width:1000px;margin:0 auto}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 12px;font-weight:700}
+header p{margin:0 0 8px;max-width:62ch;font-size:17px}
+.rule{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.rule>div{background:rgba(15,15,26,.35);border-radius:14px;padding:12px 14px;flex:1 1 220px}
+.rule b{display:block;font-size:15px}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:14px 0;position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1px solid var(--b)}
+.nav a{flex:none;color:var(--pl);text-decoration:none;font-size:14px;font-weight:600;padding:6px 12px;border-radius:16px;border:1px solid var(--b)}
+section{padding-top:34px}
+h2{font-size:clamp(22px,4vw,28px);line-height:1.15;margin:0 0 6px}
+.lede{color:var(--t2);margin:0 0 16px;max-width:70ch}
+.v{display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 12px;padding:14px 0;border-top:1px solid var(--b)}
+.k{font-size:22px;font-weight:800;color:var(--pl);grid-row:span 3}
+.sw{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;border-radius:12px;background:#0B0B14;border:1px dashed #22223a}
+.sw.card{background:var(--sl);border:0}
+.n{font-weight:600}
+.w{color:var(--t2);font-size:14px}
+.spec{color:var(--tm);font-size:13.5px}
+.sug{margin-top:10px;border:1px solid var(--p);border-radius:14px;padding:14px;background:rgba(108,92,231,.1)}
+.sug h3{margin:0 0 4px;font-size:16px;color:var(--pl)}
+.sug p{margin:6px 0 0;font-size:15px}
+.x{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;line-height:1.2}
+.row{display:inline-flex;align-items:center}
+.ic{font-size:.95em;opacity:.95}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border-top:1px solid var(--b);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--t2);font-weight:600}
+.foot{color:var(--tm);font-size:13.5px;margin-top:30px}
+@media(max-width:600px){.v{grid-template-columns:26px minmax(0,1fr)}.k{font-size:18px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--t2)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div>
+<h1>One style per kind</h1>
+<p>Lyricsionary draws its tappable elements about 70 different ways across 45 files. Most of the split comes from screens that built their own chip or switch instead of the shared one.</p>
+<p>Each section below shows every current look, drawn from the code, with a lettered list so you can pick. My suggestion sits at the end of each section, but the choice is yours.</p>
+<div class="rule">
+<div><b>Suggested rule 1</b>Round pills are choices (switches, filters, tabs). Rounded rectangles (radius 12) are actions.</div>
+<div><b>Suggested rule 2</b>Selected always means solid purple with white text, everywhere.</div>
+<div><b>Suggested rule 3</b>Outline colour says what it is: purple outline for actions, grey outline for things you can switch on.</div>
+</div>
+</div></header>
+<main>
+<nav class="nav" id="nav"></nav>
+<div id="kinds"></div>
+<section id="summary">
+<h2>Suggested picks at a glance</h2>
+<p class="lede">Reply in the thread with what you'd change, for example "Switches A, Chips C, rest as suggested".</p>
+<table class="stack"><thead><tr><th>Kind</th><th>Suggestion</th><th>Looks now</th></tr></thead><tbody id="sumrows"></tbody></table>
+</section>
+<p class="foot">Drawn from the main branch on 20 Dec 2026, from each component's StyleSheet. Sizes are in app points, colours are the app's theme colours. Nothing in the app has changed.</p>
+</main>
+<script>
+{
+const P='#6C5CE7',PL='#A29BFE',S='#1A1A2E',SL='#25253D',B='#2D2D44',T2='#A0A0B8',TM='#6C6C80',W='#fff',BG='#0F0F1A',G='#00B894',R='#FF6B6B',Y='#FDCB6E';
+const x=(t,st)=>`<span class="x" style="${st}">${t}</span>`;
+const seg=(items,track,opt,on,off)=>`<span class="row" style="${track}">${items.map((t,i)=>x(t,opt+';'+(i===on?off[0]:off[1])+(off[2]&&i>0?';'+off[2]:''))).join('')}</span>`;
+const flag=f=>`<span style="font-size:17px">${f}</span>`;
+const cnt=(n,st)=>x(n,st);
+const plus='<span class="ic">+</span>';
+
+const kinds=[
+{id:'switches',short:'Switches',title:'Single-choice switches: 6 looks for one job',
+lede:'A row where you pick one option. TabSwitch is the shared component and its own comment says it exists "so every tab row looks the same", but only Learn, Words and Word Details use it.',
+v:[
+{name:'TabSwitch',where:'Learn (Song, Quiz, Write), Words (Saved, Top, Unsaved), Word Details tabs',spec:'Grey track with 1pt border, height 30, fully round. Selected: solid purple, white text. Text 13 semibold, icons 14.',
+ sw:seg(['↗ Saved','↗ Top','⊕ Unsaved'],`background:${S};border:1px solid ${B};border-radius:15px;padding:2px;height:30px`,`padding:0 9px;height:100%;border-radius:13px;font-size:13px;font-weight:600`,1,[`background:${P};color:${W}`,`color:${T2}`])},
+{name:'Words top-list modes',where:'Words › Top (Common, Seen, Missed)',spec:'Same grey track as A. Selected: purple tint at 20% with a purple outline, light purple text. Text 12 semibold.',
+ sw:seg(['Common','Seen','Missed'],`background:${S};border:1px solid ${B};border-radius:16px;padding:2px;gap:2px`,`padding:3px 14px;border-radius:13px;border:1px solid transparent;font-size:12px;font-weight:600`,2,[`background:${P}33;border-color:${P}88;color:${PL}`,`color:${T2}`])},
+{name:'Review priority switches',where:'Review setup (Prioritize most, Recently saved)',spec:'No track fill, 1pt purple outline, radius 9, options touch each other. Selected: solid purple. Others light purple text. Text 12 bold.',card:1,
+ sw:seg(['Missed','Seen','Common'],`border:1px solid ${P};border-radius:9px;overflow:hidden`,`padding:4px 7px;font-size:12px;font-weight:700`,2,[`background:${P};color:${W}`,`color:${PL}`])+seg(['Newest','Oldest'],`border:1px solid ${P};border-radius:9px;overflow:hidden`,`padding:4px 7px;font-size:12px;font-weight:700`,0,[`background:${P};color:${W}`,`color:${PL}`])},
+{name:'Word skill switch',where:'Word Details › skills (percent and sense pickers)',spec:'Like C but with purple divider lines between options and each at least 64 wide. Text 12 semibold.',
+ sw:seg(['25%','50%','100%'],`border:1px solid ${P};border-radius:9px;overflow:hidden`,`min-width:64px;justify-content:center;padding:6px 0;font-size:12px;font-weight:600`,1,[`background:${P};color:${W}`,`color:${PL}`,`border-left:1px solid ${P}`])},
+{name:'Underline tabs',where:'Write mode tabs',spec:'Full-width tabs with a 2pt purple underline under the open one, grey line under the row. Text 14 semibold.',
+ sw:`<span class="row" style="border-bottom:1px solid ${B};width:100%;max-width:340px">${['Words','Lines'].map((t,i)=>x(t,`flex:1;justify-content:center;padding:9px 0;border-bottom:2px solid ${i?'transparent':P};font-size:14px;font-weight:600;color:${i?T2:W}`)).join('')}</span>`},
+{name:'Separate pill tabs',where:'Sidebar streaks, Browser extension settings',spec:'Loose pills with gaps, no border, light grey fill. Selected: solid purple. Text 12 (11 in extension).',
+ sw:['Today','Week','Month'].map((t,i)=>x(t,`padding:4px 10px;border-radius:999px;font-size:12px;background:${i?SL:P};color:${i?T2:W}`)).join('')}
+],
+sug:{title:'Suggestion: A (TabSwitch) for A to F',body:'Swap B, C, D, E and F to TabSwitch. Its grey track groups the options as one control, so it never reads as a row of buttons, which is what the outlined C and D look like next to the Skills tiles.',
+ sw:seg(['Missed','Seen','Common'],`background:${S};border:1px solid ${B};border-radius:15px;padding:2px;height:30px`,`padding:0 9px;height:100%;border-radius:13px;font-size:13px;font-weight:600`,2,[`background:${P};color:${W}`,`color:${T2}`])},
+now:'6'},
+
+{id:'chips',short:'Filter chips',title:'Filter chips: 12 looks, 2 ways to show "on"',
+lede:'Loose pills that switch a filter or option on. Radius runs from 10 to fully round, heights from 28 to 44, and "on" is solid purple in some and a purple tint in others.',
+v:[
+{name:'Language filter',where:'Songs (French, German…)',spec:'44 tall, radius 20, grey fill with 1pt border, text 14 semibold white. On: solid purple. Count badge inside.',
+ sw:x(flag('🇫🇷')+'French'+cnt('24',`background:${B};color:${TM};border-radius:10px;padding:2px 6px;font-size:12px;font-weight:600`),`min-height:44px;padding:8px 12px;border-radius:20px;background:${S};border:1px solid ${B};font-size:14px;font-weight:600`)+x(flag('🇩🇪')+'German'+cnt('12',`background:rgba(255,255,255,.3);border-radius:10px;padding:2px 6px;font-size:12px;font-weight:600`),`min-height:44px;padding:8px 12px;border-radius:20px;background:${P};border:1px solid ${P};font-size:14px;font-weight:600`)},
+{name:'Songs sort chips',where:'Songs (Recently opened, Playlists, Archived)',spec:'Radius 10 (squarer than A right above it), grey fill and border, text 13 bold grey. On: solid purple.',
+ sw:x('◷ Recently opened',`padding:6px 10px;border-radius:10px;background:${S};border:1px solid ${B};font-size:13px;font-weight:700;color:${T2}`)+x('☰ Playlists',`padding:6px 10px;border-radius:10px;background:${S};border:1px solid ${B};font-size:13px;font-weight:700;color:${T2}`)},
+{name:'Song and word dropdown filters',where:'Songs filter, Words dropdowns',spec:'32 tall, radius 10, grey fill and border, text 13 white. On: solid purple.',
+ sw:x('All levels ▾',`height:32px;padding:0 8px;border-radius:10px;background:${S};border:1px solid ${B};font-size:13px`)+x('Unsaved ▾',`height:32px;padding:0 8px;border-radius:10px;background:${P};border:1px solid ${P};font-size:13px;font-weight:600`)},
+{name:'Learn header buttons',where:'Learn header (Search, Mark)',spec:'32 tall, radius 16, border only, no fill. On: solid purple.',
+ sw:x('⌕',`height:32px;min-width:44px;justify-content:center;padding:0 12px;border-radius:16px;border:1px solid ${B};color:${T2}`)+x('✓ Mark',`height:32px;padding:0 12px;border-radius:16px;background:${P};border:1px solid ${P}`)},
+{name:'Learn action bar chips',where:'Learn bottom bar',spec:'28 tall, radius 14, border only, text 12 semibold light purple. On: solid purple.',
+ sw:x('Translation',`height:28px;padding:0 8px;border-radius:14px;border:1px solid ${B};color:${PL};font-size:12px;font-weight:600`)+x('IPA',`height:28px;padding:0 8px;border-radius:14px;background:${P};border:1px solid ${P};font-size:12px;font-weight:600`)},
+{name:'Review result chips',where:'Review done (All, Wrong, Right), Review history',spec:'32 tall, radius 16, grey fill and border, text 13 grey. On: solid purple, semibold.',
+ sw:x('All 20',`height:32px;padding:0 14px;border-radius:16px;background:${P};border:1px solid ${P};font-size:13px;font-weight:600`)+x('Wrong 4',`height:32px;padding:0 14px;border-radius:16px;background:${S};border:1px solid ${B};font-size:13px;color:${T2}`)},
+{name:'Notification frequency',where:'Settings › Notifications',spec:'Radius 14, border only, no fill. On: solid purple.',
+ sw:x('Hourly',`padding:6px 12px;border-radius:14px;border:1px solid ${B};font-size:13px;color:${T2}`)+x('Daily',`padding:6px 12px;border-radius:14px;background:${P};border:1px solid ${P};font-size:13px`)},
+{name:'Learn settings chips',where:'Learn settings menu',spec:'Fully round, border only, text 14 grey. On: purple tint 18% with purple outline, white text.',
+ sw:x('Small',`padding:8px 14px;border-radius:999px;border:1px solid ${B};font-size:14px;color:${T2}`)+x('Large',`padding:8px 14px;border-radius:999px;background:rgba(108,92,231,.18);border:1px solid ${P};font-size:14px`)},
+{name:'Anki export chips',where:'Settings › Anki export',spec:'36 tall, fully round, light grey fill and border. On: purple tint 25% with purple outline.',
+ sw:x('German <span style="color:#6C6C80;font-size:12px">45</span>',`min-height:36px;padding:0 12px;border-radius:999px;background:${SL};border:1px solid ${B};font-size:13px;color:${T2}`)+x('French <span style="color:#6C6C80;font-size:12px">30</span>',`min-height:36px;padding:0 12px;border-radius:999px;background:rgba(108,92,231,.25);border:1px solid ${P};font-size:13px`)},
+{name:'Write language pill',where:'Write mode',spec:'30 tall, radius 15, grey fill and border. On: purple tint 18% with purple outline.',
+ sw:x(flag('🇩🇪')+'German',`height:30px;padding:0 10px;border-radius:15px;background:rgba(108,92,231,.18);border:1px solid ${P};font-size:13px`)+x(flag('🇫🇷')+'French',`height:30px;padding:0 10px;border-radius:15px;background:${S};border:1px solid ${B};font-size:13px;color:${T2}`)},
+{name:'Review language mix',where:'Review setup, more than one language',spec:'Radius 14, border only. On: purple outline only, no fill change.',
+ sw:x(flag('🇩🇪')+'German',`padding:4px 8px;border-radius:14px;border:1px solid ${P};font-size:13px`)+x(flag('🇫🇷')+'French',`padding:4px 8px;border-radius:14px;border:1px solid ${B};font-size:13px;color:${T2}`)},
+{name:'Spotify bar pills',where:'Learn › Spotify bar',spec:'Fully round, border only. On: solid Spotify green; accent: solid purple.',
+ sw:x('♪ Sync',`padding:5px 10px;border-radius:999px;background:#1DB954;border:1px solid #1DB954;font-size:13px`)+x('Follow',`padding:5px 10px;border-radius:999px;border:1px solid ${B};font-size:13px;color:${T2}`)}
+],
+sug:{title:'Suggestion: one chip, 32 tall, fully round, solid purple when on',body:'Grey fill with a 1pt grey border, text 13 semibold grey, white when on. Use it for A to K, so Recently opened and Playlists match the language pills above them. Keep a 44pt tap area with extra touch space instead of a taller chip. L keeps Spotify green, since it shows Spotify state.',
+ sw:x(flag('🇩🇪')+'German'+cnt('12',`background:rgba(255,255,255,.22);border-radius:8px;padding:0 5px;font-size:11px;font-weight:700`),`height:32px;padding:0 12px;border-radius:16px;background:${P};border:1px solid ${P};font-size:13px;font-weight:600`)+x(flag('🇫🇷')+'French'+cnt('24',`background:rgba(162,155,254,.18);color:${PL};border-radius:8px;padding:0 5px;font-size:11px;font-weight:700`),`height:32px;padding:0 12px;border-radius:16px;background:${S};border:1px solid ${B};font-size:13px;font-weight:600;color:${T2}`)+x('◷ Recently opened',`height:32px;padding:0 12px;border-radius:16px;background:${S};border:1px solid ${B};font-size:13px;font-weight:600;color:${T2}`)},
+now:'12'},
+
+{id:'versions',short:'Version tabs',title:'Translation and version tabs: two rows, two looks',
+lede:'Your first screenshot. Both rows pick which text you see, but the top row has no outline and the bottom row does.',
+v:[
+{name:'Translation tabs',where:'Editor (Original, English)',spec:'Radius 20, grey fill, no border, text 14 medium. On: solid purple. Pencil and close icon sit inside the pill.',
+ sw:x('G Original',`padding:8px 16px;border-radius:20px;background:${P};font-size:14px;font-weight:500`)+x('▣ English <span style="margin-left:10px">✕</span>',`padding:8px 16px;border-radius:20px;background:${S};font-size:14px;font-weight:500;color:${T2}`)},
+{name:'Version chips',where:'Editor (Main, other originals)',spec:'Radius 16, 1pt grey border, text 13 grey. On: solid purple.',
+ sw:x('G Main',`padding:6px 12px;border-radius:16px;background:${P};border:1px solid ${P};font-size:13px`)}
+],
+sug:{title:'Suggestion: use the filter chip for both rows',body:'Same height, radius, border and on-state as the chip above. The pencil and close icons stay inside the selected pill, 14pt, white on purple and grey otherwise.',
+ sw:x('G Original',`height:32px;padding:0 12px;border-radius:16px;background:${S};border:1px solid ${B};font-size:13px;font-weight:600;color:${T2}`)+x('▣ English <span>✎</span><span>✕</span>',`height:32px;padding:0 12px;border-radius:16px;background:${P};border:1px solid ${P};font-size:13px;font-weight:600`)+x('G Main',`height:32px;padding:0 12px;border-radius:16px;background:${P};border:1px solid ${P};font-size:13px;font-weight:600`)},
+now:'2'},
+
+{id:'add',short:'Add buttons',title:'Add buttons: dashed in some places, solid in others',
+lede:'"Add Translation" is dashed and "Add original" right under it is a solid grey outline. Empty notes and unset fields are dashed but in two colours.',
+v:[
+{name:'Add Translation',where:'Editor',spec:'Dashed 1pt purple outline, radius 20, purple text 13 medium.',sw:x(plus+' Add Translation',`padding:8px 12px;border-radius:20px;border:1px dashed ${P};color:${P};font-size:13px;font-weight:500`)},
+{name:'Add original',where:'Editor',spec:'Solid 1pt grey outline, radius 16, purple text 13.',sw:x(plus+' Add original',`padding:6px 12px;border-radius:16px;border:1px solid ${B};color:${P};font-size:13px`)},
+{name:'Empty line note',where:'Learn › line notes',spec:'Dashed grey outline, radius 10, dark fill.',sw:x('✎ Add note',`padding:3px 8px;border-radius:10px;border:1px dashed ${B};background:${BG};color:${T2};font-size:12px`)},
+{name:'Unset word type and IPA',where:'Word Details › sense card',spec:'Dashed purple outline, radius 10, purple text 12.',sw:x('Set type',`padding:3px 8px;border-radius:10px;border:1px dashed ${P};color:${P};font-size:12px`)},
+{name:'Add context',where:'Word Details',spec:'Full width, solid grey outline, radius 10, grey fill.',sw:x(plus+' Add context',`padding:12px;width:100%;max-width:340px;justify-content:center;border-radius:10px;border:1px solid ${B};background:${S};font-size:14px`)},
+{name:'Pick a main recording',where:'Word Details › pronunciation',spec:'Dashed purple outline, radius 8.',sw:x('☆ Pick main',`padding:8px 12px;border-radius:8px;border:1px dashed ${P};font-size:13px`)}
+],
+sug:{title:'Suggestion: dashed purple outline, purple text, plus icon',body:'Match the size and radius of whatever it sits beside (a chip when next to chips, a 12-radius button when full width). Dashed always means "nothing here yet, tap to add".',
+ sw:x(plus+' Add Translation',`height:32px;padding:0 12px;border-radius:16px;border:1px dashed ${P};color:${PL};font-size:13px;font-weight:600`)+x(plus+' Add original',`height:32px;padding:0 12px;border-radius:16px;border:1px dashed ${P};color:${PL};font-size:13px;font-weight:600`)},
+now:'6'},
+
+{id:'outlined',short:'Outlined buttons',title:'Outlined buttons: 6 radii and 2 outline colours',
+lede:'Secondary actions. Some have a purple outline, some grey; radius is 8, 9, 10, 12, 14 or 16.',
+v:[
+{name:'Editor toggles',where:'Editor (Show Original, Select lines)',spec:'Radius 12, grey fill, purple outline, purple text 14 semibold, 10 by 16 padding. On: solid purple.',
+ sw:x('文 Show Original',`padding:10px 16px;border-radius:12px;background:${S};border:1px solid ${P};color:${P};font-size:14px;font-weight:600`)+x('✓✓ Select lines',`padding:10px 16px;border-radius:12px;background:${S};border:1px solid ${P};color:${P};font-size:14px;font-weight:600`)},
+{name:'Editor column chip',where:'Editor, wide layout (Select lines)',spec:'28 tall, radius 14, grey outline, purple text 13.',sw:x('✓✓ Select lines',`height:28px;padding:0 10px;border-radius:14px;border:1px solid ${B};color:${P};font-size:13px`)},
+{name:'DeepL bar button',where:'Editor › translate bar',spec:'Radius 10, purple outline, 8 by 12 padding.',sw:x('Translate',`padding:8px 12px;border-radius:10px;border:1px solid ${P};color:${PL};font-size:13px`)},
+{name:'Review outlined and hint buttons',where:'Review (secondary action, hint split button)',spec:'Radius 10, purple outline (light purple for hints, with dividers).',sw:x('Skip',`padding:10px 16px;border-radius:10px;border:1px solid ${P};color:${PL};font-size:14px`)+`<span class="row" style="border:1px solid ${PL};border-radius:10px;overflow:hidden">${x('🔊 Hear',`padding:8px;font-size:12px;color:${PL}`)+x('☰ Pick from 4',`padding:8px;border-left:1px solid ${PL};font-size:12px;color:${PL}`)}</span>`},
+{name:'Quiet next',where:'Line quiz',spec:'Transparent, grey outline, radius 10, 12 padding.',sw:x('Next',`padding:12px 22px;border-radius:10px;border:1px solid ${B};font-size:14px`)},
+{name:'Word transform and new-word chips',where:'Word Details, new word card, compound split',spec:'Radius 8, purple outline, purple text 14 semibold; secondary has grey outline.',sw:x('Lowercase',`padding:8px 12px;border-radius:8px;background:${S};border:1px solid ${P};color:${P};font-size:14px;font-weight:600`)+x('Skip',`padding:8px 12px;border-radius:8px;border:1px solid ${B};color:${T2};font-size:14px;font-weight:600`)},
+{name:'Grey outlined actions',where:'Learn settings Edit, Vocab test, Data transfer, Browser extension, Mastery remove',spec:'Grey outline, radius 8, 10 or 12, grey or light grey fill.',sw:x('Edit',`padding:10px 16px;border-radius:12px;border:1px solid ${B};font-size:14px`)+x('Export',`padding:10px 14px;border-radius:8px;border:1px solid ${B};background:${SL};font-size:14px`)},
+{name:'Small icon-with-label buttons',where:'Review header, Write mode',spec:'30 tall, radius 9 or 10, grey outline.',sw:x('⟲ 3',`height:30px;padding:0 8px;border-radius:9px;border:1px solid ${B};font-size:13px;color:${T2}`)}
+],
+sug:{title:'Suggestion: radius 12, purple outline, light purple text',body:'Standard is 40 tall, text 14 semibold; compact is 32 tall, text 13. Toggles like Show Original turn solid purple when on. Grey outlines go away for actions, so grey always means "off" on chips and purple outline always means "tap to act".',
+ sw:x('文 Show Original',`height:40px;padding:0 16px;border-radius:12px;border:1px solid ${P};color:${PL};font-size:14px;font-weight:600`)+x('✓✓ Select lines',`height:40px;padding:0 16px;border-radius:12px;background:${P};border:1px solid ${P};font-size:14px;font-weight:600`)+x('Skip',`height:32px;padding:0 12px;border-radius:12px;border:1px solid ${P};color:${PL};font-size:13px;font-weight:600`)},
+now:'13'},
+
+{id:'filled',short:'Filled buttons',title:'Filled main buttons: same purple, 5 radii, heights from 32 to 50',
+lede:'The main action on a screen. A shared style exists in the theme file (globalStyles.button) but most screens restyle it.',
+v:[
+{name:'Theme button',where:'globalStyles.button (theme.ts)',spec:'Radius 12, 12 by 20 padding, text 16 semibold.',sw:x('Save',`padding:12px 20px;border-radius:12px;background:${P};font-size:16px;font-weight:600`)},
+{name:'Save and Search',where:'Word Details Save, Editor Search',spec:'Radius 12, 12 to 14 padding, full width.',sw:x('Save word',`padding:14px;width:100%;max-width:340px;justify-content:center;border-radius:12px;background:${P};font-size:16px;font-weight:600`)},
+{name:'Start reviewing',where:'Review setup, Line quiz Next, Word quiz Check, Anki export',spec:'Radius 10, 10 to 12 padding.',sw:x('Start reviewing',`padding:10px 24px;border-radius:10px;background:${P};font-size:15px;font-weight:600`)},
+{name:'Vocab test answers',where:'Vocab test',spec:'Radius 14, 15 padding.',sw:x('I know it',`padding:15px 24px;border-radius:14px;background:${P};font-size:15px;font-weight:600`)},
+{name:'Small filled',where:'Word card Look up, Updates, Dictation, Learn Mark',spec:'Radius 8 or 10, 8 by 12 to 14 padding.',sw:x('Look up',`padding:8px 12px;border-radius:8px;background:${P};font-size:14px;font-weight:600`)+x('Update',`padding:10px 14px;border-radius:8px;background:${P};font-size:14px;font-weight:600`)},
+{name:'Coloured actions',where:'Editor Save (green), Delete (red), Lyrics sync',spec:'Radius 12 to 14, success green or danger red fill.',sw:x('Save',`padding:14px 24px;border-radius:12px;background:${G};font-size:15px;font-weight:600`)+x('Delete',`padding:14px 24px;border-radius:12px;background:${R};font-size:15px;font-weight:600`)},
+{name:'Floating back pill',where:'Back to quiz (over every screen)',spec:'Radius 18 with a shadow. It floats, so a pill shape fits.',sw:x('↶ Back to quiz',`padding:8px 14px;border-radius:18px;background:${P};font-size:14px;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,.35)`)}
+],
+sug:{title:'Suggestion: the theme button, in two sizes',body:'Large is 48 tall, radius 12, text 16 semibold, for the one main action on a screen. Compact is 36 tall, radius 12, text 14 semibold, for in-card actions. Green and red stay for save and delete. The floating Back to quiz pill stays a pill.',
+ sw:x('Start reviewing',`height:48px;padding:0 24px;border-radius:12px;background:${P};font-size:16px;font-weight:600`)+x('Look up',`height:36px;padding:0 14px;border-radius:12px;background:${P};font-size:14px;font-weight:600`)},
+now:'7'},
+
+{id:'tiles',short:'Tiles',title:'Selectable tiles: 4 tints of purple',
+lede:'Bigger tappable boxes. They differ in radius (10 to 14), border width (1 or 1.5 or 2) and how strong the purple tint is when picked (15%, 18% or 25%).',
+v:[
+{name:'Review Skills tiles',where:'Review setup (Meaning, Listening, Writing, Speaking)',spec:'Radius 10, 1.5pt grey border, dark fill, icon 18 over text 11. On: purple 25% with purple border.',card:1,
+ sw:['📖 Meaning','👂 Listening','✎ Writing','🎙 Speaking'].map((t,i)=>{const[a,b]=t.split(' ');return x(`<span>${a}</span><span>${b}</span>`,`flex-direction:column;gap:2px;flex:1;padding:5px 8px;border-radius:10px;border:1.5px solid ${i?B:P};background:${i?S:P+'40'};font-size:11px;color:${i?T2:W}`)}).join('')},
+{name:'Learn settings tiles',where:'Learn settings menu',spec:'Radius 14, light grey fill, no visible border, 14 padding. On: purple 18% with purple border.',
+ sw:x('<b>Translation</b><span style="font-size:12px;color:#A0A0B8">On</span>',`flex-direction:column;align-items:flex-start;gap:4px;padding:14px;border-radius:14px;background:rgba(108,92,231,.18);border:1px solid ${P};font-size:14px`)+x('<b>IPA</b><span style="font-size:12px;color:#A0A0B8">Off</span>',`flex-direction:column;align-items:flex-start;gap:4px;padding:14px;border-radius:14px;background:${SL};border:1px solid transparent;font-size:14px`)},
+{name:'Write word tiles',where:'Write mode word bank',spec:'Radius 10, light grey fill and grey border. On: purple 15% with purple border. Used: 25% opacity.',
+ sw:x('Liebe',`padding:6px 10px;border-radius:10px;background:rgba(108,92,231,.15);border:1px solid ${P};font-size:14px`)+x('Herz',`padding:6px 10px;border-radius:10px;background:${SL};border:1px solid ${B};font-size:14px`)+x('dich',`padding:6px 10px;border-radius:10px;background:${SL};border:1px solid ${B};font-size:14px;opacity:.25`)},
+{name:'Quiz answer options',where:'Word quiz',spec:'Radius 10, grey border. Picked: 2pt purple border with purple 18%. Right: green 12%.',
+ sw:x('love',`padding:9px 11px;border-radius:10px;border:2px solid ${P};background:rgba(108,92,231,.18);font-size:14px`)+x('heart',`padding:10px 12px;border-radius:10px;border:1px solid ${B};background:${S};font-size:14px`)+x('night',`padding:10px 12px;border-radius:10px;border:1px solid ${G};background:rgba(0,184,148,.12);font-size:14px`)}
+],
+sug:{title:'Suggestion: radius 12, 1pt border, purple 18% when picked',body:'One tint value (18%) for every picked tile, card and chip-like box. Quiz answers keep green and red for right and wrong.',card:1,
+ sw:['📖 Meaning','👂 Listening'].map((t,i)=>{const[a,b]=t.split(' ');return x(`<span>${a}</span><span>${b}</span>`,`flex-direction:column;gap:2px;padding:8px 14px;border-radius:12px;border:1px solid ${i?B:P};background:${i?S:'rgba(108,92,231,.18)'};font-size:12px;color:${i?T2:W}`)}).join('')},
+now:'4'},
+
+{id:'icons',short:'Icon buttons',title:'Icon buttons: bare, boxed, outlined and round',
+lede:'Buttons that are only an icon.',
+v:[
+{name:'IconButton',where:'Shared component (headers, toolbars)',spec:'44 square, radius 12, no fill. Selected: purple 9% fill.',sw:x('☰',`width:44px;height:44px;justify-content:center;border-radius:12px;color:${TM};font-size:20px`)+x('★',`width:44px;height:44px;justify-content:center;border-radius:12px;background:${P}18;color:${P};font-size:20px`)},
+{name:'Boxed',where:'Editor header icons',spec:'8 padding, grey fill, radius 10.',sw:x('⌕',`padding:8px;border-radius:10px;background:${S};font-size:18px`)},
+{name:'Round',where:'Review history, Line quiz steps',spec:'32 circle, light grey fill.',sw:x('⟲',`width:32px;height:32px;justify-content:center;border-radius:16px;background:${SL}`)+x('›',`width:32px;height:32px;justify-content:center;border-radius:16px;background:${SL}`)},
+{name:'Small outlined',where:'Learn line steppers, Words select',spec:'26 to 32 square, radius 8 to 10, grey outline.',sw:x('‹',`width:26px;height:26px;justify-content:center;border-radius:8px;border:1px solid ${B};background:${BG}`)+x('✓',`width:32px;height:32px;justify-content:center;border-radius:10px;border:1px solid ${B};background:${S}`)},
+{name:'Bare small',where:'Word card tools, line hover actions, close and back buttons',spec:'No box, 4 to 6 padding.',sw:x('✎',`padding:6px;color:${T2}`)+x('✕',`padding:6px;color:${T2}`)}
+],
+sug:{title:'Suggestion: two kinds',body:'Bare 44 square (IconButton) in headers and toolbars. Round 32 with light grey fill inside rows and cards. Small outlined and boxed ones move to the round style.',
+ sw:x('☰',`width:44px;height:44px;justify-content:center;border-radius:12px;color:${T2};font-size:20px`)+x('⟲',`width:32px;height:32px;justify-content:center;border-radius:16px;background:${SL}`)},
+now:'5'},
+
+{id:'badges',short:'Badges',title:'Counts and status badges: radius 6, 8, 10 or 12',
+lede:'Small non-tappable labels.',
+v:[
+{name:'Language count',where:'Songs language chips',spec:'Radius 10, grey fill, text 12 semibold muted. On a selected chip: white 30%.',sw:cnt('24',`background:${B};color:${TM};border-radius:10px;padding:2px 6px;font-size:12px;font-weight:600`)+cnt('12',`background:rgba(255,255,255,.3);border-radius:10px;padding:2px 6px;font-size:12px;font-weight:600`)},
+{name:'Tab count',where:'TabSwitch badges (quiz counts)',spec:'Radius 8, light purple 18%, text 11 bold light purple. On a selected tab: white 22%.',sw:cnt('12',`background:rgba(162,155,254,.18);color:${PL};border-radius:8px;padding:0 4px;min-width:18px;justify-content:center;font-size:11px;font-weight:700`)},
+{name:'Status pills',where:'Saved, language code, CEFR level',spec:'Radius 10. Saved: green 15%. Language: grey fill. CEFR: purple outline and 18% fill.',sw:x('✓ Saved',`padding:2px 8px;border-radius:10px;background:${G}26;color:${G};font-size:12px;font-weight:700`)+x('🇩🇪 DE',`padding:2px 7px;border-radius:10px;background:${S};color:${T2};font-size:11px;font-weight:700`)+x('B1',`padding:2px 8px;border-radius:10px;border:1px solid ${P};background:rgba(108,92,231,.18);font-size:12px;font-weight:700`)},
+{name:'Score chips',where:'Review progress, Write points, Word quiz gains',spec:'Radius 8, green 15% (red when lost, grey when none), text 12 bold.',sw:x('+12',`padding:2px 6px;border-radius:8px;background:rgba(0,184,148,.15);color:${G};font-size:12px;font-weight:700`)+x('−4',`padding:2px 6px;border-radius:8px;background:rgba(255,107,107,.15);color:${R};font-size:12px;font-weight:700`)},
+{name:'Level pills',where:'Word card, Vocab test, Review level chip',spec:'Radius 6 to 8. Word card: light grey. Vocab test: solid purple. Review: solid level colour with dark 10pt extra-bold text.',sw:x('Seen',`padding:2px 7px;border-radius:8px;background:${SL};font-size:12px`)+x('A2',`padding:2px 8px;border-radius:8px;background:${P};font-size:12px`)+x('KNOWN',`padding:3px 7px;border-radius:6px;background:${G};color:${BG};font-size:10px;font-weight:800`)},
+{name:'Verdict pills',where:'Review answers (right, close, wrong)',spec:'Radius 12, tinted green, yellow or red.',sw:x('✓ Right',`padding:2px 9px 2px 6px;border-radius:12px;background:rgba(0,184,148,.16);color:${G};font-size:12px`)+x('≈ Close',`padding:2px 9px 2px 6px;border-radius:12px;background:rgba(253,203,110,.16);color:${Y};font-size:12px`)}
+],
+sug:{title:'Suggestion: radius 8, tinted fill, no border, text 11 or 12 bold',body:'Counts use the tab-count look (B) everywhere. Status, score, level and verdict pills share radius 8 and a 15% tint of their colour. Solid fills are kept for selected things only.',
+ sw:cnt('12',`background:rgba(162,155,254,.18);color:${PL};border-radius:8px;padding:1px 5px;font-size:11px;font-weight:700`)+x('✓ Saved',`padding:2px 8px;border-radius:8px;background:${G}26;color:${G};font-size:12px;font-weight:700`)+x('B1',`padding:2px 8px;border-radius:8px;background:rgba(108,92,231,.18);color:${PL};font-size:12px;font-weight:700`)+x('+12',`padding:2px 6px;border-radius:8px;background:rgba(0,184,148,.15);color:${G};font-size:12px;font-weight:700`)},
+now:'9'},
+
+{id:'labels',short:'Section labels',title:'Section labels: 6 small-caps styles',
+lede:'Uppercase labels above a group, like SKILLS and PRIORITIZE MOST.',
+v:[
+{name:'Review setup',where:'Review (Skills, Prioritize most)',spec:'11 bold, spacing 1, muted grey.',card:1,sw:x('PRIORITIZE MOST',`font-size:11px;font-weight:700;letter-spacing:1px;color:${TM}`)},
+{name:'Learn settings',where:'Learn settings menu',spec:'12 semibold, spacing 0.6, light grey.',sw:x('DISPLAY',`font-size:12px;font-weight:600;letter-spacing:.6px;color:${T2}`)},
+{name:'Settings rows',where:'Anki export, Data transfer, Word Details context',spec:'11 or 12 medium, spacing 0.5, muted grey.',sw:x('EXPORT',`font-size:11px;font-weight:500;letter-spacing:.5px;color:${TM}`)},
+{name:'Lists',where:'Review history days, Unsaved contexts, Word sense suggestions',spec:'11 or 12, spacing 0.6, muted grey (bold in history).',sw:x('TODAY',`font-size:12px;font-weight:700;letter-spacing:.6px;color:${TM}`)},
+{name:'Write mode',where:'Write mode',spec:'11.5 bold, spacing 0.7, light grey.',sw:x('YOUR LINE',`font-size:11.5px;font-weight:700;letter-spacing:.7px;color:${T2}`)}
+],
+sug:{title:'Suggestion: 11 bold, spacing 0.8, muted grey',body:'One label style for every group heading.',sw:x('PRIORITIZE MOST',`font-size:11px;font-weight:700;letter-spacing:.8px;color:${TM}`)},
+now:'6'},
+
+{id:'cards',short:'Cards',title:'Cards: radius 12, 14 or 16',
+lede:'Boxes that hold content.',
+v:[
+{name:'Radius 14 with border',where:'Word card, Song card, Settings, Word frequency, Vocab test, Dictation',spec:'Grey fill, 1pt border, 14 to 16 padding.',sw:x('Word card',`padding:16px;border-radius:14px;background:${S};border:1px solid ${B};width:160px`)},
+{name:'Radius 12 with border',where:'CEFR level, Review history, Word of the day',spec:'Grey fill, 1pt border.',sw:x('History card',`padding:14px;border-radius:12px;background:${S};border:1px solid ${B};width:160px`)},
+{name:'Radius 16 with border',where:'Review card, Line quiz, dialogs, Write score',spec:'Grey fill, 1pt border.',sw:x('Review card',`padding:16px;border-radius:16px;background:${S};border:1px solid ${B};width:160px`)},
+{name:'Nested, no border',where:'Review setup groups (your third screenshot)',spec:'Radius 12, light grey fill, no border.',sw:x('Skills group',`padding:12px;border-radius:12px;background:${SL};width:160px`)},
+{name:'Dashed',where:'Unsaved contexts',spec:'Radius 14, 1.5pt dashed border, see-through fill.',sw:x('Unsaved',`padding:14px;border-radius:14px;border:1.5px dashed #4a4a6a;background:rgba(26,26,46,.35);width:160px`)}
+],
+sug:{title:'Suggestion: 14 for cards, 16 for dialogs, 12 for groups inside a card',body:'The dashed card stays, as it means "not saved yet", like the dashed add buttons.',sw:x('Card 14',`padding:16px;border-radius:14px;background:${S};border:1px solid ${B}`)+x('Dialog 16',`padding:16px;border-radius:16px;background:${S};border:1px solid ${B}`)+x('Group 12',`padding:12px;border-radius:12px;background:${SL}`)},
+now:'5'},
+
+{id:'states',short:'Pressed and off',title:'Pressed and disabled: 5 opacities each',
+lede:'Disabled things fade to 35%, 40%, 45%, 50% or 60%. Pressed things fade to 20% (the default for most buttons), 60%, 72% or 80%.',
+v:[
+{name:'Disabled',where:'Across the app',spec:'0.35 (TabSwitch, steppers), 0.4 (theme, Save), 0.45 (IconButton, quiz), 0.5 (Anki, Spotify, dialogs), 0.6 (Updates, Write).',sw:[.35,.4,.45,.5,.6].map(o=>x(o,`padding:8px 12px;border-radius:12px;background:${P};opacity:${o};font-size:13px`)).join('')},
+{name:'Pressed',where:'Across the app',spec:'Most buttons use the default 0.2. Chips and IconButton use 0.72, steppers 0.6, dialog buttons 0.8.',sw:[.2,.6,.72,.8].map(o=>x(o,`padding:8px 12px;border-radius:12px;background:${P};opacity:${o};font-size:13px`)).join('')}
+],
+sug:{title:'Suggestion: 0.4 when disabled, 0.72 when pressed',body:'0.4 is the theme value. 0.72 keeps the label readable while it is pressed.',sw:x('Off',`padding:8px 12px;border-radius:12px;background:${P};opacity:.4;font-size:13px`)+x('Pressed',`padding:8px 12px;border-radius:12px;background:${P};opacity:.72;font-size:13px`)},
+now:'5 + 4'}
+];
+
+document.getElementById('nav').innerHTML=kinds.map(k=>`<a href="#${k.id}">${k.short}</a>`).join('')+'<a href="#summary">Summary</a>';
+const L='ABCDEFGHIJKLMNOP';
+document.getElementById('kinds').innerHTML=kinds.map(k=>`<section id="${k.id}"><h2>${k.title}</h2><p class="lede">${k.lede}</p>${k.v.map((v,i)=>`<div class="v"><div class="k">${L[i]}</div><div class="sw${v.card?' card':''}">${v.sw}</div><div><span class="n">${v.name}</span> <span class="w">· ${v.where}</span></div><div class="spec">${v.spec}</div></div>`).join('')}<div class="sug"><h3>${k.sug.title}</h3><div class="sw${k.sug.card?' card':''}">${k.sug.sw}</div><p>${k.sug.body}</p></div></section>`).join('');
+document.getElementById('sumrows').innerHTML=kinds.map(k=>`<tr><td><a style="color:#A29BFE" href="#${k.id}">${k.short}</a></td><td>${k.sug.title.replace(/^Suggestion: /,'')}</td><td>${k.now}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

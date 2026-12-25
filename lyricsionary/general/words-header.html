@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saved Words header options</title>
+
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#A29BFE}a:hover{color:#ffffff}
+</style>
+</helmet>
+<div style="width: 1240px; height: 560px; box-sizing: border-box; padding: 40px; background: #08080F; font-family: 'Google Sans', 'Product Sans', system-ui, sans-serif; color: #FFFFFF; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px">
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 20px; font-weight: 700">A · Left-aligned title</div>
+<div style="font-size: 14px; color: #A0A0B8; line-height: 1.45">Standard Android app bar. Title grows from the left and gets the space the icons don't use. Smallest code change.</div>
+<div style="background: #0F0F1A; border: 1px solid #2D2D44; border-radius: 24px; padding: 32px 16px 20px; display: flex; flex-direction: column; gap: 14px; height: 300px; box-sizing: border-box">
+<div style="display: flex; align-items: center; gap: 8px">
+<h2 style="margin: 0; flex: 1; font-size: 26px; font-weight: 700">Saved Words</h2>
+<button aria-label="Open word search" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6C6C80" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><line x1="15.5" y1="15.5" x2="20.5" y2="20.5"></line></svg></button>
+<button aria-label="Show top words" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6C6C80" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="14" width="3" height="7" rx="1"></rect><rect x="8.5" y="9" width="3" height="12" rx="1"></rect><rect x="13.5" y="5" width="3" height="16" rx="1"></rect><rect x="18.5" y="3" width="3" height="18" rx="1"></rect></svg></button>
+<button aria-label="Show language filters" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; display: flex; align-items: center; justify-content: center; color: #6C6C80; font-size: 15px; font-weight: 700; font-family: inherit">文A</button>
+</div>
+<div style="background: #1A1A2E; border: 1px solid #2D2D44; border-radius: 16px; height: 72px"></div>
+<div style="background: #1A1A2E; border: 1px solid #2D2D44; border-radius: 16px; height: 72px"></div>
+</div>
+<div style="font-size: 13px; color: #A0A0B8; line-height: 1.45">Differs from Songs, which keeps a centered title.</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 20px; font-weight: 700">B · Saved / Top switch, centered</div>
+<div style="font-size: 14px; color: #A0A0B8; line-height: 1.45">The title becomes a two-way switch, which replaces the chart icon. Search on the left and languages on the right keep it symmetric, like Songs.</div>
+<div style="background: #0F0F1A; border: 1px solid #2D2D44; border-radius: 24px; padding: 32px 16px 20px; display: flex; flex-direction: column; gap: 14px; height: 300px; box-sizing: border-box">
+<div style="display: flex; align-items: center; gap: 8px">
+<button aria-label="Open word search" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6C6C80" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><line x1="15.5" y1="15.5" x2="20.5" y2="20.5"></line></svg></button>
+<div style="flex: 1; display: flex; justify-content: center">
+<div role="tablist" style="display: flex; background: #1A1A2E; border: 1px solid #2D2D44; border-radius: 14px; padding: 3px">
+<button role="tab" aria-selected="true" style="border: 0; border-radius: 11px; padding: 8px 16px; background: #6C5CE7; color: #FFFFFF; font-size: 17px; font-weight: 700; font-family: inherit">Saved</button>
+<button role="tab" aria-selected="false" style="border: 0; border-radius: 11px; padding: 8px 16px; background: transparent; color: #A0A0B8; font-size: 17px; font-weight: 700; font-family: inherit">Top</button>
+</div>
+</div>
+<button aria-label="Show language filters" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; display: flex; align-items: center; justify-content: center; color: #6C6C80; font-size: 15px; font-weight: 700; font-family: inherit">文A</button>
+</div>
+<div style="background: #1A1A2E; border: 1px solid #2D2D44; border-radius: 16px; height: 72px"></div>
+<div style="background: #1A1A2E; border: 1px solid #2D2D44; border-radius: 16px; height: 72px"></div>
+</div>
+<div style="font-size: 13px; color: #A0A0B8; line-height: 1.45">Search open: the field takes the switch's place, close on the left.</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 20px; font-weight: 700">C · Title row + toolbar row</div>
+<div style="font-size: 14px; color: #A0A0B8; line-height: 1.45">Big centered title on its own line, controls in a row under it. Nothing can ever collide, but it costs about 50px of list height.</div>
+<div style="background: #0F0F1A; border: 1px solid #2D2D44; border-radius: 24px; padding: 32px 16px 20px; display: flex; flex-direction: column; gap: 10px; height: 300px; box-sizing: border-box">
+<h2 style="margin: 0; text-align: center; font-size: 26px; font-weight: 700">Saved Words</h2>
+<div style="display: flex; align-items: center; gap: 8px">
+<div role="tablist" style="display: flex; background: #1A1A2E; border: 1px solid #2D2D44; border-radius: 12px; padding: 3px">
+<button role="tab" aria-selected="true" style="border: 0; border-radius: 9px; padding: 6px 14px; background: #6C5CE7; color: #FFFFFF; font-size: 14px; font-weight: 700; font-family: inherit">Saved</button>
+<button role="tab" aria-selected="false" style="border: 0; border-radius: 9px; padding: 6px 14px; background: transparent; color: #A0A0B8; font-size: 14px; font-weight: 700; font-family: inherit">Top</button>
+</div>
+<div style="flex: 1"></div>
+<button aria-label="Open word search" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6C6C80" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><line x1="15.5" y1="15.5" x2="20.5" y2="20.5"></line></svg></button>
+<button aria-label="Show language filters" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; display: flex; align-items: center; justify-content: center; color: #6C6C80; font-size: 15px; font-weight: 700; font-family: inherit">文A</button>
+</div>
+<div style="background: #1A1A2E; border: 1px solid #2D2D44; border-radius: 16px; height: 72px"></div>
+<div style="background: #1A1A2E; border: 1px solid #2D2D44; border-radius: 16px; height: 50px"></div>
+</div>
+<div style="font-size: 13px; color: #A0A0B8; line-height: 1.45">Title could also switch to "Top Words" as it does today.</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1240,"height":560}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Word Details quick switch</title>
+<meta name="claude:search" content="A mockup of a button in the Word Details header that opens a small popover to switch where Word Details opens: Left, Popover or Right side. Dark theme, clickable.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;background:#0F0F1A;color:#fff;font:14px system-ui,sans-serif;padding:24px 12px}
+.wrap{max-width:420px;margin:0 auto}
+p{color:#A0A0B8;line-height:1.5}
+.card{background:#0F0F1A;border:1px solid #2D2D44;border-radius:12px;min-height:330px}
+.head{display:flex;align-items:center;gap:2px;background:#1A1A2E;padding:12px 8px;border-radius:12px 12px 0 0;position:relative}
+.title{flex:1;font-size:20px;font-weight:700;padding-left:6px}
+button{background:none;border:0;color:#A0A0B8;font:inherit;cursor:pointer}
+.ic{width:34px;height:34px;display:grid;place-items:center;border-radius:17px;padding:0}
+.ic:hover,.ic.open{background:#25253D;color:#fff}
+.danger{color:#FF6B6B}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pop{position:absolute;top:52px;right:8px;background:#1A1A2E;border:1px solid #2D2D44;border-radius:12px;padding:10px;box-shadow:0 8px 24px #0009;display:flex;flex-direction:column;gap:6px;min-width:170px}
+.pop[hidden]{display:none}
+.pop b{font-size:11px;letter-spacing:1px;color:#6C6C80;text-transform:uppercase}
+.chip{display:flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid #2D2D44;border-radius:999px;font-weight:600;white-space:nowrap}
+.chip.on{background:#6C5CE7;border-color:#6C5CE7;color:#fff}
+.body{padding:16px;color:#6C6C80}
+</style></head><body><div class="wrap">
+<p>New button (first of the icons) shows where Word Details opens now. Tap it for the 3 options. It appears only in Book on a wide web screen, the only place the setting applies.</p>
+<div class="card"><div class="head">
+<button class="ic" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="title">Haus</div>
+<button class="ic open" id="btn" aria-label="Where Word Details opens" title="Where Word Details opens"></button>
+<button class="ic" aria-label="Open in new tab"><svg viewBox="0 0 24 24"><path d="M11 5H5v14h14v-6M14 4h6v6M20 4l-9 9"/></svg></button>
+<button class="ic" aria-label="Copy word"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 4H6a2 2 0 0 0-2 2v10"/></svg></button>
+<button class="ic" aria-label="Ignore"><svg viewBox="0 0 24 24"><path d="M3 12s3-6 9-6 9 6 9 6-3 6-9 6-9-6-9-6zM4 4l16 16"/></svg></button>
+<button class="ic danger" aria-label="Unsave word"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button>
+<div class="pop" id="pop"><b>Word Details opens</b></div>
+</div><div class="body">Meanings, IPA and examples stay as they are.</div></div>
+</div>
+<script>
+const I={left:'<circle cx="12" cy="12" r="9"/><path d="M16 12H8m3-3-3 3 3 3"/>',popover:'<path d="M4 5h16v11H11l-4 4v-4H4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/>',right:'<circle cx="12" cy="12" r="9"/><path d="M8 12h8m-3-3 3 3-3 3"/>'};
+const svg=k=>'<svg viewBox="0 0 24 24">'+I[k]+'</svg>';
+const btn=document.getElementById('btn'),pop=document.getElementById('pop');let on='right';
+function draw(){btn.innerHTML=svg(on);pop.querySelectorAll('.chip').forEach(c=>c.remove());
+for(const [k,l] of [['left','Left'],['popover','Popover'],['right','Right side']]){const b=document.createElement('button');b.className='chip'+(k===on?' on':'');b.innerHTML=svg(k)+l;b.onclick=e=>{e.stopPropagation();on=k;toggle(false);draw()};pop.append(b)}}
+function toggle(v){pop.hidden=!v;btn.classList.toggle('open',v)}
+btn.onclick=e=>{e.stopPropagation();toggle(pop.hidden)};
+pop.onclick=e=>e.stopPropagation();document.onclick=()=>toggle(false);
+draw();
+</script></body></html>

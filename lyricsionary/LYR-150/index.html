@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Back to review on Words</title>
+<meta name="claude:search" content="Phone mockups of a dark vocabulary app's word list with a floating button to return to a review quiz, in three placements: bottom pill, top pill, and a bottom strip with progress.">
+<style>
+:root{--bg:#0F0F1A;--sf:#1A1A2E;--sl:#25253D;--bd:#2D2D44;--tx:#fff;--t2:#A0A0B8;--tm:#6C6C80;--p:#6C5CE7;--pl:#A29BFE}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#07070d;color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:30px;line-height:1.15;margin:0 0 6px}
+.lead{color:var(--t2);max-width:72ch;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;align-items:start}
+figure{margin:0}figcaption{margin-top:10px;color:var(--t2);font-size:14px}figcaption b{color:var(--tx)}
+h2{font-size:18px;margin:0 0 10px}
+.rec{font-size:12px;background:var(--p);color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+.phone{position:relative;width:100%;max-width:360px;height:660px;background:var(--bg);border:1px solid var(--bd);border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
+.status{height:26px;flex:none}
+.tabs{display:flex;gap:6px;justify-content:center;padding:6px 14px 8px}
+.tab{padding:6px 12px;border-radius:999px;background:var(--sf);color:var(--t2);font-size:13px}.tab.on{background:var(--p);color:#fff}
+.modes{display:flex;gap:16px;justify-content:center;padding:4px 16px 8px;font-size:13px;color:var(--tm)}.modes .on{color:var(--pl);border-bottom:2px solid var(--pl);padding-bottom:4px}
+.filt{display:flex;justify-content:space-between;align-items:center;padding:8px 16px;border-bottom:1px solid var(--bd);font-size:13px;color:var(--t2)}
+.box{display:inline-block;width:15px;height:15px;border:1.5px solid var(--tm);border-radius:4px;vertical-align:-3px;margin-right:6px}
+.sort{color:var(--pl)}
+.list{flex:1;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--bd)}
+.row .n{width:22px;color:var(--tm);font-size:14px}
+.row .w{flex:1}.row .w div:first-child{font-size:19px}.row .w div:last-child{color:var(--t2);font-size:13px}
+.row .c{color:var(--pl);font-size:17px}
+.row.hl{background:rgba(108,92,231,.16);box-shadow:inset 3px 0 0 var(--p)}
+.tabbar{flex:none;display:flex;justify-content:space-around;padding:8px 0 6px;background:var(--sf);border-top:1px solid var(--bd);font-size:11px;color:var(--tm)}
+.tabbar span{display:flex;flex-direction:column;align-items:center;gap:2px}.tabbar .on{color:var(--pl)}
+.navbar{flex:none;height:30px;display:flex;justify-content:center;align-items:center;background:#000}.navbar i{width:90px;height:4px;border-radius:4px;background:#777}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--p);color:#fff;border-radius:18px;padding:8px 14px;font-weight:600;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.45);white-space:nowrap}
+.pill .x{display:inline-flex;margin-left:4px;padding-left:8px;border-left:1px solid rgba(255,255,255,.3)}
+.float{position:absolute;left:0;right:0;display:flex;justify-content:center;pointer-events:none}
+.strip{position:absolute;left:10px;right:10px;display:flex;align-items:center;gap:10px;background:var(--sl);border:1px solid var(--bd);border-radius:16px;padding:10px 12px;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+.strip .info{flex:1}.strip .t{font-size:14px;font-weight:600}.strip .s{font-size:12px;color:var(--t2)}
+.bar{height:4px;border-radius:4px;background:var(--bd);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;width:40%;background:linear-gradient(90deg,var(--p),var(--pl))}
+.toast{position:absolute;left:20px;right:20px;background:var(--sl);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;font-size:13px;display:flex;justify-content:space-between}
+.toast b{color:var(--pl)}
+.notes{margin-top:32px;background:var(--sf);border-radius:16px;padding:18px 20px;max-width:900px}
+.notes li{margin:6px 0;color:var(--t2)}.notes b{color:var(--tx)}
+</style></head><body><main>
+<h1>Words › Top: a button back to the review</h1>
+<p class="lead">You answer a quiz, tap <b>Top #46 seen</b>, and Words › Top opens on that word. A <b>Back to review</b> strip now sits over the list and takes you back to Learn's Quiz mode with the answered quiz as you left it. <b>Revised:</b> option C, a strip above the tab bar with the review and its progress, with just the word you answered under it.</p>
+<div class="grid" id="grid"></div>
+<div class="notes"><h2>How it behaves</h2><ul>
+<li>Shows only when Words was opened from a <b>Top #n</b> pill while a review is going. Opening Words any other way shows nothing.</li>
+<li>Tapping it goes back to Learn's Quiz mode on the same answered quiz.</li>
+<li>It stays while you scroll, switch Common / Seen / Missed or open a word's details, so you can look around first.</li>
+<li>The <b>×</b> hides it; finishing or closing the review hides it too. Leaving Words by the tab bar keeps the review in Learn as today.</li>
+<li>Undo toasts (Marked 100%, Ignored) stack <b>above</b> the strip, never under it.</li>
+<li>The long-press menu from <a style="color:var(--pl)" href="https://linear.app/dleanjeans/issue/LYR-149">LYR-149</a> opens over everything, so the strip sits under its dimmed backdrop while the menu is open.</li>
+<li>The strip keeps clear of the tab bar and the Android navigation bar (safe-area bottom inset). On wide web the strip sits over the list, not the Word Details panel.</li>
+</ul></div>
+</main>
+<script>
+{
+const rows=[[44,'avec','#fff','14 songs · 21 lines',34],[45,'y','#00B894','13 songs · 19 lines',31],[46,'veux','#A3E635','12 songs · 18 lines',29],[47,'cœur','#00B894','11 songs · 17 lines',27],[48,'était','#fff','9 songs · 16 lines',25],[49,'jamais','#FF6B6B','8 songs · 14 lines',23],[50,'nuit','#fff','7 songs · 12 lines',20]];
+const ic=(d,s=16,c='#fff')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const undo=ic('<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>');
+const x=ic('<path d="M18 6L6 18M6 6l12 12"/>',14);
+const xg=ic('<path d="M18 6L6 18M6 6l12 12"/>',16,'#A0A0B8');
+const tb=[['Editor','<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'],['Web','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'],['Learn','<path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c3 2 9 2 12 0V9"/>'],['Songs','<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'],['Words','<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/>']];
+const tabbar=`<div class="tabbar">${tb.map(([n,d])=>`<span class="${n==='Words'?'on':''}">${ic(d,20,n==='Words'?'#A29BFE':'#6C6C80')}${n}</span>`).join('')}</div>`;
+const list=`<div class="list">${rows.map(([n,w,c,m,k])=>`<div class="row${w==='veux'?' hl':''}"><span class="n">${n}</span><div class="w"><div style="color:${c}">${w}</div><div>${m}</div></div><span class="c">×${k}</span></div>`).join('')}</div>`;
+const head=`<div class="status"></div><div class="tabs"><span class="tab">Saved</span><span class="tab on">Top</span><span class="tab">Unsaved</span></div><div class="modes"><span>Common</span><span class="on">Seen</span><span>Missed</span></div><div class="filt"><span><i class="box"></i>Not saved only · 640</span><span class="sort">⇅ Appearances</span></div>`;
+const phone=o=>`<div class="phone">${head}${list}${tabbar}<div class="navbar"><i></i></div>${o}</div>`;
+const pill=`<span class="pill">${undo}Back to review<span class="x">${x}</span></span>`;
+// tab bar ~52px + navbar 30px = 82px from the bottom
+const A=`<div class="float" style="bottom:96px"><span style="pointer-events:auto">${pill}</span></div>`;
+const Atoast=A+`<div class="toast" style="bottom:144px"><span>Marked <b>veux</b> 100%</span><b>Undo</b></div>`;
+const B=`<div class="float" style="top:34px"><span style="pointer-events:auto">${pill}</span></div>`;
+const C=`<div class="strip" style="bottom:94px"><div class="info"><div class="t">Reviewing French · 4 of 10</div><div class="s">Answered <span style="color:#A3E635">veux</span></div><div class="bar"><i></i></div></div><span class="pill" style="box-shadow:none;padding:8px 12px">${undo}Back</span>${xg}</div>`;
+const Ctoast=C+`<div class="toast" style="bottom:170px"><span>Marked <b>veux</b> 100%</span><b>Undo</b></div>`;
+const figsOld=[
+['A · Bottom pill','rec','Floats just above the tab bar, centred, where the thumb already is. Short and out of the way of the list header. With an Undo toast, the toast sits above it (second phone).',phone(A)+'<div style="height:14px"></div>'+phone(Atoast)],
+['B · Top pill','','The exact spot and look of today\'s <b>Back to quiz</b> pill, so both read as one thing. It covers the Saved | Top | Unsaved switch while shown, so you\'d tap × to change views.',phone(B)],
+['C · Bottom strip with progress','','A wider card above the tab bar that also says which review and how far along (4 of 10, word you just answered). More context, but it hides about one row of the list.',phone(C)]];
+const figs=[['C · Bottom strip','','Above the tab bar: which review, how far along, and the word you just answered. <b>Back</b> returns to the quiz; × hides the strip.',phone(C)],['C · With an Undo toast','','A toast from Mark 100% or Ignore stacks above the strip.',phone(Ctoast)]];
+document.getElementById('grid').innerHTML=figs.map(([t,r,c,p])=>`<figure><h2>${t}${r?'<span class="rec">Recommended</span>':''}</h2>${p}<figcaption>${c}</figcaption></figure>`).join('');
+}
+</script></body></html>

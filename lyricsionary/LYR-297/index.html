@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Type the word quiz mockup</title>
+<meta name="claude:search" content="Phone mockup of a vocabulary quiz card that shows a word's meaning and asks to type the word. It shows the question, the hint and the answered result, in a dark theme.">
+<style>
+body{margin:0;background:#07070d;color:#fff;font:14px/1.4 "Google Sans",system-ui,sans-serif;padding:16px}
+h1{font-size:17px;margin:0 0 4px}.sub{color:#A0A0B8;margin:0 0 16px}
+.row{display:flex;flex-wrap:wrap;gap:24px}
+.col{width:340px;max-width:100%}
+h2{font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:#6C6C80;margin:0 0 8px}
+.phone{background:#0F0F1A;border:1px solid #2D2D44;border-radius:28px;padding:18px 14px}
+.card{background:#1A1A2E;border:1px solid #2D2D44;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;gap:8px;align-items:center;color:#A0A0B8}
+.flag{background:#1A1A2E;border:1px solid #2D2D44;border-radius:8px;padding:2px 6px;color:#fff;font-size:12px}
+.meaning{font-size:22px;font-weight:700;text-align:center;padding:14px 0}
+.inrow{display:flex;gap:8px}
+input{flex:1;min-width:0;background:#0F0F1A;border:1px solid #2D2D44;border-radius:12px;color:#fff;font:inherit;font-size:16px;padding:11px 14px}
+input.ok{border-color:#00B894;background:rgba(0,184,148,.12)}
+.btn{background:#6C5CE7;border:0;border-radius:12px;color:#fff;font:600 14px inherit;padding:0 16px}
+.keys{display:flex;flex-wrap:wrap;gap:6px}.keys span{border:1px solid #2D2D44;border-radius:8px;padding:5px 11px}
+.hint{align-self:center;border:1px solid #6C5CE7;border-radius:12px;color:#A29BFE;font-weight:600;padding:6px 14px}
+.give{text-align:center;color:#A0A0B8;text-decoration:underline}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.opts div{border:1px solid #2D2D44;border-radius:12px;padding:10px 12px;background:#0F0F1A}
+.res{font-weight:700;color:#00B894}
+.skill{display:flex;justify-content:space-between;color:#A0A0B8;font-size:13px}
+.bar{height:6px;border-radius:3px;background:#25253D}.bar i{display:block;height:100%;border-radius:3px;background:#A3E635}
+.pill{display:inline-block;border:1px solid #2D2D44;border-radius:8px;padding:3px 9px;margin-right:6px}
+.line{color:#A0A0B8}
+</style>
+</head>
+<body>
+<h1>New quiz: Type the word</h1>
+<p class="sub">You see only the meaning and type the word. No lyric line.</p>
+<div class="row">
+<div class="col"><h2>1. Question</h2><div class="phone"><div class="card">
+<div class="top"><span class="flag">🇫🇷 French</span><span>Type the word that means</span></div>
+<div class="meaning">to leave, to go away</div>
+<div class="inrow"><input placeholder="Type the word"><button class="btn">Check</button></div>
+<div class="keys"><span>é</span><span>è</span><span>ê</span><span>à</span><span>ç</span><span>ù</span></div>
+<span class="hint">Hint</span>
+<div class="give">I don't remember</div>
+</div></div></div>
+<div class="col"><h2>2. After Hint (worth fewer points)</h2><div class="phone"><div class="card">
+<div class="top"><span class="flag">🇫🇷 French</span><span>Pick the word that means</span></div>
+<div class="meaning">to leave, to go away</div>
+<div class="opts"><div>porter</div><div>partir</div><div>parler</div><div>sortir</div></div>
+<div class="give">I don't remember</div>
+</div></div></div>
+<div class="col"><h2>3. Answered</h2><div class="phone"><div class="card">
+<div class="top"><span class="flag">🇫🇷 French</span><span>Type the word that means</span></div>
+<div class="meaning">to leave, to go away</div>
+<input class="ok" value="partir" readonly>
+<div class="res">Right!</div>
+<div><span class="pill">/paʁ.tiʁ/</span><span class="pill">▶ Play</span></div>
+<div class="line">"Je dois partir demain"</div>
+<div class="skill"><span>Writing</span><span>50 → 75/100 (+25)</span></div><div class="bar"><i style="width:75%"></i></div>
+<div class="skill"><span>Meaning</span><span>75 → 100/100 (+25)</span></div><div class="bar"><i style="width:100%"></i></div>
+<button class="btn" style="padding:12px">Next</button>
+</div></div></div>
+</div>
+</body>
+</html>

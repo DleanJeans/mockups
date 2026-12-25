@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reversed Write mode mockup</title>
+<meta name="claude:search" content="Phone mockups of a reversed Write mode for a language-learning app: paste foreign text found online, translate it into your own language, then see which foreign words you understood. Dark app screens side by side with notes and options to pick from.">
+<style>
+:root{--bg:#0F0F1A;--sf:#1A1A2E;--sl:#25253D;--bd:#2D2D44;--tx:#fff;--t2:#A0A0B8;--tm:#6C6C80;--red:#FF6B6B;--yel:#FDCB6E;--lime:#A3E635;--grn:#00B894;--pri:#6C5CE7;--pl:#A29BFE;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:#07070d;font:15px/1.5 Roboto,"Google Sans",Arial,sans-serif;color:var(--tx);padding:24px 16px}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:30px;line-height:1.1;margin-bottom:8px}
+h2{font-size:20px;margin:34px 0 6px}
+.lead{color:var(--t2);max-width:820px;margin-bottom:6px}
+.lead b{color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:26px;margin-top:14px}
+.col{width:360px;display:flex;flex-direction:column;gap:10px}
+.cap{font-weight:700}.cap small{display:block;min-height:57px;font-weight:400;color:var(--t2);font-size:13px;line-height:1.45;margin-top:3px}
+.rec{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--pri);border-radius:9px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.ph{width:360px;height:760px;background:var(--bg);border:1px solid var(--bd);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;font-size:14px}
+.stat{height:24px;flex:none}
+.hdr{padding:4px 14px 0;flex:none}
+.seg{display:inline-flex;background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:2px;height:32px}
+.seg span{display:flex;align-items:center;gap:5px;padding:0 10px;border-radius:13px;font-size:13px;font-weight:600;color:var(--t2)}
+.seg span.on{background:var(--pri);color:#fff}
+.ttl{font-size:17px;font-weight:700;margin-top:10px}.sub{font-size:13.5px;color:var(--t2)}
+.langs{display:flex;align-items:center;gap:8px;margin-top:9px;color:var(--t2)}
+.lp{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:1px solid var(--bd);border-radius:16px;font-size:13.5px;color:#fff}
+.lp.sw{width:34px;padding:0;justify-content:center;color:var(--pl);border-color:var(--pri)}
+.tabs{display:flex;margin-top:10px;border-bottom:1px solid var(--bd);flex:none}
+.tabs>span{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:9px 0 8px;font-weight:600;color:var(--t2);font-size:13.5px}
+.tabs>span.on{color:#fff;box-shadow:inset 0 -2px 0 var(--pri)}
+.n{font-size:11px;background:rgba(162,155,254,.18);color:var(--pl);border-radius:8px;padding:0 5px;line-height:16px}
+.body{flex:1;padding:10px 12px;display:flex;flex-direction:column;gap:10px;overflow:hidden;min-height:0}
+.box{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:7px}
+.box.f{border-color:var(--pri)}
+.lb{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--t2)}
+.lb .r{margin-left:auto;font-weight:500;letter-spacing:0;color:var(--grn);display:flex;gap:4px;align-items:center}
+.lb .h{margin-left:auto;font-weight:400;letter-spacing:0;color:var(--tm)}
+.inp{border:1px solid #fff3;border-radius:6px;padding:6px 8px;font-size:16px;min-height:52px}
+.ph-t{color:var(--tm)}
+.wild{font-size:16px;line-height:1.7}
+.w{border-radius:5px;padding:1px 2px}
+.s1{color:var(--red)}.s2{color:var(--yel)}.s3{color:var(--lime)}.s4{color:var(--grn)}.un{color:#fff;border-bottom:1px dashed #fff5}
+.g{background:rgba(0,184,148,.16);color:#5fe3c4}.m{background:rgba(255,107,107,.16);color:var(--red);border-bottom:1px dashed var(--red)}.c{background:rgba(253,203,110,.16);color:var(--yel)}
+.blur{filter:blur(5px);color:#ddd;font-size:15px}
+.hid{display:flex;align-items:center;gap:6px;color:var(--pl);font-size:13.5px;font-weight:600;margin-top:-26px;padding-left:90px}
+.src{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--t2);border:1px solid var(--bd);border-radius:12px;padding:2px 9px;align-self:flex-start}
+.btns{display:flex;gap:8px}
+.b{height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:15px}
+.b.p{flex:1;background:var(--pri);color:#fff}.b.o{border:1px solid var(--pri);color:var(--pl);padding:0 12px;font-weight:500}
+.b.dim{background:#3b3570;color:#aaa}
+.tip{font-size:12.5px;color:var(--t2);line-height:1.45}.lk{color:var(--pl);font-weight:600}
+.score{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:10px 12px}
+.sc{display:flex;align-items:center;gap:10px}.big{font-size:26px;font-weight:800;color:var(--grn)}
+.bar{flex:1;display:flex;height:6px;border-radius:3px;overflow:hidden;gap:2px}.bar i{display:block;height:100%}
+.leg{display:flex;gap:10px;font-size:12px;color:var(--t2);margin-top:4px;padding-left:2px}.leg b{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
+.note{background:rgba(0,184,148,.08);border:1px solid rgba(0,184,148,.4);border-radius:12px;padding:9px 11px;font-size:13px;display:flex;gap:8px}
+.foot{flex:none;border-top:1px solid var(--bd);padding:10px 12px;display:flex;gap:8px}
+.nav{height:56px;flex:none;border-top:1px solid var(--bd);background:var(--sf);display:flex}
+.nav span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10.5px;color:var(--tm);gap:2px}
+.nav span.on{color:var(--pl)}
+.sys{height:22px;flex:none;background:#000}
+.item{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.meta{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t2)}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--pl);border:1px solid var(--bd);border-radius:11px;padding:1px 8px}
+.sheet{margin-top:auto;background:var(--sf);border-top:1px solid var(--bd);border-radius:18px 18px 0 0;padding:14px;display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:10px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--bd)}
+.opt:last-child{border:0}
+.qa{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px;margin-top:12px}
+.q{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:14px}
+.q h3{font-size:15px;margin-bottom:6px}.q p,.q li{color:var(--t2);font-size:14px}.q ul{padding-left:18px}.q b{color:#fff}
+svg{width:1em;height:1em;flex:none;vertical-align:-2px}
+.dim2{opacity:.35}
+</style></head><body><div class="wrap">
+<h1>Reversed Write: translate what you find in the wild</h1>
+<p class="lead">Today Write goes <b>your language → German</b>. The reversed mode goes the other way: paste German you found online (a post, a comment, an article), write what you think it means in English, and DeepL's English stays hidden until you check. Afterwards the <b>German words light up</b> green for the ones you understood and red for the ones you missed, and you can save the missed ones with that sentence as their context.</p>
+<p class="lead">Sample German below is made up for the mock. v2: your pick, B's Translate tab with A's swap button. Scoring is still A (grade the German words), and the two extras in section 3 are still optional.</p>
+
+<h2>1. The flow</h2>
+<div class="row">
+ <div class="col"><div class="cap">Paste<small>Translate tab next to Write and Saved, or the swap button between the pills. The pills flip to German ⇄ English. Paste button fills the box from the clipboard; a long text is split into sentences.</small></div>
+  <div class="ph"><div class="stat"></div>
+   <div class="hdr"><div class="seg"><span><i data-i="music"></i>Song</span><span><i data-i="cube"></i>Quiz</span><span class="on"><i data-i="pen"></i>Write</span></div>
+    <div class="ttl">Translate from German</div><div class="sub">Today: 0 points</div>
+    <div class="langs"><span class="lp">🇩🇪 German <i data-i="down"></i></span><span class="lp sw"><i data-i="swap"></i></span><span class="lp">🇬🇧 English <i data-i="down"></i></span></div></div>
+   <div class="tabs"><span><i data-i="pen"></i>Write</span><span class="on"><i data-i="globe"></i>Translate</span><span><i data-i="mark"></i>Saved <span class="n">4</span></span></div>
+   <div class="body">
+    <div class="box f"><div class="lb">🇩🇪 FOUND IN THE WILD <span class="h">German text from anywhere</span></div>
+     <div class="inp ph-t">Paste a sentence or a paragraph in German</div>
+     <div class="btns"><span class="b o"><i data-i="paste"></i>Paste</span><span class="b o"><i data-i="link"></i>Add where it's from</span></div></div>
+    <div class="box"><div class="lb">🇬🇧 MY TRANSLATION</div><div class="inp ph-t">Then say it in English here</div></div>
+    <div class="tip">You translate it into English, DeepL does too and stays hidden until you check. Words you got right count toward their <b style="color:#fff">Meaning</b> skill.</div>
+   </div>
+   <div class="nav"><span><i data-i="pen"></i>Editor</span><span><i data-i="globe"></i>Web</span><span class="on"><i data-i="cap"></i>Learn</span><span><i data-i="music"></i>Songs</span><span><i data-i="book"></i>Words</span></div><div class="sys"></div></div></div>
+
+ <div class="col"><div class="cap">Translate<small>The German is drawn like a Learn line: saved words in their level colour, new words with a dashed line. Tap any word to look it up (it doesn't give the answer away, it's your own lookup). DeepL's English is blurred.</small></div>
+  <div class="ph"><div class="stat"></div>
+   <div class="hdr"><div class="seg"><span><i data-i="music"></i>Song</span><span><i data-i="cube"></i>Quiz</span><span class="on"><i data-i="pen"></i>Write</span></div>
+    <div class="ttl">Translate from German</div><div class="sub">Today: 0 points</div>
+    <div class="langs"><span class="lp">🇩🇪 German <i data-i="down"></i></span><span class="lp sw"><i data-i="swap"></i></span><span class="lp">🇬🇧 English <i data-i="down"></i></span></div></div>
+   <div class="tabs"><span><i data-i="pen"></i>Write</span><span class="on"><i data-i="globe"></i>Translate</span><span><i data-i="mark"></i>Saved <span class="n">4</span></span></div>
+   <div class="body">
+    <div class="box"><div class="lb">🇩🇪 FOUND IN THE WILD · SENTENCE 1 OF 2 <span class="h"><i data-i="close"></i></span></div>
+     <div class="wild"><span class="s4">Ich</span> <span class="s4">habe</span> <span class="s3">gestern</span> <span class="s2">den</span> <span class="s4">ganzen</span> <span class="s4">Tag</span> <span class="s4">im</span> <span class="un">Garten</span> <span class="s1">gearbeitet</span> <span class="s4">und</span> <span class="s4">bin</span> <span class="s3">jetzt</span> <span class="s2">völlig</span> <span class="un">erschöpft</span>.</div>
+     <span class="src"><i data-i="link"></i>reddit.com/r/de</span></div>
+    <div class="box"><div class="lb">🇬🇧 DEEPL <span class="r"><i data-i="ok"></i>ready</span></div>
+     <div class="blur">I worked in the garden all day yesterday and now</div><div class="hid"><i data-i="eye"></i>Hidden until you check</div></div>
+    <div class="box f"><div class="lb">🇬🇧 MY TRANSLATION</div><div class="inp">Yesterday I worked the whole day in the garden and now I am tired</div></div>
+    <div class="btns"><span class="b o"><i data-i="bulb"></i>Hint</span><span class="b p">Check</span></div>
+   </div>
+   <div class="nav"><span><i data-i="pen"></i>Editor</span><span><i data-i="globe"></i>Web</span><span class="on"><i data-i="cap"></i>Learn</span><span><i data-i="music"></i>Songs</span><span><i data-i="book"></i>Words</span></div><div class="sys"></div></div></div>
+
+ <div class="col"><div class="cap">Result<small>Each German word you carried over is green, a word you missed is red. "völlig" was left out (red) and "erschöpft" came back as "müde" (yellow, close, half a point). One tap saves the missed words with this sentence and link as their context.</small></div>
+  <div class="ph"><div class="stat"></div>
+   <div class="hdr"><div class="seg"><span><i data-i="music"></i>Song</span><span><i data-i="cube"></i>Quiz</span><span class="on"><i data-i="pen"></i>Write</span></div>
+    <div class="ttl">Translate from German</div><div class="sub">Today: 12½ points · 1 sentence</div>
+    <div class="langs"><span class="lp">🇩🇪 German <i data-i="down"></i></span><span class="lp sw"><i data-i="swap"></i></span><span class="lp">🇬🇧 English <i data-i="down"></i></span></div></div>
+   <div class="tabs"><span><i data-i="pen"></i>Write</span><span class="on"><i data-i="globe"></i>Translate</span><span><i data-i="mark"></i>Saved <span class="n">4</span></span></div>
+   <div class="body">
+    <div class="score"><div class="sc"><span class="big">+12½</span><div class="bar"><i style="width:86%;background:var(--grn)"></i><i style="width:7%;background:var(--yel)"></i><i style="width:7%;background:var(--red)"></i></div></div>
+     <div class="leg"><span><b style="background:var(--grn)"></b>12 understood</span><span><b style="background:var(--yel)"></b>1 close</span><span><b style="background:var(--red)"></b>1 missed</span></div></div>
+    <div class="box"><div class="lb">🇩🇪 FOUND IN THE WILD</div>
+     <div class="wild"><span class="w g">Ich</span> <span class="w g">habe</span> <span class="w g">gestern</span> <span class="w g">den</span> <span class="w g">ganzen</span> <span class="w g">Tag</span> <span class="w g">im</span> <span class="w g">Garten</span> <span class="w g">gearbeitet</span> <span class="w g">und</span> <span class="w g">bin</span> <span class="w g">jetzt</span> <span class="w m">völlig</span> <span class="w c">erschöpft</span>.</div><div class="tip"><span class="lk"><i data-i="plus"></i> Save 2 new words</span> Garten, erschöpft</div></div>
+    <div class="box"><div class="lb">🇬🇧 DEEPL</div><div style="font-size:15px">I worked in the garden all day yesterday and now I'm <b style="color:var(--red)">completely</b> <b style="color:var(--yel)">exhausted</b>.</div></div>
+    <div class="box"><div class="lb">🇬🇧 MY TRANSLATION</div><div style="font-size:15px">Yesterday I worked the whole day in the garden and now I am <b style="color:var(--yel)">tired</b></div></div>
+   </div>
+   <div class="foot"><span class="b o"><i data-i="mark"></i>Save</span><span class="b o"><i data-i="redo"></i></span><span class="b p">Next sentence 2/2 <i data-i="arrow"></i></span></div>
+   <div class="nav"><span><i data-i="pen"></i>Editor</span><span><i data-i="globe"></i>Web</span><span class="on"><i data-i="cap"></i>Learn</span><span><i data-i="music"></i>Songs</span><span><i data-i="book"></i>Words</span></div><div class="sys"></div></div></div>
+</div>
+
+<h2>2. Where the mode lives <span class="rec">your pick: B's Translate tab + A's swap button</span></h2>
+<p class="lead">The arrow between the language pills becomes a swap button. Tapping it on Write flips the pills and opens Translate, and tapping it on Translate goes back to Write. The tabs do the same, so both ways work. Picking German in either pill sets it for both tabs.</p>
+<div class="row">
+ <div class="col"><div class="cap">On Write<small>English ⇄ German. Tap the swap button…</small></div>
+  <div class="ph"><div class="stat"></div>
+   <div class="hdr"><div class="seg"><span><i data-i="music"></i>Song</span><span><i data-i="cube"></i>Quiz</span><span class="on"><i data-i="pen"></i>Write</span></div>
+    <div class="ttl">Write in German</div><div class="sub">Today: 0 points</div>
+    <div class="langs"><span class="lp">🇬🇧 English <i data-i="down"></i></span><span class="lp sw"><i data-i="swap"></i></span><span class="lp">🇩🇪 German <i data-i="down"></i></span></div></div>
+   <div class="tabs"><span class="on"><i data-i="pen"></i>Write</span><span ><i data-i="globe"></i>Translate</span><span><i data-i="mark"></i>Saved <span class="n">4</span></span></div>
+   <div class="body"><div class="box f"><div class="lb">🇬🇧 WHAT'S ON YOUR MIND</div><div class="inp ph-t">Write a sentence or a few lines in English</div></div>
+   <div class="box"><div class="lb">🇩🇪 MY TRANSLATION</div><div class="inp ph-t">Then try it in German here</div></div></div>
+   <div class="nav"><span><i data-i="pen"></i>Editor</span><span><i data-i="globe"></i>Web</span><span class="on"><i data-i="cap"></i>Learn</span><span><i data-i="music"></i>Songs</span><span><i data-i="book"></i>Words</span></div><div class="sys"></div></div></div>
+ <div class="col"><div class="cap">…and you're on Translate<small>German ⇄ English, the pills swapped places and the Translate tab is open. Anything typed on Write stays there for when you come back.</small></div>
+  <div class="ph"><div class="stat"></div>
+   <div class="hdr"><div class="seg"><span><i data-i="music"></i>Song</span><span><i data-i="cube"></i>Quiz</span><span class="on"><i data-i="pen"></i>Write</span></div>
+    <div class="ttl">Translate from German</div><div class="sub">Today: 0 points</div>
+    <div class="langs"><span class="lp">🇩🇪 German <i data-i="down"></i></span><span class="lp sw"><i data-i="swap"></i></span><span class="lp">🇬🇧 English <i data-i="down"></i></span></div></div>
+   <div class="tabs"><span ><i data-i="pen"></i>Write</span><span class="on"><i data-i="globe"></i>Translate</span><span><i data-i="mark"></i>Saved <span class="n">4</span></span></div>
+   <div class="body"><div class="box f"><div class="lb">🇩🇪 FOUND IN THE WILD</div><div class="inp ph-t">Paste a sentence or a paragraph in German</div><div class="btns"><span class="b o"><i data-i="paste"></i>Paste</span><span class="b o"><i data-i="link"></i>Add where it's from</span></div></div>
+   <div class="box"><div class="lb">🇬🇧 MY TRANSLATION</div><div class="inp ph-t">Then say it in English here</div></div></div>
+   <div class="nav"><span><i data-i="pen"></i>Editor</span><span><i data-i="globe"></i>Web</span><span class="on"><i data-i="cap"></i>Learn</span><span><i data-i="music"></i>Songs</span><span><i data-i="book"></i>Words</span></div><div class="sys"></div></div></div>
+</div>
+
+<h2>3. Saved, and getting text in without copy-paste</h2>
+<div class="row">
+ <div class="col"><div class="cap">Saved<small>Both directions in one list, each with a direction mark. Translate entries show the German and keep your English blurred, so you can try again later. The source link opens the page.</small></div>
+  <div class="ph"><div class="stat"></div>
+   <div class="hdr"><div class="seg"><span><i data-i="music"></i>Song</span><span><i data-i="cube"></i>Quiz</span><span class="on"><i data-i="pen"></i>Write</span></div>
+    <div class="ttl">Saved in German</div><div class="sub">4 sentences</div></div>
+   <div class="tabs"><span><i data-i="pen"></i>Write</span><span><i data-i="globe"></i>Translate</span><span class="on"><i data-i="mark"></i>Saved <span class="n">4</span></span></div>
+   <div class="body">
+    <div class="item"><div class="meta"><i data-i="globe"></i>Translated · today · +12½<span class="chip" style="margin-left:auto"><i data-i="link"></i>reddit.com</span></div>
+     <div style="font-size:16px">Ich habe gestern den ganzen Tag im Garten gearbeitet und bin jetzt völlig <span class="w c">erschöpft</span>.</div>
+     <div class="blur">Yesterday I worked the whole day in the garden</div>
+     <div class="btns"><span class="b o" style="height:34px;font-size:13px"><i data-i="eye"></i>Reveal</span><span class="b o" style="height:34px;font-size:13px"><i data-i="redo"></i>Translate again</span></div></div>
+    <div class="item"><div class="meta"><i data-i="pen"></i>Written · yesterday · +3</div>
+     <div style="font-size:15px;color:var(--t2)">It is raining again.</div>
+     <div class="blur">Es regnet schon wieder.</div></div>
+    <div class="item"><div class="meta"><i data-i="globe"></i>Translated · 18 Dec · +7<span class="chip" style="margin-left:auto"><i data-i="link"></i>spiegel.de</span></div>
+     <div style="font-size:16px">Die Bahn hat schon wieder Verspätung.</div>
+     <div class="blur">The train is late again</div></div>
+   </div>
+   <div class="nav"><span><i data-i="pen"></i>Editor</span><span><i data-i="globe"></i>Web</span><span class="on"><i data-i="cap"></i>Learn</span><span><i data-i="music"></i>Songs</span><span><i data-i="book"></i>Words</span></div><div class="sys"></div></div></div>
+
+ <div class="col"><div class="cap">Optional: Android share sheet<small>Select text in Chrome or any app, Share, Lyricsionary. It opens Translate with the text and the page link filled in. Needs a new APK (build-apk), and on the old APK it simply isn't offered.</small></div>
+  <div class="ph"><div class="stat"></div>
+   <div class="body" style="padding:14px">
+    <div class="box"><div class="meta"><i data-i="globe"></i>spiegel.de</div><div style="font-size:16px;line-height:1.7;color:var(--t2)">… Pendler müssen sich auf Ausfälle einstellen. <span style="background:#3d6fd9;color:#fff">Die Bahn hat schon wieder Verspätung.</span> Ein Sprecher sagte …</div></div>
+    <div class="sheet"><div style="font-weight:700">Share</div>
+     <div class="opt"><span class="b p" style="width:42px;height:42px;flex:none"><i data-i="globe"></i></span><div><div style="font-weight:600">Lyricsionary</div><div class="tip">Translate it</div></div></div>
+     <div class="opt dim2"><span class="b o" style="width:42px;height:42px;flex:none"><i data-i="paste"></i></span><div>Copy</div></div>
+     <div class="opt dim2"><span class="b o" style="width:42px;height:42px;flex:none"><i data-i="link"></i></span><div>Messages</div></div></div>
+   </div><div class="sys"></div></div></div>
+
+ <div class="col"><div class="cap">Optional: web extension<small>The browser extension gets a right-click item, "Translate in Lyricsionary", which opens the web app's Translate tab with the selected text and the page link.</small></div>
+  <div class="ph" style="height:auto;min-height:300px"><div class="body" style="padding:14px">
+   <div class="box"><div class="meta"><i data-i="globe"></i>spiegel.de</div><div style="font-size:16px;line-height:1.7;color:var(--t2)">Pendler müssen sich auf Ausfälle einstellen. <span style="background:#3d6fd9;color:#fff">Die Bahn hat schon wieder Verspätung.</span></div></div>
+   <div class="box" style="width:250px;align-self:center;gap:0;padding:6px 0">
+    <div class="opt dim2" style="padding:6px 12px">Copy</div><div class="opt dim2" style="padding:6px 12px">Search Google for "Die Bahn…"</div>
+    <div class="opt" style="padding:6px 12px;color:var(--pl);font-weight:600"><i data-i="globe"></i>Translate in Lyricsionary</div></div>
+  </div></div></div>
+</div>
+
+<h2>4. How it's scored</h2>
+<div class="qa">
+ <div class="q"><h3>A. Grade the German words <span class="rec">recommended</span></h3><p>DeepL turns <b>your English back into German</b> and each word of the original that comes back (any order, any form counts as close) is green. This scores what you understood of the German, so it works even when your English is worded differently from DeepL's. Saved words that went green get Meaning credit.</p></div>
+ <div class="q"><h3>B. Grade my English against DeepL's</h3><p>Same as today's Write, just in English: your words vs DeepL's English words. Simpler, but "the whole day" vs "all day" counts as wrong, so it punishes good translations worded another way.</p></div>
+ <div class="q"><h3>Kept from today's Write</h3><ul><li>2.5 s typing pause before DeepL, Hint adds the next missing word (no points for it)</li><li>Long text goes sentence by sentence, "Next sentence n/N"</li><li>Same meaning said another way still counts in full</li><li>Bottom buttons sit above the Android nav bar</li></ul></div>
+</div>
+</div>
+<script>{const P={music:'<path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3Zm12-2a3 3 0 1 1-3-3 3 3 0 0 1 3 3Z"/>',cube:'<path d="M12 2 3 7v10l9 5 9-5V7Zm0 10 9-5M12 12 3 7m9 5v10"/>',pen:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',down:'<path d="m6 9 6 6 6-6"/>',arrow:'<path d="M5 12h14m-6-6 6 6-6 6"/>',swap:'<path d="M7 4 3 8l4 4M3 8h14m0 12 4-4-4-4m4 4H7"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',mark:'<path d="M6 3h12v18l-6-4-6 4Z"/>',paste:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>',link:'<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1m2 5a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',close:'<path d="M18 6 6 18M6 6l12 12"/>',ok:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',bulb:'<path d="M9 18h6m-5 3h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3Z"/>',plus:'<path d="M12 5v14M5 12h14"/>',redo:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/>',cap:'<path d="m2 9 10-5 10 5-10 5Z"/><path d="M6 11v5c3 3 9 3 12 0v-5"/>',book:'<path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2Zm20 0h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8Z"/>'};
+document.querySelectorAll('i[data-i]').forEach(e=>{e.outerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(P[e.dataset.i]||'')+'</svg>'})}</script>
+</body></html>

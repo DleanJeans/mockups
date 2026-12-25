@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book margins mockup</title>
+<meta name="claude:search" content="A mockup of margin settings in Lyricsionary's Book Display Settings. Drag the top, bottom, left and right sliders and switch between column and full width to see the reading page change, in wide or phone layout.">
+<style>
+/* layout: controls bar, then page preview beside the settings panel; stacks on narrow screens */
+:root{--bg:#0F0F1A;--surface:#1A1A2E;--line:#2D2D44;--text:#fff;--dim:#A0A0B8;--muted:#6C6C80;--primary:#6C5CE7;--light:#A29BFE;--word:#00B894;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,sans-serif}
+h1{font-size:18px;margin:0 0 4px}p.lead{margin:0 0 12px;color:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 13px system-ui,sans-serif;color:var(--dim);background:var(--surface);border:1px solid var(--line);border-radius:16px;min-height:32px;padding:0 12px;cursor:pointer}
+button[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:#fff}
+.stage{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;align-items:flex-start}
+.screenwrap{flex:1000 1 520px;min-width:0}
+.screen{border:1px solid var(--muted);border-radius:14px;height:560px;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+.screenwrap{overflow:hidden}.screen{transform-origin:0 0}.screen:not(.phone){height:500px}
+.screen.phone{width:340px;max-width:100%;height:640px;margin:0 auto}
+.top{padding:10px 8px 0}.title{font-weight:700}
+.chapter{background:var(--surface);border-radius:8px;padding:8px 12px;color:var(--dim);margin-top:8px}
+.scroll{flex:1;overflow:auto;position:relative}
+.guide{outline:1px dashed var(--primary);outline-offset:-1px}
+.col{margin:0 auto;width:100%}
+.col p{margin:0 0 14px;color:var(--word);line-height:1.6}.col p b{color:#fff;font-weight:400}
+.panel{flex:1 1 300px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 20px 20px}
+.label{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+.panel button{background:var(--bg)}.panel button[aria-pressed=true]{background:var(--primary)}
+.row{display:grid;grid-template-columns:58px 1fr 40px;gap:10px;align-items:center;min-height:36px}
+.row output{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--primary)}
+.note{color:var(--dim);font-size:13px;margin:10px 0 0}
+</style>
+</head>
+<body>
+<h1>Margins in Book Display Settings</h1>
+<p class="lead">The new part is the Margins section in the settings panel. Drag the sliders; the dashed box shows where the text goes.</p>
+<div class="chips"><button id="wide" aria-pressed="true">Wide web</button><button id="phone" aria-pressed="false">Phone</button></div>
+<div class="stage">
+  <div class="screenwrap"><div class="screen" id="screen">
+    <div class="top"><div class="title">Die Verwandlung</div><div class="chapter">Kapitel 1 · 1/3</div></div>
+    <div class="scroll" id="scroll"><div class="col guide" id="col"></div></div>
+  </div></div>
+  <div class="panel">
+    <div class="label">Page width</div>
+    <div class="chips"><button id="column" aria-pressed="true">Centered column</button><button id="full" aria-pressed="false">Full width</button></div>
+    <div class="label">Margins</div>
+    <div id="rows"></div>
+    <div class="chips" style="margin-top:12px"><button id="reset">Reset margins</button></div>
+    <p class="note">Left and Right at 0 with Full width puts the text against the screen edges. Defaults look like the app does today.</p>
+  </div>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+const DEF={Top:0,Bottom:80,Left:16,Right:16},MAX={Top:120,Bottom:240,Left:200,Right:200};
+const m={...DEF};let full=false,phone=false;
+const par='Als Gregor Samsa eines <b>Morgens</b> aus <b>unruhigen</b> Träumen erwachte, fand er sich in seinem Bett zu einem ungeheueren <b>Ungeziefer</b> verwandelt. Er lag auf seinem <b>panzerartig</b> harten Rücken und sah, wenn er den Kopf ein wenig hob, seinen <b>gewölbten</b>, braunen Bauch.';
+$('col').innerHTML=('<p>'+par+'</p>').repeat(6)+'<p style="color:var(--dim)">End of chapter</p>';
+for(const k in DEF){const r=document.createElement('label');r.className='row';r.innerHTML=k+'<input type="range" id="s'+k+'" min="0" step="4"><output id="o'+k+'"></output>';$('rows').append(r);$('s'+k).oninput=e=>{m[k]=+e.target.value;draw();if(k==='Bottom')$('scroll').scrollTop=1e6;if(k==='Top')$('scroll').scrollTop=0}}
+function draw(){
+  for(const k in DEF){const max=phone&&(k==='Left'||k==='Right')?64:MAX[k];const s=$('s'+k);s.max=max;s.value=Math.min(m[k],max);$('o'+k).textContent=s.value}
+  const v=k=>+$('s'+k).value,c=$('col');
+  c.style.maxWidth=full?'none':'560px';
+  c.style.width='calc(100% - '+(v('Left')+v('Right'))+'px)';
+  c.style.marginLeft=full?v('Left')+'px':'max('+v('Left')+'px, calc((100% - 560px)/2))';
+  c.style.marginRight='0';
+  c.style.marginTop=v('Top')+'px';
+  c.style.paddingBottom=v('Bottom')+'px';
+  $('screen').classList.toggle('phone',phone);
+  fit();
+  for(const [id,on] of [['wide',!phone],['phone',phone],['column',!full],['full',full]])$(id).setAttribute('aria-pressed',on);
+}
+function fit(){
+  const sc=$('screen'),w=sc.parentElement.clientWidth;
+  sc.style.width=sc.style.transform=sc.parentElement.style.height='';
+  if(phone||w>=800)return;
+  sc.style.width='800px';sc.style.transform='scale('+w/800+')';
+  sc.parentElement.style.height=500*w/800+'px';
+}
+addEventListener('resize',fit);
+$('wide').onclick=()=>{phone=false;draw()};$('phone').onclick=()=>{phone=true;draw()};
+$('column').onclick=()=>{full=false;draw()};$('full').onclick=()=>{full=true;draw()};
+$('reset').onclick=()=>{Object.assign(m,DEF);draw()};
+draw();
+</script>
+</body>
+</html>
