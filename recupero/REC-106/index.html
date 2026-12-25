@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Side navbar mockup</title>
-<meta name="mockup-date" content="2026-12-25T14:44:00+07:00">
+<meta name="mockup-date" content="2026-12-25T15:44:00+07:00">
 <meta name="mockup-tag" content="Home &amp; header">
-<meta name="claude:search" content="Interactive mockup of a dark habit-tracking phone app whose bottom tab bar becomes an always-visible side rail. Tap the rail to change screens, open the All panel to see every screen as a tile, choose which screens show, drag them into your own order and sections, move the rail left or right, and compare with the current bottom bar. A desktop sidebar with the same editor is below.">
+<meta name="claude:search" content="Interactive mockup of a dark habit-tracking app whose sidebar stays hidden until a menu button is pressed. On the phone the button opens a panel with every screen; on web it slides the sidebar in beside the page. A switch keeps the sidebar always on screen instead, and screens can be reordered, hidden and grouped.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Figtree:wght@400;500;600;700;800&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#121212;--side:#191919;--card:#1e1e1e;--in:#2a2a2a;--el:#333;--mut:#8d8d8d;--faint:#777;--grn:#4ade80;--yel:#fbbf24;--red:#f87171;--blue:#5ab0ff}
@@ -50,6 +50,7 @@ p{margin:0 0 14px;max-width:62ch;color:#d3d6d3}
 .hd h3{font-size:25px;font-weight:700;margin:0;flex:1;letter-spacing:-.3px;white-space:nowrap}
 .ht{display:flex;gap:14px;flex:1}.ht span{font-size:21px;font-weight:700;color:#666;border-bottom:3px solid transparent;padding:3px 0;letter-spacing:-.4px}.ht .on{color:#fff;border-color:#fff}
 .ib{width:38px;height:38px;border-radius:50%;background:var(--in);display:grid;place-items:center;font-size:19px;color:#ccc;flex:none}
+.mn{background:none;color:#fff;font-size:26px;width:44px;height:44px;margin-left:-8px}.R .mn{order:9;margin:0 -8px 0 0}
 .body{flex:1;overflow-y:auto;padding:4px 12px 90px;scrollbar-width:none}
 .lb{font-size:12.5px;font-weight:700;color:var(--mut);margin:14px 2px 7px;display:flex;justify-content:space-between}
 .chips{display:flex;gap:7px;overflow:hidden;margin:6px 0 10px}
@@ -119,28 +120,24 @@ p{margin:0 0 14px;max-width:62ch;color:#d3d6d3}
 <div class="top">
 <div class="phw" id="phw"><div class="ph"><div class="scr" id="scr"></div></div></div>
 <div class="txt">
-<h1>A sidebar you arrange yourself</h1>
-<p>The bottom bar becomes a rail that is always in sight on the phone, and the same list is the full sidebar on web. Needs, Social, Body and Journal each get their own spot. Everything in the phone works, so tap around.</p>
+<h1>Hidden until you press the button</h1>
+<p>Every main screen gets the full width. The menu button at the top left opens your screens, and picking one closes them again. Try it on the phone.</p>
 <div class="ctl">
-<div><span>Compare</span><div class="seg" id="s-mode"><button data-v="new">New rail</button><button data-v="old">Today's bar</button></div></div>
-<div><span>Jump to</span><div class="seg"><button id="go-ed">Customize on the phone</button></div></div>
+<div><span>Sidebar on the phone</span><div class="seg" id="s-mode"><button data-v="btn">Hidden</button><button data-v="rail">Always shown</button></div></div>
+<div><span>Jump to</span><div class="seg"><button id="go-ed">Customize</button></div></div>
 </div>
 <ul class="pts">
-<li><b>Customize</b> lets you drag screens into any order, add and rename sections, and hide what you don't use. Hold any rail icon to get there, or open All.</li>
-<li><b>All</b> shows every screen on one page, hidden ones included, so nothing gets lost. Swiping the rail sideways opens it too.</li>
-<li><b>Also yours to choose:</b> rail on the left or right, names or icons only, and live values on or off.</li>
-<li><b>Logs and forms keep the full width.</b> Tap a behavior card to see the rail step aside, then go back.</li>
-<li><b>The trade-off on the phone:</b> pages get 60 dp narrower and 68 dp taller.</li>
+<li><b>Hidden is the default.</b> The icons down the side come back only if you turn on "Always show" in Customize.</li>
+<li><b>One button on every main screen.</b> It takes the spot of the back arrow on Journal, Timer and the others. The phone's own Back still works.</li>
+<li><b>No count or dot on the button,</b> so it stays quiet. Task counts and live values wait inside.</li>
+<li><b>Your order, sections and hidden screens carry over.</b> Hidden ones are at the end, under More screens.</li>
 </ul>
 <p class="small" style="margin-top:16px">All names and numbers in the screens are sample data.</p>
 </div></div>
 <h2>Web and landscape</h2>
-<p>The sidebar shows the same screens, in the order you set, with live values beside the names. Customize sits at the bottom and edits the list in place. A change here shows on the phone too, because both follow one saved layout. The width stays as it is now: 232 px, or 68 px as icons.</p>
-<div class="seg" id="s-web" style="width:max-content"><button data-v="full">Sidebar</button><button data-v="sm">Icons only</button></div>
+<p>Hidden here too. The same button slides the sidebar in beside the page, where it stays until you press the button again. The app remembers which way you left it on each device.</p>
+<div class="seg" id="s-web" style="width:max-content"><button data-v="hid">Hidden</button><button data-v="full">Open</button></div>
 <div class="wb"><div class="web" id="web"></div></div>
-<h2>Where the hidden screens go</h2>
-<p>This is where each one lives today. A filled label means it starts on the sidebar; an outlined one starts hidden and waits in All.</p>
-<div class="wh" id="wh"></div>
 </div>
 <script>
 {
@@ -174,7 +171,9 @@ notes:['Patch notes','Notes','document-text',3,'New today','The ⋮ menu'],
 away:['While away','Away','trending-down',3,'Last: 6h','The ⋮ menu']};
 const OLD=['cues','cravings','routines','stats','tasks'];
 const def=()=>[{n:'Habit loop',i:['cues','cravings','routines']},{n:'Today',i:['tasks','journal','timer','stats','projects']},{n:'You and home',i:['needs','social','body','health','sunlight','tidiness']},{n:'App',i:['settings']}];
-const st={mode:'new',side:'L',names:'on',vals:'on',web:'full',cur:'routines',open:false,edit:false,wedit:false,det:null,secs:def()};
+const MENU='<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const menu=a=>`<button class="ib mn" ${a} aria-label="Open the sidebar">${MENU}</button>`;
+const st={mode:'btn',side:'L',names:'on',vals:'on',web:'hid',cur:'routines',open:false,edit:false,wedit:false,det:null,secs:def()};
 const onBar=k=>st.secs.some(s=>s.i.includes(k)),hidden=()=>Object.keys(S).filter(k=>!onBar(k));
 const count=()=>st.secs.reduce((a,s)=>a+s.i.length,0);
 const Y='var(--yel)',N='var(--grn)',R='var(--red)',B='var(--blue)';
@@ -211,36 +210,32 @@ const live=id=>id=='timer'&&st.vals=='on'?' live':'';
 const mark=id=>id=='tasks'?'<i class="bdg" style="font-style:normal">3</i>':id=='journal'&&st.vals=='on'?'<i class="dot"></i>':'';
 const item=(id,old)=>{const s=S[id],on=st.cur==id;return `<button class="ri${on?' on':''}${old?'':live(id)}" data-go="${id}" aria-label="${s[0]}">${ic(s[2],on)}<span>${!old&&id=='timer'&&st.vals=='on'?'12:40':s[1]}</span>${old&&id!='tasks'?'':mark(id)}</button>`};
 const railHTML=()=>st.secs.filter(s=>s.i.length).map(s=>s.i.map(k=>item(k)).join('')).join('<div class="sep"></div>');
-const main=(old)=>{const [b,f='']=V[st.cur]();const more=old?`<span class="ib" style="background:none">⋮</span>`:'';
-return `<div class="hd">${st.cur=='routines'?`<div class="ht"><span class="on">Behaviors</span><span>Timeline</span></div><span class="ib">${ic('swap-vertical')}</span>`:`<h3>${S[st.cur][0]}</h3>`}${more}</div><div class="body">${b}</div>${f}`};
+const main=(m='')=>{const [b,f='']=V[st.cur]();return `<div class="hd">${m}${st.cur=='routines'?`<div class="ht"><span class="on">Behaviors</span><span>Timeline</span></div><span class="ib">${ic('swap-vertical')}</span>`:`<h3>${S[st.cur][0]}</h3>`}</div><div class="body">${b}</div>${f}`};
 const $=i=>document.getElementById(i);
 const sbar='<div class="sb"><span>2:28</span><span>82%</span></div>',gest='<div class="gest"><i></i></div>';
 const esc=t=>t.replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[x]);
 const opt=(l,k,a)=>`<div class="eo"><span>${l}</span><div class="seg">${a.map(([v,t])=>`<button data-opt="${k}" data-v="${v}" aria-pressed="${st[k]==v}">${t}</button>`).join('')}</div></div>`;
 const er=(k,on)=>`<div class="er" data-k="${k}"><button class="hn" data-h aria-label="Move ${S[k][0]}, drag or use the arrow keys">${ic('reorder-three')}</button>${ic(S[k][2])}<span>${S[k][0]}</span><button class="tg" data-tog="${k}" aria-label="${on?'Hide':'Show'} ${S[k][0]}">${ic(on?'remove-circle':'add-circle')}</button></div>`;
-const editor=()=>`<div class="el">${st.secs.map((s,i)=>`<div class="eh" data-sec="${esc(s.n)}"><input value="${esc(s.n)}" data-ren="${i}" aria-label="Section name">${i?`<button data-del="${i}" aria-label="Remove section ${esc(s.n)}, its screens join the one above">${ic('close')}</button>`:''}</div>${s.i.map(k=>er(k,1)).join('')}`).join('')}<button class="ad" data-add>${ic('add')}Add section</button><div class="eh" data-hid><span style="padding-left:6px">Hidden, still in All</span></div>${hidden().map(k=>er(k)).join('')}</div>`;
+const editor=()=>`<div class="el">${st.secs.map((s,i)=>`<div class="eh" data-sec="${esc(s.n)}"><input value="${esc(s.n)}" data-ren="${i}" aria-label="Section name">${i?`<button data-del="${i}" aria-label="Remove section ${esc(s.n)}, its screens join the one above">${ic('close')}</button>`:''}</div>${s.i.map(k=>er(k,1)).join('')}`).join('')}<button class="ad" data-add>${ic('add')}Add section</button><div class="eh" data-hid><span style="padding-left:6px">Hidden, under More screens</span></div>${hidden().map(k=>er(k)).join('')}</div>`;
 const tiles=a=>`<div class="ts">${a.map(k=>`<button class="tl${st.cur==k?' on':''}" data-go="${k}">${ic(S[k][2],st.cur==k)}<div><b>${S[k][0]}</b>${S[k][4]&&st.vals=='on'?`<small class="${live(k)}">${S[k][4]}</small>`:''}</div></button>`).join('')}</div>`;
-const panel=()=>`<div class="dim" data-close></div><aside class="pan" aria-label="All screens"><div class="ph2"><b>${st.edit?'Customize':'All screens'}</b>${st.edit?'<button class="ed" data-reset>Reset</button>':''}<button class="ed${st.edit?' on':''}" data-edit>${st.edit?'Done':'Customize'}</button></div>${st.edit?opt('Side','side',[['L','Left'],['R','Right']])+opt('Names under icons','names',[['on','On'],['off','Off']])+opt('Live values','vals',[['on','On'],['off','Off']])+editor():st.secs.filter(s=>s.i.length).map(s=>`<div class="g">${esc(s.n)}</div>`+tiles(s.i)).join('')+(hidden().length?`<div class="g">Hidden from the rail</div>`+tiles(hidden()):'')}</aside>`;
+const panel=()=>`<div class="dim" data-close></div><aside class="pan" aria-label="All screens"><div class="ph2"><b>${st.edit?'Customize':'All screens'}</b>${st.edit?'<button class="ed" data-reset>Reset</button>':''}<button class="ed${st.edit?' on':''}" data-edit>${st.edit?'Done':'Customize'}</button></div>${st.edit?opt('Always show','mode',[['rail','On'],['btn','Off']])+opt('Side','side',[['L','Left'],['R','Right']])+(st.mode=='rail'?opt('Names under icons','names',[['on','On'],['off','Off']]):'')+opt('Live values','vals',[['on','On'],['off','Off']])+editor():st.secs.filter(s=>s.i.length).map(s=>`<div class="g">${esc(s.n)}</div>`+tiles(s.i)).join('')+(hidden().length?`<div class="g">More screens</div>`+tiles(hidden()):'')}</aside>`;
 const detail=()=>`<div class="mid"><div class="main"><div class="hd"><button class="ib" data-back aria-label="Back" style="background:none;font-size:25px;color:#fff">${ic('chevron-back')}</button><h3>${st.det}</h3></div><div class="body">${c('📈','Level B','340 of 550 XP','62%',62,N)}${chips('All','Evening','Commute')}${lb('Today')}${c('🕑','7:30 to 8:05 AM','At Home','35m')}${lb('Yesterday')}${c('🕘','9:20 to 10:02 PM','At Home','42m')}${c('🕛','12:10 to 12:25 PM','Gaming cafe','15m')}</div><div class="fab" style="left:12px;justify-content:center">${ic('timer')}Start timer</div></div></div>`;
-const wh=()=>{$('wh').innerHTML=Object.keys(S).filter(k=>S[k][5]).map(k=>`<div class="wr">${ic(S[k][2])}<b>${S[k][0]}</b><span>${S[k][5]}</span><em class="${onBar(k)?'':'p'}">${onBar(k)?'Sidebar':'Hidden'}</em></div>`).join('')};
 function draw(anim){
-const e=$('scr'),old=st.mode=='old',top=e.querySelector('.rl')?.scrollTop||0,pt=e.querySelector('.pan')?.scrollTop||0;
-if(old&&!OLD.includes(st.cur))st.cur='routines';
-e.className='scr '+st.side+(st.names=='off'?' nn':'')+(!old&&!st.det?' hasrail':'')+(st.open&&!anim?' open':'');
-e.innerHTML=sbar+(st.det?detail():old?`<div class="mid"><div class="main">${main(1)}</div></div><div class="bot">${OLD.map(k=>item(k,1)).join('')}</div>`:`<div class="mid"><nav class="rail" aria-label="Screens"><div class="rl">${railHTML()}</div><div class="sep"></div><button class="ri" data-all aria-label="All screens">${ic('apps')}<span>All</span></button></nav><div class="main">${main()}</div>${panel()}</div>`)+gest;
+const e=$('scr'),rail=st.mode=='rail',top=e.querySelector('.rl')?.scrollTop||0,pt=e.querySelector('.pan')?.scrollTop||0;
+e.className='scr '+st.side+(st.names=='off'?' nn':'')+(rail&&!st.det?' hasrail':'')+(st.open&&!anim?' open':'');
+e.innerHTML=sbar+(st.det?detail():`<div class="mid">${rail?`<nav class="rail" aria-label="Screens"><div class="rl">${railHTML()}</div><div class="sep"></div><button class="ri" data-all aria-label="All screens">${ic('apps')}<span>All</span></button></nav>`:''}<div class="main">${main(rail?'':menu('data-all'))}</div>${panel()}</div>`)+gest;
 const rl=e.querySelector('.rl');if(rl)rl.scrollTop=top;const pn=e.querySelector('.pan');if(pn)pn.scrollTop=pt;
 const sm=st.web=='sm'&&!st.wedit,wt=$('web').querySelector('.rl')?.scrollTop||0;
 const wv={cues:'Tired',health:'72 · 64',journal:'Not yet',timer:'12:40',stats:'4 of 7',body:'Monday',sunlight:'18m'};
-$('web').innerHTML=`<nav class="ws${sm?' sm':''}" aria-label="Sidebar">${sm?'':`<b style="display:flex;justify-content:space-between;align-items:center;height:42px;padding:0 6px 4px 10px">${st.wedit?'Customize<button class="ed" style="min-height:32px" data-reset>Reset</button>':'Recupero'}</b>`}<div class="rl">${st.wedit?opt('Live values','vals',[['on','On'],['off','Off']])+editor():st.secs.filter(s=>s.i.length).map(s=>(sm?'':`<div class="g">${esc(s.n)}</div>`)+s.i.map(k=>`<button class="wi${st.cur==k?' on':''}" data-go="${k}" title="${S[k][0]}">${ic(S[k][2],st.cur==k)}${sm?mark(k):`<span>${S[k][0]}</span>${st.vals=='on'?`<small class="${live(k)}">${wv[k]||S[k][4]}</small>`:''}`}</button>`).join('')).join(sm?'<div class="sep"></div>':'')}</div>${st.wedit?`<button class="ed on" style="text-align:center" data-edit>Done</button>`:`<button class="wi" data-edit title="Customize">${ic('options')}${sm?'':'<span>Customize</span>'}</button><button class="wi" data-go="settings" title="Account">${ic('person-circle')}${sm?'':'<span>Your account</span><small>Synced</small>'}</button>`}</nav><div class="main">${main()}</div>`;
-$('web').querySelector('.rl').scrollTop=wt;
-wh();
+$('web').innerHTML=(st.web=='hid'&&!st.wedit?'':`<nav class="ws${sm?' sm':''}" aria-label="Sidebar">${sm?'':`<b style="display:flex;justify-content:space-between;align-items:center;height:42px;padding:0 6px 4px 10px">${st.wedit?'Customize<button class="ed" style="min-height:32px" data-reset>Reset</button>':'Recupero'}</b>`}<div class="rl">${st.wedit?opt('Live values','vals',[['on','On'],['off','Off']])+editor():st.secs.filter(s=>s.i.length).map(s=>(sm?'':`<div class="g">${esc(s.n)}</div>`)+s.i.map(k=>`<button class="wi${st.cur==k?' on':''}" data-go="${k}" title="${S[k][0]}">${ic(S[k][2],st.cur==k)}${sm?mark(k):`<span>${S[k][0]}</span>${st.vals=='on'?`<small class="${live(k)}">${wv[k]||S[k][4]}</small>`:''}`}</button>`).join('')).join(sm?'<div class="sep"></div>':'')}</div>${st.wedit?`<button class="ed on" style="text-align:center" data-edit>Done</button>`:`<button class="wi" data-edit title="Customize">${ic('options')}${sm?'':'<span>Customize</span>'}</button><button class="wi" data-go="settings" title="Account">${ic('person-circle')}${sm?'':'<span>Your account</span><small>Synced</small>'}</button>`}</nav>`)+`<div class="main">${main(menu('data-wtog'))}</div>`;
+const wr=$('web').querySelector('.rl');if(wr)wr.scrollTop=wt;
 for(const [i,k] of [['s-mode','mode'],['s-web','web']])$(i).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',st[k]==b.dataset.v));
 }
 for(const [i,k] of [['s-mode','mode'],['s-web','web']])$(i).onclick=e=>{const b=e.target.closest('button');if(b){st[k]=b.dataset.v;if(k=='mode'){st.open=false;st.det=null}draw()}};
 const setOpen=o=>{st.open=o;if(!o)st.edit=false;$('scr').classList.toggle('open',o)};
 const show=k=>{const h=st.secs[st.secs.length-1];const g=st.secs.find(s=>s.n==def()[S[k][3]].n)||h;g.i.push(k)};
 const common=d=>{
-if(d.opt)st[d.opt]=d.v;else if('reset' in d){st.secs=def();st.side='L';st.names=st.vals='on'}
+if(d.opt)st[d.opt]=d.v;else if('reset' in d){st.secs=def();st.side='L';st.names=st.vals='on';st.mode='btn'}
 else if(d.tog)onBar(d.tog)?st.secs.forEach(s=>s.i=s.i.filter(x=>x!=d.tog)):show(d.tog);
 else if(d.del){const [x]=st.secs.splice(+d.del,1);st.secs[d.del-1].i.push(...x.i)}
 else if('add' in d)st.secs.push({n:'New section',i:[]});
@@ -253,10 +248,10 @@ if(common(d))return;
 if('edit' in d){st.edit=!st.edit;$('scr').querySelector('.pan').scrollTop=0}
 if(d.go){st.cur=d.go;st.edit=false;st.open=false}
 if(d.det)st.det=d.det;if('back' in d)st.det=null;draw()};
-$('web').onclick=e=>{const b=e.target.closest(pick);if(!b)return;const d=b.dataset;if(common(d))return;
+$('web').onclick=e=>{const b=e.target.closest(pick+',[data-wtog]');if(!b)return;const d=b.dataset;if('wtog' in d){st.web=st.web=='hid'?'full':'hid';st.wedit=false;draw();return}if(common(d))return;
 if('edit' in d){st.wedit=!st.wedit;draw();return}
-if(d.go){st.cur=d.go;st.det=null;if(st.mode=='old'&&!OLD.includes(st.cur))st.mode='new';draw()}};
-const edPhone=()=>{st.mode='new';st.det=null;st.edit=true;st.open=true;draw()};
+if(d.go){st.cur=d.go;st.det=null;draw()}};
+const edPhone=()=>{st.det=null;st.edit=true;st.open=true;draw()};
 $('go-ed').onclick=()=>{edPhone();$('scr').scrollIntoView({block:'nearest'})};
 let sx=null,hold=0;const scr=$('scr');scr.classList.add('hold');scr.style.touchAction='pan-y';
 scr.addEventListener('contextmenu',e=>{if(e.target.closest('.rail'))e.preventDefault()});
