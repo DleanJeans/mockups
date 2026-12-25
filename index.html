@@ -1,28 +1,198 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mockups</title>
-<style>body{background:#0F0F1A;color:#fff;font:16px/1.6 system-ui,sans-serif;max-width:640px;margin:0 auto;padding:20px}a{color:#A29BFE}h2{font-size:18px;text-transform:capitalize}</style></head>
-<body><h1>Mockups</h1><main id="list">Loading…</main>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockups</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#1a1a1a;color:#ededed;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:2;background:#1a1a1a;border-bottom:1px solid #333}
+.bar,main{max-width:1060px;margin:0 auto;padding:0 20px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.tabs{display:flex;gap:24px;margin-right:auto}
+button,select,input{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer}
+.tab{padding:18px 0 16px;border-bottom:2px solid transparent;color:#bdbdbd}
+.tab[aria-pressed=true]{color:#fff;border-color:#fff}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0}
+input,select{border:1px solid #333;border-radius:10px;padding:6px 10px}
+input{cursor:text;width:180px}
+select option{background:#242424}
+.views{display:flex;border:1px solid #333;border-radius:10px;padding:2px}
+.views button{display:flex;padding:6px 8px;border-radius:8px}
+.views button[aria-pressed=true]{background:#3a3a3a}
+.views svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+main{padding-top:28px;padding-bottom:60px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:32px}
+.card{color:inherit;text-decoration:none;min-width:0}
+.thumb{aspect-ratio:16/9;background:#242424;border:1px solid #2c2c2c;border-radius:16px;overflow:hidden;transition:border-color .15s,background .15s}
+.card:hover .thumb,.card:focus-visible .thumb{background:#2a2a2a;border-color:#555}
+.screen{position:relative;height:100%;background:#0F0F1A;overflow:hidden}
+iframe{position:absolute;top:0;left:0;width:1000px;height:700px;border:0;transform-origin:0 0;pointer-events:none}
+.name{margin:12px 12px 0;overflow-wrap:anywhere}
+.meta{margin:2px 12px 0;color:#9a9a9a;font-size:14px}
+.code{color:#9a9a9a;margin-right:.45em}
+.list{grid-template-columns:1fr;gap:4px}
+.list .card{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;padding:12px 4px;border-bottom:1px solid #2c2c2c}
+.list .card:hover{background:#242424}
+.list .thumb{display:none}
+.list .name,.list .meta{margin:0 8px}
+.empty{color:#9a9a9a}
+.cards [hidden]{display:none}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <nav class="tabs" id="tabs"></nav>
+  <div class="tools">
+    <input id="search" type="search" placeholder="Search" aria-label="Search mockups">
+    <select id="sort" aria-label="Sort"><option value="ticket">Newest ticket</option><option value="name">Name</option></select>
+    <div class="views">
+      <button id="grid" aria-label="Grid" aria-pressed="true"><svg viewBox="0 0 20 20"><path d="M3 3h5v5H3zM12 3h5v5h-5zM3 12h5v5H3zM12 12h5v5h-5z"/></svg></button>
+      <button id="rows" aria-label="List" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M7 5h10M7 10h10M7 15h10M3 5h1M3 10h1M3 15h1"/></svg></button>
+    </div>
+  </div>
+</div></header>
+<main><div class="cards" id="cards"><p class="empty">Loading…</p></div></main>
 <script>
-const list = document.getElementById('list')
+const $ = (id) => document.getElementById(id)
+const el = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls || '', textContent: text || '' })
+const cap = (s) => s[0].toUpperCase() + s.slice(1)
+let items = [], project = ''
+
+const scale = new ResizeObserver((entries) => {
+  for (const { target, contentRect } of entries) {
+    const f = target.firstChild
+    if (f && contentRect.width) f.style.transform = `scale(${contentRect.width / 1000})`
+  }
+})
+// Previews load only as their card comes into view.
+const seen = new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries) {
+    if (!isIntersecting) continue
+    seen.unobserve(target)
+    const f = el('iframe')
+    f.tabIndex = -1
+    f.title = ''
+    f.setAttribute('sandbox', 'allow-scripts allow-same-origin')
+    f.src = target.dataset.src
+    target.append(f)
+    scale.observe(target)
+  }
+}, { rootMargin: '300px' })
+
+function card(item) {
+  const a = el('a', 'card')
+  a.href = item.href
+  const screen = a.appendChild(el('div', 'thumb')).appendChild(el('div', 'screen'))
+  screen.dataset.src = item.href
+  item.title = a.appendChild(el('div', 'name'))
+  item.meta = a.appendChild(el('div', 'meta'))
+  item.where = item.meta.appendChild(el('span', '', cap(item.project)))
+  item.when = item.meta.appendChild(el('span'))
+  name(item, '')
+  item.node = a
+  seen.observe(screen)
+}
+
+// The ticket code leads the name in gray, so it is cut from wherever the page's title already has it.
+function name(item, title) {
+  const ticket = item.number ? item.code : ''
+  let text = (title || (ticket ? '' : item.code)).replace(/^\d+\s*·\s*/, '')
+  if (ticket) text = text.replace(new RegExp(`\\(${ticket}\\)|\\b${ticket}\\b|^(LYR|REC):`, 'g'), '')
+  text = text.replace(/\b(Lyricsionary|Recupero|mockups?)\b/gi, '').replace(/\(\s*\)/g, '').replace(/\s+(?=[:,)])/g, '')
+    .replace(/\s{2,}/g, ' ').replace(/^[\s:·—-]+|[\s:·—-]+$/g, '')
+  text = text.charAt(0).toUpperCase() + text.slice(1)
+  item.name = text
+  item.title.replaceChildren(el('span', 'code', ticket), text)
+}
+
+// Each page says when it was made: <meta name="mockup-date" content="2026-12-25T10:22:00+07:00">
+function when(item, page) {
+  const d = new Date(page.querySelector('meta[name="mockup-date"]')?.content)
+  if (isNaN(d)) return
+  const year = d.getFullYear() === new Date().getFullYear() ? undefined : 'numeric'
+  item.date = d.toLocaleString('en-US', { month: 'short', day: 'numeric', year, hour: 'numeric', minute: '2-digit' })
+}
+
+function show() {
+  const q = $('search').value.trim().toLowerCase()
+  const byTicket = (a, b) => (b.number - a.number) || a.code.localeCompare(b.code)
+  const byName = (a, b) => (a.name || a.code).localeCompare(b.name || b.code)
+  const list = items
+    .filter((i) => (!project || i.project === project) && `${i.code} ${i.name}`.toLowerCase().includes(q))
+    .sort($('sort').value === 'name' ? byName : byTicket)
+  for (const i of list) {
+    i.where.hidden = !!project
+    i.when.textContent = (project || !i.date ? '' : ' · ') + i.date
+    i.meta.hidden = !!project && !i.date
+  }
+  // Cards are ordered with CSS: moving one in the page would reload its preview.
+  $('cards').querySelector('.empty')?.remove()
+  for (const i of items) {
+    i.node.hidden = !list.includes(i)
+    i.node.style.order = list.indexOf(i)
+    if (!i.node.isConnected) $('cards').append(i.node)
+  }
+  if (!list.length) $('cards').append(el('p', 'empty', 'No mockups match.'))
+}
+
+function tabs(names) {
+  $('tabs').replaceChildren(...['', ...names].map((name) => {
+    const b = el('button', 'tab', name ? cap(name) : 'All')
+    b.setAttribute('aria-pressed', name === project)
+    b.onclick = () => { project = name; tabs(names); show() }
+    return b
+  }))
+}
+
+$('search').oninput = show
+$('sort').onchange = show
+for (const id of ['grid', 'rows']) $(id).onclick = () => {
+  $('cards').classList.toggle('list', id === 'rows')
+  $('grid').setAttribute('aria-pressed', id === 'grid')
+  $('rows').setAttribute('aria-pressed', id === 'rows')
+}
+
 fetch('https://api.github.com/repos/DleanJeans/mockups/git/trees/main?recursive=1')
   .then((r) => { if (!r.ok) throw new Error(r.status); return r.json() })
   .then(({ tree }) => {
-    const groups = {}
     for (const { path } of tree) {
       const m = path.match(/^([^/]+)\/([^/]+)\/index\.html$/)
-      if (m) (groups[m[1]] ||= []).push(m[2])
+      if (m) items.push({ project: m[1], code: m[2], number: Number(m[2].match(/-(\d+)$/)?.[1] || 0), href: `${m[1]}/${m[2]}/` })
     }
-    list.textContent = ''
-    for (const [project, tickets] of Object.entries(groups)) {
-      const h = list.appendChild(document.createElement('h2'))
-      h.textContent = project
-      const ul = list.appendChild(document.createElement('ul'))
-      for (const t of tickets.sort((a, b) => b.localeCompare(a, undefined, { numeric: true }))) {
-        const a = ul.appendChild(document.createElement('li')).appendChild(document.createElement('a'))
-        a.href = `${project}/${t}/`
-        a.textContent = t
-      }
+    items.forEach(card)
+    tabs([...new Set(items.map((i) => i.project))])
+    show()
+    // Each card takes its name from the page's own <title>.
+    for (const item of [...items]) {
+      fetch(item.href).then((r) => r.text()).then((html) => {
+        const page = new DOMParser().parseFromString(html, 'text/html')
+        // A page that only links to other pages in its folder is shown as one card per page.
+        const links = page.querySelector('iframe, script') ? [] : [...page.querySelectorAll('li > a[href$=".html"]')]
+        if (links.length > 1) {
+          const parts = links.map((link) => {
+            const part = { ...item, href: item.href + link.getAttribute('href') }
+            card(part)
+            name(part, link.textContent.trim())
+            fetch(part.href).then((r) => r.text()).then((html) => { when(part, new DOMParser().parseFromString(html, 'text/html')); show() }).catch(() => {})
+            return part
+          })
+          item.node.remove()
+          items.splice(items.indexOf(item), 1, ...parts)
+        } else {
+          if (page.title.trim()) name(item, page.title.trim())
+          when(item, page)
+        }
+        show()
+      }).catch(() => {})
     }
   })
-  .catch(() => { list.innerHTML = '<a href="https://github.com/DleanJeans/mockups">Browse the files on GitHub</a>' })
-</script></body></html>
+  .catch(() => {
+    const a = el('a', 'card', 'Browse the files on GitHub')
+    a.href = 'https://github.com/DleanJeans/mockups'
+    $('cards').replaceChildren(a)
+  })
+</script>
+</body>
+</html>
