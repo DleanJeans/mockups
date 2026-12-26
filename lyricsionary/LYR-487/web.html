@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="mockup-date" content="2026-12-27T05:28:00+07:00"><meta name="mockup-tag" content="Read"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web: speed dialog</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;600;700&display=swap">
+<style>
+body{margin:0}
+button{font:inherit;cursor:pointer;border:0;background:none;color:#fff;padding:0;-webkit-tap-highlight-color:transparent}
+.r{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;margin:0;cursor:pointer}
+.r::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#6C5CE7 var(--p),#2D2D44 var(--p))}
+.r::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#6C5CE7;border:3px solid #fff;box-sizing:content-box;margin-top:-9px}
+.r::-moz-range-track{height:4px;background:#2D2D44}
+.r::-moz-range-progress{height:4px;background:#6C5CE7}
+.r::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#6C5CE7;border:3px solid #fff}
+</style>
+</helmet>
+<div style="width:1280px;height:800px;position:relative;overflow:hidden;background:#0F0F1A;color:#fff;font-family:'Google Sans',system-ui,sans-serif;display:flex;flex-direction:column">
+<div style="padding:24px;font-size:20px;font-weight:700">La boulangerie</div>
+<div style="flex:1;width:100%;max-width:640px;margin:0 auto;box-sizing:border-box;padding:8px 20px;display:flex;flex-direction:column;gap:18px;font-size:19px;line-height:1.6"><p style="margin:0;">Le matin, la boulangerie ouvre ses portes avant le lever du soleil.</p><p style="margin:0;background:rgba(108,92,231,0.25);border-radius:4px">Une odeur de pain chaud descend toute la rue.</p><p style="margin:0;">Madame Perrin salue chaque client par son prénom.</p><p style="margin:0;">Elle garde toujours un croissant pour le facteur.</p></div>
+<div style="padding:8px 12px"><div style="width:100%;max-width:440px;margin:0 auto;border-radius:14px;border:1px solid #2D2D44;background:#25253D;overflow:hidden">
+<div style="height:3px;background:#2D2D44"><div style="height:3px;width:14%;background:#6C5CE7"></div></div>
+<div style="display:flex;justify-content:space-between;padding:8px 14px 0;font-size:13px;color:#A0A0B8"><span>Sentence 2 of 14</span><span>Device voice</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 6px">
+<button onClick="{{ openDialog }}" aria-label="Speed, opens the speed dialog" style="min-width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;"><span style="font-size:15px;font-weight:700">{{ voice }}</span></button>
+<button aria-label="Previous sentence" style="min-width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 20L9 12l10-8zM5 19V5"/></svg></button>
+<button aria-label="Pause" style="min-width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;width:44px;background:#6C5CE7"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button>
+<button aria-label="Next sentence" style="min-width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4l10 8-10 8zM19 5v14"/></svg></button>
+<button aria-label="Listening settings" style="min-width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
+<button aria-label="Stop listening" style="min-width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div></div></div>
+
+<sc-if value="{{ open }}" hint-placeholder-val="{{ true }}">
+<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box">
+<button onClick="{{ close }}" aria-label="Close" style="position:absolute;inset:0;background:rgba(0,0,0,0.6);cursor:auto"></button>
+<div role="dialog" aria-label="Reading speed" style="position:relative;width:100%;max-width:360px;box-sizing:border-box;padding:20px;border-radius:16px;border:1px solid #2D2D44;background:#1A1A2E;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:10px"><h2 style="margin:0;flex:1;font-size:20px;font-weight:700">{{ title }}</h2>
+<sc-if value="{{ picking }}" hint-placeholder-val="{{ true }}"><button onClick="{{ edit }}" aria-label="Edit favorite speeds" style="width:24px;height:24px;margin-right:8px;display:flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A0A0B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></button></sc-if>
+<button onClick="{{ close }}" aria-label="Close" style="width:24px;height:24px;display:flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A0A0B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div style="text-align:center;font-size:32px;font-weight:700;font-variant-numeric:tabular-nums;padding-top:4px">{{ label }}</div>
+<div style="display:flex;align-items:center;gap:4px;margin:0 -6px">
+<button onClick="{{ slower }}" aria-label="Slower by 0.05" style="width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center"><span style="width:32px;height:32px;border-radius:16px;background:#25253D;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></span></button>
+<input class="r" type="range" min="0.5" max="1.5" step="0.05" value="{{ rate }}" onChange="{{ slide }}" aria-label="Speed" style="--p:{{ pct }}">
+<button onClick="{{ faster }}" aria-label="Faster by 0.05" style="width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center"><span style="width:32px;height:32px;border-radius:16px;background:#25253D;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></span></button>
+</div>
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding-top:4px">
+<sc-for list="{{ quick }}" as="q" hint-placeholder-count="5">
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+<button onClick="{{ q.pick }}" aria-label="Speed {{ q.text }}" style="width:100%;height:36px;border-radius:16px;font-size:13px;font-weight:600;{{ q.look }}">{{ q.text }}</button>
+<span style="font-size:11px;color:#A0A0B8;height:14px">{{ q.note }}</span>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}">
+<p style="margin:0;font-size:13px;line-height:1.5;color:#A0A0B8">Tap a favorite, then change its speed above.</p>
+<div style="display:flex;justify-content:flex-end;gap:10px">
+<button onClick="{{ reset }}" style="min-height:44px;padding:0 16px;border-radius:12px;font-size:15px;font-weight:600;color:#A0A0B8">Reset</button>
+<button onClick="{{ done }}" style="min-height:44px;padding:0 20px;border-radius:12px;font-size:15px;font-weight:600;background:#6C5CE7">Done</button>
+</div>
+</sc-if>
+</div></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+state = { rate: 0.9, open: true, editing: false, slot: 2, favs: [0.6, 0.75, 0.9, 1, 1.2] };
+snap(v) { return Math.round(Math.max(0.5, Math.min(1.5, v)) * 20) / 20; }
+set(v) {
+const x = this.snap(v);
+if (!this.state.editing) return this.setState({ rate: x });
+this.setState({ favs: this.state.favs.map((f, i) => i === this.state.slot ? x : f) });
+}
+finish() { this.setState({ editing: false, favs: this.state.favs.slice().sort((a, b) => a - b) }); }
+renderVals() {
+const { rate, open, editing, slot, favs } = this.state;
+const shown = editing ? favs[slot] : rate;
+return {
+rate: shown, open, editing, picking: !editing, label: shown + '\u00d7', voice: rate + '\u00d7',
+title: editing ? 'Favorite speeds' : 'Reading speed',
+pct: ((shown - 0.5) * 100) + '%',
+openDialog: () => this.setState({ open: true }),
+close: () => { this.finish(); this.setState({ open: false }); },
+edit: () => { const i = favs.indexOf(rate); this.setState({ editing: true, slot: i < 0 ? 0 : i }); },
+done: () => this.finish(),
+reset: () => this.setState({ favs: [0.6, 0.75, 0.9, 1, 1.2] }),
+slide: (e) => this.set(Number(e.target.value)),
+slower: () => this.set(shown - 0.05),
+faster: () => this.set(shown + 0.05),
+quick: favs.map((r, i) => ({ text: r + '\u00d7', note: r === 1 ? 'Normal' : '',
+pick: () => editing ? this.setState({ slot: i }) : this.set(r),
+look: editing ? (i === slot ? 'background:rgba(108,92,231,0.25);border:2px solid #A29BFE;color:#fff' : 'background:#25253D;border:1px dashed #6C6C80;color:#fff')
+: (r === rate ? 'background:#6C5CE7;color:#fff' : 'background:#25253D;color:#fff') })),
+};
+}
+}
+</script>
+<script src="../../board.js"></script>
+</body>
+</html>
