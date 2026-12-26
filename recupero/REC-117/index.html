@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="mockup-date" content="2026-12-27T01:05:00+07:00">
+<meta name="mockup-tag" content="Progress &amp; history">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal line stamps</title>
+<meta name="claude:search" content="A phone mockup of a journal screen where each bullet line ends with its time in gray and places show where they start and end. Switch between two ways of showing a change of place, and tap a place or time to see how to fix it. Dark theme, sample data only.">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#0b0b0b;color:#e9e9e9;font-family:Roboto,system-ui,sans-serif;padding:16px 10px 32px}
+  .wrap{max-width:412px;margin:0 auto}
+  h1{font-size:17px;margin:0 0 10px}
+  .pick{margin-bottom:10px}
+  .pick p{margin:0 0 6px;font-size:13px;color:#aaa}
+  .seg{display:flex;gap:6px}
+  .seg button{flex:1;padding:9px 4px;border-radius:10px;border:1px solid #333;background:#1e1e1e;color:#ccc;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+  .seg button[aria-pressed="true"]{background:#2a3a52;border-color:#5ab0ff;color:#fff}
+  .note{font-size:13px;color:#aaa;line-height:1.45;margin:8px 0 14px;min-height:38px}
+  .phone{position:relative;background:#121212;border:1px solid #333;border-radius:28px;overflow:hidden;height:780px;display:flex;flex-direction:column}
+  .top{display:flex;align-items:center;justify-content:space-between;padding:18px 18px 8px;font-size:17px;font-weight:600}
+  .top span:first-child,.top span:last-child{color:#aaa;font-weight:400}
+  .prog{padding:0 16px 10px;font-size:12px;color:#888;border-bottom:1px solid #222}
+  .bar{height:6px;background:#2a2a2a;border-radius:3px;margin-top:6px}
+  .bar i{display:block;height:100%;width:22%;background:#5ab0ff;border-radius:3px}
+  .page{flex:1;overflow:auto;padding:10px 14px;font-size:16px;line-height:1.55}
+  .row{display:flex;align-items:flex-start;padding:2px 0}
+  .dot{width:26px;flex-shrink:0;text-align:center;color:#999}
+  .box{width:20px;height:20px;border:2px solid #666;border-radius:6px;margin:2px 8px 0 3px;flex-shrink:0}
+  .text{flex:1;min-width:0}
+  .stamp{font:inherit;font-size:12px;line-height:1.3;color:#777;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
+  .stamp:hover{color:#ccc}
+  /* A */
+  .A .row{margin-bottom:5px}
+  .A .stamp{display:block;margin-top:1px}
+  /* B */
+  .B .row{margin-bottom:7px}
+  .B .gut{width:66px;flex-shrink:0;text-align:right;padding-top:3px}
+  .B .gut .stamp{display:block;width:100%;text-align:right;overflow:hidden;text-overflow:ellipsis}
+  .B .gut .stamp.pl{color:#5f5f5f;font-size:11px}
+  .B .gut{margin-right:4px}
+  /* C */
+  .C .row{margin-bottom:5px}
+  .C .stamp{float:right;margin:5px 0 0 8px}
+  .place{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 6px;font-size:12px;color:#8a8a8a}
+  .place:first-child{margin-top:0}
+  .place button{display:flex;align-items:center;gap:6px;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
+  .place::before,.place::after{content:"";flex:1;height:1px;background:#262626}
+  .place svg{width:14px;height:14px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .tools{display:flex;height:48px;background:#1e1e1e;border-top:1px solid #333;align-items:center;color:#ccc;font-weight:700}
+  .tools span{flex:1;text-align:center}
+  .nav{height:22px;background:#1e1e1e}
+  .shade{position:absolute;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end}
+  .shade.on{display:flex}
+  .sheet{width:100%;background:#1e1e1e;border-radius:18px 18px 0 0;padding:16px 16px 26px}
+  .sheet b{display:block;font-size:15px}
+  .sheet small{display:block;color:#888;margin:2px 0 12px}
+  .sheet button{display:block;width:100%;margin-top:8px;padding:12px;border-radius:12px;border:0;background:#2a2a2a;color:#e9e9e9;font:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Time on each line, places with a start and end</h1>
+  <div class="pick">
+    <p>How places show</p>
+    <div class="seg" id="mode">
+      <button data-v="1" aria-pressed="true">1 · Start and end</button>
+      <button data-v="2" aria-pressed="false">2 · From → to</button>
+    </div>
+  </div>
+  <div class="note" id="note"></div>
+  <div class="phone" id="phone">
+    <div class="top"><span>‹</span>Today<span>☰</span></div>
+    <div class="prog">164 / 750 words · 4 days in a row<div class="bar"><i></i></div></div>
+    <div class="page" id="page"></div>
+    <div class="tools"><span>☑</span><span>@</span><span>H</span><span>B</span><span><i>I</i></span><span>☰</span><span>❝</span><span>↶</span></div>
+    <div class="nav"></div>
+    <div class="shade" id="shade">
+      <div class="sheet">
+        <b id="sheetTitle"></b><small id="sheetHint"></small>
+        <button>Change place</button>
+        <button>Remove</button>
+        <button id="close">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const lines = [
+  {t:'8:12 AM', p:'Home', text:'Slept well, woke up before the alarm'},
+  {t:'8:15 AM', p:'Home', text:'Want to keep today light and finish the report first'},
+  {t:'9:47 AM', p:'Maple Street', away:true, text:'Coffee on the walk over. The new place is good'},
+  {t:'11:30 AM', p:'Work', text:'Report draft is done'},
+  {t:'1:05 PM', p:'Riverside Park', away:true, text:'Ate lunch outside and did not check my phone once'},
+  {t:'1:32 PM', p:'Riverside Park', away:true, text:'The walk back cleared my head'},
+  {t:'6:40 PM', p:'Work', box:true, text:'Send the photos to Sam'},
+  {t:'10:20 PM', p:'Home', text:'Made soup and called it a night early'},
+  {t:'10:58 PM', p:'Home', text:'Tired but calm'}
+];
+const notes = {
+  '1':'One gray heading per place, with when you started and stopped writing there. Lines show only their time.',
+  '2':'A gray marker only when you move, from the old place to the new one. Lines show only their time.'
+};
+let mode = '1';
+const page = document.getElementById('page');
+const short = (a, b) => a.slice(-2) === b.slice(-2) ? a.slice(0, -3) : a;
+function visits() {
+  const out = [];
+  for (const l of lines) {
+    const last = out[out.length - 1];
+    if (last && last.p === l.p) last.lines.push(l); else out.push({p: l.p, lines: [l]});
+  }
+  return out;
+}
+const ICONS = {
+  Home: '<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/>',
+  Work: '<path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/>',
+  pin: '<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>'
+};
+const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ICONS.pin}</svg>`;
+const marker = (place, label, hint) => `<div class="place"><button class="tap" data-full="${label}" data-hint="${hint}">${icon(place)}<span>${label}</span></button></div>`;
+const row = l => `<div class="row">${l.box ? '<span class="box"></span>' : '<span class="dot">•</span>'}<div class="text">${l.text}<button class="stamp tap" data-full="${l.t}" data-hint="When you started this line">${l.t}</button></div></div>`;
+function draw() {
+  page.className = 'page C';
+  let previous = '';
+  page.innerHTML = visits().map(v => {
+    const start = v.lines[0].t, end = v.lines[v.lines.length - 1].t;
+    let head;
+    if (mode === '1') head = marker(v.p, start === end ? `${v.p} · ${start}` : `${v.p} · ${short(start, end)} – ${end}`, 'First and last line written here');
+    else head = marker(v.p, previous ? `${previous} → ${v.p}` : v.p, previous ? 'You moved between these two lines' : 'Where the page starts');
+    previous = v.p;
+    return head + v.lines.map(row).join('');
+  }).join('');
+  document.getElementById('note').textContent = notes[mode];
+}
+document.getElementById('mode').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  mode = b.dataset.v;
+  for (const other of b.parentNode.children) other.setAttribute('aria-pressed', String(other === b));
+  draw();
+});
+page.addEventListener('click', e => {
+  const s = e.target.closest('.tap'); if (!s) return;
+  document.getElementById('sheetTitle').textContent = s.dataset.full;
+  document.getElementById('sheetHint').textContent = s.dataset.hint;
+  document.getElementById('shade').classList.add('on');
+});
+document.getElementById('shade').addEventListener('click', e => {
+  if (e.target.id === 'shade' || e.target.id === 'close') e.currentTarget.classList.remove('on');
+});
+draw();
+</script>
+</body>
+</html>
