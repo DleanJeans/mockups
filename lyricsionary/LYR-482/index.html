@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book fonts from Google Fonts</title>
+<meta name="claude:search" content="Mockup of font settings in a book reader's display settings, on phone and web. Pick a font, search Google Fonts, add and remove fonts, and switch between loading, no results, offline and other states. Dark reading app design.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap">
+<style>
+/* one dark world, matching the app; phone = sheet over page, web = right panel */
+:root{color-scheme:dark;--bg:#0F0F1A;--surface:#1A1A2E;--light:#25253D;--line:#2D2D44;--text:#fff;--dim:#A0A0B8;--muted:#6C6C80;--primary:#6C5CE7;--soft:#A29BFE;--warn:#FFC266;--ui:'Figtree',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#08080F;color:var(--text);font:14px/1.4 var(--ui);padding:16px}
+h1{font-size:18px;margin:0 0 4px;text-wrap:balance}
+p.lead{margin:0 0 12px;color:var(--dim);max-width:65ch}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,input:focus-visible{outline:2px solid var(--soft);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.controls{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center}
+.controls b{color:var(--muted);font-weight:600;min-width:52px}
+.ctl{border:1px solid var(--line)!important;border-radius:999px;padding:5px 12px;color:var(--dim)}
+.ctl.on{background:var(--primary);border-color:var(--primary)!important;color:#fff}
+#stage{margin-top:12px}
+.device{background:var(--bg);border:1px solid var(--line);overflow:hidden;position:relative}
+.phone{width:380px;max-width:100%;height:760px;border-radius:28px;display:flex;flex-direction:column}
+.web{width:100%;max-width:1080px;height:720px;border-radius:12px;display:flex}
+.page{padding:18px 20px;overflow:hidden;flex:1;min-width:0}
+.page h2{font-size:13px;color:var(--dim);font-weight:600;margin:0 0 12px}
+.page p{margin:0 0 14px;font-size:18px;line-height:1.65}
+.phone .page{flex:0 0 250px}
+.sheet{flex:1;min-height:0;background:var(--surface);border-radius:20px 20px 0 0;border-top:1px solid var(--line);overflow-y:auto;padding:8px 16px 24px}
+.grip{width:36px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 8px}
+.panel{width:400px;flex:none;background:var(--surface);border-left:1px solid var(--line);overflow-y:auto;padding:16px}
+.head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.head h3{font-size:20px;margin:0;flex:1}
+.x{font-size:22px;color:var(--dim);padding:0 6px}
+.label{font-size:12px;font-weight:700;color:var(--dim);margin:18px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:38px;padding:6px 14px;border-radius:999px;border:1px solid var(--line)!important;background:var(--bg);color:var(--dim);font-size:15px}
+.chip.on{background:var(--primary);border-color:var(--primary)!important;color:#fff}
+.action{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--soft);font-weight:600;padding:6px 0}
+.note{margin:8px 0 0;font-size:13px;color:var(--dim)}
+.warn{color:var(--warn)}
+.size{display:flex;align-items:center;gap:10px}
+.size span.t{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.size span.t i{display:block;width:30%;height:6px;background:var(--primary);border-radius:3px}
+.sq{min-width:44px;height:40px;border-radius:10px;border:1px solid var(--line)!important;background:var(--bg);font-weight:700}
+input[type=search]{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:16px}
+.filters{margin-top:10px}
+.filters .chip{min-height:32px;font-size:13px;padding:4px 12px}
+.row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row .info{flex:1;min-width:0}
+.name{font-weight:600}
+.meta{font-size:12px;color:var(--dim)}
+.sample{font-size:20px;line-height:1.35;margin-top:4px;overflow-wrap:anywhere}
+.add{border:1px solid var(--primary)!important;color:var(--soft);border-radius:12px;padding:7px 14px;font-weight:700;min-width:76px}
+.add.done{border-color:var(--line)!important;color:var(--dim)}
+.bar{height:4px;background:var(--line);border-radius:2px;margin-top:8px}
+.bar i{display:block;height:4px;width:50%;background:var(--primary);border-radius:2px}
+.skel{height:22px;border-radius:6px;background:var(--light);margin-top:8px;width:85%;animation:pulse 1.2s infinite alternate}
+@keyframes pulse{to{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.skel{animation:none}}
+.banner{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--warn)}
+.empty{text-align:center;padding:36px 8px;color:var(--dim)}
+.row.try{cursor:pointer}
+.row.on{background:var(--light);margin:0 -16px;padding-left:16px;padding-right:16px}
+.showing{color:var(--soft);font-weight:700}
+.pbar{position:sticky;bottom:-24px;margin:0 -16px -24px;padding:12px 16px;background:var(--light);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;z-index:2}
+.web .pbar{bottom:-16px;margin-bottom:-16px}
+.pbar span{flex:1;min-width:140px}
+.toast{position:absolute;left:12px;right:12px;bottom:14px;background:var(--light);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.toast span{flex:1}
+.toast button{color:var(--soft);font-weight:700}
+.notes{max-width:65ch;color:var(--dim);margin-top:20px;padding-left:18px}
+.notes li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<h1>Book Display Settings: fonts</h1>
+<p class="lead">The mockup works: tap a font, search, add and remove. Use the buttons to see each state.</p>
+<div class="controls" id="devices"><b>Screen</b></div>
+<div class="controls" id="states"><b>State</b></div>
+<div id="stage"></div>
+<ul class="notes">
+<li>The font applies to the book's text and the version beside it. Meanings, IPA and the rest of the app stay as they are.</li>
+<li>Tapping a font tries it on the page you're reading, with your words and settings. Going back without adding it restores your font.</li>
+<li>One font choice for all books. It syncs with your other devices, and each device downloads the files itself.</li>
+<li>Added fonts work offline. Changing the font keeps your place in the book.</li>
+<li>Bold and italic use the font's own files where it has them.</li>
+</ul>
+<script>
+const DEF='Default';
+// name, kind, scripts, italic, bold
+const FONTS=[
+['Literata','Serif','latin cyrillic greek',1,1],['Lora','Serif','latin cyrillic',1,1],['Merriweather','Serif','latin cyrillic',1,1],
+['Source Serif 4','Serif','latin cyrillic greek',1,1],['EB Garamond','Serif','latin cyrillic greek',1,1],['Atkinson Hyperlegible','Sans serif','latin',1,1],
+['Nunito Sans','Sans serif','latin cyrillic',1,1],['Noto Serif','Serif','latin cyrillic greek',1,1],['Lexend','Sans serif','latin',0,1],
+['Crimson Text','Serif','latin',1,1],['Lobster','Display','latin cyrillic',0,0],['Caveat','Handwriting','latin cyrillic',0,1],
+['Noto Serif KR','Serif','latin korean cyrillic',0,1],['Gowun Batang','Serif','latin korean',0,1],['PT Serif','Serif','latin cyrillic',1,1]];
+const LANG={
+French:{need:'latin',sample:'Déjà l’été s’achève, ô forêt.',text:['Le matin, Élise ouvre la fenêtre et regarde la mer. <i>Il fait déjà chaud</i>, pense-t-elle.','Sur la table, une lettre l’attend depuis hier soir. <b>Elle n’ose pas encore l’ouvrir.</b>','Dehors, les bateaux rentrent au port, l’un après l’autre.']},
+Korean:{need:'korean',sample:'아침에 창문을 열었다.',text:['아침에 지수는 창문을 열고 바다를 바라본다. <b>벌써 덥다.</b>','탁자 위에는 어제 저녁부터 편지가 놓여 있다.','밖에서는 배들이 하나씩 항구로 돌아온다.']}};
+let S={device:innerWidth<700?'phone':'web',state:'main',lang:'French',mine:['Literata','Atkinson Hyperlegible'],font:'Literata',q:'',all:false,adding:null,toast:null,preview:null};
+const STATES=[['main','Settings'],['search','Search'],['preview','Trying a font'],['adding','Downloading'],['loading','Loading previews'],['none','No results'],['offline','Offline'],['removed','Removed'],['missing','Korean book']];
+const $=id=>document.getElementById(id);
+const loaded=new Set();
+function load(n){if(n===DEF||loaded.has(n))return;loaded.add(n);const f=FONTS.find(f=>f[0]===n);const l=document.createElement('link');l.rel='stylesheet';
+ const axis=f[3]&&f[4]?':ital,wght@0,400;0,700;1,400;1,700':f[4]?':wght@400;700':'';
+ l.href='https://fonts.googleapis.com/css2?family='+n.replace(/ /g,'+')+axis+'&display=swap';document.head.appendChild(l)}
+const fam=n=>n===DEF?"var(--ui)":`'${n}',var(--ui)`;
+const has=n=>n===DEF||FONTS.find(f=>f[0]===n)[2].includes(LANG[S.lang].need);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function settings(){
+ const chips=[DEF,...S.mine].map(n=>{load(n);return `<button class="chip ${S.font===n?'on':''}" data-pick="${n}" style="font-family:${fam(n)}" aria-pressed="${S.font===n}">${n}${has(n)?'':' ⚠'}</button>`}).join('');
+ return `<div class="head"><h3>Book Display Settings</h3><button class="x" aria-label="Close">×</button></div>
+ <div class="label">Font</div><div class="chips">${chips}</div>
+ ${has(S.font)?'':`<p class="note warn">${S.font} has no ${S.lang} letters, so this book shows in the default font.</p>`}
+ <button class="action" data-go="search">＋ Add or remove fonts</button>
+ <div class="label">Text size</div><div class="size"><button class="sq">A-</button><span class="t"><i></i></span><b>18</b><button class="sq">A+</button></div>
+ <div class="label">Line spacing</div><div class="chips"><button class="chip">Compact</button><button class="chip on">Normal</button><button class="chip">Roomy</button></div>
+ <div class="label">Page width</div><div class="chips"><button class="chip on">Column</button><button class="chip">Full</button></div>`}
+function results(){
+ const off=S.state==='offline';
+ let list=FONTS.filter(f=>f[0].toLowerCase().includes(S.q.trim().toLowerCase())&&(S.all||f[2].includes(LANG[S.lang].need)));
+ if(!list.length){const other=FONTS.some(f=>f[0].toLowerCase().includes(S.q.trim().toLowerCase()));
+  return `<div class="empty">No font ${S.q?`called “${esc(S.q)}”`:''} ${other?`has ${S.lang} letters.<br><button class="action" style="margin:12px auto 0" data-all>Show all fonts</button>`:`on Google Fonts.<br>Check the spelling.`}</div>`}
+ return (S.q?'':'<div class="label">Good for reading · tap one to try it on your page</div>')+list.map(f=>{const[n,k,sc,it,bo]=f;const mine=S.mine.includes(n),busy=S.adding===n,wait=S.state==='loading';
+  if(!off&&!wait)load(n);
+  const tags=[k,!sc.includes(LANG[S.lang].need)&&`<span class="warn">No ${S.lang} letters</span>`,!it&&'No italic',!bo&&'No bold',sc.includes('korean')&&'Large download'].filter(Boolean).join(' · ');
+  const can=!off||mine,on=S.preview===n;
+  return `<div class="row ${can?'try':''} ${on?'on':''}" ${can?`data-try="${n}" tabindex="0" role="button" aria-pressed="${on}"`:''}><div class="info"><div class="name">${n}</div><div class="meta">${tags}${on?' · <span class="showing">On your page</span>':''}</div>${wait?'<div class="skel"></div>':off&&!mine?'':`<div class="sample" style="font-family:${fam(n)}">${LANG[S.lang].sample}</div>`}${busy?'<div class="bar"><i></i></div><div class="meta">Downloading 2 of 4 files</div>':''}</div>
+  ${mine?`<button class="add done" data-remove="${n}">Remove</button>`:busy?`<button class="add done" data-cancel>Cancel</button>`:`<button class="add" data-add="${n}" ${off?'disabled':''}>Add</button>`}</div>`}).join('')}
+function search(){
+ return `<div class="head"><button class="x" data-go="main" aria-label="Back">‹</button><h3>Fonts</h3></div>
+ <input type="search" id="q" placeholder="Search Google Fonts" value="${esc(S.q)}" aria-label="Search Google Fonts">
+ <div class="chips filters"><button class="chip ${S.all?'':'on'}" data-only aria-pressed="${!S.all}">Has ${S.lang} letters</button></div>
+ ${S.state==='offline'?'<div class="banner">You’re offline. Fonts you added still work. Connect to the internet to preview or add more.</div>':''}
+ <div id="res">${results()}</div>${pbar()}`}
+function pbar(){const n=S.preview;if(!n)return '';const mine=S.mine.includes(n);
+ return `<div class="pbar"><span>Trying <b>${n}</b> on your page</span><button class="chip" data-stop>Stop</button><button class="chip on" ${mine?`data-use="${n}"`:`data-add="${n}"`} ${S.adding===n?'disabled':''}>${mine?'Use it':S.adding===n?'Adding…':'Add and use'}</button></div>`}
+function render(){
+ const t=LANG[S.lang],want=S.state==='main'||S.state==='missing'?S.font:(S.preview||S.font),f=has(want)?want:DEF;load(f);
+ const page=`<div class="page"><h2>Chapter 2</h2>${t.text.map(p=>`<p style="font-family:${fam(f)}">${p}</p>`).join('')}</div>`;
+ const body=S.state==='main'||S.state==='missing'?settings():search();
+ const toast=S.toast?`<div class="toast"><span>Removed ${S.toast}</span><button data-undo>Undo</button></div>`:'';
+ const keep=document.querySelector('.sheet,.panel'),top=keep?keep.scrollTop:0;
+ $('stage').innerHTML=S.device==='phone'?`<div class="device phone">${page}<div class="sheet"><div class="grip"></div>${body}</div>${toast}</div>`:`<div class="device web">${page}<div class="panel">${body}</div>${toast}</div>`;
+ document.querySelector('.sheet,.panel').scrollTop=top;
+ $('devices').innerHTML='<b>Screen</b>'+['phone','web'].map(d=>`<button class="ctl ${S.device===d?'on':''}" data-device="${d}">${d==='phone'?'Phone':'Web'}</button>`).join('');
+ $('states').innerHTML='<b>State</b>'+STATES.map(([k,l])=>`<button class="ctl ${(S.preview?'preview':S.state)===k?'on':''}" data-state="${k}">${l}</button>`).join('');
+}
+function go(k){
+ S.state=k;S.q='';S.all=false;S.toast=null;S.adding=null;S.preview=null;S.lang='French';S.mine=['Literata','Atkinson Hyperlegible'];S.font='Literata';
+ if(k==='preview'){S.state='search';S.preview='Lora'}
+ if(k==='adding')S.adding='Lora';
+ if(k==='none')S.q='Comic Zans';
+ if(k==='removed'){S.mine=['Atkinson Hyperlegible'];S.font=DEF;S.toast='Literata'}
+ if(k==='missing'){S.lang='Korean'}
+ render()}
+document.addEventListener('click',e=>{const b=e.target.closest('button,[data-try]');if(!b)return;const d=b.dataset;
+ if(d.try){S.preview=d.try;render()}
+ else if('stop' in d){S.preview=null;render()}
+ else if(d.use){S.font=d.use;S.preview=null;S.state='main';render()}
+ else if(d.device){S.device=d.device;render()}
+ else if(d.state)go(d.state);
+ else if(d.pick){S.font=d.pick;render()}
+ else if(d.go){S.preview=null;S.state=d.go;S.q='';S.toast=null;render()}
+ else if(d.add){const n=d.add;S.adding=n;render();setTimeout(()=>{if(S.adding!==n)return;S.adding=null;S.mine.push(n);S.font=n;S.preview=null;render()},900)}
+ else if('cancel' in d){S.adding=null;render()}
+ else if(d.remove){S.undo={mine:[...S.mine],font:S.font};S.mine=S.mine.filter(n=>n!==d.remove);if(S.font===d.remove)S.font=DEF;S.toast=d.remove;render()}
+ else if('undo' in d){Object.assign(S,S.undo||{mine:['Literata','Atkinson Hyperlegible'],font:'Literata'});S.toast=null;render()}
+ else if('only' in d){S.all=!S.all;render()}
+ else if('all' in d){S.all=true;render()}
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-try]')){e.preventDefault();e.target.click()}});
+document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;$('res').innerHTML=results()}});
+render();
+</script>
+</body>
+</html>
