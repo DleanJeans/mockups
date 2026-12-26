@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LYR-461: highlight your own words</title>
+<meta name="claude:search" content="Mockup of a language-learning context card where you pick which words of the translation are highlighted while keeping your own meaning. Dark theme, with a try-it card and the step by step states.">
+<meta name="mockup-date" content="2026-12-26T20:20:00Z">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0F0F1A;color:#fff;font:15px/1.45 system-ui,sans-serif;padding:20px 16px 40px}
+h1{font-size:20px;margin:0 0 4px}
+h2{font-size:14px;margin:0 0 8px;color:#A29BFE}
+p{margin:0 0 16px;color:#A0A0B8;max-width:700px}
+.grid{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;margin-top:8px}
+.col{width:360px;max-width:100%}
+.col p{font-size:13px;margin:8px 0 0}
+.card{background:#1A1A2E;border:1px solid #6C5CE7;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.line{color:#00B894;font-size:17px}
+.line b{color:#A29BFE;font-weight:500}
+.tr{font-style:italic;color:#A0A0B8;font-size:13px;line-height:22px;user-select:none;touch-action:pan-y;cursor:pointer}
+.tr span{display:inline-block;padding:0 2px}
+.tr span.on{background:rgba(108,92,231,.45);color:#fff}
+.tr span.on.first{border-radius:4px 0 0 4px}
+.tr span.on.last{border-radius:0 4px 4px 0}
+.tr span.on.first.last{border-radius:4px}
+.field{display:flex;flex-wrap:wrap;min-height:44px;background:#0F0F1A;border:1px solid #2D2D44;border-radius:10px}
+.emoji{width:48px;border-right:1px solid #2D2D44;display:flex;align-items:center;justify-content:center;color:#6C6C80}
+.field input{flex:1;min-width:120px;height:42px;background:none;border:0;outline:0;color:#fff;font:15px system-ui,sans-serif;padding:0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid #2D2D44;background:#0F0F1A;border-radius:8px;padding:3px 8px;font-size:12px;color:#A0A0B8}
+button{font:13px system-ui,sans-serif;cursor:pointer}
+.back{align-self:center;margin:4px 6px 4px auto;background:#25253D;border:1px dashed #6C5CE7;color:#A29BFE;border-radius:8px;padding:5px 10px}
+.own{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:12px;color:#A29BFE}
+.own button{background:none;border:1px solid #2D2D44;border-radius:8px;color:#A0A0B8;padding:4px 10px;font-size:12px}
+.own.miss{color:#FDCB6E}
+.hint{font-size:12px;color:#6C6C80}
+.tr{-webkit-user-select:none;-webkit-touch-callout:none}
+.reset{margin-top:8px;background:none;border:1px solid #2D2D44;color:#A0A0B8;border-radius:8px;padding:5px 12px}
+</style>
+</head>
+<body>
+<h1>Highlight your own words</h1>
+<p>Picking words in the translation still makes them the meaning, as today. New: if the meaning was something else, it stays inside the meaning box: tap it to get it back, and the words are saved as the highlight only. Sample sentence is made up.</p>
+
+<h2>Try it: tap or drag to pick. Hold a word (or Ctrl/Cmd-click) to add one apart</h2>
+<div class="col"><div id="live"></div><button class="reset" id="reset">Start over</button></div>
+
+<h2 style="margin-top:28px">Step by step</h2>
+<div class="grid">
+<div class="col"><h2>1. Meaning saved, nothing matches</h2><div id="s1"></div></div>
+<div class="col"><h2>2. You drag across "been my truth"</h2><div id="s2"></div><p>Do nothing and the meaning becomes "been my truth", as today.</p></div>
+<div class="col"><h2>3. After tapping "be true"</h2><div id="s3"></div><p>"Automatic" drops your pick and goes back to the app's own matching.</p></div>
+<div class="col"><h2>4. The translation changed later</h2><div id="s4"></div><p>Your pick is kept, and comes back if those words do.</p></div>
+</div>
+
+<h2 style="margin-top:28px">Words apart</h2>
+<div class="grid">
+<div class="col"><h2>5. Tap "has"</h2><div id="s5"></div></div>
+<div class="col"><h2>6. Hold "truth"</h2><div id="s6"></div><p>Only those two are highlighted and saved. The words between are never added, so there is nothing to delete.</p></div>
+</div>
+
+<h2 style="margin-top:28px">How it behaves</h2>
+<p>Also works the other way round: pick the words first, then type your meaning over them. The highlight stays.<br>
+The pick belongs to this one sentence. Other sentences with "be true" are matched automatically.<br>
+It shows everywhere this translation is highlighted: Learn, Books, Review and the line quiz.<br>
+Phone and mouse: tap one word, or drag sideways across several. Hold a word to add or drop just that one; with a mouse, Ctrl/Cmd-click does it too.</p>
+
+<script>
+var TR = 'All or nothing has really not been my truth.';
+var TR2 = 'All or nothing never felt right to me.';
+var LINE = 'Tout ou rien, cela ne me <b>convenait</b> pas du tout.';
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function strip(s){return s.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g,'')}
+
+var WORDS = TR.split(' ');
+function words(ix){return ix.map(function(i){return strip(WORDS[i])}).join(' ')}
+// Words apart are written with … between them
+function label(ix){return ix.map(function(i,n){return (n && i-ix[n-1]>1?'… ':'')+strip(WORDS[i])}).join(' ')}
+function range(a,b){var r=[];for(var i=Math.min(a,b);i<=Math.max(a,b);i++)r.push(i);return r}
+function auto(tr,text){
+  var at = text ? tr.toLowerCase().indexOf(text.toLowerCase()) : -1, pos=0, ix=[];
+  tr.split(' ').forEach(function(w,i){if(at>=0 && pos<at+text.length && pos+w.length>at)ix.push(i);pos+=w.length+1});
+  return ix;
+}
+function shown(st){
+  if(st.drag) return range(st.drag[0],st.drag[1]);
+  if(st.own) return st.tr ? [] : st.own;
+  return auto(st.tr||TR, st.meaning);
+}
+
+function draw(el, st, live){
+  var on = shown(st);
+  var html = (st.tr||TR).split(' ').map(function(w,i){
+    var c = on.indexOf(i)>=0 ? 'on' + (on.indexOf(i-1)<0?' first':'') + (on.indexOf(i+1)<0?' last':'') : '';
+    return '<span data-i="'+i+'" class="'+c+'">'+esc(w)+'</span>';
+  }).join('');
+  var extra = '', hint = '';
+  if (st.own && !st.tr && st.own.length>=3) hint = '<div class="hint">Hold another word to add it, hold a picked one to drop it</div>';
+  var back = st.own && st.prev && st.meaning.toLowerCase()!==st.prev.toLowerCase()
+    ? '<button class="back" data-a="keep" title="Keep this meaning, only highlight the picked words">↶ '+esc(st.prev)+'</button>' : '';
+  if (back) extra = '';
+  else if (st.own && st.meaning.toLowerCase()!==words(st.own).toLowerCase())
+    extra = '<div class="own'+(st.tr?' miss':'')+'"><span>'+(st.tr?'Your highlight “'+esc(label(st.own))+'” isn’t in this translation':'Your highlight')+'</span><button data-a="auto">'+(st.tr?'Remove':'✕ Automatic')+'</button></div>';
+  el.innerHTML = '<div class="card"><div class="line">'+LINE+'</div><div class="tr">'+html+'</div>'+hint+extra+
+    '<div class="field"><div class="emoji">☺</div><input value="'+esc(st.meaning)+'" placeholder="Definition"'+(live?'':' readonly tabindex="-1"')+'>'+back+'</div>'+
+    '<div class="chips"><span class="chip">verb ⌄</span><span class="chip">above</span><span class="chip">+ IPA</span></div></div>';
+}
+
+draw(document.getElementById('s1'), {meaning:'be true'});
+draw(document.getElementById('s2'), {meaning:'been my truth', own:[6,7,8], prev:'be true'});
+draw(document.getElementById('s3'), {meaning:'be true', own:[6,7,8]});
+draw(document.getElementById('s4'), {meaning:'be true', own:[6,7,8], tr:TR2});
+draw(document.getElementById('s5'), {meaning:'has', own:[3]});
+draw(document.getElementById('s6'), {meaning:'has truth', own:[3,8]});
+
+var live = document.getElementById('live'), st, timer, held;
+function start(){st={meaning:'be true'};draw(live,st,true)}
+start();
+document.getElementById('reset').onclick = start;
+function indexAt(x,y){var t=document.elementFromPoint(x,y);return t && live.contains(t) && t.dataset.i!==undefined ? +t.dataset.i : -1}
+// A pick replaces the meaning as today; the one it replaced can be taken back
+function pick(ix){
+  if(st.prev===undefined && st.meaning && !st.own) st.prev=st.meaning;
+  st.own=ix.length?ix:null; st.meaning=words(ix); draw(live,st,true);
+}
+// Holding (or Ctrl/Cmd-click) adds or drops one word and leaves the others
+function toggle(i){
+  var ix=(st.own||auto(TR,st.meaning)).slice(), n=ix.indexOf(i);
+  if(n<0) ix.push(i); else ix.splice(n,1);
+  ix.sort(function(a,b){return a-b});
+  var typed = st.own && st.meaning.toLowerCase()!==words(st.own).toLowerCase();
+  if(typed){st.own=ix.length?ix:null;draw(live,st,true)} else pick(ix);
+}
+live.addEventListener('pointerdown',function(e){
+  var i=indexAt(e.clientX,e.clientY); if(i<0) return;
+  e.preventDefault();
+  if(e.ctrlKey||e.metaKey){toggle(i);return}
+  st.drag=[i,i]; held=false; draw(live,st,true);
+  timer=setTimeout(function(){held=true;delete st.drag;toggle(i);if(navigator.vibrate)navigator.vibrate(20)},450);
+});
+window.addEventListener('pointermove',function(e){
+  if(!st.drag) return; var i=indexAt(e.clientX,e.clientY);
+  if(i>=0 && i!==st.drag[1]){clearTimeout(timer);st.drag[1]=i;draw(live,st,true)}
+});
+window.addEventListener('pointerup',function(){
+  clearTimeout(timer);
+  if(!st.drag) return;
+  var ix=range(st.drag[0],st.drag[1]); delete st.drag; pick(ix);
+});
+window.addEventListener('pointercancel',function(){clearTimeout(timer);delete st.drag;draw(live,st,true)});
+live.addEventListener('contextmenu',function(e){e.preventDefault()});
+live.addEventListener('click',function(e){
+  var b=e.target.closest('[data-a]'), a=b&&b.dataset.a;
+  if(a==='keep'){st.meaning=st.prev;delete st.prev;draw(live,st,true)}
+  if(a==='auto'){delete st.own;delete st.prev;draw(live,st,true)}
+});
+live.addEventListener('input',function(e){
+  // Typing over picked words keeps them as the highlight
+  st.meaning=e.target.value; delete st.prev;
+  var at=e.target.selectionStart; draw(live,st,true);
+  var input=live.querySelector('input'); input.focus(); input.setSelectionRange(at,at);
+});
+</script>
+</body>
+</html>
