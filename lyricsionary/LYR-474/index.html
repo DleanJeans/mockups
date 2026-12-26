@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lyricsionary web shortcuts</title>
+<meta name="claude:search" content="A proposed list of keyboard shortcuts for the Lyricsionary web app, with an interactive mockup of the key hints that appear while Alt or Option is held.">
+<style>
+:root{--p:#6C5CE7;--pl:#A29BFE;--bg:#0F0F1A;--s:#1A1A2E;--s2:#25253D;--t:#fff;--t2:#A0A0B8;--m:#6C6C80;--b:#2D2D44;--k:#FDCB6E}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:14px/1.45 system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:20px 14px 60px}h1{font-size:22px;margin:0 0 6px}h2{font-size:17px;margin:28px 0 8px}p{margin:6px 0;color:var(--t2)}
+button{font:inherit;cursor:pointer;background:var(--s);color:var(--t);border:1px solid var(--b);border-radius:9px;padding:6px 11px}
+button.on{background:var(--p);border-color:var(--p)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.rules{background:var(--s);border:1px solid var(--b);border-radius:12px;padding:8px 14px}.rules p{color:var(--t)}
+kbd{display:inline-block;font:600 12px system-ui;background:var(--k);color:#1a1400;border-radius:5px;padding:1px 6px;white-space:nowrap}
+.frame{display:flex;border:1px solid var(--b);border-radius:14px;overflow:hidden;min-height:380px}
+.side{width:170px;flex:none;background:var(--s);padding:12px 10px;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--b)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:8px 10px;border-radius:9px;color:var(--m)}
+.nav.child{margin-left:18px}.nav.sel{background:#6C5CE733;color:var(--p);font-weight:600}
+.screen{flex:1;min-width:0;display:flex}.pane{flex:1;min-width:0;padding:14px}.panel{width:270px;flex:none;border-left:1px solid var(--b);background:var(--s);padding:12px}
+.ctl{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:36px;min-height:32px;padding:4px 10px;border:1px solid var(--b);border-radius:9px;background:var(--s);color:var(--t2)}
+.ctl.sel{background:var(--p);color:var(--t)}
+.hdr{display:flex;flex-wrap:wrap;gap:14px 8px;align-items:center;margin-bottom:16px;padding-top:6px}
+.badge{display:none;position:absolute;top:-10px;right:-8px;z-index:2;box-shadow:0 2px 6px #0009}
+.nav .badge{position:static}.hints .badge{display:inline-block}
+.line{height:10px;background:var(--s2);border-radius:5px;margin:14px 0}
+table{width:100%;border-collapse:collapse}td{border-bottom:1px solid var(--b);padding:6px 8px;vertical-align:top}td:first-child{width:170px}
+.tw{overflow-x:auto}
+@media(max-width:700px){.frame{flex-direction:column}.side{width:auto;flex-direction:row;flex-wrap:wrap}.nav.child{margin:0}.screen{flex-direction:column}.panel{width:auto;border-left:0;border-top:1px solid var(--b)}td:first-child{width:110px}}
+</style></head><body><main>
+<h1>Web keyboard shortcuts</h1>
+<p>Proposal for LYR-474. Approved proposal.</p>
+<div class="rules">
+<p><b>Hold <span class="mod">Alt</span></b> to see the hints, then press the key shown while still holding it.</p>
+<p><kbd><span class="mod">Alt</span> + letter</kbd> opens a screen or presses a header button.</p>
+<p><kbd><span class="mod">Alt</span> + number</kbd> picks a tab at the top of the screen.</p>
+<p><kbd><span class="mod">Alt</span> + Shift + key</kbd> acts on the Word Editor panel.</p>
+<p><kbd>Esc</kbd> goes back or closes. Search stays on <kbd class="find">Ctrl F</kbd>.</p>
+</div>
+<h2>Mockup of the held-down hints</h2>
+<p>Hold <span class="mod">Alt</span> on your keyboard, or use the "Show hints" button.</p>
+<div class="row" id="pick"></div>
+<div class="row"><button id="show">Show hints</button><button id="os">Show Mac keys</button></div>
+<div class="frame" id="frame"><div class="side" id="side"></div><div class="screen" id="screen"></div></div>
+<h2>The full list</h2>
+<div id="list"></div>
+<h2>Why Alt / Option plus the key, not the plain key</h2>
+<p><b>Recommended: <span class="mod">Alt</span> + key.</b> Holding the key shows the hints and the same hold presses them, as in Windows. A stray letter can't switch screens in the middle of a quiz, and it never collides with the number keys that answer quizzes.</p>
+<p>Plain keys (as on GitHub or Gmail) are one press shorter, but easy to hit by accident.</p>
+<h2>Clashes and how they are handled</h2>
+<div class="tw"><table>
+<tr><td>Typing</td><td>All shortcuts pause while the cursor is in a text box, because Option types special characters on a Mac. Ctrl F / ⌘F and Esc still work.</td></tr>
+<tr><td>Keys already used</td><td>Unchanged: Space and ← → in Listen, 1–9 and Enter on quizzes and accent keys, Ctrl Enter in Write, Ctrl Z undo, Ctrl F search. None of them use Alt.</td></tr>
+<tr><td>Browser shortcuts</td><td>Alt D (address bar) and Alt ← (back) are left alone. Alt + number (tab switching on Linux) and Alt + E, S, B, H, V (menus on Windows and Linux) are taken over while the app's page has focus. This needs a check in real browsers.</td></tr>
+<tr><td>Alt alone in Firefox or Chrome on Windows</td><td>The app swallows the Alt release so the browser menu doesn't open. I can't test this on real Windows here.</td></tr>
+<tr><td>Alt Tab</td><td>Hints hide when the window loses focus.</td></tr>
+<tr><td>AltGr (European layouts)</td><td>Ignored: Alt together with Ctrl never counts.</td></tr>
+<tr><td>Other layouts</td><td>The printed letter is used when it is a Latin letter (AZERTY, Dvorak on Windows and Linux). Otherwise the physical key is used (Mac Option, Cyrillic, Korean), so on a Mac with AZERTY or Dvorak the key sits where it would on a US keyboard. Numbers always use the physical key.</td></tr>
+</table></div>
+<h2>Not included</h2>
+<p>Rows under the headers (Songs sort, Playlists and Archived, Words filters), the sidebar's Today / Progress / Songs tabs, and Updates / Restart. Tell me if you want any of them. The Web screen exists only in the phone app.</p>
+</main>
+<script>
+// [key, control, note]
+const NAV=[['L','Learn'],['W','Words'],['S','Songs'],['E','Editor',1],['B','Books'],['R','Read',1],[',','Settings (cog)'],['\\','Collapse sidebar']];
+const GROUPS={
+'Sidebar':NAV,
+'Learn':[['1','Song'],['2','Quiz'],['3','Write'],['F','Search lyrics'],['P','Pick words'],['O','Display settings'],['M','Music: Spotify menu, video, quiz song'],['X','All / Songs / Books (quiz)'],['Y','Review history'],['A','Leave the review (close or back to setup)'],['X','Swap languages (Write)'],['V','Saved sentences (Write)']],
+'Words':[['1','Saved'],['2','Top'],['3','Unsaved'],['G','Language menu'],['X','Songs / Books'],['F','Search'],['Q','Back to review']],
+'Songs':[['G','Language filter'],['F','Search'],['X','Songs / Books (narrow window)']],
+'Books':[['C','Check folder'],['I','Import EPUB'],['V','Grid / list'],['X','Songs / Books (narrow window)']],
+'Read':[['J','Previous chapter'],['K','Next chapter'],['C','Chapter list'],['H','Listen'],['V','Versions'],['U','Side by side'],['F','Search'],['P','Pick words'],['O','Display settings'],['Z','Hide or show menus'],['T','Timer']],
+'Editor':[['Esc','Back to song'],['N','New song']],
+'Settings and Review history':[['Esc','Back'],['1-5','Settings tabs']],
+'Word Editor panel':[['Esc','Close'],['⇧1','Word tab'],['⇧2','Meanings tab'],['⇧3','Skills tab'],['⇧S','Split compound word'],['⇧O','Open in new tab'],['⇧C','Copy word'],['⇧X','Ignore / Unignore'],['⇧U','Unsave (asks first)'],['⇧P','Where it opens (book reader)']]
+};
+const SCREENS={
+Learn:{tabs:[['1','Song',1],['2','Quiz'],['3','Write']],btns:[['M','♫'],['F','🔍'],['P','✓✓'],['O','⚙']],title:'Song name · Artist'},
+Words:{tabs:[['1','Saved',1],['2','Top'],['3','Unsaved']],btns:[['G','Languages'],['X','Songs | Books'],['F','🔍']],panel:1},
+Read:{tabs:[],btns:[['J','‹'],['K','›'],['C','Chapter 3 ▾'],['H','🎧'],['V','文A'],['U','☰'],['F','🔍'],['P','✓✓'],['O','⚙'],['Z','⛶'],['T','12:40']],title:'Book title',panel:1},
+Books:{tabs:[],btns:[['C','Check folder'],['I','Import EPUB'],['V','Grid']],title:'Books'},
+Editor:{tabs:[],btns:[['Esc','←'],['N','+']],title:'Edit Lyrics'}
+};
+const PANEL=[['Esc','✕'],['⇧S','✂'],['⇧O','↗'],['⇧C','⧉'],['⇧X','🚫'],['⇧U','🗑']];
+let cur='Learn',mac=/Mac/.test(navigator.platform),pinned=false,held=false;
+const $=id=>document.getElementById(id);
+const k=key=>key.replace('⇧','Shift ');
+const badge=key=>'<kbd class="badge">'+key+'</kbd>';
+const ctl=(key,label,sel)=>'<span class="ctl'+(sel?' sel':'')+'">'+label+badge(key==='F'?(mac?'⌘F':'Ctrl F'):key)+'</span>';
+function draw(){
+ $('pick').innerHTML=Object.keys(SCREENS).map(n=>'<button data-s="'+n+'" class="'+(n===cur?'on':'')+'">'+n+'</button>').join('');
+ $('side').innerHTML=NAV.map(([key,n,child])=>'<div class="nav'+(child?' child':'')+(n===cur?' sel':'')+'"><span>'+n+'</span>'+badge(key)+'</div>').join('');
+ const s=SCREENS[cur];
+ $('screen').innerHTML='<div class="pane">'+(s.tabs.length?'<div class="hdr">'+s.tabs.map(([a,b,c])=>ctl(a,b,c)).join('')+'</div>':'')+'<div class="hdr">'+(s.title?'<b style="flex:1;font-size:17px">'+s.title+'</b>':'')+s.btns.map(([a,b])=>ctl(a,b)).join('')+'</div>'+'<div class="line"></div>'.repeat(6)+'</div>'+
+ (s.panel?'<div class="panel"><div class="hdr">'+PANEL.map(([a,b])=>ctl(a,b)).join('')+'</div><h2 style="margin:0 0 12px">bonjour</h2><div class="hdr">'+ctl('⇧1','Word',1)+ctl('⇧2','Meanings')+ctl('⇧3','Skills')+'</div><div class="line"></div><div class="line"></div></div>':'');
+ const m=mac?'⌥ Option':'Alt';
+ document.querySelectorAll('.mod').forEach(e=>e.textContent=m);
+ document.querySelectorAll('.find').forEach(e=>e.textContent=mac?'⌘F':'Ctrl F');
+ $('os').textContent=mac?'Show Windows / Linux keys':'Show Mac keys';
+ $('list').innerHTML=Object.entries(GROUPS).map(([g,rows])=>'<h2>'+g+'</h2><div class="tw"><table>'+rows.map(([key,label])=>{
+  const combo=key==='Esc'?'Esc':key==='F'?(mac?'⌘F':'Ctrl F')+' (today)':(mac?'⌥ ':'Alt ')+k(key);
+  return '<tr><td><kbd>'+combo+'</kbd></td><td>'+label+'</td></tr>'}).join('')+'</table></div>').join('');
+ hints();
+}
+function hints(){$('frame').classList.toggle('hints',pinned||held);$('show').classList.toggle('on',pinned);$('show').textContent=pinned?'Hide hints':'Show hints'}
+$('pick').onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.s;draw()}};
+$('show').onclick=()=>{pinned=!pinned;hints()};
+$('os').onclick=()=>{mac=!mac;draw()};
+addEventListener('keydown',e=>{if(e.key==='Alt'){e.preventDefault();held=true;hints()}});
+addEventListener('keyup',e=>{if(e.key==='Alt'){e.preventDefault();held=false;hints()}});
+addEventListener('blur',()=>{held=false;hints()});
+draw();
+</script></body></html>
