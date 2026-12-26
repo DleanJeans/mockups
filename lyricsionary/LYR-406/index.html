@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mockup-date" content="2026-12-26T09:25:00+07:00">
+<meta name="mockup-tag" content="Review">
+<title>LYR-406 Quick Bonus timer mockup</title>
+<meta name="claude:search" content="Interactive mockup of a countdown bar with a Quick Bonus label above the Check button on a dark language quiz screen. Tap an answer to lock the bonus, let the time run out, or switch between the design choices.">
+<style>
+  :root{--bg:#0F0F1A;--surface:#1A1A2E;--light:#25253D;--text:#fff;--sec:#A0A0B8;--muted:#6C6C80;--border:#2D2D44;--primary:#6C5CE7;--plight:#A29BFE;--ok:#00B894;--warn:#FDCB6E;--orange:#ff9f43;--danger:#FF6B6B}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#08080e;color:var(--text);font-family:"Google Sans",Roboto,system-ui,sans-serif;padding:16px 10px 48px;-webkit-tap-highlight-color:transparent}
+  button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+  main{display:flex;flex-wrap:wrap;gap:28px;justify-content:center;align-items:flex-start}
+  .fit{position:relative}
+  .phone{width:411px;height:826px;background:var(--bg);border-radius:26px;overflow:hidden;position:absolute;top:0;left:0;transform-origin:top left;outline:1px solid var(--border)}
+  .phone>*{position:absolute}
+  .modes{left:18px;top:17px;height:34px;display:flex;background:var(--surface);border:1px solid var(--border);border-radius:17px;padding:2px;font-size:14px}
+  .modes>span{display:flex;align-items:center;gap:6px;padding:0 13px;border-radius:15px;color:var(--sec)}
+  .modes>.on{background:var(--primary);color:#fff}
+  .count{background:rgba(255,255,255,.22);border-radius:8px;padding:0 6px;font-size:11px;font-weight:700}
+  .head{left:18px;right:18px;top:72px;height:22px;display:flex;align-items:center;gap:11px;font-size:13.5px;color:var(--sec);white-space:nowrap}
+  .head b{font-size:14px;letter-spacing:.3px}
+  .head .lvl{font-weight:700;color:var(--ok)}
+  .head .x{margin-left:auto;font-size:19px}
+  .segs{left:18px;right:18px;top:107px;height:4px;display:flex;gap:4px}
+  .segs i{flex:1;border-radius:2px;background:var(--light)}
+  .segs i:nth-child(-n+5){background:var(--ok)}
+  .sentence{left:18px;right:18px;top:124px;font-size:20px;line-height:26px}
+  .ask{left:18px;right:18px;top:322px;font-size:15.5px;color:var(--sec)}
+  .ask b{color:#fff}
+  .opts{left:18px;right:18px;top:354px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .opt{height:46px;border:1px solid var(--border);border-radius:12px;text-align:left;padding:0 15px;font-size:16px}
+  .opt.sel{border-color:var(--primary);background:rgba(108,92,231,.18)}
+  .opt.right{border-color:var(--ok);background:rgba(0,184,148,.16)}
+  .typed{left:18px;right:18px;top:354px;display:none;gap:8px}
+  .typed input{flex:1;min-width:0;height:48px;background:var(--surface);border:1px solid var(--border);border-radius:12px;color:#fff;font:inherit;font-size:16px;padding:0 14px}
+  .typed button{background:var(--primary);border-radius:12px;padding:0 18px;font-weight:600}
+  .typed button:disabled{opacity:.4;cursor:default}
+  /* the new part */
+  .timer{left:20px;right:20px;top:524px;transition:opacity .35s,transform .35s}
+  .timer .row{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--warn);margin-bottom:7px;line-height:17px}
+  .timer .secs{margin-left:auto;font-weight:400;font-size:12px;color:var(--sec);font-variant-numeric:tabular-nums}
+  .timer .track{height:6px;border-radius:3px;background:var(--light);overflow:hidden}
+  .timer .fill{height:100%;border-radius:3px;background:var(--warn);width:100%}
+  .timer.late .row{color:var(--orange)} .timer.late .fill{background:var(--orange)}
+  .timer .secs.last{color:var(--danger);font-weight:700} .timer.locked .row{color:var(--ok)} .timer.locked .fill{background:var(--ok)}
+  .timer.missed .row{color:var(--muted)} .timer.missed .secs{color:var(--muted)}
+  .timer.locked .fill,.timer.missed .fill{transition:width .35s ease-out}
+  .timer.gone{opacity:0;transform:translateY(14px) scaleY(.4);pointer-events:none}
+  .actions{left:18px;right:18px;top:563px;height:50px;display:flex;gap:10px}
+  .actions button{flex:1;border-radius:12px;font-weight:600;font-size:16px;background:var(--primary)}
+  .actions button:disabled{background:var(--light);color:var(--muted);cursor:default}
+  .actions .outline{background:none;border:1px solid var(--primary);color:var(--plight)}
+  .strip{left:18px;right:18px;bottom:90px;background:var(--surface);border-radius:12px;padding:10px 12px;font-size:12px;color:var(--sec)}
+  .note{color:var(--warn);font-size:13px;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid var(--border);display:none}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+  .cell{display:flex;align-items:center;gap:6px;min-width:0;height:17px}
+  .steps{flex:1;display:flex;gap:4px}
+  .steps i{flex:1;height:8px;border-radius:4px;background:var(--light);overflow:hidden}
+  .steps i u{display:block;height:100%;background:#177a68;width:0;transition:width .4s}
+  .score{grid-column:1/-1;display:flex;align-items:center;gap:8px;border-top:1px solid var(--border);padding-top:8px}
+  .score .bar{flex:1;height:8px;border-radius:4px;background:var(--light);overflow:hidden}
+  .score .bar u{display:block;height:100%;background:var(--danger);transition:width .4s}
+  .chip{min-width:44px;text-align:center;background:rgba(160,160,184,.12);border-radius:8px;padding:2px 6px;font-weight:700}
+  .tabs{left:0;right:0;bottom:0;height:75px;background:var(--surface);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,1fr);align-items:center;text-align:center;font-size:12px;color:var(--muted)}
+  .tabs span{margin:0 6px;padding:11px 0;border-radius:14px}
+  .tabs .on{color:var(--plight);background:var(--light)}
+  /* controls */
+  aside{width:100%;max-width:391px;display:flex;flex-direction:column;gap:16px}
+  h1{font-size:18px}
+  aside p{font-size:14px;line-height:20px;color:var(--sec)}
+  h2{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px}
+  .pills button{min-height:32px;padding:4px 12px;border-radius:16px;background:var(--surface);border:1px solid var(--border);font-size:13px;font-weight:600;color:var(--sec)}
+  .pills button[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:#fff}
+  .replay{align-self:flex-start;border:1px solid var(--primary);border-radius:12px;padding:8px 16px;color:var(--plight);font-weight:600;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <div class="fit" id="fit">
+    <div class="phone" id="phone">
+      <div class="modes"><span class="on">🎓 Review <span class="count">6/10</span></span><span>✎ Write</span></div>
+      <div class="head"><b>REVIEW 6 OF 10</b><span id="type">Pick the meaning</span><span class="lvl" id="lvl">Easy</span><span class="x">✕</span></div>
+      <div class="segs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="sentence" id="sentence"></div>
+      <div class="ask" id="ask"></div>
+      <div class="opts" id="opts"></div>
+      <div class="typed" id="typed"><input id="input" placeholder="Type the word" autocomplete="off" autocapitalize="none" aria-label="Your answer"><button id="typedCheck" disabled>Check</button></div>
+      <div class="timer" id="timer">
+        <div class="row"><span id="label"></span><span class="secs" id="secs"></span></div>
+        <div class="track"><div class="fill" id="fill"></div></div>
+      </div>
+      <div class="actions" id="actions"></div>
+      <div class="strip">
+        <div class="note" id="note"></div>
+        <div class="grid">
+          <div class="cell">📖<span class="steps" id="meaningBar"></span><span id="meaning">10</span></div>
+          <div class="cell">👂 Unlocked at 📖 25%</div>
+          <div class="cell" id="writing">✎ Unlocked at 📖 50%</div>
+          <div class="cell">🎙 Unlocked at 📖 50%</div>
+          <div class="score">📊<span id="score">3%</span><span class="bar"><u id="scoreBar"></u></span><span class="chip" id="chip">+0%</span></div>
+        </div>
+      </div>
+      <div class="tabs"><span>Web</span><span>Books</span><span class="on">Learn</span><span>Read</span><span>Words</span></div>
+    </div>
+  </div>
+  <aside>
+    <h1>Quick Bonus timer</h1>
+    <p>Picks have 5 s: tap before the bar empties, then Check. A pick holds the bar while the seconds keep counting, and a new pick slides the bar to its new time. At zero the seconds read Last answer. Typed answers have 10 s of thinking time: the clock pauses while you add letters and runs again 1 s after the last one. Backspace doesn't pause it. A missed bar slides away after 3 s. All sample data is made up.</p>
+    <div><h2>Quiz</h2><div class="pills" data-key="quiz">
+      <button data-v="pick">Pick the meaning · 5 s</button><button data-v="typed">Type in the blank · 10 s</button><button data-v="none">No bonus left</button></div></div>
+    <button class="replay" id="replay">↻ Start the quiz again</button>
+  </aside>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const opt = { quiz: 'pick' };
+let start, picked, pickedAt, checked;
+// Typed answers: thinking time used, the clock stopped while letters are being added
+let used, last, pausedUntil, length;
+const OPTIONS = ['cares', 'crash', 'cope', 'hide'];
+
+const limit = () => (opt.quiz === 'typed' ? 10 : 5);
+function count() {
+  const now = Date.now();
+  if (!checked) used += Math.max(0, now - Math.max(last, pausedUntil));
+  last = now;
+}
+const taken = () => (opt.quiz === 'typed' ? used : (pickedAt === undefined ? Date.now() : pickedAt) - start) / 1000;
+const inTime = () => taken() <= limit();
+const bonusText = () => opt.quiz === 'typed' ? 'Quick Bonus: Writing and Meaning → 100%' : 'Quick Bonus: Meaning → 50%';
+
+function reset() {
+  start = last = Date.now(); picked = pickedAt = undefined; checked = false; $('input').value = ''; used = pausedUntil = length = 0; delete $('timer').dataset.missed;
+  render();
+}
+
+function render() {
+  const typed = opt.quiz === 'typed';
+  $('type').textContent = typed ? 'Type in the blank' : 'Pick the meaning';
+  $('lvl').textContent = typed ? 'Hard' : 'Easy';
+  $('lvl').style.color = typed ? 'var(--danger)' : 'var(--ok)';
+  $('sentence').innerHTML = typed
+    ? '“Après la tempête, les habitants ont dû <b>_______</b> à des semaines sans électricité et sans eau courante.”'
+    : '“Après la tempête, les habitants ont dû <b>faire face</b> à des semaines sans électricité et sans eau courante.”';
+  $('ask').innerHTML = typed ? '🇫🇷 to cope' : '🇫🇷 What does <b>faire face</b> mean here?';
+  $('opts').style.display = typed ? 'none' : 'grid';
+  $('typed').style.display = typed ? 'flex' : 'none';
+  $('opts').innerHTML = '';
+  OPTIONS.forEach((o) => {
+    const b = document.createElement('button');
+    b.className = 'opt' + (checked && o === 'cope' ? ' right' : picked === o ? ' sel' : '');
+    b.textContent = o;
+    b.onclick = () => { if (checked || picked === o) return; picked = o; pickedAt = Date.now(); render(); };
+    $('opts').appendChild(b);
+  });
+  $('typedCheck').disabled = checked || !$('input').value.trim();
+  $('input').disabled = checked;
+
+  const a = $('actions');
+  a.innerHTML = '';
+  if (checked) a.innerHTML = '<button class="outline">🔍 Look up</button><button onclick="reset()">Next 7/10</button>';
+  else if (!typed) {
+    const b = document.createElement('button');
+    b.textContent = '✓  Check';
+    b.disabled = !picked;
+    b.onclick = () => { checked = true; render(); };
+    a.appendChild(b);
+  }
+  // A typed quiz has its Check beside the box, so the bar sits just above it
+  $('timer').style.top = typed ? '302px' : '524px';
+  $('ask').style.top = typed ? '270px' : '322px';
+  strip();
+  // The buttons move up when the Quick answer line makes the skills panel taller, as in the app
+  a.style.top = $('note').style.display === 'block' ? '533px' : '563px';
+  tick();
+}
+
+function strip() {
+  const typed = opt.quiz === 'typed', none = opt.quiz === 'none';
+  const before = none ? 60 : typed ? 50 : 10;
+  const right = !checked || typed || picked === 'cope';
+  const quick = checked && !none && right && (typed || pickedAt !== undefined) && inTime();
+  const after = !checked || !right ? before : quick ? (typed ? 100 : 50) : before + 25;
+  $('meaning').textContent = after;
+  $('meaningBar').innerHTML = [0, 1, 2, 3].map((i) => `<i><u style="width:${Math.max(0, Math.min(100, (after - i * 25) * 4))}%"></u></i>`).join('');
+  const writing = !typed ? null : quick ? 100 : checked ? 50 : 0;
+  $('writing').innerHTML = writing === null ? '✎ Unlocked at 📖 50%' : `✎<span class="steps">${[0, 1, 2, 3].map((i) => `<i><u style="width:${writing > i * 25 ? 100 : 0}%"></u></i>`).join('')}</span><span>${writing}</span>`;
+  const score = (m, w) => Math.round((m + (w || 0)) / 4);
+  const s = score(after, writing), was = score(before, typed ? 0 : 0);
+  $('score').textContent = (checked ? s : none ? 15 : typed ? 13 : 3) + '%';
+  $('scoreBar').style.width = (checked ? s : was) + '%';
+  $('chip').textContent = '+' + (checked ? s - was : 0) + '%';
+  $('note').style.display = quick ? 'block' : 'none';
+  $('note').textContent = typed ? '⚡ Quick answer: Writing +100%, Meaning +50%' : '⚡ Quick answer: Meaning +40%';
+}
+
+function tick() {
+  const t = $('timer'), none = opt.quiz === 'none', typed = opt.quiz === 'typed';
+  if (typed) count();
+  if (none || checked) { t.className = 'timer gone'; return; }
+  const left = Math.max(0, limit() - taken());
+  const over = !inTime(), locked = !over && pickedAt !== undefined;
+  // A missed bar slides away 3 s after time ran out
+  if (over && !t.dataset.missed) t.dataset.missed = Date.now();
+  if (!over) delete t.dataset.missed;
+  const away = over && (Date.now() - t.dataset.missed > 3000);
+  t.className = 'timer' + (over ? ' missed' + (away ? ' gone' : '') : locked ? ' locked' : left < 1.5 ? ' late' : '');
+  $('label').textContent = over ? '⚡ Quick Bonus missed' : locked ? '✓ ' + bonusText() + ' locked' : '⚡ ' + bonusText();
+  const running = locked && !typed ? Math.max(0, limit() - (Date.now() - start) / 1000) : left;
+  $('secs').textContent = over ? '' : (typed && Date.now() < pausedUntil ? '⏸ ' : '') + running.toFixed(1) + ' s';
+  // A held pick whose seconds ran out
+  const final = locked && !typed && running <= 0;
+  if (final) $('secs').textContent = 'Last answer';
+  $('secs').classList.toggle('last', final);
+  $('fill').style.width = (over ? 0 : (left / limit()) * 100) + '%';
+}
+
+$('input').addEventListener('input', () => {
+  // A letter added pauses the clock for a second; deleting doesn't
+  count();
+  if ($('input').value.length > length) pausedUntil = Date.now() + 1000;
+  length = $('input').value.length;
+  $('typedCheck').disabled = !$('input').value.trim();
+  tick();
+});
+$('typedCheck').onclick = () => { count(); checked = true; render(); };
+$('input').addEventListener('keydown', (e) => { if (e.key === 'Enter' && $('input').value.trim()) { count(); checked = true; render(); } });
+$('replay').onclick = reset;
+document.querySelectorAll('.pills').forEach((group) => {
+  const key = group.dataset.key;
+  const mark = () => group.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === opt[key]));
+  group.querySelectorAll('button').forEach((b) => (b.onclick = () => { opt[key] = b.dataset.v; mark(); reset(); }));
+  mark();
+});
+
+function fit() {
+  const s = Math.min(1, (document.documentElement.clientWidth - 20) / 411);
+  $('phone').style.transform = `scale(${s})`;
+  $('fit').style.width = 411 * s + 'px';
+  $('fit').style.height = 826 * s + 'px';
+}
+addEventListener('resize', fit);
+fit();
+reset();
+setInterval(tick, 50);
+</script>
+</body>
+</html>
