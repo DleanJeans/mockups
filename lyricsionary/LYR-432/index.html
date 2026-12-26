@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mockup-date" content="2026-12-27T00:55:00+07:00">
+<meta name="mockup-tag" content="Vocabulary level">
+<title>LYR-432 Vocabulary growth graphs</title>
+<meta name="claude:search" content="Interactive mockup of vocabulary growth line graphs for a language app, dark theme. Drag a range handle to look back from a few days to seven weeks, switch skill, open one language large, and see the same graphs in a review summary, on phone and wide web.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0F0F1A;--surface:#1A1A2E;--light:#25253D;--text:#fff;--sec:#A0A0B8;--border:#2D2D44;--primary:#6C5CE7;--plight:#A29BFE;--ok:#00B894;--okt:#2fd6b0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#08080e;color:var(--text);font:14px/1.4 "Google Sans",Roboto,system-ui,sans-serif;padding:20px 12px 56px;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+button:focus-visible,[role=slider]:focus-visible{outline:2px solid var(--plight);outline-offset:2px}
+svg.i{width:16px;height:16px;fill:currentColor;stroke:currentColor;stroke-width:0;flex:none}
+svg.i [fill=none]{stroke:currentColor}
+.top{max-width:1180px;margin:0 auto 24px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.top h1{font-size:20px;line-height:1.2}
+.top p{flex:1 1 100%;color:var(--sec);max-width:80ch}
+.seg{display:flex;background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:3px}
+.seg button{min-height:38px;padding:0 16px;border-radius:19px;color:var(--sec)}
+.seg button[aria-pressed=true]{background:var(--primary);color:#fff;font-weight:700}
+main{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:32px 26px;justify-content:center;align-items:flex-start}
+figure{max-width:100%}
+figcaption{font-size:15px;font-weight:700;margin:0 4px 10px}
+.fit{position:relative}
+.frame{position:absolute;left:0;top:0;transform-origin:0 0;background:var(--bg);border:1px solid var(--border);border-radius:26px;overflow:hidden}
+.phone{width:390px;height:844px}.web{width:1180px;height:800px;border-radius:14px;display:flex}
+.drawer{position:absolute;inset:0 auto 0 0;width:334px;background:var(--surface);padding:22px 14px;border-right:1px solid var(--border)}
+.web .drawer{position:static;width:330px;flex:none}
+.tabs{display:flex;background:var(--bg);border-radius:18px;padding:3px;margin-bottom:14px;font-size:13px;color:var(--sec)}
+.tabs span{flex:1;text-align:center;padding:6px 0;border-radius:15px}.tabs .on{background:var(--primary);color:#fff;font-weight:700}
+.card{background:var(--light);border-radius:12px;padding:12px}
+.head{display:flex;align-items:center;gap:8px}.head>b{flex:1;font-size:14px}
+.skill{display:flex;align-items:center;gap:6px;border:1px solid #3a3a56;border-radius:18px;padding:0 11px;min-height:34px;font-size:12.5px}
+.skill svg:first-child{color:var(--plight)}.skill svg:last-child{color:var(--sec);width:14px}
+/* range */
+.range{padding-top:10px;user-select:none;-webkit-user-select:none}
+.rl{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--sec);gap:8px}.rl b{font-size:14px;color:#fff}
+.track{position:relative;height:44px;margin:0 11px;touch-action:none;cursor:pointer}
+.track .bar{position:absolute;left:-11px;right:-11px;top:20px;height:4px;border-radius:2px;background:#45455f}
+.track .fill{position:absolute;top:20px;height:4px;border-radius:2px;background:var(--plight)}
+.track .h{position:absolute;top:11px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(162,155,254,.28)}
+.ticks{position:relative;height:16px;margin:-6px 11px 0;font-size:11.5px;color:var(--sec)}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.ticks span:first-child{transform:translateX(-11px)}.ticks span:last-child{transform:translateX(-100%) translateX(11px)}
+.brush{position:relative;height:52px;margin:6px 9px 0;touch-action:none;cursor:grab}
+.brush .bars{position:absolute;inset:4px 0;display:flex;gap:1px;align-items:flex-end}
+.brush .bars i{flex:1;background:#5b5b78;border-radius:1px 1px 0 0;min-height:1px}.brush .bars i.in{background:var(--plight)}
+.brush .win{position:absolute;top:0;bottom:0;background:rgba(162,155,254,.13);border:solid var(--plight);border-width:1.5px 0}
+.brush .h{position:absolute;top:0;bottom:0;width:18px;margin-left:-9px;border-radius:5px;background:var(--plight);display:grid;place-items:center;cursor:ew-resize}
+.brush .h::after{content:"";width:6px;height:14px;border:solid #25253d;border-width:0 2px}
+/* language rows */
+.lang{display:block;width:100%;text-align:left;padding:11px 0 9px;border-top:1px solid #3a3a56;margin-top:9px}
+.lang+.lang{margin-top:0}
+.lt{display:flex;align-items:center;gap:8px}.lt b{font-size:15px}.lt .sp{flex:1}
+.flag{width:22px;height:16px;border-radius:3px;overflow:hidden;flex:none;display:block}
+.pill{font-size:12px;font-weight:700;border:1.5px solid;border-radius:12px;padding:1px 8px;white-space:nowrap}
+.up{color:var(--okt);font-weight:700;font-size:14px;white-space:nowrap}.up.z{color:var(--sec)}
+.sub{font-size:12.5px;color:var(--sec)}
+svg.c{display:block;width:100%;overflow:visible;touch-action:pan-y}
+svg.c text{font-size:11px;fill:var(--sec)}svg.c .big text{font-size:12px}
+.tail{animation:dr 1s .3s cubic-bezier(.6,0,.3,1) backwards}@keyframes dr{from{stroke-dashoffset:1}}
+@media(prefers-reduced-motion:reduce){.tail{animation:none}}
+/* sheet */
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--border);border-radius:20px 20px 0 0;padding:10px 18px 44px}
+.grab{width:36px;height:4px;border-radius:2px;background:#45455f;margin:0 auto 14px}
+.title{display:flex;align-items:center;gap:10px}.title b{font-size:19px}
+.hero{display:flex;align-items:baseline;gap:10px;margin:12px 0 6px}.hero b{font-size:36px;line-height:1}.hero .up{font-size:17px}
+.rows{margin-top:14px}
+.row{display:flex;width:100%;align-items:center;gap:10px;min-height:44px;padding:0 10px;border-radius:10px;text-align:left}
+.row svg{color:var(--plight)}.row span:nth-of-type(1){flex:1}.row .n{color:var(--sec);min-width:60px;text-align:right}.row .up{min-width:52px;text-align:right}
+.row[aria-pressed=true]{background:var(--light)}.row[aria-pressed=true] span:nth-of-type(1){font-weight:700}
+/* review */
+.done{position:absolute;inset:0;overflow-y:auto;padding:14px 16px 100px;scrollbar-width:none}
+.web .done{position:static;flex:1;padding:26px 40px}
+.dh{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:16px}
+.score{text-align:center;color:var(--plight);margin:4px 0 12px}.score svg{width:36px;height:36px}.score p{color:#fff;font-size:16px}
+.stats{display:flex;justify-content:center;gap:16px;color:var(--sec);margin-top:4px}.score .stats svg{width:16px;height:16px}.stats span{display:flex;gap:6px;align-items:center}.stats b{color:var(--plight)}
+.box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px}
+.web .gl{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.gr{padding-top:14px;margin-top:12px;border-top:1px solid var(--border);min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 6px}
+.chips button{display:flex;align-items:center;gap:5px;min-height:34px;padding:0 10px;border-radius:17px;border:1px solid #3a3a56;font-size:12.5px;color:var(--sec)}
+.chips button[aria-pressed=true]{background:var(--light);border-color:var(--plight);color:#fff}
+.chips em{font-style:normal;font-weight:700;color:var(--okt)}
+.word{border:1px solid var(--ok);background:rgba(0,184,148,.12);border-radius:12px;padding:10px;margin-top:10px;display:flex;align-items:center;gap:8px}.word svg{color:var(--ok)}.word span{margin-left:auto;color:var(--sec);font-size:13px}
+.foot{position:absolute;left:0;right:0;bottom:0;padding:12px 16px 40px;background:var(--bg);border-top:1px solid var(--border)}
+.foot span{display:block;background:var(--primary);border-radius:12px;text-align:center;padding:12px;font-weight:700}
+</style>
+<meta name="mockup-date" content="2026-12-27T01:10:00+07:00">
+<meta name="mockup-tag" content="Review setup &amp; results">
+</head>
+<body>
+<div class="top">
+<h1>Vocabulary growth graphs</h1>
+<p>Drag either handle, or the window between them, and every graph under it follows. A review starts at 1 week, so its gain is easy to see. The sidebar's Progress tab keeps its bars.</p>
+</div>
+<main id="m"></main>
+<script>
+{
+const D={"French":{"meaning":[13240,13240,13240,13240,13240,13240,13240,13240,13240,13240,13240,13240,13240,13243,13243,13326,13326,13326,13326,13326,13355,13385,13401.5,13401.5,13409.5,13408.5,13418,13418,13418.5,13419.5,13420.5,13434.5,13555.5,13567,13583.5,13585.5,13590,13606.5,13615.5,13628,13628,13628,13628,13628,13628,13634,13643,13646,13646],"listening":[12,12,12,12,12,12,12,12,12,12,12,12,12,15,15,32,32,32,32,32,38,60,63.5,63.5,65.5,66,70.5,70.5,70.5,71,72.5,78,173,174.5,175.5,177,179,186.5,191,192,192,192.5,192.5,192.5,192.5,197,204,204,205.5],"writing":[21,21,21,21,21,21,21,21,21,21,21,21,21,24,24,106,106,106,106,106,130,158,172.5,172.5,180.5,179.5,183.5,183.5,184,184,185,199.5,329,329.5,331,332,333,341,348.5,350,350,350.5,350.5,350.5,351.5,356.5,366.5,366.5,367.5],"speaking":[21,21,21,21,21,21,21,21,21,21,21,21,21,24,24,106,106,106,106,106,130,158,172.5,172.5,180.5,179.5,184,184.5,185,185,185.5,199.5,329,329.5,330.5,332.5,333,337,337.5,337.5,337.5,337.5,337.5,338,339.5,341,350,350.5,350.5],"average":[3323.5,3323.5,3323.5,3323.5,3323.5,3323.5,3323.5,3323.5,3323.5,3323.5,3323.5,3323.5,3323.5,3326.5,3326.5,3392.5,3392.5,3392.5,3392.5,3392.5,3413.3,3440.3,3452.5,3452.5,3459,3458.4,3464,3464.1,3464.5,3464.9,3465.9,3477.9,3596.6,3600.1,3605.1,3606.8,3608.8,3617.8,3623.1,3626.9,3626.9,3627.1,3627.1,3627.3,3627.9,3632.1,3640.9,3641.8,3642.4]},"German":{"meaning":[31.5,33,33,39.5,39.5,39.5,40.5,41.5,41.5,41.5,43,45.5,46.5,50,50,54.5,54.5,54.5,54.5,56,56.5,57,59,59,59,59,70,70.5,79.5,81,86,91,93,100.5,100.5,100.5,100.5,102,109.5,112,112,112.5,112.5,112.5,113.5,120.5,122,124.5,125.5],"listening":[19.5,19.5,19.5,23,23,23,23,23,23,23,24,24,24,24,24,26,26,26,26,27,27.5,28.5,28.5,29,29,29,36.5,36.5,38,38.5,41,41,41,48,48,48,48,49,54.5,56,56,56,56,56,56.5,58,58.5,58.5,59.5],"writing":[28.5,28.5,28.5,32,32,32,32,32,32,32,33,33,33,35,35,39,39,39,39,40,40.5,41.5,41.5,42,42,42,48,48,49,49,50.5,52.5,52.5,57,57,57,57,57,60,61,61,61.5,61.5,62,62.5,65,65.5,67,68],"speaking":[28.5,28.5,28.5,32,32,32,32,32,32,32,33,33,33,35,35,39,39,39,39,40,40.5,41.5,41.5,42,42,42,48,48,48.5,49,51,53,53,55,55,55,55,55,55,55,55,55,55,55.5,56,57,57,57,60],"average":[27,27.4,27.4,31.6,31.6,31.6,31.9,32.1,32.1,32.1,33.3,33.9,34.1,36,36,39.6,39.6,39.6,39.6,40.8,41.3,42.1,42.6,43,43,43,50.6,50.8,53.8,54.4,57.1,59.4,59.9,65.1,65.1,65.1,65.1,65.8,69.8,71,71,71.3,71.3,71.5,72.1,75.1,75.8,76.8,78.3]},"Italian":{"meaning":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,6,6.5,7.5,8.5,8.5,12,14.5,14.5,14.5,14.5,14.5,16,17,17,19,20.5,20.5,21,24,24,24,24],"listening":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5,0.5,1.5,1.5,2,2,2.5,3.5,3.5,3.5,3.5,3.5,4,4,4,4,4,4,4,4,4,4.5,4.5],"writing":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5,2,2,2,4.5,4.5,4.5,4.5,4.5,5,5,5,5,5,6.5,7,8,8,8.5,8.5],"speaking":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1.5,2,2,2,2,2,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,3,3,3,3,3],"average":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1.9,2,2.5,2.9,3.6,3.6,4.6,6.3,6.3,6.3,6.3,6.3,6.9,7.1,7.1,7.6,8,8.4,8.8,9.8,9.8,10,10]},"Portuguese":{"meaning":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3.5,4.5,4.5,7.5,8.5,9,10.5,11.5,11.5,12,13.5,13.5,13.5,13.5,13.5,14.5,15,15,15.5,15.5,15.5,16,19,20.5,22,22],"listening":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5,1,1.5,2,3,3.5,3.5,4.5,7,7,7,7,7,7.5,8.5,8.5,9.5,9.5,10.5,10.5,11.5,11.5,11.5,11.5],"writing":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1.5,1.5,1.5,2,2,2.5,4,4,4,4,4,4,4.5,4.5,5.5,5.5,6,6.5,8,8,8,8],"speaking":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1.5,2,2.5,2.5,4,4,4,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,5,6,6,6,8.5],"average":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.9,1.1,1.3,2.8,3.4,3.8,4.4,5.3,5.3,5.8,7.3,7.3,7.3,7.3,7.3,7.6,8.1,8.1,8.8,8.8,9.1,9.5,11.1,11.5,11.9,12.5]}},I={"school-outline":"<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M32 192L256 64l224 128-224 128L32 192z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M112 240v128l144 80 144-80V240M480 368V192M256 320v128\"/>","book-outline":"<path d=\"M256 160c16-63.16 76.43-95.41 208-96a15.94 15.94 0 0116 16v288a16 16 0 01-16 16c-128 0-177.45 25.81-208 64-30.37-38-80-64-208-64-9.88 0-16-8.05-16-17.93V80a15.94 15.94 0 0116-16c131.57.59 192 32.84 208 96zM256 160v288\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/>","ear-outline":"<path d=\"M335.72 330.76C381.73 299.5 416 251.34 416 192a160 160 0 00-320 0v206.57c0 44.26 35.74 81.43 80 81.43h0c44.26 0 66.83-25.94 77.29-40 14.77-19.81 41.71-81.56 82.43-109.24z\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path d=\"M160 304V184c0-48.4 43.2-88 96-88h0c52.8 0 96 39.6 96 88\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path d=\"M160 239c25-18 79.82-15 79.82-15 26 0 41.17 29.42 26 50.6 0 0-36.86 42.4-41.86 61.4\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/>","pencil-outline":"<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M364.13 125.25L87 403l-23 45 44.99-23 277.76-277.13-22.62-22.62zM420.69 68.69l-22.62 22.62 22.62 22.63 22.62-22.63a16 16 0 000-22.62h0a16 16 0 00-22.62 0z\"/>","mic-outline":"<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M192 448h128M384 208v32c0 70.4-57.6 128-128 128h0c-70.4 0-128-57.6-128-128v-32M256 368v80\"/><path d=\"M256 64a63.68 63.68 0 00-64 64v111c0 35.2 29 65 64 65s64-29 64-65V128c0-36-28-64-64-64z\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/>","stats-chart-outline":"<rect x=\"64\" y=\"320\" width=\"48\" height=\"160\" rx=\"8\" ry=\"8\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><rect x=\"288\" y=\"224\" width=\"48\" height=\"256\" rx=\"8\" ry=\"8\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><rect x=\"400\" y=\"112\" width=\"48\" height=\"368\" rx=\"8\" ry=\"8\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><rect x=\"176\" y=\"32\" width=\"48\" height=\"448\" rx=\"8\" ry=\"8\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/>","sync-outline":"<path d=\"M434.67 285.59v-29.8c0-98.73-80.24-178.79-179.2-178.79a179 179 0 00-140.14 67.36m-38.53 82v29.8C76.8 355 157 435 256 435a180.45 180.45 0 00140-66.92\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M32 256l44-44 46 44M480 256l-44 44-46-44\"/>","trophy-outline":"<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M176 464h160M256 464V336M384 224c0-50.64-.08-134.63-.12-160a16 16 0 00-16-16l-223.79.26a16 16 0 00-16 15.95c0 30.58-.13 129.17-.13 159.79 0 64.28 83 112 128 112S384 288.28 384 224z\"/><path d=\"M128 96H48v16c0 55.22 33.55 112 80 112M384 96h80v16c0 55.22-33.55 112-80 112\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/>","close":"<path d=\"M289.94 256l95-95A24 24 0 00351 127l-95 95-95-95a24 24 0 00-34 34l95 95-95 95a24 24 0 1034 34l95-95 95 95a24 24 0 0034-34z\"/>","trending-up":"<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M352 144h112v112\"/><path d=\"M48 368l121.37-121.37a32 32 0 0145.26 0l50.74 50.74a32 32 0 0045.26 0L448 160\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/>","time-outline":"<path d=\"M256 64C150 64 64 150 64 256s86 192 192 192 192-86 192-192S362 64 256 64z\" fill=\"none\" stroke=\"currentColor\" stroke-miterlimit=\"10\" stroke-width=\"32\"/><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M256 128v144h96\"/>","checkmark-circle":"<path d=\"M256 48C141.31 48 48 141.31 48 256s93.31 208 208 208 208-93.31 208-208S370.69 48 256 48zm108.25 138.29l-134.4 160a16 16 0 01-12 5.71h-.27a16 16 0 01-11.89-5.3l-57.6-64a16 16 0 1123.78-21.4l45.29 50.32 122.59-145.91a16 16 0 0124.5 20.58z\"/>","sunny-outline":"<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"32\" d=\"M256 48v48M256 416v48M403.08 108.92l-33.94 33.94M142.86 369.14l-33.94 33.94M464 256h-48M96 256H48M403.08 403.08l-33.94-33.94M142.86 142.86l-33.94-33.94\"/><circle cx=\"256\" cy=\"256\" r=\"80\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"32\"/>","musical-notes-outline":"<path d=\"M192 218v-6c0-14.84 10-27 24.24-30.59l174.59-46.68A20 20 0 01416 154v22\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path d=\"M416 295.94v80c0 13.91-8.93 25.59-22 30l-22 8c-25.9 8.72-52-10.42-52-38h0a33.37 33.37 0 0123-32l51-18.15c13.07-4.4 22-15.94 22-29.85V58a10 10 0 00-12.6-9.61L204 102a16.48 16.48 0 00-12 16v226c0 13.91-8.93 25.6-22 30l-52 18c-13.88 4.68-22 17.22-22 32h0c0 27.58 26.52 46.55 52 38l22-8c13.07-4.4 22-16.08 22-30v-80\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/>"};
+const N=49,LAST=N-1,MIN=3,END=Date.UTC(2026,11,21);
+const SK=['meaning','listening','writing','speaking','average'],SN={meaning:'Meaning',listening:'Listening',writing:'Writing',speaking:'Speaking',average:'Average'};
+const SI={meaning:'book-outline',listening:'ear-outline',writing:'pencil-outline',speaking:'mic-outline',average:'stats-chart-outline'};
+const FR=[500,1200,2500,4000,8000,16000],TH={French:FR,Italian:FR,Portuguese:FR,German:[650,1300,2400,3500,4500,5500]};
+const LV=['A0','A1','A2','B1','B2','C1','C2'],LC=['#a3a3ad','#f0913c','#6ea3ee','#3fcb77','#b08bf0','#ef6fa9','#f27276'];
+const GAIN={German:{meaning:2.5,listening:.5,writing:1},French:{meaning:1.5,writing:1}};
+const FL={French:'<path fill="#0b2a8f" d="M0 0h7.4v16H0z"/><path fill="#fff" d="M7.3 0h7.4v16H7.3z"/><path fill="#e0303f" d="M14.6 0H22v16h-7.4z"/>',Italian:'<path fill="#159447" d="M0 0h7.4v16H0z"/><path fill="#fff" d="M7.3 0h7.4v16H7.3z"/><path fill="#cf2b37" d="M14.6 0H22v16h-7.4z"/>',German:'<path d="M0 0h22v5.4H0z" fill="#111"/><path fill="#dd1f1f" d="M0 5.3h22v5.4H0z"/><path fill="#ffce00" d="M0 10.6h22V16H0z"/>',Portuguese:'<path fill="#0c6b34" d="M0 0h9v16H0z"/><path fill="#e02020" d="M8.8 0H22v16H8.8z"/><circle cx="8.9" cy="8" r="3.6" fill="#ffdf2b"/><circle cx="8.9" cy="8" r="1.8" fill="#e02020"/>'};
+const P={from:LAST-21,to:LAST},Q={from:LAST-7,to:LAST},at=e=>e.closest('.done')?Q:P;
+const S={mode:'two',skill:'meaning',big:'German',rs:{German:'meaning',French:'meaning'}};
+const ic=n=>`<svg class="i" viewBox="0 0 512 512" aria-hidden="true">${I[n]}</svg>`;
+const flag=l=>`<svg class="flag" viewBox="0 0 22 16" aria-hidden="true">${FL[l]}</svg>`;
+const day=i=>new Date(END-(LAST-i)*864e5).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const sg=n=>{n=Math.round(n*10)/10;return (n<0?'−':'+')+Math.abs(n).toLocaleString('en-US')};
+const lvl=(l,v)=>{const k=TH[l].filter(t=>Math.round(v)>=t).length;return{k,next:LV[k+1],left:TH[l][k]-Math.round(v)}};
+const pill=(l,v)=>{const k=lvl(l,v).k;return `<span class="pill" style="color:${LC[k]};border-color:${LC[k]}">${LV[k]}</span>`};
+const toNext=(l,v)=>{const x=lvl(l,v);return x.next?`${fmt(x.left)} to ${x.next}`:'Top level'};
+const span=d=>d===30?'1 month':d%7===0?(d===7?'1 week':d/7+' weeks'):d+' days';
+const gainOf=(l,s)=>s==='average'?SK.slice(0,4).reduce((a,k)=>a+(GAIN[l][k]||0),0)/4:GAIN[l][s]||0;
+const upc=n=>`<span class="up${n>0?'':' z'}">${sg(n)}</span>`;
+
+function chart(el){
+  const S0=at(el),{l,big,rev}=el.dataset,s=rev?S.rs[l]:S.skill,W=+el.dataset.w,H=+el.dataset.h,B=!!big;
+  const v=D[l][s].slice(S0.from,S0.to+1),tail=rev&&S0.to===LAST?gainOf(l,s):0;
+  const all=tail?[...v,v.at(-1)+tail]:v;
+  let lo=Math.min(...all),hi=Math.max(...all);
+  if(hi-lo<4)hi=lo+4;
+  const pad=(hi-lo)*.08;lo=lo?Math.max(0,lo-pad):0;hi+=pad;
+  const cnt=q=>Math.floor(hi/q+1e-6)-Math.ceil(lo/q-1e-6)+1,st=[1000,500,200,100,50,20,10,5,2,1].find(q=>cnt(q)>=(B?3:2))||1;
+    const T=[];for(let t=Math.ceil(lo/st)*st;t<=hi+.01;t+=st)T.push(t);
+  const L=Math.max(...T.map(t=>fmt(t).length))*(B?7:6.4)+8,R=rev&&S0.to===LAST?54:8,top=8,bot=H-20;
+  const n=v.length-1,x=i=>L+(W-L-R)*i/n,y=q=>bot-(bot-top)*(q-lo)/(hi-lo);
+  const k=lvl(l,v.at(-1)).k,col=k?LC[k]:'#a29bfe';
+  let o=T.map(t=>`<path d="M${L} ${y(t)}H${W}" stroke="#41415c" stroke-width="1"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">${fmt(t)}</text>`).join('');
+  TH[l].forEach((t,j)=>{if(t>lo&&t<hi)o+=`<path d="M${L} ${y(t)}H${W}" stroke="${LC[j+1]}" stroke-dasharray="4 4"/><text x="${L+4}" y="${y(t)-4}" style="fill:${LC[j+1]}">${LV[j+1]}</text>`});
+  const mid=B?[1/3,2/3]:[];
+  o+=`<text x="${L}" y="${H-4}">${day(S0.from)}</text>`+mid.map(f=>`<text x="${x(Math.round(n*f))}" y="${H-4}" text-anchor="middle">${day(S0.from+Math.round(n*f))}</text>`).join('');
+  o+=`<text x="${R>8?x(n):W}" y="${H-4}" text-anchor="${R>8?'middle':'end'}">${S0.to===LAST?(R>8?'Before':'Today'):day(S0.to)}</text>`;
+  o+=`<path d="${v.map((q,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(q).toFixed(1)).join('')}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  if(R>8){const a=v.at(-1),X=W-8;
+    o+=`<text x="${W}" y="${H-4}" text-anchor="end">Now</text><path class="tail" pathLength="1" stroke-dasharray="1 1" d="M${x(n)} ${y(a)}L${X} ${y(a+tail)}" stroke="#2fd6b0" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="${x(n)}" cy="${y(a)}" r="4" fill="${col}" stroke="#1A1A2E" stroke-width="2"/><circle cx="${X}" cy="${y(a+tail)}" r="5" fill="#2fd6b0" stroke="#1A1A2E" stroke-width="2"/>`;
+  }else o+=`<circle cx="${x(n)}" cy="${y(v.at(-1))}" r="4.5" fill="${col}" stroke="#25253d" stroke-width="2"/>`;
+  el.innerHTML=`<g class="${B?'big':''}">${o}</g><g class="tip"></g>`;
+  el.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  el.setAttribute('aria-label',`${l} ${SN[s]}: ${fmt(v[0])} words on ${day(S0.from)}, ${fmt(v.at(-1))} on ${day(S0.to)}`);
+  el._t={v,x,y,L,R,W,n,top,bot,col};
+}
+function tip(el,e){const S0=at(el);
+  const t=el._t,b=el.getBoundingClientRect(),px=(e.clientX-b.left)/b.width*t.W;
+  const i=Math.max(0,Math.min(t.n,Math.round((px-t.L)/(t.W-t.L-t.R)*t.n))),X=t.x(i),w=128,tx=Math.max(t.L,Math.min(t.W-w,X-w/2)),q=t.v[i];
+  el.querySelector('.tip').innerHTML=`<path d="M${X} ${t.top}V${t.bot}" stroke="#fff" stroke-opacity=".5"/><circle cx="${X}" cy="${t.y(q)}" r="4.5" fill="#fff"/><rect x="${tx}" y="${t.top-14}" width="${w}" height="22" rx="6" fill="#0F0F1A" stroke="#45455f"/><text x="${tx+w/2}" y="${t.top+1}" text-anchor="middle" style="fill:#fff;font-size:12px">${day(S0.from+i)}: ${q.toLocaleString('en-US')} words</text>`;
+}
+const pos=d=>100*(1-Math.log(d/MIN)/Math.log(LAST/MIN));
+const act=Array.from({length:N},(_,i)=>i?Object.keys(D).reduce((a,l)=>a+Math.max(0,D[l].meaning[i]-D[l].meaning[i-1]),0):0),am=Math.max(...act);
+const range=()=>S.mode==='one'
+ ?`<div class="range"><div class="rl"><b data-rl></b><span data-rd></span></div><div class="track" data-track><i class="bar"></i><i class="fill"></i><i class="h" role="slider" tabindex="0" aria-label="How far back"></i></div><div class="ticks">${[[LAST,'7w'],[30,'1 month'],[14,'2w'],[7,'1w'],[MIN,'3d']].map(([d,t])=>`<span style="left:${pos(d)}%">${t}</span>`).join('')}</div></div>`
+ :`<div class="range"><div class="rl"><b data-rl></b><span data-rd></span></div><div class="brush" data-brush><div class="bars">${act.map(a=>`<i style="height:${Math.sqrt(a/am)*100}%"></i>`).join('')}</div><div class="win"></div><i class="h" data-h="from" role="slider" tabindex="0" aria-label="Start"></i><i class="h" data-h="to" role="slider" tabindex="0" aria-label="End"></i></div></div>`;
+const svg=(l,w,h,x='')=>`<svg class="c" role="img" data-l="${l}" data-w="${w}" data-h="${h}" ${x}></svg>`;
+const lvOf=(l,v)=>TH[l].filter(t=>v>=t).length,barOf=(l,v)=>{const k=lvOf(l,v),a=k?TH[l][k-1]:0,b=TH[l][k];return b?100*(v-a)/(b-a):100};
+const progress=()=>`<div class="tabs"><span>Today</span><span class="on">Progress</span><span>Songs</span></div><div class="card"><div class="head">${ic('school-outline')}<b>Vocabulary level</b><button class="skill" data-next>${ic(SI[S.skill])}${SN[S.skill]}${ic('sync-outline')}</button></div>
+${['French','German','Italian','Portuguese'].map(l=>{const v=D[l][S.skill][LAST];return `<button class="lang" data-open="${l}"><span class="lt">${flag(l)}<b>${l}</b><span class="sp"></span>${pill(l,v)}</span><span style="display:block;height:4px;border-radius:2px;background:#2d2d44;margin:8px 0 5px"><i style="display:block;height:4px;border-radius:2px;width:${barOf(l,v)}%;background:${LC[lvOf(l,v)]}"></i></span><span class="sub">${fmt(v)} words · ${toNext(l,v)}</span></button>`}).join('')}</div>`;
+const sheet=()=>{const l=S.big,v=D[l][S.skill][LAST];return `<div class="drawer">${progress()}</div><div class="dim"></div><div class="sheet"><div class="grab"></div><div class="title">${flag(l)}<b>${l}</b>${pill(l,v)}</div><div class="hero"><b>${fmt(v)}</b><span class="sub">words · ${toNext(l,v)}</span><span class="up" data-up="${l}" style="margin-left:auto"></span></div>${svg(l,352,220,'data-big="1"')}${range()}<div class="rows">${SK.map(s=>`<button class="row" data-skill="${s}" aria-pressed="${s===S.skill}">${ic(SI[s])}<span>${SN[s]}</span><span class="n">${fmt(D[l][s][LAST])}</span><span data-up="${l}" data-s="${s}"></span></button>`).join('')}</div></div>`};
+const review=w=>`<div class="done"><div class="dh"><span>Review done</span>${ic('close')}</div><div class="score">${ic('trophy-outline')}<p>9 of 10 right</p><div class="stats"><span><b>+650</b> points</span><span>${ic('trending-up')}4 leveled up</span><span>${ic('time-outline')}23 due left</span></div></div>
+<div class="box"><div class="head"><b>Level progress</b></div>${range()}<div class="gl">${['German','French'].map(l=>{const s=S.rs[l],v=D[l][s][LAST]+gainOf(l,s);return `<div class="gr"><div class="lt">${flag(l)}<b>${l}</b>${pill(l,v)}<span class="sp"></span><span class="sub">${fmt(v)} words</span></div><div class="chips">${SK.filter(k=>k==='average'||GAIN[l][k]).map(k=>`<button data-rs="${l}" data-k="${k}" aria-pressed="${k===s}">${ic(SI[k])}${SN[k]} <em>${sg(gainOf(l,k))}</em></button>`).join('')}</div>${svg(l,w,130,'data-rev="1"')}</div>`}).join('')}</div></div>
+<div class="word">${ic('checkmark-circle')}<b>zusammen</b><span>together</span></div><div class="word">${ic('checkmark-circle')}<b>pourtant</b><span>yet, however</span></div></div>`;
+const F=[['Phone: sidebar, Progress tab','phone',()=>`<div class="drawer">${progress()}</div>`],['Phone: tap a language','phone',sheet],['Phone: end of a review','phone',()=>review(332)+'<div class="foot"><span>Done</span></div>'],['Web: sidebar and end of a review','web',()=>`<div class="drawer">${progress()}</div>${review(358)}`]];
+const m=document.getElementById('m');
+m.innerHTML=F.map(f=>`<figure><figcaption>${f[0]}</figcaption><div class="fit"><div class="frame ${f[1]}"></div></div></figure>`).join('');
+const fr=[...m.querySelectorAll('.frame')];
+function fit(){const a=m.clientWidth;fr.forEach(f=>{const w=f.classList.contains('web')?1180:390,h=f.classList.contains('web')?800:844,k=Math.min(1,a/w);f.style.transform=`scale(${k})`;f.parentNode.style.cssText=`width:${w*k}px;height:${h*k}px`})}
+function build(){fr.forEach((f,i)=>{const d=f.querySelector('.done'),t=d?d.scrollTop:0;f.innerHTML=F[i][2]();const e=f.querySelector('.done');if(e)e.scrollTop=t});update()}
+function update(){
+  const all=(q,fn)=>m.querySelectorAll(q).forEach(fn),len=e=>at(e).to-at(e).from;
+  all('svg.c',chart);
+  all('[data-rl]',e=>e.textContent=(at(e).to===LAST?'Last ':'')+span(len(e)));
+  all('[data-rd]',e=>e.textContent=`${day(at(e).from)} to ${at(e).to===LAST?'today':day(at(e).to)}`);
+  all('[data-up]',e=>{const a=D[e.dataset.up][e.dataset.s||S.skill],n=a[P.to]-a[P.from];if(e.classList.contains('up')){e.textContent=sg(n)}else e.innerHTML=upc(n)});
+  all('[data-track]',t=>{const d=len(t),p=pos(d),h=t.querySelector('.h');h.style.left=p+'%';h.ariaValueText=span(d);t.querySelector('.fill').style.cssText=`left:${p}%;right:-11px`});
+  all('[data-brush]',t=>{const S=at(t),a=S.from/LAST*100,b=S.to/LAST*100,w=t.querySelector('.win');w.style.left=a+'%';w.style.width=b-a+'%';t.querySelector('[data-h=from]').style.left=a+'%';t.querySelector('[data-h=to]').style.left=b+'%';t.querySelectorAll('.bars i').forEach((e,i)=>e.className=i>S.from&&i<=S.to?'in':'')});
+}
+let drag=null;
+const move=e=>{
+  const S=at(drag.el),b=drag.el.getBoundingClientRect(),f=Math.max(0,Math.min(1,(e.clientX-b.left)/b.width));
+  if(drag.k==='track'){S.to=LAST;S.from=LAST-Math.round(MIN*Math.pow(LAST/MIN,1-f))}
+  else{const i=Math.round(f*LAST);
+    if(drag.k==='from')S.from=Math.min(i,S.to-MIN);else if(drag.k==='to')S.to=Math.max(i,S.from+MIN);
+    else{const w=drag.t-drag.f;S.from=Math.max(0,Math.min(LAST-w,drag.f+Math.round((e.clientX-drag.x)/b.width*LAST)));S.to=S.from+w}}
+  update()};
+m.addEventListener('pointerdown',e=>{
+  const t=e.target.closest('[data-track]'),b=e.target.closest('[data-brush]');
+  if(t){drag={el:t,k:'track'};e.preventDefault();move(e)}
+  else if(b){const h=e.target.closest('[data-h]');drag={el:b,k:h?h.dataset.h:'win',x:e.clientX,f:at(b).from,t:at(b).to};e.preventDefault()}
+});
+addEventListener('pointermove',e=>{if(drag)return move(e);const c=e.target.closest?.('svg.c');m.querySelectorAll('.tip').forEach(t=>{if(!c||!c.contains(t))t.innerHTML=''});if(c)tip(c,e)});
+for(const n of['pointerup','pointercancel'])addEventListener(n,()=>drag=null);
+m.addEventListener('keydown',e=>{
+  const h=e.target.closest('[role=slider]'),s={ArrowLeft:-1,ArrowRight:1}[e.key];if(!h||!s)return;e.preventDefault();const S=at(h);
+  if(h.dataset.h==='to')S.to=Math.max(S.from+MIN,Math.min(LAST,S.to+s));else S.from=Math.max(0,Math.min(S.to-MIN,S.from+s));update()});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.mode){S.mode=d.mode;for(const r of[P,Q]){r.to=LAST;r.from=Math.min(r.from,LAST-MIN)}document.querySelectorAll('[data-mode]').forEach(x=>x.ariaPressed=x===b)}
+  else if('next'in d)S.skill=SK[(SK.indexOf(S.skill)+1)%5];
+  else if(d.open)S.big=d.open;else if(d.skill)S.skill=d.skill;else if(d.rs)S.rs[d.rs]=d.k;else return;
+  build()});
+const ro=new ResizeObserver(fit);ro.observe(m);fit();build();
+}
+</script>
+</body>
+</html>
