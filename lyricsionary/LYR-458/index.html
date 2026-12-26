@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz loading skeleton</title>
+<meta name="claude:search" content="Design mockup of a skeleton loading state for a vocabulary quiz panel. Shows today's spinners, the new shimmering placeholders and the loaded quiz side by side in a dark UI.">
+<meta name="mockup-date" content="2026-12-26T19:45:00Z">
+<style>
+@font-face{font-family:GS;src:url(GoogleSans.woff2)}@font-face{font-family:GS;font-weight:700;src:url(GoogleSans-Bold.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#08080E;color:#fff;font-family:GS,system-ui,sans-serif;padding:24px 16px}
+h1{font-size:20px;text-align:center;margin-bottom:20px}
+main{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:flex-start}
+section{width:380px;max-width:100%}
+h2{font-size:14px;color:#A29BFE;margin-bottom:8px}
+.note{font-size:13px;line-height:1.45;color:#A0A0B8;margin-top:10px}
+.panel{background:#0F0F1A;border:1px solid #2D2D44;border-radius:14px;overflow:hidden;min-height:430px}
+.top{background:#1A1A2E;padding-bottom:8px}
+.head{display:flex;align-items:center;padding:12px 16px 6px}
+.side{flex:1 0 0;display:flex;gap:10px;align-items:center;min-width:auto}.end{justify-content:flex-end}
+h3{font-size:20px;margin:0 8px}
+.line{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;min-height:30px;padding:0 16px 6px}
+.new{background:#00B894;border-radius:999px;font-size:10px;font-weight:700;padding:3px 7px}
+.flag{width:18px;height:13px;border-radius:2px;background:linear-gradient(90deg,#002395 33%,#fff 0 66%,#ED2939 0)}
+.ipa{font-size:15px}.play{display:flex;background:rgba(108,92,231,.15);border-radius:999px;padding:3px 9px}
+.listen{margin:8px 16px 0;min-height:40px;border:1px solid #6C5CE7;border-radius:12px;display:flex;gap:6px;align-items:center;justify-content:center;color:#A29BFE;font-weight:700;font-size:14px}
+.body{padding:8px 16px 16px}
+.quiz{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.prompt{font-size:14px;line-height:19px;color:#A0A0B8;text-align:center}.prompt b{color:#fff}
+.row{display:flex;gap:8px}
+.input{flex:1;height:43px;border:1px solid #6C5CE7;border-radius:12px;padding:0 12px;display:flex;align-items:center;font-size:16px;color:#6C6C80}
+.check{width:74px;height:43px;border-radius:12px;background:#6C5CE7;opacity:.5;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.hint{margin-top:4px;height:16px;font-size:12px;line-height:16px;color:#6C6C80;text-align:center}
+.pick{height:37px;border:1px solid #6C5CE7;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#A29BFE;font-weight:700;font-size:14px}
+.lnk{height:24px;font-size:13px;line-height:24px;color:#A0A0B8;text-align:center}
+.center{display:flex;align-items:center;justify-content:center}
+.skip{font-family:inherit;display:flex;gap:6px;align-items:center;justify-content:center;width:100%;margin-top:4px;padding:11px 0;border:1px solid #2D2D44;border-radius:12px;background:#1A1A2E;color:#fff;font-weight:700;font-size:14px}
+.bigspin{display:flex;justify-content:center;padding:32px 0}
+.spin{animation:r .9s linear infinite}@keyframes r{to{transform:rotate(360deg)}}
+.sk{display:block;background:linear-gradient(90deg,#1A1A2E 0%,#2D2D44 50%,#1A1A2E 100%) #1A1A2E;background-size:600px 100%;background-attachment:scroll;animation:sh 1.4s linear infinite}
+.sk.hi{background-image:linear-gradient(90deg,#25253D 0%,#383855 50%,#25253D 100%);background-color:#25253D}
+@keyframes sh{from{background-position:-300px 0}to{background-position:300px 0}}
+@media (prefers-reduced-motion:reduce){.sk,.spin{animation:none}}
+</style></head><body><h1>LYR-458: loading skeleton for the meaning quiz</h1><main><section><h2>Today</h2><div class="panel"><div class="top">
+<div class="head"><span class="side"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></span><h3>disciplinés</h3><span class="side end"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A0A0B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8 12h8M12.5 8.5L16 12l-3.5 3.5"/></svg></span></div>
+<div class="line"><span class="new">NEW</span><span class="flag"></span><svg class="spin" width="22" height="22" viewBox="0 0 36 36" aria-label="Loading"><circle cx="18" cy="18" r="15" fill="none" stroke="#6C5CE7" stroke-opacity=".25" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="#6C5CE7" stroke-width="4" stroke-dasharray="24 100"/></svg></div>
+<div class="listen"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#A29BFE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17v-5a8 8 0 0116 0v5M4 14c3 0 4 6 1 6M20 14c-3 0-4 6-1 6"/></svg> Listen from here</div></div>
+<div class="body"><div class="bigspin"><svg class="spin" width="36" height="36" viewBox="0 0 36 36" aria-label="Loading"><circle cx="18" cy="18" r="15" fill="none" stroke="#6C5CE7" stroke-opacity=".25" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="#6C5CE7" stroke-width="4" stroke-dasharray="24 100"/></svg></div><button class="skip" type="button">Skip <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div><p class="note">Two spinners, and Skip jumps down when the quiz arrives.</p></section><section><h2>Loading (new)</h2><div class="panel"><div class="top">
+<div class="head"><span class="side"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></span><h3>disciplinés</h3><span class="side end"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A0A0B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8 12h8M12.5 8.5L16 12l-3.5 3.5"/></svg></span></div>
+<div class="line"><span class="new">NEW</span><span class="flag"></span><span class="sk hi" style="width:92px;height:14px;border-radius:7px;"></span><span class="sk hi" style="width:34px;height:24px;border-radius:12px;"></span></div>
+<div class="listen"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#A29BFE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17v-5a8 8 0 0116 0v5M4 14c3 0 4 6 1 6M20 14c-3 0-4 6-1 6"/></svg> Listen from here</div></div>
+<div class="body"><div class="quiz" role="status" aria-label="Looking up the word"><p class="prompt">What does <b>disciplinés</b> mean here?</p>
+<div class="row"><span class="sk" style="width:auto;height:43px;border-radius:12px;flex:1"></span><span class="sk" style="width:74px;height:43px;border-radius:12px;"></span></div>
+<div class="center hint"><span class="sk" style="width:230px;height:10px;border-radius:5px;"></span></div>
+<span class="sk" style="width:100%;height:37px;border-radius:12px;"></span>
+<div class="center lnk"><span class="sk" style="width:110px;height:11px;border-radius:6px;"></span></div><button class="skip" type="button">Skip <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div><p class="note">The word is already known, so the question shows at once. The rest is grey shapes the size of what's coming.</p></section><section><h2>Loaded</h2><div class="panel"><div class="top">
+<div class="head"><span class="side"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></span><h3>disciplinés</h3><span class="side end"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A0A0B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8 12h8M12.5 8.5L16 12l-3.5 3.5"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A0A0B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M6 7c-2 1.400-3.500 5-3.500 5s3 7 9.500 7c1.700 0 3.200-.5 4.400-1.200M10 5.200A9 9 0 0112 5c6.500 0 9.500 7 9.500 7s-.7 1.600-2 3.200"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span></div>
+<div class="line"><span class="new">NEW</span><span class="flag"></span><span class="ipa">/di.si.pli.ne/</span><span class="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A29BFE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zM17 9c1.500 1.500 1.500 4.500 0 6"/></svg></span></div>
+<div class="listen"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#A29BFE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17v-5a8 8 0 0116 0v5M4 14c3 0 4 6 1 6M20 14c-3 0-4 6-1 6"/></svg> Listen from here</div></div>
+<div class="body"><div class="quiz"><p class="prompt">What does <b>disciplinés</b> mean here?</p>
+<div class="row"><div class="input">Type the meaning</div><div class="check">Check</div></div>
+<p class="hint">Hint: a right pick gives 50% instead of 100%</p>
+<div class="pick">Pick from 4</div>
+<p class="lnk"><u>I don't remember</u></p><button class="skip" type="button">Skip <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div><p class="note">Unchanged. Nothing above or below moves when it appears.</p></section></main></body></html>
