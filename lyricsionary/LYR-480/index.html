@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mockup-date" content="2026-12-26T21:31:00Z">
+<title>Sidebar quick quiz</title>
+<meta name="claude:search" content="Mockup of a one-word quick quiz inside a language app's sidebar, with three layout ideas. Switch ideas and states, and tap an answer to see the result on a phone drawer and a wide web sidebar. Dark theme, made-up words.">
+<style>
+:root{--p:#6C5CE7;--pl:#A29BFE;--bg:#0F0F1A;--s:#1A1A2E;--sl:#25253D;--t:#fff;--ts:#A0A0B8;--tm:#6C6C80;--b:#2D2D44;--bad:#FF6B6B;--ok:#00B894;--w:#FDCB6E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#08080f;color:var(--t);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:20px}
+.wrap{max-width:1040px;margin:0 auto}
+h1{font-size:20px;margin-bottom:4px}
+h2{font-size:12px;color:var(--ts);text-transform:uppercase;letter-spacing:.5px;margin:0 0 8px}
+p.lead{color:var(--ts);max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;align-items:center}
+.bar b{font-size:12px;color:var(--tm);width:44px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.chip{border:1px solid var(--b);border-radius:20px;padding:6px 14px;background:var(--s);color:var(--ts)}
+.chip.on{background:var(--p);border-color:var(--p);color:#fff}
+.note{margin-top:14px;border:1px solid var(--b);border-radius:12px;padding:12px 14px;background:var(--s);max-width:760px}
+.note p+p{margin-top:6px;color:var(--ts)}
+.stages{display:flex;flex-wrap:wrap;gap:28px;margin-top:22px;align-items:flex-start}
+.stages>div{max-width:100%;min-width:0}
+.phone{width:360px;max-width:100%;height:760px;border:8px solid #2a2a3a;border-radius:34px;overflow:hidden;display:flex;background:#000}
+.drawer{width:300px;flex:none;background:var(--s);display:flex;flex-direction:column;height:100%}
+.dim{flex:1;background:#06060c}
+.web{width:620px;max-width:100%;height:760px;border:1px solid var(--b);border-radius:10px;overflow:hidden;display:flex;background:var(--bg)}
+.web .drawer{border-right:1px solid var(--b);width:290px}
+.main{flex:1;min-width:0;padding:20px;opacity:.35}
+.ghost{height:12px;background:var(--sl);border-radius:6px;margin-bottom:16px}
+.acct{display:flex;align-items:center;gap:10px;padding:18px 20px 14px}
+.ava{width:36px;height:36px;border-radius:18px;background:var(--p);display:grid;place-items:center;font-weight:700}
+.acct small{display:block;color:var(--ts)}
+.cog{margin-left:auto;color:var(--ts);font-size:18px}
+.tabs{display:flex;margin:0 20px;background:var(--bg);border-radius:10px;padding:3px}
+.tabs span{flex:1;text-align:center;padding:6px;border-radius:8px;color:var(--ts);font-size:13px;font-weight:600}
+.tabs span:first-child{background:var(--p);color:#fff}
+.scroll{flex:1;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:14px}
+.scroll>*{flex:none}
+.head{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--ts);text-transform:uppercase;letter-spacing:.5px}
+.row{display:flex;gap:6px;font-size:13px;margin:8px 0 5px}
+.row em{flex:1;font-style:normal}
+.segs{display:flex;gap:3px}
+.segs i{flex:1;height:8px;border-radius:2px;background:var(--sl);overflow:hidden}
+.segs i.m{background:#ff9f43}
+.segs i.today{flex:3}
+.segs u{display:block;height:100%;background:#ff9f43}
+.card{border:1px solid var(--b);border-radius:14px;padding:12px;background:var(--s);display:flex;flex-direction:column;gap:8px}
+.card.quiz{border-color:#4a4280}
+.ct{display:flex;gap:6px;align-items:center;font-size:11px;font-weight:700;color:var(--ts);text-transform:uppercase;letter-spacing:.5px}
+.ct span:last-child{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:600;color:var(--pl)}
+.q{font-size:13px;color:var(--ts)}
+.q b{color:#fff;font-size:18px;display:block}
+.line{font-style:italic;font-size:15px}
+.tr{font-size:12px;color:var(--ts)}
+.opt{border:1px solid var(--b);background:var(--sl);border-radius:10px;padding:9px 10px;text-align:center;width:100%}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.opt:hover{border-color:var(--p)}
+.opt.ok{border-color:var(--ok);background:rgba(0,184,148,.16)}
+.opt.no{border-color:var(--bad);background:rgba(255,107,107,.16)}
+.opt[disabled]{cursor:default}
+.res{font-size:13px;font-weight:700}
+.res small{display:block;font-weight:400;color:var(--ts)}
+.lv{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ts)}
+.track{flex:1;height:6px;border-radius:3px;background:var(--sl);overflow:hidden}
+.track u{display:block;height:100%;background:var(--p)}
+.next{background:var(--p);border-radius:10px;padding:10px;font-weight:700;width:100%}
+.link{color:var(--ts);font-size:13px;text-decoration:underline;align-self:center}
+.langs{display:flex;flex-wrap:wrap;gap:6px}
+.lang{border:1px solid var(--b);border-radius:9px;padding:5px 10px;font-size:12px;color:var(--ts)}
+.lang.on{border-color:var(--p);background:rgba(108,92,231,.25);color:#fff}
+.flags{display:flex;gap:6px}
+.flags span{width:32px;height:32px;border:1px solid var(--b);border-radius:9px;display:grid;place-items:center;opacity:.55}
+.flags span:first-child{opacity:1;border-color:var(--p);background:rgba(108,92,231,.25)}
+.dock{border-top:1px solid var(--b);background:var(--bg)}
+.dock>button{width:100%;display:flex;gap:8px;align-items:center;padding:11px 14px;font-weight:700}
+.dock>button span{margin-left:auto;color:var(--pl);font-weight:600;font-size:13px}
+.dock .card{border:0;background:transparent;padding:0 14px 12px}
+.foot{border-top:1px solid var(--b);padding:12px;display:flex;gap:8px}
+.foot span{flex:1;text-align:center;border:1px solid var(--b);border-radius:10px;padding:8px;font-size:13px;color:var(--ts)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Quick quiz in the sidebar</h1>
+<p class="lead">One due word at a time, answered right there with four options. Switch ideas and states, or tap an answer.</p>
+<div class="bar" id="ideas"><b>Idea</b></div>
+<div class="bar" id="states"><b>State</b></div>
+<div class="note" id="note"></div>
+<div class="stages">
+  <div><h2>Phone drawer</h2><div class="phone"><div class="drawer" data-side></div><div class="dim"></div></div></div>
+  <div><h2>Wide web sidebar</h2><div class="web"><div class="drawer" data-side></div><div class="main"><div class="ghost" style="width:40%"></div><div class="ghost"></div><div class="ghost" style="width:80%"></div><div class="ghost" style="width:90%"></div><div class="ghost" style="width:60%"></div></div></div></div>
+</div>
+</div>
+<script>
+const IDEAS={A:'A · Card in Today (recommended)',B:'B · Word of the day quizzes you',C:'C · Bar docked at the bottom'};
+const STATES={ask:'Question',right:'Right',wrong:'Wrong',none:'Nothing to ask'};
+const NOTES={
+A:['A new card between Streaks and Word of the day. Tap a flag to switch language. It stays on that language until you switch or its due words run out, then moves to the next.','Only languages with due words get a flag. The last one picked is remembered. The title folds the card away, like Streaks.'],
+B:['The Word of the day card hides its meaning until you pick it. Nothing new is added to the sidebar.','One word per language per day, and it is not chosen by what is due, so it is more of a daily check than a quiz.'],
+C:['A bar above the footer, reachable from Today, Progress and Songs. It opens upward and closes again.','It covers part of the tab while open, and it shares the bottom with the Spotify bar and the update buttons.']};
+let idea='A',state='ask',picked=null;
+let lang='fr';
+const LANGS={fr:{flag:'🇫🇷',due:12,word:'chercher',before:'Je vais ',after:' la lumière',tr:'I will look for the light',opts:['to search','to forget','to borrow','to whisper']},
+de:{flag:'🇩🇪',due:5,word:'leise',before:'Sing ',after:' für mich',tr:'Sing quietly for me',opts:['quiet','heavy','early','bitter']}};
+const due=k=>LANGS[k].due-(k===lang&&counted()?1:0);
+const chips=()=>'<div class="langs">'+Object.keys(LANGS).map(k=>'<button class="lang'+(k===lang?' on':'')+'" data-lang="'+k+'" aria-pressed="'+(k===lang)+'">'+LANGS[k].flag+' '+due(k)+' due</button>').join('')+'</div>';
+const counted=()=>state==='right'||state==='wrong';
+function options(cls){
+  const wrong=picked>0?picked:1;
+  return '<div class="'+cls+'">'+LANGS[lang].opts.map((o,i)=>{
+    let c='';if(counted()){if(i===0)c=' ok';else if(state==='wrong'&&i===wrong)c=' no';}
+    const mark=c===' ok'?'✓ ':c===' no'?'✕ ':'';
+    return '<button class="opt'+c+'" data-o="'+i+'"'+(counted()?' disabled':'')+'>'+mark+o+'</button>';}).join('')+'</div>';
+}
+function result(nextLabel){
+  if(!counted())return '<button class="link" data-idk>I don\'t remember</button>';
+  const ok=state==='right';
+  return '<div class="res" style="color:var('+(ok?'--ok':'--bad')+')">'+(ok?'Right! +25%':'Not quite')+'<small>'+(ok?'Next review in 3 days':'Still due, comes back later today')+'</small></div>'+
+  '<div class="lv">Meaning<div class="track"><u style="width:'+(ok?50:25)+'%"></u></div>'+(ok?'50%':'25%')+'</div>'+
+  (nextLabel?'<button class="next" data-next>'+nextLabel+'</button>':'')+'<button class="link">Open in Word Editor</button>';
+}
+const ask=()=>{const l=LANGS[lang];return '<div class="q"><b>'+l.word+'</b>What does it mean here?</div><div class="line">'+l.before+'<span style="color:var(--pl);font-weight:700">'+l.word+'</span>'+l.after+'</div>'+(counted()?'<div class="tr">'+l.tr+'</div>':'');};
+const count=()=>LANGS[lang].flag+' '+due(lang)+' due';
+const none='<div class="res">All caught up<small>The next word is due in 3 hours.</small></div>';
+function quizCard(){
+  return '<div class="card quiz"><div class="ct">▾ ⚡ Quick quiz</div>'+
+  (state==='none'?none:chips()+ask()+options('grid')+result('Next word ›'))+'</div>';
+}
+function wotd(){
+  if(idea==='B'&&state!=='none'){
+    return '<div class="flags"><span>🇫🇷</span><span>🇩🇪</span></div><div class="card quiz"><div class="ct">☀ Word of the day</div>'+ask()+options('grid')+result('')+'</div>';
+  }
+  return '<div class="flags"><span>🇫🇷</span><span>🇩🇪</span></div><div class="card"><div class="ct">☀ Word of the day</div><div><b style="font-size:18px">🌙 rêver</b> <span class="tr">/ʁɛ.ve/</span></div><div class="tr">to dream</div><div class="line">Laisse-moi rêver encore</div><div class="tr">Let me dream again</div><div class="tr" style="font-size:11px;color:var(--tm)">'+(idea==='B'?'Answered today. A new word tomorrow.':'Chanson de nuit')+'</div></div>';
+}
+function streaks(){
+  const fill=idea!=='B'&&counted()?70:60;
+  const row=(f,n,d,w)=>'<div class="row">'+f+'<em>'+n+'</em><b>'+d+' 🔥</b></div><div class="segs"><i class="m"></i><i class="m"></i><i></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="today"><u style="width:'+w+'%"></u></i></div>';
+  return '<div><div class="head"><span>▾ Streaks</span><span>⚙</span></div>'+row('🇫🇷','French',12,fill)+row('🇩🇪','German',4,20)+'</div>';
+}
+function dock(){
+  if(idea!=='C')return '';
+  if(state==='none')return '<div class="dock"><button>⚡ Quick quiz<span>Next in 3 hours</span></button></div>';
+  return '<div class="dock"><button>⚡ Quick quiz<span>'+count()+' ▾</span></button><div class="card">'+chips()+ask()+options('grid')+result('Next word ›')+'</div></div>';
+}
+function render(){
+  const html='<div class="acct"><div class="ava">A</div><div>Alex<small>Synced</small></div><span class="cog">⚙</span></div><div class="tabs"><span>Today</span><span>Progress</span><span>Songs</span></div>'+
+    '<div class="scroll">'+streaks()+(idea==='A'?quizCard():'')+wotd()+'</div>'+dock()+'<div class="foot"><span>Check updates</span><span>Reload</span></div>';
+  document.querySelectorAll('[data-side]').forEach(e=>e.innerHTML=html);
+  for(const [id,map,cur] of [['ideas',IDEAS,idea],['states',STATES,state]]){
+    const el=document.getElementById(id);el.querySelectorAll('button').forEach(b=>b.remove());
+    for(const k in map){const b=document.createElement('button');b.className='chip'+(k===cur?' on':'');b.textContent=map[k];b.dataset[id]=k;el.appendChild(b);}
+  }
+  const n=NOTES[idea];
+  document.getElementById('note').innerHTML='<p>'+n[0]+'</p><p>'+n[1]+'</p><p><b style="color:#fff">Answers count like Review:</b> skill %, review date, streak and history. Only due words are asked, so there is no free practice to farm points with.</p>';
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.ideas){idea=t.dataset.ideas;}
+  else if(t.dataset.states){state=t.dataset.states;picked=null;}
+  else if(t.dataset.lang){if(t.dataset.lang===lang)return;lang=t.dataset.lang;state='ask';picked=null;}
+  else if(t.dataset.o!==undefined){picked=+t.dataset.o;state=picked===0?'right':'wrong';}
+  else if(t.dataset.idk!==undefined){state='wrong';picked=null;}
+  else if(t.dataset.next!==undefined){state='ask';picked=null;}
+  else return;
+  render();
+});
+render();
+window.claude?.hot?.snapshot(()=>({idea,state,lang}));
+window.claude?.hot?.ready?.(d=>{if(d&&d.idea){idea=d.idea;state=d.state;lang=d.lang||lang;render();}});
+</script>
+</body>
+</html>
