@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LYR-490 CEFR level on each word</title>
+<meta name="claude:search" content="A dark phone-app mockup showing a CEFR level pill (A1 to C2) on each word, with a per-level breakdown you can open, list rows, a lyrics view and the case of a word with no level. Sample data is made up.">
+<meta name="mockup-date" content="2026-12-27T02:40:00Z">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#08080f;color:#fff;font-family:'Google Sans',system-ui,sans-serif;padding:20px 12px}
+h1{font-size:18px;text-align:center;margin-bottom:4px}
+.lead{color:#A0A0B8;font-size:13px;text-align:center;max-width:620px;margin:0 auto 18px}
+.wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;align-items:flex-start}
+section{width:360px;max-width:100%}
+h2{font-size:14px;margin-bottom:6px}
+.note{color:#A0A0B8;font-size:12px;margin-top:8px;line-height:1.45}
+.phone{background:#0F0F1A;border:1px solid #2D2D44;border-radius:22px;padding:12px;overflow:hidden}
+.card{background:#1A1A2E;border:1px solid #2D2D44;border-radius:16px;padding:12px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.spread{justify-content:space-between;flex-wrap:nowrap;align-items:flex-start}
+.word{font-size:20px;font-weight:700}
+.ipa{color:#A0A0B8;font-size:13px}
+.mastery{border-radius:6px;padding:2px 6px;font-size:10px;font-weight:700;color:#0F0F1A}
+.cefr{--c:#8a8a94;display:inline-block;border:1px solid var(--c);color:var(--c);background:color-mix(in srgb,var(--c) 18%,transparent);border-radius:9px;padding:1px 7px;font:700 11px inherit;line-height:15px}
+button.cefr{cursor:pointer}
+.none{--c:#8a8a94;border-style:dashed;background:transparent}
+.tools{color:#A0A0B8;font-size:16px;white-space:nowrap}
+.lang{background:#25253D;border-radius:8px;padding:1px 6px;font-size:12px}
+.meaning{margin-top:8px;font-size:14px}
+.line{margin-top:8px;font-size:13px;color:#A0A0B8;font-style:italic}
+.btn{margin-top:10px;background:#6C5CE7;border-radius:10px;text-align:center;padding:9px;font-weight:700;font-size:14px}
+.pop{display:none;margin-top:10px;background:#25253D;border-radius:12px;padding:10px}
+.pop.open{display:block}
+.pop b{font-size:13px}
+.bars{display:flex;gap:6px;align-items:flex-end;height:70px;margin:10px 0 2px}
+.bars div{flex:1;text-align:center;font-size:10px;color:#A0A0B8}
+.bars i{display:block;border-radius:4px 4px 0 0;min-height:2px;margin-bottom:3px}
+.src{font-size:11px;color:#6C6C80;margin-top:8px;line-height:1.4}
+.tabs{display:flex;gap:6px;margin:12px 0 8px}
+.tabs span{flex:1;text-align:center;font-size:13px;padding:6px;border-radius:9px;background:#1A1A2E;color:#A0A0B8}
+.tabs span.on{background:#6C5CE7;color:#fff}
+.item{display:flex;align-items:center;gap:8px;padding:10px 4px;border-bottom:1px solid #2D2D44;font-size:15px}
+.item .rank{color:#6C6C80;font-size:12px;width:20px}
+.item .w{flex:1;min-width:0}
+.item small{color:#A0A0B8;font-size:12px}
+.lyr{font-size:17px;line-height:1.3;margin:14px 0;display:flex;flex-wrap:wrap;gap:4px 8px}
+.lyr span{display:flex;flex-direction:column;align-items:center}
+.lyr em{font-style:normal;font-size:9px;font-weight:700;height:12px}
+.lyr.off em{visibility:hidden}
+.switch{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;cursor:pointer}
+.knob{flex:none;width:38px;height:22px;border-radius:11px;background:#2D2D44;position:relative}
+.knob:after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:8px;background:#fff;transition:.2s}
+.on .knob{background:#6C5CE7}.on .knob:after{left:19px}
+.rate{display:flex;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid #2D2D44}
+.rate .t{flex:1;min-width:0}.rate b{font-size:15px}.rate small{display:block;color:#A0A0B8;font-size:12px;margin-top:2px}
+.mix{display:flex;height:6px;border-radius:3px;overflow:hidden;margin-top:6px;gap:1px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:#A0A0B8;margin-top:8px}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:4px;margin-right:4px}
+.pop div.legend{margin-top:8px}
+</style>
+</head>
+<body>
+<h1>CEFR levels for words, songs and books</h1>
+<p class="lead">Tap a level pill to open its breakdown. The words, levels and numbers here are made-up samples, not real CEFRLex data.</p>
+<div class="wrap">
+
+<section>
+<h2>1 · Tapped word card</h2>
+<div class="phone">
+  <div class="card">
+    <div class="row spread">
+      <div class="row">
+        <span class="mastery" style="background:#FDCB6E">40% ▾</span>
+        <span class="word">rêver</span><span class="ipa">/ʁɛve/</span>
+        <button class="cefr" style="--c:#3f7fd9" data-p="p1">A2</button>
+        <span class="lang">🇫🇷</span>
+      </div>
+      <span class="tools">🗑 👁 ✕</span>
+    </div>
+    <div class="pop open" id="p1">
+      <b>A2 · first common in A2 textbooks</b>
+      <div class="bars">
+        <div><i style="height:6px;background:#e07a1f"></i>A1</div>
+        <div><i style="height:40px;background:#3f7fd9"></i>A2</div>
+        <div><i style="height:48px;background:#2fb866"></i>B1</div>
+        <div><i style="height:34px;background:#9061e0"></i>B2</div>
+        <div><i style="height:26px;background:#d9498a"></i>C1</div>
+        <div><i style="height:18px;background:#e5484d"></i>C2</div>
+      </div>
+      <div class="src">How often textbooks of each level use it.<br>FLELex (CEFRLex, UCLouvain) · CC BY-NC-SA 4.0</div>
+    </div>
+    <div class="meaning">to dream</div>
+    <div class="line">« Je veux rêver encore »</div>
+    <div class="btn">Look up</div>
+  </div>
+  <div class="note">The outlined pill is the word's level. The filled badge stays your own score. A new (unsaved) word's card gets the same pill.</div>
+</div>
+</section>
+
+<section>
+<h2>2 · Words list</h2>
+<div class="phone">
+  <div class="tabs" style="margin-top:0"><span class="on">Saved</span><span>Top</span></div>
+  <div class="item"><span class="mastery" style="background:#00B894">90%</span><span class="w">nuit <small>night</small></span><span class="cefr" style="--c:#e07a1f">A1</span></div>
+  <div class="item"><span class="mastery" style="background:#FDCB6E">40%</span><span class="w">rêver <small>to dream</small></span><span class="cefr" style="--c:#3f7fd9">A2</span></div>
+  <div class="item"><span class="mastery" style="background:#FF6B6B">10%</span><span class="w">ivresse <small>drunkenness</small></span><span class="cefr" style="--c:#9061e0">B2</span></div>
+  <div class="item"><span class="mastery" style="background:#FF6B6B">0%</span><span class="w">chavirer <small>to capsize</small></span><span class="cefr" style="--c:#d9498a">C1</span></div>
+  <div class="item"><span class="mastery" style="background:#FF6B6B">0%</span><span class="w">ouais <small>yeah</small></span></div>
+  <div class="note">The same pill on Saved and Top rows. A word with no level has no pill in a list.</div>
+</div>
+</section>
+
+<section>
+<h2>3 · Word Editor, no level</h2>
+<div class="phone">
+  <div class="card">
+    <div class="row">
+      <span class="mastery" style="background:#FF6B6B">0% ▾</span>
+      <span class="word">ouais</span><span class="ipa">/wɛ/</span>
+      <button class="cefr none" data-p="p3">–</button>
+    </div>
+    <div class="pop open" id="p3">
+      <b>No level</b>
+      <div class="src" style="color:#A0A0B8;font-size:12px">“ouais” isn't in FLELex, which lists the words found in French textbooks. Slang and rare words often aren't.</div>
+    </div>
+  </div>
+  <div class="tabs"><span class="on">Word</span><span>Meanings</span><span>Skills</span></div>
+  <div class="note">On a word's card and page, a dashed grey pill says why there's no level. Languages with no list (Italian, Portuguese, Russian) show no pill anywhere.</div>
+</div>
+</section>
+
+<section>
+<h2>4 · Lyrics, levels under words</h2>
+<div class="phone">
+  <div class="lyr off" id="lyr">
+    <span>Je<em style="color:#e07a1f">A1</em></span><span>veux<em style="color:#e07a1f">A1</em></span><span>rêver<em style="color:#3f7fd9">A2</em></span><span>encore,<em style="color:#e07a1f">A1</em></span>
+  </div>
+  <div class="lyr off" id="lyr2">
+    <span>chavirer<em style="color:#d9498a">C1</em></span><span>dans<em style="color:#e07a1f">A1</em></span><span>l'ivresse<em style="color:#9061e0">B2</em></span><span>ouais<em></em></span>
+  </div>
+  <div class="card"><div class="switch" id="sw"><span>Word levels in lyrics</span><span class="knob"></span></div></div>
+  <div class="note">Optional extra: a switch in Learn's settings, off by default. Try it. Say "no lyrics" to leave it out.</div>
+</div>
+</section>
+
+<section>
+<h2>5 · Song ratings</h2>
+<div class="phone">
+<div class="rate"><div class="t"><b>Petite pluie</b><small>3% B2 and up</small><div class="mix"><i style="flex:70;background:#e07a1f"></i><i style="flex:21;background:#3f7fd9"></i><i style="flex:6;background:#2fb866"></i><i style="flex:2;background:#9061e0"></i><i style="flex:1;background:#d9498a"></i><i style="flex:0;background:#e5484d"></i></div></div><span class="cefr" style="--c:#3f7fd9">A2</span></div>
+<div class="rate"><div class="t"><b>Nuit blanche</b><small>8% B2 and up</small><div class="mix"><i style="flex:58;background:#e07a1f"></i><i style="flex:22;background:#3f7fd9"></i><i style="flex:12;background:#2fb866"></i><i style="flex:5;background:#9061e0"></i><i style="flex:2;background:#d9498a"></i><i style="flex:1;background:#e5484d"></i></div></div><span class="cefr" style="--c:#2fb866">B1</span></div>
+<div class="rate"><div class="t"><b>Les marées</b><small>18% B2 and up</small><div class="mix"><i style="flex:44;background:#e07a1f"></i><i style="flex:21;background:#3f7fd9"></i><i style="flex:17;background:#2fb866"></i><i style="flex:11;background:#9061e0"></i><i style="flex:5;background:#d9498a"></i><i style="flex:2;background:#e5484d"></i></div></div><span class="cefr" style="--c:#9061e0">B2</span></div>
+<div class="rate"><div class="t"><b>Sole di notte</b><small>Italian · no word list</small></div></div>
+<div class="card" style="margin-top:12px">
+<div class="row spread"><b style="font-size:15px">Nuit blanche</b><button class="cefr" style="--c:#2fb866" data-p="p5">B1</button></div>
+<div class="pop open" id="p5"><b>92% of its words are B1 or easier</b><div class="mix"><i style="flex:58;background:#e07a1f"></i><i style="flex:22;background:#3f7fd9"></i><i style="flex:12;background:#2fb866"></i><i style="flex:5;background:#9061e0"></i><i style="flex:2;background:#d9498a"></i><i style="flex:1;background:#e5484d"></i></div><div class="legend"><span><i style="background:#e07a1f"></i>A1 58%</span><span><i style="background:#3f7fd9"></i>A2 22%</span><span><i style="background:#2fb866"></i>B1 12%</span><span><i style="background:#9061e0"></i>B2 5%</span><span><i style="background:#d9498a"></i>C1 2%</span><span><i style="background:#e5484d"></i>C2 1%</span></div>
+<div class="src">Each different word counts once. 14 words with no level are left out.<br>FLELex (CEFRLex, UCLouvain) · CC BY-NC-SA 4.0</div></div>
+</div>
+<div class="note">The pill is the level that covers 90% of the words. "Mostly A1" would be true of nearly every song, so it can't tell them apart. Tap the pill on the song's page for the split.</div>
+</div>
+</section>
+
+<section>
+<h2>6 · Book ratings</h2>
+<div class="phone">
+<div class="rate"><div class="t"><b>Le phare oublié</b><small>Chapter 3 of 12 · 7% B2 and up</small><div class="mix"><i style="flex:61;background:#e07a1f"></i><i style="flex:22;background:#3f7fd9"></i><i style="flex:10;background:#2fb866"></i><i style="flex:4;background:#9061e0"></i><i style="flex:2;background:#d9498a"></i><i style="flex:1;background:#e5484d"></i></div></div><span class="cefr" style="--c:#2fb866">B1</span></div>
+<div class="rate"><div class="t"><b>Voyage au nord</b><small>Not started · 16% B2 and up</small><div class="mix"><i style="flex:47;background:#e07a1f"></i><i style="flex:22;background:#3f7fd9"></i><i style="flex:15;background:#2fb866"></i><i style="flex:10;background:#9061e0"></i><i style="flex:4;background:#d9498a"></i><i style="flex:2;background:#e5484d"></i></div></div><span class="cefr" style="--c:#9061e0">B2</span></div>
+<div class="note">The same rating on the Books list, over the whole book. Sample titles.</div>
+</div>
+</section>
+</div>
+<script>
+document.querySelectorAll('button[data-p]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.p).classList.toggle('open')));
+document.getElementById('sw').addEventListener('click',e=>{const on=e.currentTarget.classList.toggle('on');['lyr','lyr2'].forEach(i=>document.getElementById(i).classList.toggle('off',!on))});
+</script>
+</body>
+</html>
