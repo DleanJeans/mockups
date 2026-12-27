@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bonus Speaking: no IPA peeking</title>
+<meta name="claude:search" content="Mockup of three ways a language app's review quiz can stop a learner from opening the word or its lyric line, which would show the pronunciation, while a bonus speaking challenge is still open. Three dark phone screens side by side that can be tapped to try each option.">
+<meta name="mockup-date" content="2026-12-28T04:40:00+07:00">
+<meta name="mockup-tag" content="Review quiz">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0F0F1A;--s:#1A1A2E;--sl:#25253D;--b:#2D2D44;--p:#6C5CE7;--pl:#A29BFE;--t:#fff;--t2:#A0A0B8;--tm:#6C6C80;--ok:#00B894;--warn:#FDCB6E;--yel:#FDCB6E}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.5 "Google Sans",system-ui,sans-serif;overflow-x:clip}
+header{max-width:1240px;margin:0 auto;padding:28px 16px 8px}
+h1{font-size:34px;line-height:1.1;margin:0 0 8px}
+header p{color:var(--t2);margin:0;max-width:70ch}
+.grid{max-width:1240px;margin:0 auto;padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
+.opt h2{font-size:20px;margin:0 0 4px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;background:var(--p);color:#fff}
+.tag.dj{background:var(--sl);color:var(--pl)}
+.opt>p{color:var(--t2);font-size:14px;margin:0 0 12px;min-height:4.5em}
+.phone{position:relative;width:100%;max-width:380px;margin:0 auto;background:var(--bg);border:1px solid var(--b);border-radius:28px;padding:18px 14px 14px;overflow:hidden;min-height:640px;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--t2)}
+.card{position:relative;background:var(--s);border:1px solid var(--ok);border-radius:14px;padding:12px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.row{display:flex;align-items:center;gap:8px}
+.chip{background:var(--yel);color:#1a1a1a;font-size:12px;font-weight:700;border-radius:8px;padding:1px 7px}
+.ver{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--ok);background:rgba(0,184,148,.12);padding:1px 8px;border-radius:8px}
+.word{font-size:24px;font-weight:700;margin-top:6px;display:flex;align-items:baseline;gap:8px}
+.ipa{font-size:15px;color:var(--t2);font-weight:400}
+.mean{font-size:14px;color:var(--t2)}
+.line{border-color:var(--b)}
+.line .l{font-size:15px}.line .l b{color:var(--pl)}
+.line .tr{font-size:13px;color:var(--tm)}
+.line .song{font-size:12px;color:var(--t2);margin-top:6px;display:flex;justify-content:space-between}
+.lock{position:absolute;top:10px;right:10px;color:var(--tm);display:none}
+.bonus{background:var(--s);border:1px solid var(--sl);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;transition:transform .1s}
+.mic{width:34px;height:34px;border-radius:50%;background:var(--p);display:grid;place-items:center;flex:none}
+.bt{flex:1}.bt .a{font-size:14px}.bt .s{font-size:12px;color:var(--t2)}
+.pts{font-size:12px;font-weight:700;color:var(--pl);background:var(--sl);border-radius:10px;padding:2px 8px;white-space:nowrap}
+.pts s{color:var(--tm);font-weight:400;margin-right:4px}
+.hints{display:flex;gap:8px;flex-wrap:wrap}
+.hint{font-size:12px;color:var(--pl);border:1px solid var(--sl);border-radius:12px;padding:3px 10px;display:flex;gap:4px;align-items:center}
+.hint.used{color:var(--tm);text-decoration:line-through}
+.done{border-color:var(--ok)}.done .a{color:var(--ok);font-weight:600}
+.skipped{border-style:dashed;border-color:var(--b);color:var(--tm);font-size:14px;flex-direction:row;align-items:center}
+.btns{margin-top:auto;display:flex;gap:10px}
+.btn{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--pl);background:none;color:var(--pl);font:inherit;font-size:15px;cursor:pointer}
+.btn.next{background:var(--p);border-color:var(--p);color:#fff}
+.warnbox{display:none;background:rgba(253,203,110,.1);border:1px solid var(--warn);color:var(--warn);border-radius:12px;padding:8px 10px;font-size:13px;gap:8px;align-items:flex-start}
+.warnbox.on{display:flex}
+.warnbox .x{color:var(--t);font-weight:600}
+.armed{border-color:var(--warn)!important;box-shadow:0 0 0 2px rgba(253,203,110,.35)}
+.shake{animation:sh .35s}
+@keyframes sh{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.note{font-size:12px;color:var(--warn);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.note button{font:inherit;font-size:12px;color:var(--pl);background:none;border:1px solid var(--sl);border-radius:10px;padding:3px 10px;cursor:pointer;min-height:28px}
+.sheet{position:absolute;inset:0;background:var(--bg);display:none;flex-direction:column;padding:18px 14px;gap:10px;z-index:3}
+.sheet.on{display:flex}
+.sheet h3{margin:0;font-size:22px;display:flex;align-items:baseline;gap:8px}
+.sheet .back{align-self:flex-start;background:none;border:0;color:var(--pl);font:inherit;cursor:pointer;display:flex;gap:4px;align-items:center;min-height:44px}
+.sheet .box{background:var(--s);border-radius:12px;padding:10px;font-size:14px;color:var(--t2)}
+.reset{display:block;margin:10px auto 0;background:none;border:1px solid var(--b);color:var(--t2);border-radius:10px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer;min-height:36px}
+.rules{max-width:1240px;margin:0 auto;padding:8px 16px 40px;color:var(--t2);font-size:14px}
+.rules h2{color:var(--t);font-size:18px}
+.rules li{margin:4px 0}
+svg{flex:none}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>Bonus Speaking: keep the IPA hidden until it's said</h1>
+<p>Right now, tapping the word, its line or Look up during "Say <b>Sehnsucht</b> for Speaking" opens Word Editor or the song, which show the IPA and audio, and coming back keeps the full bonus. Tap the cards and buttons in each phone to try an option. Sample data only.</p>
+</header>
+<div class="grid" id="grid"></div>
+<div class="rules">
+<h2>DJ picked B. Same in every option</h2>
+<ul>
+<li>It only applies while the bonus is open and not said yet. Once said (or with no bonus), the word, line and Look up open on the first tap like today.</li>
+<li>Covers every way out that shows the IPA: the word, the line card, its open-in-song icon, Look up, and the song pills under the word.</li>
+<li>On wide web, Word Editor in the right panel counts the same as opening it on the phone.</li>
+<li>Next always works on one tap and just leaves the bonus unsaid, as today.</li>
+</ul>
+</div>
+<script>
+{
+const I={
+ mic:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+ warn:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg>',
+ lock:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+ check:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>',
+ ok:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00B894" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>',
+ skip:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M9 4h6v6M15 14v6H9"/></svg>',
+ text:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></svg>',
+ vol:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>',
+ back:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>',
+ open:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>'
+};
+const OPTS=[
+ {id:'a',name:'A. Tap twice',tag:'Your idea',dj:1,desc:'First tap outlines what was tapped in yellow and warns that opening ends Bonus Speaking. A second tap within 4 seconds opens it, and the bonus becomes "skipped".'},
+ {id:'b',name:'B. Locked until said',tag:'',desc:'The word and line show a lock. Tapping one shakes the bonus and offers "Skip bonus and open". Nothing is lost by a stray tap, and no timer to remember.'},
+ {id:'c',name:'C. Opening costs a hint',tag:'',desc:'Opening counts as taking the Show IPA and Play audio hints: the warning names the new points (+10 to +5). A second tap opens, and the bonus stays at the lower points.'}
+];
+const st={};
+const ipa='/ˈzeːnˌzʊxt/';
+function bonus(o){
+ const s=st[o];
+ if(s.said)return `<div class="bonus done"><div class="row">${I.ok}<span class="a">Said it</span><span class="pts" style="margin-left:auto">+${s.cost?5:10} Speaking</span></div></div>`;
+ if(s.skipped)return `<div class="bonus skipped">${I.skip}<span>Bonus Speaking skipped: you opened the word</span></div>`;
+ const hinted=s.cost;
+ return `<div class="bonus" id="bonus-${o}"><div class="row"><span class="mic" data-a="say" title="Say it">${I.mic}</span><div class="bt"><div class="a">Say <b>Sehnsucht</b>${hinted?` <span class="ipa">${ipa}</span>`:''} for Speaking</div><div class="s">Tap the mic and say it</div></div><span class="pts">${hinted?'<s>+10</s>+5':'+10'}</span></div>
+ <div class="hints"><span class="hint ${hinted?'used':''}">${I.text} Show IPA</span><span class="hint ${hinted?'used':''}">${I.vol} Play audio</span></div>
+ ${o==='b'&&s.locknote?`<div class="note">${I.lock} Say it first to open.<button data-a="skipopen">Skip bonus and open</button></div>`:''}</div>`;
+}
+function warnText(o){
+ return o==='c'?`<span>Opening shows the IPA and audio, so the bonus drops to <span class="x">+5</span>. <span class="x">Tap again to open.</span></span>`
+ :`<span>Opening ends Bonus Speaking. <span class="x">Tap again to open.</span></span>`;
+}
+function render(o){
+ const s=st[o],open=!s.said&&!s.skipped,locked=o==='b'&&open;
+ const showIpa=!open||s.cost;
+ const ph=document.getElementById('ph-'+o);
+ ph.innerHTML=`<div class="top"><span>Review · 3 / 10</span><span>German</span></div>
+ <div class="card ${s.armed==='word'?'armed':''}" data-a="word"><span class="lock" style="${locked?'display:block':''}">${I.lock}</span>
+  <div class="row"><span class="chip">75%</span><span class="ver">${I.check} Correct</span></div>
+  <div class="word">Sehnsucht ${showIpa?`<span class="ipa">${ipa}</span>`:''}</div><div class="mean">longing, yearning</div></div>
+ <div class="card line ${s.armed==='line'?'armed':''}" data-a="line"><span class="lock" style="${locked?'display:block':''}">${I.lock}</span>
+  <div class="l">Ich hab <b>Sehnsucht</b> nach dem Meer</div><div class="tr">I'm longing for the sea</div>
+  <div class="song"><span>Sample song · Sample artist</span><span style="color:var(--pl)">${I.open}</span></div></div>
+ ${bonus(o)}
+ <div class="warnbox ${s.armed&&o!=='b'?'on':''}">${I.warn}${warnText(o)}</div>
+ <div class="btns"><button class="btn ${s.armed==='lookup'?'armed':''}" data-a="lookup">Look up</button><button class="btn next" data-a="next">Next 4/10</button></div>
+ <div class="sheet ${s.sheet?'on':''}"><button class="back" data-a="back">${I.back} Back to quiz</button>
+  <h3>${s.sheet==='line'?'Sample song':'Sehnsucht'} <span class="ipa">${ipa}</span></h3>
+  <div class="box">${s.sheet==='line'?'The song, open at "Ich hab Sehnsucht nach dem Meer", with the IPA over each word.':'Word Editor: meanings, IPA and audio.'}</div></div>`;
+}
+function tap(o,a){
+ const s=st[o],open=!s.said&&!s.skipped;
+ clearTimeout(s.t);
+ if(a==='back'){s.sheet=null;return render(o)}
+ if(a==='say'){s.said=true;s.armed=null;return render(o)}
+ if(a==='next'){return}
+ if(a==='skipopen'){s.skipped=true;s.locknote=false;s.sheet='word';return render(o)}
+ if(!['word','line','lookup'].includes(a))return;
+ const target=a==='line'?'line':'word';
+ if(!open||(o==='c'&&s.cost)){s.sheet=target;return render(o)}
+ if(o==='b'){s.locknote=true;render(o);const b=document.getElementById('bonus-b');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return}
+ if(s.armed===a){s.armed=null;if(o==='a')s.skipped=true;else s.cost=true;s.sheet=target;return render(o)}
+ s.armed=a;render(o);
+ s.t=setTimeout(()=>{s.armed=null;render(o)},4000);
+}
+document.getElementById('grid').innerHTML=OPTS.map(x=>`<section class="opt"><h2>${x.name}${x.tag?`<span class="tag ${x.dj?'dj':''}">${x.tag}</span>`:''}</h2><p>${x.desc}</p><div class="phone" id="ph-${x.id}"></div><button class="reset" data-r="${x.id}">Start over</button></section>`).join('');
+OPTS.forEach(x=>{st[x.id]={};render(x.id);
+ document.getElementById('ph-'+x.id).addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(el){e.stopPropagation();tap(x.id,el.dataset.a)}})});
+document.addEventListener('click',e=>{const r=e.target.closest('[data-r]');if(r){clearTimeout(st[r.dataset.r].t);st[r.dataset.r]={};render(r.dataset.r)}});
+}
+</script>
+</body>
+</html>
