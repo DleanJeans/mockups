@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loading timer mockup</title>
+<meta name="claude:search" content="A mockup of a loading timer setting for a phone app: a settings switch with a list of measured load times, a loading spinner, and a small pill showing how long it took.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#08080f;color:#fff;font:14px/1.4 "Google Sans",system-ui,sans-serif;padding:20px 12px}
+.wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:flex-start}
+figure{width:340px;max-width:100%}
+figcaption{color:#A0A0B8;margin-bottom:8px;text-align:center}
+.phone{background:#0F0F1A;border:1px solid #2D2D44;border-radius:28px;height:680px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:16px}
+h2{font-size:20px;margin-bottom:12px}
+.tabs{display:flex;justify-content:space-between;color:#A0A0B8;font-size:13px;border-bottom:1px solid #2D2D44;margin-bottom:14px}
+.tabs span{padding:6px 4px}.tabs span{display:flex;flex-direction:column;align-items:center;gap:2px}.tabs em{font-style:normal;filter:grayscale(1)}
+.tabs .on{color:#A29BFE;border-bottom:2px solid #6C5CE7}
+.card{background:#1A1A2E;border:1px solid #2D2D44;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.title{font-size:12px;font-weight:700;color:#A0A0B8;letter-spacing:.5px}
+.sw{display:flex;gap:10px;align-items:center}
+.sw>div{flex:1}.hint{color:#A0A0B8;font-size:12px}
+button{font:inherit;cursor:pointer}
+.toggle{width:40px;height:22px;border-radius:11px;background:#2D2D44;border:0;position:relative;flex:none}
+.toggle i{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:9px;background:#fff;transition:left .15s}
+.toggle.on{background:#6C5CE7}.toggle.on i{left:20px}
+.log{border-top:1px solid #2D2D44}
+.row{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #2D2D44}
+.row div{flex:1}.row b{font-variant-numeric:tabular-nums;color:#A29BFE;white-space:nowrap}
+.btns{display:flex;gap:10px}
+.btn{border:1px solid #6C5CE7;color:#A29BFE;background:none;border-radius:8px;padding:6px 12px;font-size:13px}
+.views{display:flex;background:#1A1A2E;border-radius:10px;padding:3px;margin-bottom:10px}
+.views span{flex:1;text-align:center;padding:6px;border-radius:8px;color:#A0A0B8}.views .on{background:#25253D;color:#fff}
+.spin{margin:90px auto;width:36px;height:36px;border:4px solid #25253D;border-top-color:#6C5CE7;border-radius:50%;animation:s .8s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.word{display:flex;justify-content:space-between;background:#1A1A2E;border-radius:10px;padding:11px 14px;margin-bottom:8px}
+.word small{color:#A0A0B8}
+.pill{position:absolute;left:16px;right:16px;bottom:24px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:#25253D;border:1px solid #6C5CE7;border-radius:20px;padding:9px 16px;text-align:center;box-shadow:0 6px 20px #0008}
+.pill b{color:#A29BFE}
+.hide{display:none}
+.notes{max-width:700px;margin:24px auto 0;color:#A0A0B8}
+.notes li{margin:6px 0 0 18px}
+.replay{display:block;margin:10px auto 0}
+</style></head><body>
+<div class="wrap">
+<figure><figcaption>1. Settings → new Dev tab</figcaption>
+<div class="phone"><h2>‹ Settings</h2>
+<div class="tabs"><span><em>⚙</em>General</span><span><em>🎓</em>Learning</span><span><em>📚</em>Books</span><span><em>🗂</em>Anki</span><span><em>🗄</em>Data</span><span class="on"><em>🛠</em>Dev</span></div>
+<div class="card"><div class="sw"><span>⏱</span><div>Loading timer<div class="hint">Time each loading spinner, show how long it took and keep a list</div></div><button class="toggle on" id="t" aria-label="Loading timer"><i></i></button></div>
+<div id="logbox">
+<div class="log">
+<div class="row"><div>Words · Top, Seen (books)<div class="hint">Today 10:58 AM</div></div><b>6.8 s</b></div>
+<div class="row"><div>Words · Top, Seen (songs)<div class="hint">Today 10:57 AM</div></div><b>2.1 s</b></div>
+<div class="row"><div>Opening a book<div class="hint">Today 10:51 AM</div></div><b>1.4 s</b></div>
+</div>
+<div class="btns" style="margin-top:10px"><button class="btn" id="copy">Copy (3)</button><button class="btn">Clear</button></div></div>
+<div class="sw"><span>⏲</span><div>Quiz timing: record what slows the app down, to send to Claude</div><button class="toggle" aria-label="Quiz timing" onclick="this.classList.toggle('on')"><i></i></button></div>
+<div class="sw"><span>🔑</span><div class="hint">Push token for build notifications (pnpm ota)</div><span style="color:#6C5CE7;font-size:18px">⧉</span></div>
+</div></div></figure>
+<figure><figcaption>2. While loading (as now)</figcaption>
+<div class="phone"><h2>Words</h2><div class="views"><span>Saved</span><span class="on">Top</span><span>Unsaved</span></div><div class="spin"></div></div></figure>
+<figure><figcaption>3. Spinner gone: the time pops up</figcaption>
+<div class="phone"><h2>Words</h2><div class="views"><span>Saved</span><span class="on">Top</span><span>Unsaved</span></div>
+<div class="word">le <small>412</small></div><div class="word">de <small>388</small></div><div class="word">je <small>301</small></div><div class="word">amour <small>97</small></div><div class="word">nuit <small>64</small></div>
+<div class="pill" id="pill">⏱ Words · Top loaded in <b>2.1 s</b></div></div>
+<button class="btn replay" id="replay">Replay the pop-up</button></figure>
+</div>
+<ul class="notes">
+<li>The pop-up fades after 4 seconds, or on tap. It never blocks anything.</li>
+<li>Timed: the big loading spinners (Words views and book word counts, opening a book, preparing a review, app launch, Word Editor look up, review history, web pages). Not the tiny spinners inside buttons.</li>
+<li>The list keeps the last 100 times on this device. Copy gives text to paste into a chat.</li>
+<li>Off by default.</li>
+<li>Quiz timing and the push token move from General to Dev, unchanged.</li>
+</ul>
+<script>
+const $=i=>document.getElementById(i);
+$('t').onclick=()=>{const on=$('t').classList.toggle('on');$('logbox').classList.toggle('hide',!on);$('pill').classList.toggle('hide',!on)};
+let h;$('replay').onclick=()=>{const p=$('pill');p.classList.remove('hide');clearTimeout(h);h=setTimeout(()=>p.classList.add('hide'),4000)};
+</script></body></html>
