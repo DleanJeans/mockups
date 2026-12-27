@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mockup-date" content="2026-12-27T03:05:00Z">
+<title>Snippets mockup for Lyricsionary</title>
+<meta name="claude:search" content="A design mockup of a Snippets tab in the Lyricsionary language learning app, for reading short pasted texts such as comments. Phone and web screens in a dark theme: list, paste, reader, saved word context, song page and Android share. Buttons switch between candidate names.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--p:#6C5CE7;--pl:#A29BFE;--bg:#0F0F1A;--s:#1A1A2E;--sl:#25253D;--t:#fff;--t2:#A0A0B8;--m:#6C6C80;--b:#2D2D44;--ok:#00B894;--seen:#FF6B6B;--rec:#FDCB6E;--known:#00B894}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#08080f;color:var(--t);font:15px/1.45 'Google Sans',system-ui,sans-serif;padding:24px 16px 64px}
+main{max-width:1240px;margin:0 auto}
+h1{font-size:26px}h2{font-size:19px;margin:44px 0 4px}
+.lead{color:var(--t2);max-width:70ch;margin-top:6px}
+.names{display:grid;gap:8px;margin-top:16px;max-width:640px}
+.names button{display:flex;gap:12px;text-align:left;font:inherit;color:var(--t);background:var(--s);border:1px solid var(--b);border-radius:12px;padding:10px 14px;cursor:pointer}
+.names button b{min-width:88px}.names button span{color:var(--t2);font-size:13px}
+.names button[aria-pressed=true]{border-color:var(--p);background:rgba(108,92,231,.18)}
+.row{display:flex;flex-wrap:wrap;gap:28px;margin-top:16px;align-items:flex-start}
+figure{width:362px;max-width:100%}
+figcaption{color:var(--t2);font-size:13px;margin-top:8px}
+figcaption b{color:var(--t);display:block;font-size:14px}
+.phone{width:100%;height:740px;background:var(--bg);border:1px solid #333350;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.body{flex:1;overflow:auto;padding:28px 16px 12px}
+.tabs{display:flex;border-top:1px solid var(--b);background:var(--s);padding:8px;font-size:10px;color:var(--m);text-align:center;font-weight:700}
+.tabs div{flex:1;padding:4px 0;border-radius:10px}.tabs i{display:block;font-style:normal;font-size:17px}
+.tabs .on{color:var(--p);background:rgba(108,92,231,.18)}
+.mode{display:flex;border:1px solid var(--b);background:var(--s);border-radius:16px;padding:2px;margin-bottom:12px;font-size:13px;font-weight:700;color:var(--t2);text-align:center}
+.mode div{flex:1;padding:3px;border-radius:14px}.mode .on{background:var(--p);color:#fff}
+.head{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.titles{display:flex;gap:14px;flex-grow:1;font-size:21px;font-weight:700}
+.titles span{color:var(--m);white-space:nowrap;border-bottom:3px solid transparent}
+.titles span.on{color:#fff;border-color:var(--p)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--p);border-radius:10px;min-height:40px;padding:0 12px;font-weight:700;font-size:14px}
+.sq{width:40px;height:40px;border-radius:10px;background:var(--s);display:flex;align-items:center;justify-content:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:2px 12px;border-radius:16px;background:var(--s);border:1px solid var(--b);color:var(--t2);font-size:13px;font-weight:700}
+.chip.on{background:var(--p);border-color:var(--p);color:#fff}
+.chip.add{border:1px dashed var(--p);color:var(--pl);background:none}
+.card{background:var(--s);border-radius:14px;padding:12px;margin-bottom:10px}
+.card p{font-size:15px}
+.meta{font-size:13px;color:var(--t2)}
+.card .meta{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 10px}
+.song{color:var(--pl)}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.6);display:flex;flex-direction:column;justify-content:flex-end}
+.sheet{background:var(--s);border-radius:20px 20px 0 0;padding:16px;max-height:92%;overflow:auto}
+.sheet h3{font-size:17px;margin-bottom:10px}
+.label{font-size:11px;font-weight:700;letter-spacing:.8px;color:var(--m);text-transform:uppercase;margin:12px 0 6px}
+.box{background:var(--bg);border:1px solid var(--b);border-radius:12px;padding:10px 12px;font-size:14px}
+.foot{display:flex;gap:10px;margin-top:14px}.foot .btn{flex:1;min-height:46px}
+.ghost{background:var(--sl)}
+.x{float:right;color:var(--m);margin-left:8px}
+.rhead{display:flex;gap:10px;align-items:flex-start}
+.ico{width:34px;height:46px;border-radius:6px;background:var(--sl);display:flex;align-items:center;justify-content:center;flex:none}
+.nav{display:flex;align-items:center;gap:18px;margin:6px 0;color:var(--t2);flex-wrap:wrap}
+.sel{background:var(--s);border-radius:8px;padding:4px 10px;color:#fff;font-size:14px}
+.tools{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tool{min-width:42px;height:32px;border:1px solid var(--b);background:var(--s);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:13px;padding:0 8px}
+.text{font-size:18px;line-height:2.1}
+u{text-decoration:none}.s{color:var(--seen)}.r{color:var(--rec)}.k{color:var(--known)}
+.picked{outline:2px solid #C3C3C7;border-radius:5px;padding:0 2px}
+.next{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:28px;color:var(--m);font-size:14px}
+.wcard{position:absolute;left:8px;right:8px;bottom:70px;background:var(--sl);border:1px solid var(--b);border-radius:16px;padding:14px}
+.wcard strong{font-size:20px}
+.badge{display:inline-block;background:rgba(255,107,107,.18);color:var(--seen);border-radius:8px;padding:1px 8px;font-size:12px;font-weight:700}
+.web{display:flex;background:var(--bg);border:1px solid #333350;border-radius:14px;overflow:hidden;min-width:900px;height:560px;position:relative}
+.scroll{overflow-x:auto;margin-top:16px}
+.side{width:190px;flex:none;background:var(--s);border-right:1px solid var(--b);padding:18px 10px;color:var(--m);font-size:14px}
+.side div{padding:9px 12px;border-radius:12px}.side .sub{padding-left:36px}
+.side .on{background:rgba(108,92,231,.18);color:var(--pl);font-weight:700}
+.side .logo{color:#fff;font-weight:700;font-size:16px}
+.main{flex:1;padding:22px 20px;overflow:auto;min-width:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:start}
+.panel{width:290px;flex:none;border-left:1px solid var(--b);padding:20px 16px;background:var(--s)}
+.later{display:inline-block;background:rgba(253,203,110,.18);color:var(--rec);border-radius:8px;padding:1px 8px;font-size:12px;font-weight:700}
+ul{margin:8px 0 0 18px;color:var(--t2);max-width:75ch}ul b{color:#fff}
+</style>
+</head>
+<body>
+<main>
+<h1>A place for short texts: <span class="nm">Snippets</span></h1>
+<p class="lead">For comments, posts, messages and other short pieces you copy. It sits beside Books, and you read them with the same tools as a book. All names and comments here are made up.</p>
+<div class="names" id="names"></div>
+
+<h2>The list</h2>
+<div class="row" id="list"></div>
+<h2>Adding one</h2>
+<div class="row" id="add"></div>
+<h2>Reading</h2>
+<div class="row" id="read"></div>
+<h2>Saved words</h2>
+<div class="row" id="words"></div>
+<h2>Web</h2>
+<div class="scroll" id="web1"></div>
+<div class="scroll" id="web2"></div>
+<h2>Extras</h2>
+<div class="row" id="extra"></div>
+
+<h2>Sync and size</h2>
+<ul>
+<li><b>Sync:</b> they would sync and be in your backup like songs do. They are tiny, so they need no Drive folder. A device on an older app version would not show them.</li>
+<li><b>Size: large, and it reaches many parts of the app:</b> a new saved type with sync and backup, the Books header, the paste sheet, the reader, the word's source in Words, Review and Word Editor, and the song page.</li>
+<li><b>Model:</b> I would have Opus design the build and review it, with Sonnet writing it.</li>
+<li><b>Later:</b> Android's Share menu needs a new APK, so it is not in the first version.</li>
+</ul>
+</main>
+<script>
+const NAMES=[['Snippets','Short pieces cut out of something bigger. Clear, though a bit techy.'],['Texts','The plainest word. It can sound like phone messages, or any text at all.'],['Notes','Very familiar, but sounds like things you wrote, and the app already has line notes.'],['Clippings','What I meant by "clips": pieces cut from a newspaper. Longer, and still close to "clips".']];
+const N='<span class="nm">Snippets</span>';
+const tabbar=on=>`<div class="tabs">${[['📚','Books'],['🎓','Learn'],['📄','Read'],['📖','Words']].map(([i,l])=>`<div class="${l===on?'on':''}"><i>${i}</i>${l}</div>`).join('')}</div>`;
+const phone=(title,note,inner,o={})=>`<figure><div class="phone"><div class="body">${inner}</div>${tabbar(o.tab||'Books')}${o.over||''}</div><figcaption><b>${title}</b>${note}</figcaption></figure>`;
+const mode='<div class="mode"><div>♫ Songs</div><div class="on">📚 Books</div></div>';
+const head=(on,btns)=>`<div class="head"><div class="titles"><span class="${on==='b'?'on':''}">Books</span><span class="${on==='s'?'on':''}">${N}</span></div>${btns}</div>`;
+const paste='<div class="btn">📋 Paste</div>';
+const chips='<div class="chips"><span class="chip on">All 4</span><span class="chip">🇩🇪 German 3</span><span class="chip">🇫🇷 French 1</span></div>';
+const T=[
+ ['Wir haben das Lied im Sommer jeden Tag gehört. Meine Schwester kannte es noch nicht.','🇩🇪','@sonnenfan · YouTube','Today','Sommerregen'],
+ ['Wer hört das heute noch? Ich komme immer wieder zurück.','🇩🇪','@kaffeepause · YouTube','Today','Sommerregen'],
+ ['Cette chanson me rappelle les vacances chez ma grand-mère.','🇫🇷','@petit.nuage · YouTube','Yesterday',''],
+ ['Kannst du mir morgen das Buch mitbringen? Ich habe es total vergessen.','🇩🇪','Message','12 Dec','']];
+const card=([x,f,src,d,song])=>`<div class="card"><p>${x}</p><div class="meta"><span>${f} ${src}</span><span>${d}</span>${song?`<span class="song">♫ ${song}</span>`:''}</div></div>`;
+const list=head('s',paste)+chips+T.map(card).join('');
+
+const books=phone('Books tab','Books and '+N+' are two tabs in the header, so there is no second switch bar.',mode+head('b','<div class="sq">▦</div><div class="btn">⤒ Import ⌄</div>')+'<div class="card" style="display:flex;gap:12px"><div class="ico" style="width:52px;height:74px">📖</div><div style="flex:1"><b>Der kleine Garten</b><div class="meta">M. Sommer · 🇩🇪 · EPUB<br>Kapitel 1 · 12% read</div></div></div>');
+document.getElementById('list').innerHTML=books
++phone(N+' tab','Each one shows in full, never cut off. Tap to read. Hold for its menu.',mode+list)
++phone('Empty','What you see the first time.',mode+head('s',paste)+`<div style="text-align:center;padding:70px 20px" class="meta"><div style="font-size:40px">💬</div><p style="margin:12px 0 18px;font-size:15px">Nothing here yet. Copy a comment, a message or a paragraph, then paste it here to read it with colors, IPA and meanings.</p><div class="btn" style="color:#fff">📋 Paste</div></div>`)
++phone('Hold menu','Delete shows an Undo bar, so there is no extra question.',mode+list,{over:`<div class="dim"><div class="sheet"><h3>@sonnenfan · YouTube</h3>${['🌐 Change language','✏️ Edit text or source','♫ Link to another song'].map(a=>`<p style="padding:11px 0">${a}</p>`).join('')}<p style="padding:11px 0;color:var(--seen)">🗑 Delete</p></div></div>`});
+
+const form=(body,btn)=>`<div class="dim"><div class="sheet">${body}<div class="foot"><div class="btn ghost">Cancel</div><div class="btn">${btn}</div></div></div></div>`;
+const srcChips='<div class="label">Where from (optional)</div><div class="chips" style="margin-bottom:6px"><span class="chip on">YouTube</span><span class="chip">Reddit</span><span class="chip">Message</span><span class="chip">Other</span></div>';
+const songRow='<div class="label">Song (optional)</div><div class="chips" style="margin:0"><span class="chip">♫ Sommerregen · Lena Falk ✕</span></div>';
+const item=(n,x,f)=>`<div class="box" style="margin-bottom:8px"><span class="x">✕</span><div class="meta">${n}</div>${x}<div class="chips" style="margin:8px 0 0"><span class="chip">${f} ⌄</span></div></div>`;
+document.getElementById('add').innerHTML=
+ phone('Paste one','The clipboard is already filled in. The language is detected, and you can change it. A "@name • 3 years ago" line becomes the source.',mode+list,{over:form(`<h3>Add a ${'<span class="one">snippet</span>'}</h3><div class="box">${T[0][0]}</div><div class="label">Language (detected)</div><div class="chips" style="margin:0"><span class="chip">🇩🇪 German ⌄</span></div>${srcChips}<div class="box">@sonnenfan</div>${songRow}<p style="margin-top:12px" class="song">📋 Paste another</p>`,'Save')})
++phone('Several comments','YouTube copies one comment at a time: copy the next one, come back and tap Paste another. Source and song apply to all of them.',mode+list,{over:form(`<h3>Add 3 ${N}</h3>${item('@sonnenfan',T[0][0],'🇩🇪 German')}${item('@kaffeepause',T[1][0],'🇩🇪 German')}${item('@petit.nuage',T[2][0],'🇫🇷 French')}<p class="song">📋 Paste another</p>${srcChips}${songRow}`,'Save 3')})
++phone('One paste with blank lines','If what you pasted has several paragraphs, you choose whether it becomes one or several.',mode+list,{over:form(`<h3>Add a <span class="one">snippet</span></h3><div class="box">Erst dachte ich, das Lied ist neu.<br><br>Dann hat mir mein Vater die Platte gezeigt.</div><div class="label">2 paragraphs</div><div class="chips" style="margin:0"><span class="chip on">Keep as one</span><span class="chip">Split into 2</span></div><div class="label">Language (detected)</div><div class="chips" style="margin:0"><span class="chip">🇩🇪 German ⌄</span></div>${srcChips}${songRow}`,'Save')});
+
+const rhead=`<div class="rhead"><div class="ico">💬</div><div><b style="font-size:18px">@sonnenfan</b> <span class="meta">YouTube · Today</span><div class="meta song">♫ Sommerregen</div></div></div><div class="nav"><span>‹</span><span>›</span><span class="sel">1 of 3 🇩🇪 ⌄</span></div><div class="tools"><span class="tool">🎧</span><span class="tool">🔍</span><span class="tool">✓✓</span><span class="tool">⚙</span><span class="tool">⛶</span><span class="tool">⏱ 0:12</span></div>`;
+const text='<div class="text">Wir <u class="k">haben</u> das <u class="r">Lied</u> im <u class="s">Sommer</u> jeden Tag <u class="r">gehört</u>. Meine <u class="k">Schwester</u> <u class="s picked">kannte</u> es noch nicht.</div>';
+const next='<div class="next">· · ·<div class="btn ghost" style="color:#fff">Next: @kaffeepause ›</div></div>';
+document.getElementById('read').innerHTML=
+ phone('Reader','The book reader, with ‹ › and a Next button to move on without going back. It steps through the ones in the same language.',rhead+text+next,{tab:'Read'})
++phone('Tapping a word','Colors, the word card, dragging over a phrase and reading aloud work as in a book.',rhead+text+next,{tab:'Read',over:'<div class="wcard"><span class="x">🔊</span><strong>kannte</strong> <span class="meta">/ˈkantə/</span><div class="meta">past of kennen</div><p style="margin:6px 0 10px">to know, to be familiar with</p><div class="btn">＋ Save</div></div>'})
++phone('Picking another','The "1 of 3" button lists them all.',rhead+text,{tab:'Read',over:`<div class="dim"><div class="sheet"><h3>German ${N}</h3>${[T[0],T[1],T[3]].map(([x,,s],i)=>`<div class="box" style="margin-bottom:8px;${i?'':'border-color:var(--p)'}">${x}<div class="meta">${s}</div></div>`).join('')}</div></div>`});
+
+document.getElementById('words').innerHTML=
+ phone('Word Editor','The sentence is saved as the word\'s context, with its source. Tapping it opens the snippet at that spot.','<div class="meta">‹ Back</div><h3 style="font-size:28px;margin:8px 0">kennen</h3><div class="meta">/ˈkɛnən/ 🔊 <span class="badge">Seen</span></div><div class="mode" style="margin-top:14px"><div>Word</div><div class="on">Meanings</div><div>Skills</div></div><div class="card"><b>to know, to be familiar with</b><div class="label">Contexts</div><p>Meine Schwester <b class="s">kannte</b> es noch nicht.</p><div class="meta"><span>💬 @sonnenfan · YouTube</span><span class="song">♫ Sommerregen</span></div></div>',{tab:'Words'})
++phone('Review','Quiz lines can come from them, like lines from songs and books.','<div class="meta">Review · 4 of 12</div><div class="card" style="margin-top:14px;padding:18px"><p style="font-size:19px;line-height:1.9">Meine Schwester <b style="border-bottom:2px solid var(--pl)">kannte</b> es noch nicht.</p><div class="meta">💬 @sonnenfan · YouTube</div></div><p class="meta" style="margin:16px 0 10px">What does <b>kannte</b> mean here?</p>'+['to know someone or something','to be able to','to name','to call'].map(a=>`<div class="box" style="margin-bottom:10px;padding:14px">${a}</div>`).join(''),{tab:'Learn'});
+
+const side=on=>`<div class="side"><div class="logo">♫ Lyricsionary</div>${[['Learn'],['Words'],['Songs'],['Editor','sub'],['Books'],['Read','sub']].map(([l,c])=>`<div class="${c||''} ${l===on?'on':''}">${l}</div>`).join('')}</div>`;
+document.getElementById('web1').innerHTML=`<div class="web">${side('Books')}<div class="main">${head('s',paste)}${chips}<div class="cols">${T.map(card).join('')}</div></div></div><figcaption class="meta" style="margin-top:8px">The list. The sidebar stays as it is. Ctrl+V on this screen opens the paste sheet too.</figcaption>`;
+document.getElementById('web2').innerHTML=`<div class="web" style="margin-top:12px">${side('Read')}<div class="main">${rhead}<div style="max-width:520px;margin:0 auto">${text}${next}</div></div><div class="panel"><h3 style="font-size:24px">kennen</h3><div class="meta">/ˈkɛnən/ 🔊 <span class="badge">Seen</span></div><div class="mode" style="margin-top:14px"><div>Word</div><div class="on">Meanings</div><div>Skills</div></div><p>to know, to be familiar with</p><div class="label">Context</div><p class="meta">Meine Schwester kannte es noch nicht.<br>💬 @sonnenfan · YouTube</p><div class="btn" style="margin-top:16px;width:100%">Save</div></div></div><figcaption class="meta" style="margin-top:8px">Reading. A tapped word opens in the right-side panel, as everywhere on web.</figcaption>`;
+
+document.getElementById('extra').innerHTML=
+ phone('On the song page (optional)','Linked ones show under the lyrics.',`<b style="font-size:19px">Sommerregen</b> <span class="meta">Lena Falk</span><div class="text" style="margin:14px 0 22px">Der <u class="s">Regen</u> fällt auf unser Dach<br>Ich <u class="r">bleibe</u> heute lange wach<br>Die <u class="k">Stadt</u> ist still und klein</div><div class="label">${N} about this song · 2</div>${card([T[0][0],T[0][1],T[0][2],T[0][3],''])}${card([T[1][0],T[1][1],T[1][2],T[1][3],''])}<span class="chip add">＋ Paste a comment</span>`,{tab:'Learn'})
++phone('Android Share menu <span class="later">Later, needs a new APK</span>','Select text in another app, Share, pick Lyricsionary, and the paste sheet opens filled in.','<div class="meta">Another app</div><div class="card" style="margin-top:12px"><div class="meta">@kaffeepause</div><p style="background:rgba(52,152,219,.4)">'+T[1][0]+'</p></div>',{over:'<div class="dim"><div class="sheet"><h3>Share text</h3><div style="display:flex;justify-content:space-around;text-align:center;font-size:12px;padding:10px 0"><div><div style="font-size:30px">💬</div>Messages</div><div style="border:1px solid var(--p);border-radius:12px;padding:4px 8px"><div style="font-size:30px">🎵</div>Lyricsionary</div><div><div style="font-size:30px">✉️</div>Mail</div></div></div></div>'});
+
+const box=document.getElementById('names');
+NAMES.forEach(([n,why],i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',!i);b.innerHTML=`<b>${n}</b><span>${why}</span>`;b.onclick=()=>{[...box.children].forEach(c=>c.setAttribute('aria-pressed',c===b));document.querySelectorAll('.nm').forEach(e=>e.textContent=n);document.querySelectorAll('.one').forEach(e=>e.textContent={Snippets:'snippet',Texts:'text',Notes:'note',Clippings:'clipping'}[n])};box.append(b)});
+</script>
+</body>
+</html>
