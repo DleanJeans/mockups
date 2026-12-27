@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Language dropdown, Learn from</title>
+<meta name="claude:search" content="A clickable mockup of a language dropdown that replaces a dialog in an app's language settings. Tap a language button or Add a language to open the searchable list, in phone and web widths, with a dark theme.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#08080F;color:#fff;font:15px/1.4 'Google Sans',system-ui,sans-serif;padding:16px}
+main{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+h1{font-size:18px}
+p,li{color:#A0A0B8;font-size:14px}ul{padding-left:18px}
+.bar{display:flex;flex-wrap:wrap;gap:8px}
+.bar button{background:#1A1A2E;color:#fff;border:1px solid #2D2D44;border-radius:16px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer}
+.bar button.on{background:#6C5CE7;border-color:#6C5CE7}
+#frame{position:relative;background:#0F0F1A;border:1px solid #2D2D44;border-radius:24px;overflow:hidden;height:720px;margin:0 auto;width:100%}
+#frame.phone{max-width:390px}
+#frame.web{border-radius:10px}
+#scroll{position:absolute;inset:0;overflow-y:auto}
+#page{position:relative;padding:16px 16px 40px;display:flex;flex-direction:column;gap:14px;max-width:672px;min-height:100%}
+.head{font-size:20px;font-weight:700}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.tabs span{padding:6px 12px;border-radius:16px;background:#1A1A2E;font-size:13px;color:#A0A0B8}.tabs span.on{background:#6C5CE7;color:#fff}
+.card{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:14px;border:1px solid #2D2D44;background:#1A1A2E}
+.cap{font-size:13px;font-weight:700;color:#A0A0B8;text-transform:uppercase;letter-spacing:.5px}
+.sub{font-size:13px;font-weight:600;color:#A0A0B8}.hint{font-size:13px;color:#A0A0B8}
+.hr{height:1px;background:#2D2D44}
+.row{display:flex;align-items:center;gap:10px;min-height:48px}.row .n{flex:1}.flag{font-size:22px}
+.pill{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 10px 0 12px;border-radius:18px;border:1px solid #2D2D44;background:#25253D;color:#fff;font:inherit;font-size:14px;cursor:pointer}
+.pill.picked{border-color:#6C5CE7;background:#6C5CE72A}.pill.empty{color:#6C6C80}.pill.open,.add.open{border-color:#A29BFE}
+.pill i{font-style:normal;font-size:10px;color:#fff}
+.add{background:none;border:1px solid transparent;border-radius:10px;color:#A29BFE;font:inherit;cursor:pointer;text-align:left;width:100%;padding:0 4px}
+.x{color:#6C6C80;font-size:18px}
+#menu{position:absolute;z-index:5;background:#25253D;border:1px solid #3d3d5c;border-radius:12px;box-shadow:0 12px 32px #000b;display:flex;flex-direction:column;overflow:hidden}
+#menu input{margin:8px;background:#0F0F1A;border:1px solid #2D2D44;border-radius:10px;padding:10px 12px;color:#fff;font:inherit;outline:none}
+#list{overflow-y:auto;overscroll-behavior:contain;padding:0 6px 6px;flex:1;min-height:0}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 10px;border:0;border-radius:8px;background:none;color:#fff;font:inherit;font-size:15px;cursor:pointer;text-align:left}
+.opt:hover{background:#34345280}.opt.on{background:#6C5CE740;font-weight:600}.opt .n{flex:1}.opt .flag{font-size:20px}
+.sep{height:1px;background:#3d3d5c;margin:4px 6px}
+.remove{border-top:1px solid #3d3d5c;border-radius:0;color:#FF6B6B;padding:0 16px;min-height:48px;flex:none}
+.none{padding:12px 10px;color:#A0A0B8}
+</style></head><body><main>
+<h1>Learn from: a dropdown instead of the dialog</h1>
+<div class="bar" id="w"><button data-w="phone">Phone</button><button data-w="web">Web</button></div>
+<div class="bar" id="s"><button data-s="closed">Closed</button><button data-s="add">Add a language</button><button data-s="from">Pick From</button><button data-s="change">Change From</button><button data-s="search">Searching</button><button data-s="none">No match</button><button data-s="up">Near the bottom</button></div>
+<div id="frame"><div id="scroll"><div id="page"></div></div></div>
+<ul>
+<li>Tapping a language in the list picks it and closes the list. There is no Cancel or confirm button. Tapping outside or pressing Esc closes it unchanged.</li>
+<li>Add a language adds the row with From empty. Until it is picked, that language uses the default.</li>
+<li>The list has search on top, your most likely languages first (languages of your songs when adding, native languages for From), then all the others. It scrolls inside the dropdown.</li>
+<li>It opens downward, or upward when there is not enough room below. On phones it is as wide as the row, and the keyboard only appears once you tap the search box.</li>
+<li>Other places still use the same dialog: Add native language (just above), the language buttons on songs and in the editor, and Write. This mockup changes only Learn from.</li>
+</ul>
+</main>
+<script>
+const L=[["English", "🇬🇧"], ["Spanish", "🇪🇸"], ["French", "🇫🇷"], ["German", "🇩🇪"], ["Italian", "🇮🇹"], ["Portuguese", "🇵🇹"], ["Japanese", "🇯🇵"], ["Korean", "🇰🇷"], ["Chinese", "🇨🇳"], ["Russian", "🇷🇺"], ["Arabic", "🇸🇦"], ["Hindi", "🇮🇳"], ["Thai", "🇹🇭"], ["Vietnamese", "🇻🇳"], ["Turkish", "🇹🇷"], ["Dutch", "🇳🇱"], ["Swedish", "🇸🇪"], ["Polish", "🇵🇱"], ["Afrikaans", "🇿🇦"], ["Albanian", "🇦🇱"], ["Armenian", "🇦🇲"], ["Basque", "🇪🇸"], ["Bengali", "🇧🇩"], ["Bosnian", "🇧🇦"], ["Bulgarian", "🇧🇬"], ["Cantonese", "🇭🇰"], ["Catalan", "🇦🇩"], ["Croatian", "🇭🇷"], ["Czech", "🇨🇿"], ["Danish", "🇩🇰"], ["Esperanto", "🌐"], ["Estonian", "🇪🇪"], ["Finnish", "🇫🇮"], ["Galician", "🇪🇸"], ["Georgian", "🇬🇪"], ["Greek", "🇬🇷"], ["Haitian Creole", "🇭🇹"], ["Hawaiian", "🌺"], ["Hebrew", "🇮🇱"], ["Hungarian", "🇭🇺"], ["Icelandic", "🇮🇸"], ["Indonesian", "🇮🇩"], ["Irish", "🇮🇪"], ["Kazakh", "🇰🇿"], ["Latin", "🏛️"], ["Latvian", "🇱🇻"], ["Lithuanian", "🇱🇹"], ["Macedonian", "🇲🇰"], ["Malay", "🇲🇾"], ["Mongolian", "🇲🇳"], ["Nepali", "🇳🇵"], ["Norwegian", "🇳🇴"], ["Persian", "🇮🇷"], ["Punjabi", "🇮🇳"], ["Romanian", "🇷🇴"], ["Serbian", "🇷🇸"], ["Slovak", "🇸🇰"], ["Slovene", "🇸🇮"], ["Swahili", "🇰🇪"], ["Tagalog", "🇵🇭"], ["Tamil", "🇮🇳"], ["Telugu", "🇮🇳"], ["Ukrainian", "🇺🇦"], ["Urdu", "🇵🇰"], ["Welsh", "🏴󠁧󠁢󠁷󠁬󠁳󠁿"], ["Yoruba", "🇳🇬"], ["Zulu", "🇿🇦"]],flag=Object.fromEntries(L),$=s=>document.querySelector(s);
+let st,menu=null,wide='phone',filler=false;
+const fresh=()=>({def:'English',ex:[['French','Vietnamese']]});
+function pill(id,lang,picked){return `<button class="pill ${lang?(picked?'picked':''):'empty'} ${menu&&menu.id===id?'open':''}" data-m="${id}">${lang?flag[lang]+' '+lang:'Select'} <i>${menu&&menu.id===id?'▲':'▼'}</i></button>`}
+function draw(){
+ $('#page').innerHTML=`<div class="head">← Settings</div><div class="tabs"><span>General</span><span class="on">Learning</span><span>Books</span><span>Anki</span><span>Your data</span></div>
+ ${filler?'<div class="card" style="min-height:250px"><div class="cap">Notifications</div></div>':''}
+ <div class="card"><div class="cap">Languages</div>
+ <div class="sub">Native languages</div><div class="row"><span class="flag">${flag.Vietnamese}</span><span class="n">Vietnamese</span><span class="x">✕</span></div><div class="row" style="color:#A29BFE">＋ Add native language</div><div class="hr"></div>
+ <div class="sub">Learn from</div><div class="hint">The language your songs and books are translated into, in DeepL translations, Learn, quizzes and Write.</div>
+ <div class="row"><span class="n">Default</span>${pill('def',st.def)}</div><div class="sub">Except</div><div>
+ ${st.ex.map(([l,f],i)=>`<div class="row" data-row="${i}"><span class="flag">${flag[l]}</span><span class="n">${l}</span><span style="color:#6C6C80">→</span>${pill('e'+i,f,!!f)}</div>`).join('')}
+ <button class="row add ${menu&&menu.id==='add'?'open':''}" data-m="add">＋ Add a language</button></div></div>`;
+ document.querySelectorAll('[data-w]').forEach(b=>b.classList.toggle('on',b.dataset.w===wide));
+ $('#frame').className=wide;
+ if(menu)drawMenu();
+}
+function items(){
+ const id=menu.id,taken=st.ex.map(e=>e[0]);
+ let all=L.map(l=>l[0]),top,cur='';
+ if(id==='add'){all=all.filter(l=>!taken.includes(l));top=['German','Japanese']}
+ else{top=['Vietnamese','English'];if(id==='def')cur=st.def;else{const e=st.ex[+id.slice(1)];cur=e[1];all=all.filter(l=>l!==e[0])}}
+ top=[...new Set([cur,...top])].filter(l=>all.includes(l));
+ return {cur,top,rest:all.filter(l=>!top.includes(l))};
+}
+function fill(){
+ const {cur,top,rest}=items(),q=menu.q.trim().toLowerCase();
+ const o=l=>`<button class="opt ${l===cur?'on':''}" data-pick="${l}"><span class="flag">${flag[l]}</span><span class="n">${l}</span>${l===cur?'<span style="color:#A29BFE">✓</span>':''}</button>`;
+ if(q){const f=[...top,...rest].filter(l=>l.toLowerCase().includes(q));$('#list').innerHTML=f.length?f.map(o).join(''):'<div class="none">No languages match your search</div>'}
+ else $('#list').innerHTML=top.map(o).join('')+(top.length?'<div class="sep"></div>':'')+rest.map(o).join('');
+}
+function drawMenu(){
+ const page=$('#page'),t=page.querySelector(`[data-m="${menu.id}"]`);
+ const m=document.createElement('div');m.id='menu';
+ const isE=menu.id[0]==='e';
+ m.innerHTML=`<input placeholder="Search languages" aria-label="Search languages"><div id="list"></div>${isE?`<button class="opt remove" data-rm>🗑 Remove, use default (${st.def})</button>`:''}`;
+ page.appendChild(m);
+ const inp=m.querySelector('input');inp.value=menu.q;inp.oninput=()=>{menu.q=inp.value;fill()};fill();
+ const row=t.closest('.row'),p=page.getBoundingClientRect(),r=(wide==='phone'?row:t).getBoundingClientRect(),sc=$('#scroll');
+ const below=sc.getBoundingClientRect().bottom-r.bottom-12,above=r.top-sc.getBoundingClientRect().top-12,up=below<260&&above>below;
+ const h=Math.min(360,Math.max(up?above:below,220));m.style.maxHeight=h+'px';
+ const w=wide==='phone'?r.width:(menu.id==='add'?300:280);m.style.width=w+'px';
+ m.style.left=(wide==='phone'||menu.id==='add'?r.left-p.left:Math.max(8,r.right-p.left-w))+'px';
+ m.style.top=(up?r.top-p.top-m.offsetHeight-4:r.bottom-p.top+4)+'px';
+ if(wide==='web'&&matchMedia('(pointer:fine)').matches)inp.focus({preventScroll:true});
+}
+function open(id){menu=menu&&menu.id===id?null:{id,q:''};draw()}
+$('#page').onclick=e=>{
+ const pick=e.target.closest('[data-pick]');
+ if(pick){const l=pick.dataset.pick,id=menu.id;if(id==='add')st.ex.push([l,'']);else if(id==='def')st.def=l;else st.ex[+id.slice(1)][1]=l;menu=null;return draw()}
+ if(e.target.closest('[data-rm]')){st.ex.splice(+menu.id.slice(1),1);menu=null;return draw()}
+ const t=e.target.closest('[data-m]');if(t)return open(t.dataset.m);
+ if(menu&&!e.target.closest('#menu')){menu=null;draw()}
+};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu){menu=null;draw()}});
+function state(s){
+ st=fresh();menu=null;filler=s==='up';
+ if(s==='from'){st.ex.push(['German','']);menu={id:'e1',q:''}}
+ if(s==='change')menu={id:'e0',q:''};
+ if(s==='add')menu={id:'add',q:''};
+ if(s==='search')menu={id:'add',q:'an'};
+ if(s==='none')menu={id:'add',q:'klingon'};
+ if(s==='up'){st.ex.push(['German',''],['Japanese','']);menu={id:'add',q:''}}
+ draw();$('#scroll').scrollTop=0;
+ if(menu){const m=$('#menu'),sc=$('#scroll');if(s==='up'){menu=null;draw();sc.scrollTop=sc.scrollHeight;menu={id:'add',q:''};draw()}else{const d=m.getBoundingClientRect().bottom-sc.getBoundingClientRect().bottom;if(d>0){sc.scrollTop=d+12}}}
+ document.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===s));
+}
+let cur='closed';
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>state(cur=b.dataset.s));
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{wide=b.dataset.w;state(cur)});
+if(innerWidth>720)wide='web';
+state('add');cur='add';
+</script></body></html>
