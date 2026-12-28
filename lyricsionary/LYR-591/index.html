@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mockup-date" content="2026-12-28T09:45:00+07:00">
+<meta name="mockup-tag" content="Vocabulary level">
+<title>LYR-591: Next level button at any distance</title>
+<meta name="claude:search" content="Playable mockup of the Lyricsionary app's button that reviews up to the next tenth of a vocabulary level, shown at any distance. Phone frames of the level card, Review setup and the review, with A and B switches for three choices. Dark purple app colours, made-up data.">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0F0F1A;--sf:#1A1A2E;--sl:#25253D;--bd:#2D2D44;--tx:#fff;--t2:#A0A0B8;--tm:#6C6C80;--pr:#6C5CE7;--pl:#A29BFE;--ok:#00B894}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#07070e;color:var(--tx);font:16px/1.4 "Google Sans",GoogleSans,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+button:focus-visible{outline:2px solid var(--pl);outline-offset:2px}
+svg{display:block;fill:currentColor;width:16px;height:16px;flex:none}
+main{max-width:1240px;margin:0 auto;padding:18px 12px 48px}
+h1{font-size:26px;line-height:1.1;margin:0 0 6px}
+h2{font-size:18px;line-height:1.2;margin:0 0 8px}
+p{margin:0}
+.lead{color:var(--t2);max-width:66ch;margin-bottom:22px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:34px 22px;align-items:start}
+section{max-width:393px;width:100%;margin:0 auto}
+.sw{display:flex;gap:6px;margin-bottom:8px}
+.sw button{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--bd);background:var(--sf);color:var(--t2);font-size:14px;line-height:1.2;padding:4px 10px}
+.sw button[aria-pressed=true]{border-color:var(--pr);background:rgba(108,92,231,.28);color:#fff}
+.sw b{color:var(--pl)}
+.views button{min-height:44px;text-align:center;font-size:13px;padding:4px}
+.why{color:var(--t2);font-size:14px;min-height:60px;margin:0 2px 10px}
+.ph{position:relative;height:720px;background:var(--bg);border:1px solid var(--bd);border-radius:26px;overflow:hidden}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.dr{position:absolute;inset:0 auto 0 0;width:280px;background:var(--sf);border-right:1px solid var(--bd);padding:18px 16px;overflow:auto}
+.dr.web{width:220px}
+.tabs{display:flex;border:1px solid var(--bd);border-radius:18px;padding:2px;background:var(--bg);margin-bottom:12px;font-size:13px;font-weight:600;color:var(--t2)}
+.tabs span{flex:1;text-align:center;padding:4px 0;border-radius:16px}.tabs .on{background:var(--pr);color:#fff}
+.card{background:var(--sl);border-radius:12px;padding:10px 10px 0}
+.ch{display:flex;align-items:center;gap:8px;font-size:13px}.ch svg{color:var(--t2)}.ch>span{flex:1}
+.chip{display:flex;align-items:center;gap:6px;border:1px solid var(--bd);border-radius:14px;padding:4px 9px;font-size:12px}.chip svg{width:14px;height:14px;color:var(--pl)}
+.lr{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd)}.lr:last-child{border:0}
+.fl{font-size:20px;line-height:1}
+.lr>div{flex:1}
+.lt{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700}
+.pill{font-size:11px;font-weight:700;border:1px solid;border-radius:9px;padding:1px 8px}
+.bar{height:4px;border-radius:2px;background:rgba(255,255,255,.1);margin:6px 0;overflow:hidden}.bar i{display:block;height:100%;border-radius:2px}
+.nb{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 6px;font-size:12px;line-height:16px;color:var(--t2)}
+.nb .w{flex-basis:100%}
+.rb{display:flex;align-items:center;justify-content:center;gap:5px;min-height:30px;padding:3px 9px;border-radius:10px;border:1px solid var(--pr);color:var(--pl);font-size:12.5px;font-weight:700;line-height:15px;margin-left:auto}
+.rb svg{width:15px;height:15px}
+.rb.solid{background:var(--pr);color:#fff}
+.rb.dim{border-color:var(--bd);color:var(--t2);font-weight:500;cursor:default}
+.rb.full{flex-basis:100%;min-height:38px;font-size:13px;margin:2px 0 0}
+.rb.full small{display:block;font-weight:400;font-size:11px;line-height:13px}
+.rb.st{min-height:38px;font-size:13px;padding:4px 10px;border-radius:12px;flex:none}
+.scr{padding:16px 16px 74px;height:100%;display:flex;flex-direction:column;gap:6px}
+.top{display:flex;align-self:flex-start;border:1px solid var(--bd);border-radius:18px;background:var(--sf);padding:2px;font-size:13px;font-weight:600;color:var(--t2)}
+.top span{display:flex;align-items:center;gap:5px;padding:4px 11px;border-radius:16px}.top .on{background:var(--pr);color:#fff}.top em{font-style:normal;background:rgba(255,255,255,.22);border-radius:8px;padding:0 5px;font-size:11px}
+.cap{font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--t2);margin:4px 0 2px}
+.list{background:var(--sl);border-radius:12px;overflow:hidden}
+.list button{display:flex;align-items:center;gap:12px;width:100%;padding:6px 12px;border-top:1px solid var(--bd);opacity:.62}.list button:first-child{border:0}.list button[aria-checked=true]{opacity:1}.list button:disabled{opacity:.38;cursor:default}
+.ring{position:relative;width:36px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:20px}.ring u{position:absolute;right:-7px;bottom:-1px;text-decoration:none;font-size:9px;font-weight:700;border-radius:7px;padding:0 4px;border:2px solid var(--sl);color:#fff}
+.li{flex:1;font-size:15px;line-height:18px}.li small{display:block;font-size:11px;line-height:14px;color:var(--t2)}
+.due{font-size:13px;color:var(--t2)}.list svg{width:24px;height:24px;color:var(--tm)}.list [aria-checked=true] svg{color:var(--pr)}
+.box{background:var(--sl);border-radius:12px;padding:6px 10px 8px}.box .cap{margin:0 0 4px;font-size:11px;color:var(--tm)}
+.sk{display:flex;gap:7px}.sk span{flex:1;display:grid;justify-items:center;gap:2px;font-size:11px;border:1px solid var(--pr);background:rgba(108,92,231,.18);border-radius:12px;padding:5px 0}.sk svg{width:18px;height:18px;color:var(--pl)}
+.strip{display:flex;align-items:center;gap:10px;border:1px solid rgba(162,155,254,.45);background:rgba(108,92,231,.18);border-radius:12px;padding:7px 8px 7px 12px}
+.strip>div{flex:1;font-size:14px;font-weight:700;line-height:18px}.strip small{display:block;font-size:12px;line-height:15px;font-weight:400;color:var(--t2)}
+.go{display:block;width:100%;background:var(--pr);border-radius:12px;text-align:center;font-weight:600;padding:10px}.go.off{opacity:.4;cursor:default}.go.out{background:none;border:1px solid var(--pr);color:var(--pl)}
+.nav{position:absolute;inset:auto 0 0;height:62px;border-top:1px solid var(--bd);background:var(--sf);display:flex;font-size:11px;color:var(--tm)}.nav span{flex:1;display:grid;place-content:center;justify-items:center;gap:3px}.nav svg{width:22px;height:22px}.nav .on{color:var(--pr)}
+.qh{display:flex;align-items:center;gap:9px;margin-top:8px}.qh .cap{margin:0;flex:none}.qh small{font-size:13px;color:var(--t2);flex:1}.qh svg{width:22px;height:22px;color:var(--t2)}
+.pb{height:4px;border-radius:2px;background:var(--sl);overflow:hidden;margin:4px 0 8px}.pb i{display:block;height:100%;background:var(--ok);transition:width .25s}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.gr button{border:1px solid var(--bd);border-radius:12px;padding:11px 12px;min-height:44px}
+.dn{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:20px 16px;display:grid;gap:12px;justify-items:center;text-align:center;margin-top:18px}
+.dn>svg{width:36px;height:36px;color:var(--pl)}.dn b{font-size:22px;line-height:1.15}.dn p{color:var(--t2);font-size:14px}.dn .bar{width:100%;height:6px;margin:0}
+.rules{margin-top:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:14px 22px;color:var(--t2);font-size:15px}.rules b{color:#fff;display:block}
+.pick{margin-top:26px;font-size:17px}.pick b{color:var(--pl)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Next level button at any distance</h1>
+<p class="lead">The button now has a place in every language, near or far. Sample data, on the new rule where 25 points are a quarter of a word. Tap the languages and answers to try it.</p>
+<div class="cols">
+<section>
+<h2>1. On the level card</h2>
+<div class="sw" id="s1"></div><p class="why" id="w1"></p>
+<div class="sw views" id="v1"></div>
+<div class="ph" id="p1"></div>
+</section>
+<section>
+<h2>2. Too few due words</h2>
+<div class="sw" id="s2"></div><p class="why" id="w2"></p>
+<div class="sw views" id="v2"></div>
+<div class="ph" id="p2"></div>
+</section>
+<section>
+<h2>3. A long way to go</h2>
+<div class="sw" id="s3"></div><p class="why" id="w3"></p>
+<div class="sw views" id="v3"></div>
+<div class="ph" id="p3"></div>
+</section>
+</div>
+<div class="rules">
+<p><b>Filled when it's close</b>20 right answers or fewer fill the button in. Further away it's an outline.</p>
+<p><b>Nothing due</b>It stays in its place, dimmed, and says when words are ready.</p>
+<p><b>Review setup</b>One strip, always there: the nearest level of the languages you tick, or of all of them. Its text is down to two lines.</p>
+</div>
+<p class="pick">Your picks: <b id="picks"></b></p>
+</main>
+<script>
+{
+const I={"trending-up":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M352 144h112v112\"/><path d=\"M48 368l121.37-121.37a32 32 0 0145.26 0l50.74 50.74a32 32 0 0045.26 0L448 160\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/></svg>","time-outline":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path d=\"M256 64C150 64 64 150 64 256s86 192 192 192 192-86 192-192S362 64 256 64z\" fill=\"none\" stroke=\"currentColor\" stroke-miterlimit=\"10\" stroke-width=\"32\"/><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M256 128v144h96\"/></svg>","school-outline":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M32 192L256 64l224 128-224 128L32 192z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M112 240v128l144 80 144-80V240M480 368V192M256 320v128\"/></svg>","school":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path d=\"M256 368a16 16 0 01-7.94-2.11L108 285.84a8 8 0 00-12 6.94V368a16 16 0 008.23 14l144 80a16 16 0 0015.54 0l144-80a16 16 0 008.23-14v-75.22a8 8 0 00-12-6.94l-140.06 80.05A16 16 0 01256 368z\"/><path d=\"M495.92 190.5v-.11a16 16 0 00-8-12.28l-224-128a16 16 0 00-15.88 0l-224 128a16 16 0 000 27.78l224 128a16 16 0 0015.88 0L461 221.28a2 2 0 013 1.74v144.53c0 8.61 6.62 16 15.23 16.43A16 16 0 00496 368V192a14.76 14.76 0 00-.08-1.5z\"/></svg>","book-outline":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path d=\"M256 160c16-63.16 76.43-95.41 208-96a15.94 15.94 0 0116 16v288a16 16 0 01-16 16c-128 0-177.45 25.81-208 64-30.37-38-80-64-208-64-9.88 0-16-8.05-16-17.93V80a15.94 15.94 0 0116-16c131.57.59 192 32.84 208 96zM256 160v288\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/></svg>","library-outline":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><rect x=\"32\" y=\"96\" width=\"64\" height=\"368\" rx=\"16\" ry=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M112 224h128M112 400h128\"/><rect x=\"112\" y=\"160\" width=\"128\" height=\"304\" rx=\"16\" ry=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-width=\"32\"/><rect x=\"256\" y=\"48\" width=\"96\" height=\"416\" rx=\"16\" ry=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path d=\"M422.46 96.11l-40.4 4.25c-11.12 1.17-19.18 11.57-17.93 23.1l34.92 321.59c1.26 11.53 11.37 20 22.49 18.84l40.4-4.25c11.12-1.17 19.18-11.57 17.93-23.1L445 115c-1.31-11.58-11.42-20.06-22.54-18.89z\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-width=\"32\"/></svg>","checkbox":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path d=\"M400 48H112a64.07 64.07 0 00-64 64v288a64.07 64.07 0 0064 64h288a64.07 64.07 0 0064-64V112a64.07 64.07 0 00-64-64zm-35.75 138.29l-134.4 160a16 16 0 01-12 5.71h-.27a16 16 0 01-11.89-5.3l-57.6-64a16 16 0 1123.78-21.4l45.29 50.32 122.59-145.91a16 16 0 0124.5 20.58z\"/></svg>","square-outline":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path d=\"M416 448H96a32.09 32.09 0 01-32-32V96a32.09 32.09 0 0132-32h320a32.09 32.09 0 0132 32v320a32.09 32.09 0 01-32 32z\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/></svg>","ear-outline":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path d=\"M335.72 330.76C381.73 299.5 416 251.34 416 192a160 160 0 00-320 0v206.57c0 44.26 35.74 81.43 80 81.43h0c44.26 0 66.83-25.94 77.29-40 14.77-19.81 41.71-81.56 82.43-109.24z\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path d=\"M160 304V184c0-48.4 43.2-88 96-88h0c52.8 0 96 39.6 96 88\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path d=\"M160 239c25-18 79.82-15 79.82-15 26 0 41.17 29.42 26 50.6 0 0-36.86 42.4-41.86 61.4\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/></svg>","pencil-outline":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M364.13 125.25L87 403l-23 45 44.99-23 277.76-277.13-22.62-22.62zM420.69 68.69l-22.62 22.62 22.62 22.63 22.62-22.63a16 16 0 000-22.62h0a16 16 0 00-22.62 0z\"/></svg>","mic-outline":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M192 448h128M384 208v32c0 70.4-57.6 128-128 128h0c-70.4 0-128-57.6-128-128v-32M256 368v80\"/><path d=\"M256 64a63.68 63.68 0 00-64 64v111c0 35.2 29 65 64 65s64-29 64-65V128c0-36-28-64-64-64z\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/></svg>","close":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path d=\"M289.94 256l95-95A24 24 0 00351 127l-95 95-95-95a24 24 0 00-34 34l95 95-95 95a24 24 0 1034 34l95-95 95 95a24 24 0 0034-34z\"/></svg>"};
+const ic=n=>I[n]||'';
+const L=[
+ {n:'French',f:'🇫🇷',lv:'A1.8',to:'A1.9',c:'#d9ab26',k:1128,w:2,a:6,due:64,bar:97},
+ {n:'German',f:'🇩🇪',lv:'A0.5',to:'A0.6',c:'#8a8a94',k:352,w:38,a:150,due:214,bar:42},
+ {n:'Spanish',f:'🇪🇸',lv:'A0.4',to:'A0.5',c:'#8a8a94',k:219,w:31,a:122,due:14,bar:38},
+ {n:'Korean',f:'🇰🇷',lv:'A0.1',to:'A0.2',c:'#8a8a94',k:90,w:10,a:38,due:0,rest:'In 3 hours',bar:80}];
+const num=x=>x.toLocaleString('en-US'),pts=l=>'≈'+num(l.a*25)+' points';
+const S={1:'A',2:'A',3:'A',v1:'phone',v2:null,v3:'start',ans:0,tick:['Spanish']};
+const $=i=>document.getElementById(i);
+const kind=l=>!l.due?'rest':l.due<l.a?'few':'reach';
+function btn(l,where){
+ const k=kind(l),full=where==='full',cls='rb '+(full?'full ':where==='strip'?'st ':'');
+ const lab=(t,d)=>full?`<span>${t}<small>${d}</small></span>`:t;
+ if(k==='rest')return `<button class="${cls}dim" disabled>${ic('time-outline')}${lab(full?'Reach '+l.to:l.rest,'Ready in 3 hours')}</button>`;
+ if(k==='few')return S[2]==='A'
+  ?`<button class="${cls}" data-go="few">${ic('trending-up')}${lab('Get closer',`${l.due} due words, ${l.due/4} closer`)}</button>`
+  :`<button class="${cls}dim" disabled>${lab(where==='strip'?'Reach '+l.to:full?'Reach '+l.to:`${l.due} of ${l.a} due`,`${l.due} of ${l.a} due`)}</button>`;
+ return `<button class="${cls}${l.a<=20?'solid':''}" data-go="reach">${ic('trending-up')}${lab(where==='card'?'Reach':'Reach '+l.to,`About ${l.a} right answers`)}</button>`;
+}
+const sw=(id,opts,cur,key)=>{$(id).innerHTML=opts.map(([v,t])=>`<button aria-pressed="${v===cur}" data-k="${key}" data-v="${v}">${t}</button>`).join('')};
+const nav=`<div class="nav"><span>${ic('library-outline')}Library</span><span class="on">${ic('school')}Learn</span><span>${ic('book-outline')}Words</span></div>`;
+const top_=b=>`<div class="top"><span>Song</span><span class="on">${ic('school-outline')}Review${b?`<em>${b}</em>`:''}</span><span>Write</span></div>`;
+function p1(){
+ $('p1').innerHTML=`<div class="scrim"></div><div class="dr ${S.v1==='web'?'web':''}"><div class="tabs"><span>Today</span><span class="on">Progress</span><span>Songs</span></div>
+ <div class="card"><div class="ch">${ic('school-outline')}<span>Vocabulary level</span><div class="chip">${ic('book-outline')}${S.v1==='web'?'':'Meaning'}</div></div>
+ ${L.map(l=>`<div class="lr"><span class="fl">${l.f}</span><div><div class="lt">${l.n}<span class="pill" style="color:${l.c};background:${l.c}2e">${l.lv}</span></div><div class="bar"><i style="width:${l.bar}%;background:${l.c}"></i></div>
+ <div class="nb"><span class="w">${num(l.k)} words · ${l.w} to ${l.to}</span><span>${pts(l)}</span>${btn(l,S[1]==='A'?'card':'full')}</div></div></div>`).join('')}</div></div>`;
+}
+function p2(){
+ const on=L.filter(l=>S.tick.includes(l.n)),rank=l=>({reach:0,few:1,rest:2})[kind(l)]*1e4+l.a;
+ const l=[...(on.length?on:L)].sort((a,b)=>rank(a)-rank(b))[0],k=kind(l);
+ const sub=k==='few'?(S[2]==='A'?`${l.due} due words, ${l.due/4} closer`:`${l.due} due, needs ${l.a}`):`${l.n} Meaning, ≈${l.a} answers`;
+ $('p2').innerHTML=`<div class="scr">${top_()}<p class="cap">Choose languages to review</p><div class="list">${L.map(x=>`<button role="checkbox" aria-checked="${S.tick.includes(x.n)}" ${x.due?'':'disabled'} data-tick="${x.n}"><span class="ring">${x.f}<u style="background:${x.c}">${x.lv}</u></span><span class="li">${x.n}<small>${num(x.k)} known · ${x.w} to ${x.to}</small><small>${pts(x)} to ${x.to}</small></span><span class="due">${x.due} due</span>${ic(S.tick.includes(x.n)?'checkbox':'square-outline')}</button>`).join('')}</div><span style="flex:1"></span>
+ <div class="box"><p class="cap">Skills</p><div class="sk">${[['book-outline','Meaning'],['ear-outline','Listening'],['pencil-outline','Writing'],['mic-outline','Speaking']].map(([i,t])=>`<span>${ic(i)}${t}</span>`).join('')}</div></div>
+ <div class="strip"><span class="fl">${l.f}</span><div>${l.w} words to ${l.to}<small>${sub}</small></div>${btn(l,'strip')}</div>
+ <div class="go ${on.length?'':'off'}">Start review</div></div>${nav}`;
+}
+function p3(){
+ const l=L[1],B=S[3]==='B',n=S.ans,left=Math.ceil(l.w-n/4),per=B?20:l.a,at=B?n%20:n;
+ let body;
+ if(S.v3==='out')body=`${top_()}<div class="dn">${ic('trending-up')}<b>3.5 words closer to A0.5</b><div class="bar"><i style="width:45%;background:var(--pr)"></i></div><p>28 words to go. All 14 due words are done, and more are ready in 3 hours.</p><button class="go" data-v3="start">Back to setup</button></div>`;
+ else if(B&&S.v3==='card')body=`${top_()}<div class="dn">${ic('trending-up')}<b>${n/4} words closer to A0.6</b><div class="bar"><i style="width:${n/l.a*100}%;background:var(--pr)"></i></div><p>Round ${n/20} of 8 done. ${left} words to go.</p><button class="go" data-next>Next round</button><button class="go out" data-v3="start">Stop here</button></div>`;
+ else body=`${top_(`${at+1}/${per}`)}<div class="qh"><p class="cap">${left} words to A0.6</p><small>${B?`Round ${Math.floor(n/20)+1} of 8`:'Pick the word'}</small>${ic('close')}</div><div class="pb"><i style="width:${at/per*100}%"></i></div><div style="font-size:18px">Ich warte auf den ____</div><div style="color:var(--t2);font-style:italic">I'm waiting for the train</div><div class="gr">${['Zug','Baum','Brief','Hund'].map((w,i)=>`<button data-ans>${w}</button>`).join('')}</div><p style="color:var(--t2);font-size:14px;margin-top:14px">Every tap counts as a right answer here: 25 points, a quarter of a word.</p>`;
+ $('p3').innerHTML=`<div class="scr">${body}</div>${nav}`;
+}
+const W={1:{A:'On the points line, so each language is 14 pt taller. In the narrow web sidebar it drops to its own line.',B:'Full width under each language, with the number of answers. Each language is 42 pt taller.'},
+2:{A:'The button still works: it asks every due word that counts and says how much closer you got.',B:'The button waits, dimmed, until enough words are due to reach the level.'},
+3:{A:'One review until you level up. Close it any time: the points stay, and next time starts from there.',B:'Rounds of 20 answers, each ending on how much closer you got, with Next round.'}};
+function draw(){
+ sw('s1',[['A','<b>A</b> Small, beside the points'],['B','<b>B</b> Full width, under it']],S[1],1);
+ sw('s2',[['A','<b>A</b> Get closer anyway'],['B','<b>B</b> Dimmed until enough']],S[2],2);
+ sw('s3',[['A','<b>A</b> One review, no stops'],['B','<b>B</b> Rounds of 20']],S[3],3);
+ sw('v1',[['phone','Phone sidebar'],['web','Web sidebar']],S.v1,'v1');
+ sw('v2',[['','All'],...L.slice(0,3).map(l=>[l.n,{French:'Close',German:'Far',Spanish:'Too few due'}[l.n]])],S.tick.length?(S.tick.length===1?S.tick[0]:null):'','v2');
+ sw('v3',[['start','First quiz'],['twenty','After 20'],['out','No due words left']],S.v3==='card'?'twenty':S.v3,'v3');
+ for(const i of[1,2,3])$('w'+i).textContent=W[i][S[i]];
+ $('picks').textContent=[1,2,3].map(i=>i+S[i]).join(', ');
+ p1();p2();p3();
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ const go=v=>{S.v3=v;if(v==='start')S.ans=0;if(v==='twenty'){S.ans=20;if(S[3]==='B')S.v3='card'}};
+ if(d.k==='v2')S.tick=d.v?[d.v]:[];
+ else if(d.k==='v3')go(d.v);
+ else if(d.k){S[d.k]=d.v;if(d.k==='3')go('start')}
+ else if(d.tick)S.tick=S.tick.includes(d.tick)?S.tick.filter(t=>t!==d.tick):[...S.tick,d.tick];
+ else if(d.v3)go(d.v3);
+ else if('next' in d)S.v3='start';
+ else if('ans' in d){S.ans=Math.min(149,S.ans+1);S.v3=S[3]==='B'&&S.ans%20===0?'card':S.ans===20?'twenty':'start'}
+ else if(d.go){go(d.go==='few'?'out':'start');$('p3').closest('section').scrollIntoView({behavior:'smooth',block:'start'})}
+ else return;
+ draw();
+});
+draw();
+}
+</script>
+</body>
+</html>
