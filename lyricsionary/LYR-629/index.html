@@ -1,0 +1,145 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LYR-629 Meanings tab, one Wiktionary list</title>
+<meta name="claude:search" content="Interactive phone mockup of a language learning app's Word Editor, Meanings tab: today's page beside a new one where the Wiktionary suggestions show once, with two design choices to switch and three sample situations.">
+<meta name="mockup-date" content="2026-12-29T17:08:00+07:00"><meta name="mockup-tag" content="Word Editor">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0f0f1a;--surface:#1a1a2e;--up:#25253d;--line:#2d2d44;--ink:#fff;--soft:#a0a0b8;--mute:#6c6c80;--pri:#6c5ce7;--light:#a29bfe}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:#08080f;color:var(--ink);font:16px/1.5 "Google Sans",-apple-system,system-ui,sans-serif;padding:20px 16px 48px;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+button:focus-visible{outline:2px solid var(--light);outline-offset:2px}
+.page{max-width:1290px;margin:auto}
+h1{font-size:26px;line-height:1.15}
+.page>header p{color:var(--soft);margin-top:4px;font-size:15px;max-width:70ch}
+.wrap{display:grid;grid-template-columns:426px 426px minmax(260px,340px);gap:32px;justify-content:center;margin-top:20px;align-items:start}
+.ctl{display:grid;gap:22px}
+fieldset{border:0;padding:0}legend{font-size:16px;font-weight:600;padding:0;margin-bottom:8px}
+.opts{display:grid;gap:6px}
+.opts button{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:9px 13px;min-height:44px;font-size:15px;font-weight:600;line-height:1.3;color:var(--soft)}
+.opts button span{display:block;font-size:13px;font-weight:400;margin-top:2px;line-height:1.4}
+.opts button[aria-pressed=true]{border-color:var(--pri);background:#6c5ce733;color:#fff}.opts button[aria-pressed=true] span{color:#cfcfe0}
+.opts b{float:right;margin-left:8px;font-size:13px;color:var(--light);font-weight:600}
+fieldset:disabled{opacity:.45}fieldset:disabled button{cursor:default}
+fieldset>small{display:block;font-size:13px;color:var(--soft);margin-top:6px}
+.seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:3px}
+.seg button{flex:1;min-height:40px;border-radius:19px;padding:4px 8px;font-size:14px;line-height:1.2;font-weight:600;color:var(--soft);text-align:center}
+.seg button[aria-pressed=true]{background:var(--pri);color:#fff}
+.which,.note{display:none}.note{font-size:14px;line-height:1.4;color:var(--soft);margin-top:6px}
+figcaption{text-align:center;font-size:16px;font-weight:600;margin-bottom:8px}figcaption span{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.phone{width:426px;height:929px;border:7px solid #26262c;border-radius:46px;overflow:hidden;background:var(--bg)}
+.screen{position:relative;width:412px;height:915px;border-radius:39px;overflow:hidden;display:flex;flex-direction:column}
+svg.i{width:18px;height:18px;fill:currentColor;flex:none;display:block}
+.head{background:var(--surface);border-bottom:1px solid var(--line);padding:34px 16px 0;flex:none;position:relative}
+.head::before{content:"9:41";position:absolute;top:9px;left:26px;font-size:14px;font-weight:600}.head::after{content:"";position:absolute;top:9px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#000}
+.t{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700;height:38px}.t svg.i{width:23px;height:23px}
+.pr{display:flex;justify-content:center;align-items:center;gap:9px;height:36px;font-size:16px}.pr u{text-decoration:none;background:#ff6b6b;color:#201018;font-size:11px;font-weight:700;border-radius:9px;padding:1px 7px}.pr i{font-style:normal;height:28px;border-radius:14px;background:var(--up);color:var(--light);padding:0 11px;display:flex;align-items:center;gap:6px}.pr svg.i{width:16px;height:16px}
+.tabs{display:flex;margin:4px -16px 0}.tabs div{flex:1;display:flex;gap:6px;justify-content:center;align-items:center;height:42px;font-size:15px;color:var(--soft);border-bottom:2px solid transparent}.tabs .on{color:#fff;font-weight:500;border-color:var(--pri)}.tabs svg.i{width:16px;height:16px}
+.body{flex:1;overflow-y:auto;overflow-anchor:none;scrollbar-width:none;padding:18px 18px 28px}.body::-webkit-scrollbar{display:none}
+.foot{flex:none;background:var(--surface);border-top:1px solid var(--line);padding:8px 18px 22px}
+.src{display:flex;height:46px;border-radius:99px;background:var(--up)}.src div{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;font-size:15px;color:var(--light)}
+.h{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:600}.h span{font-size:11px;font-weight:400;color:var(--soft)}
+h4{font-size:14px;font-weight:500;margin:16px 0 10px}
+.bars{margin:2px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr) 36px;gap:2px 8px;align-items:center}
+.sc{display:flex;gap:3px;margin-bottom:-14px}.sc i{flex:1;text-align:right;font:10px/14px "Google Sans";color:var(--mute)}
+.pill{display:flex;align-items:center;gap:6px;height:36px;border-radius:18px;padding:0 13px;font-size:14px;white-space:nowrap;border:1.5px solid var(--pri);background:var(--pri);font-weight:500;width:max-content}.pill b{background:#ffffff38;border-radius:9px;padding:0 6px;font-size:11px;line-height:18px}
+.tr{display:flex;gap:3px;height:44px;align-items:center}.tr i{flex:1;height:10px;border-radius:5px;background:var(--up);overflow:hidden}.tr i::before{content:"";display:block;height:100%;width:var(--w);background:var(--c);border-radius:5px}
+.pc{font-size:12px;color:var(--soft);text-align:right}
+.g{display:flex;gap:12px}.g>span{font-size:13px;color:var(--soft);line-height:36px}.g>div{flex:1;display:flex;flex-wrap:wrap;gap:8px}
+.c{min-height:36px;padding:0 12px;font-size:14px;line-height:1.2;border:1px solid var(--line);background:var(--bg);border-radius:12px;display:flex;align-items:center}
+button.c:hover{border-color:var(--light)}
+.c.sel{border-color:var(--light);box-shadow:inset 0 0 0 1px var(--light);background:#6c5ce72e}
+.d{border:1.5px dashed var(--mute);background:none;border-radius:18px;color:var(--soft);cursor:default}
+.lab{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--mute);text-transform:uppercase;margin:4px 0 8px;display:flex;justify-content:space-between}.lab span{letter-spacing:0;text-transform:none;font-weight:400;color:var(--soft)}
+.top1{margin-top:10px}
+.more{display:flex;align-items:center;gap:6px;min-height:40px;font-size:14px;color:var(--light);margin:6px 0 -4px}.more svg.i{width:15px;height:15px}
+.ctx{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);margin-bottom:12px}.ctx.on{border-color:var(--pri)}
+.ctx>header{background:var(--up);padding:8px 12px;font-size:13px;font-weight:600;display:flex;gap:8px;align-items:center}.ctx>header span{flex:1;white-space:nowrap}.ctx>header span em{font-style:normal;font-weight:400;color:var(--soft)}.ctx>header svg.i{width:14px;height:14px;color:var(--mute)}.ctx>header svg.i:first-child{color:var(--light)}
+.in{padding:12px;display:grid;gap:8px}
+.s{font-size:17px;line-height:1.9}.s em{font-style:normal}.k{color:#00b894}.r{color:#ff6b6b}.s mark{background:none;color:#ff6b6b;border:1.5px solid #c3c3c7;border-radius:6px;padding:1px 2px}
+.tl{font-size:14px;color:var(--soft);font-style:italic;line-height:1.6}.tl b{font-weight:400;background:#6c5ce766;color:#fff;border-radius:5px;padding:2px 4px}
+.box{display:flex;min-height:44px;background:var(--bg);border:1px solid var(--line);border-radius:10px;align-items:center;font-size:15px}.box svg.i{width:44px;height:20px;color:var(--mute);border-right:1px solid var(--line);height:42px;padding:11px 0}.box span{padding:0 12px}
+.box.hit{animation:hit .7s}@keyframes hit{0%{border-color:var(--light);background:#6c5ce766}}
+.ty{display:flex;gap:6px}.ty i{font-style:normal;font-size:12px;color:var(--soft);border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:3px 8px;display:flex;gap:4px;align-items:center}.ty svg.i{width:12px;height:12px}
+.ac{display:flex;justify-content:center;gap:16px;padding-right:32px;color:var(--light);font-size:14px;font-weight:500;height:33px;align-items:center}.ac i{font-style:normal;display:flex;gap:5px;align-items:center}.ac svg.i{width:16px;height:16px}
+.arr{position:absolute;right:10px;bottom:10px;width:32px;height:32px;border-radius:50%;background:var(--up);color:var(--light);display:grid;place-items:center}
+.arr::after{content:"";position:absolute;inset:-7px}
+.fd{display:flex;gap:8px;align-items:center;min-height:30px;font-size:15px;padding-right:36px}.fd i{font-style:normal;font-size:12px;color:var(--mute)}
+.addc{display:flex;justify-content:center;gap:8px;align-items:center;height:44px;border:1px dashed var(--pri);border-radius:12px;color:var(--light);font-size:14px}
+.strip{flex:none;background:var(--surface);border-top:1px solid var(--line);padding:8px 0 8px 18px;display:flex;align-items:center;gap:8px}
+.strip .row{flex:1;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;align-items:center;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent);padding-right:30px}.strip .row::-webkit-scrollbar{display:none}.strip .row .c{flex:none;white-space:nowrap}.strip .row>span{flex:none;font-size:13px;color:var(--soft)}
+.strip.all{display:block;padding:10px 18px 12px}.strip .x{flex:none;width:44px;height:36px;display:grid;place-items:center;color:var(--light);margin-right:6px}.strip.all .lab{align-items:center;margin:0 0 4px}.strip.all .x{margin-right:-12px}
+.strip+.foot{border-top:0;padding-top:0}
+.facts{color:var(--soft);font-size:15px;padding-left:18px}.facts li{margin-bottom:7px}
+@media(max-width:1240px){.wrap{grid-template-columns:426px minmax(260px,400px)}.wrap .old{display:none}.wrap.sh .old{display:block}.wrap.sh .new{display:none}.which{display:flex;margin-top:16px;max-width:426px}}
+@media(max-width:800px){body{padding:14px 12px 40px}h1{font-size:22px}.wrap{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}.ctl{display:contents}#ctl{display:grid!important;order:-1;gap:12px}.facts{order:2}.which{margin:12px auto 0;max-width:none}
+legend{font-size:14px;margin-bottom:5px}.opts{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.opts button span,fieldset>small{display:none}.opts b{float:none;display:block;margin:2px 0 0;font-size:13px}.note{display:block!important}
+figure{justify-self:center;width:min(412px,100%)}.phone{border-width:2px;width:100%;height:860px;border-radius:34px}.screen{width:100%;height:856px;border-radius:32px}.opts button{padding:7px 9px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.box.hit{animation:none}}
+</style></head><body><div class="page">
+<header><h1>LYR-629: one Wiktionary list in Meanings</h1>
+<p>Tap a suggestion to use it, and tap the round arrows to open or close a context. Books, songs and sentences are samples.</p></header>
+<div class="seg which" id="which"></div>
+<div class="wrap" id="wrap">
+<figure class="old"><figcaption id="c0"></figcaption><div class="phone"><div class="screen" id="p0"></div></div></figure>
+<figure class="new"><figcaption id="c1"></figcaption><div class="phone"><div class="screen" id="p1"></div></div></figure>
+<div class="ctl"><div id="ctl" style="display:contents"></div>
+<ul class="facts">
+<li>Today, tapping the top list almost never does anything. The list in the context is the one that fills in the meaning.</li>
+<li>New: the meaning you picked stays in the list with a highlighted border, so nothing moves when you tap.</li>
+<li>Your saved meanings and their bars stay at the top in every choice.</li>
+<li>A word with no context yet keeps its list at the top, open, as now.</li>
+</ul></div>
+</div></div>
+<script>{
+const ICON={"add-circle-outline": "<path d=\"M448 256c0-106-86-192-192-192S64 150 64 256s86 192 192 192 192-86 192-192z\" fill=\"none\" stroke=\"currentColor\" stroke-miterlimit=\"10\" stroke-width=\"32\"/><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M256 176v160M336 256H176\"/>", "arrow-back": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"48\" d=\"M244 400L100 256l144-144M120 256h292\"/>", "barbell-outline": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M48 256h416\"/><rect x=\"384\" y=\"128\" width=\"32\" height=\"256\" rx=\"16\" ry=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><rect x=\"96\" y=\"128\" width=\"32\" height=\"256\" rx=\"16\" ry=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><rect x=\"32\" y=\"192\" width=\"16\" height=\"128\" rx=\"8\" ry=\"8\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><rect x=\"464\" y=\"192\" width=\"16\" height=\"128\" rx=\"8\" ry=\"8\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/>", "book": "<path d=\"M202.24 74C166.11 56.75 115.61 48.3 48 48a31.36 31.36 0 00-17.92 5.33A32 32 0 0016 79.9V366c0 19.34 13.76 33.93 32 33.93 71.07 0 142.36 6.64 185.06 47a4.11 4.11 0 006.94-3V106.82a15.89 15.89 0 00-5.46-12A143 143 0 00202.24 74zM481.92 53.3A31.33 31.33 0 00464 48c-67.61.3-118.11 8.71-154.24 26a143.31 143.31 0 00-32.31 20.78 15.93 15.93 0 00-5.45 12v337.13a3.93 3.93 0 006.68 2.81c25.67-25.5 70.72-46.82 185.36-46.81a32 32 0 0032-32v-288a32 32 0 00-14.12-26.61z\"/>", "book-outline": "<path d=\"M256 160c16-63.16 76.43-95.41 208-96a15.94 15.94 0 0116 16v288a16 16 0 01-16 16c-128 0-177.45 25.81-208 64-30.37-38-80-64-208-64-9.88 0-16-8.05-16-17.93V80a15.94 15.94 0 0116-16c131.57.59 192 32.84 208 96zM256 160v288\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/>", "card": "<path d=\"M32 376a56 56 0 0056 56h336a56 56 0 0056-56V222H32zm66-76a30 30 0 0130-30h48a30 30 0 0130 30v20a30 30 0 01-30 30h-48a30 30 0 01-30-30zM424 80H88a56 56 0 00-56 56v26h448v-26a56 56 0 00-56-56z\"/>", "chevron-down": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"48\" d=\"M112 184l144 144 144-144\"/>", "chevron-forward": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"48\" d=\"M184 112l144 144-144 144\"/>", "chevron-up": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"48\" d=\"M112 328l144-144 144 144\"/>", "close": "<path d=\"M289.94 256l95-95A24 24 0 00351 127l-95 95-95-95a24 24 0 00-34 34l95 95-95 95a24 24 0 1034 34l95-95 95 95a24 24 0 0034-34z\"/>", "document-text-outline": "<path d=\"M416 221.25V416a48 48 0 01-48 48H144a48 48 0 01-48-48V96a48 48 0 0148-48h98.75a32 32 0 0122.62 9.37l141.26 141.26a32 32 0 019.37 22.62z\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path d=\"M256 56v120a32 32 0 0032 32h120M176 288h160M176 368h160\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/>", "ellipsis-vertical": "<circle cx=\"256\" cy=\"256\" r=\"48\"/><circle cx=\"256\" cy=\"416\" r=\"48\"/><circle cx=\"256\" cy=\"96\" r=\"48\"/>", "eye-outline": "<path d=\"M255.66 112c-77.94 0-157.89 45.11-220.83 135.33a16 16 0 00-.27 17.77C82.92 340.8 161.8 400 255.66 400c92.84 0 173.34-59.38 221.79-135.25a16.14 16.14 0 000-17.47C428.89 172.28 347.8 112 255.66 112z\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><circle cx=\"256\" cy=\"256\" r=\"80\" fill=\"none\" stroke=\"currentColor\" stroke-miterlimit=\"10\" stroke-width=\"32\"/>", "happy-outline": "<circle cx=\"184\" cy=\"232\" r=\"24\"/><path d=\"M256.05 384c-45.42 0-83.62-29.53-95.71-69.83a8 8 0 017.82-10.17h175.69a8 8 0 017.82 10.17c-11.99 40.3-50.2 69.83-95.62 69.83z\"/><circle cx=\"328\" cy=\"232\" r=\"24\"/><circle cx=\"256\" cy=\"256\" r=\"208\" fill=\"none\" stroke=\"currentColor\" stroke-miterlimit=\"10\" stroke-width=\"32\"/>", "logo-google": "<path d=\"M473.16 221.48l-2.26-9.59H262.46v88.22H387c-12.93 61.4-72.93 93.72-121.94 93.72-35.66 0-73.25-15-98.13-39.11a140.08 140.08 0 01-41.8-98.88c0-37.16 16.7-74.33 41-98.78s61-38.13 97.49-38.13c41.79 0 71.74 22.19 82.94 32.31l62.69-62.36C390.86 72.72 340.34 32 261.6 32c-60.75 0-119 23.27-161.58 65.71C58 139.5 36.25 199.93 36.25 256s20.58 113.48 61.3 155.6c43.51 44.92 105.13 68.4 168.58 68.4 57.73 0 112.45-22.62 151.45-63.66 38.34-40.4 58.17-96.3 58.17-154.9 0-24.67-2.48-39.32-2.59-39.96z\"/>", "mic-outline": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M192 448h128M384 208v32c0 70.4-57.6 128-128 128h0c-70.4 0-128-57.6-128-128v-32M256 368v80\"/><path d=\"M256 64a63.68 63.68 0 00-64 64v111c0 35.2 29 65 64 65s64-29 64-65V128c0-36-28-64-64-64z\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/>", "musical-notes": "<path d=\"M421.84 37.37a25.86 25.86 0 00-22.6-4.46L199.92 86.49A32.3 32.3 0 00176 118v226c0 6.74-4.36 12.56-11.11 14.83l-.12.05-52 18C92.88 383.53 80 402 80 423.91a55.54 55.54 0 0023.23 45.63A54.78 54.78 0 00135.34 480a55.82 55.82 0 0017.75-2.93l.38-.13 21.84-7.94A47.84 47.84 0 00208 423.91v-212c0-7.29 4.77-13.21 12.16-15.07l.21-.06L395 150.14a4 4 0 015 3.86v141.93c0 6.75-4.25 12.38-11.11 14.68l-.25.09-50.89 18.11A49.09 49.09 0 00304 375.92a55.67 55.67 0 0023.23 45.8 54.63 54.63 0 0049.88 7.35l.36-.12 21.84-7.95A47.83 47.83 0 00432 375.92V58a25.74 25.74 0 00-10.16-20.63z\"/>", "volume-high-outline": "<path d=\"M126 192H56a8 8 0 00-8 8v112a8 8 0 008 8h69.65a15.93 15.93 0 0110.14 3.54l91.47 74.89A8 8 0 00240 392V120a8 8 0 00-12.74-6.43l-91.47 74.89A15 15 0 01126 192zM320 320c9.74-19.38 16-40.84 16-64 0-23.48-6-44.42-16-64M368 368c19.48-33.92 32-64.06 32-112s-12-77.74-32-112M416 416c30-46 48-91.43 48-160s-18-113-48-160\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/>"};
+const i=n=>`<svg class="i" viewBox="0 0 512 512" aria-hidden="true">${ICON[n]}</svg>`;
+const WORDS=['notice','observe','celebrate','point out','recognize','attract attention','announce','proclaim','publish','make known','herald','declare','promulgate','sound','intimate','keep'];
+const CTX=[
+{ic:'book',t:'Le jardin d’en face',a:'Camille Roux',s:'<em class="k">Il est</em> <em class="r">étrange</em> <em class="k">que nous ne</em> <mark>remarquions</mark> <em class="k">rien, alors que tout</em> <em class="r">change</em> <em class="k">ici.</em>',tr:'It’s strange that we <b>notice</b> nothing, while everything here is changing.',m:'notice'},
+{ic:'musical-notes',t:'Sous les néons',a:'Lune Claire',s:'<em class="k">Il fallait que nous</em> <mark>remarquions</mark> <em class="k">les</em> <em class="r">failles</em>',tr:'We had to <b>point out</b> the cracks',m:'point out'},
+{ic:'musical-notes',t:'Rue des Tilleuls',a:'Les Tuiles',s:'<em class="k">Avant, nous</em> <mark>remarquions</mark> <em class="k">chaque</em> <em class="r">étoile</em>',tr:'Back then, we <b>noticed</b> every star',m:'notice'}];
+const SCENE={one:[1,0],three:[3,0],words:[3,-1]};
+const S={where:'card',none:'line',scene:'one',open:0,defs:[],list:false,all:false,hit:-1,show:'new'};
+const reset=()=>{S.open=SCENE[S.scene][1];S.defs=CTX.slice(0,SCENE[S.scene][0]).map(c=>c.m);S.list=S.all=false};reset();
+const $=id=>document.getElementById(id);
+const group=(list,chip)=>`<div class="g"><span>verb</span><div>${list.map(chip).join('')}</div></div>`;
+const pick=w=>`<button class="c ${w===S.defs[S.open]?'sel':''}" data-pick="${w}" ${w===S.defs[S.open]?'aria-pressed="true"':''}>${w}</button>`;
+const look=w=>`<div class="c d">${w}</div>`;
+const unused=()=>WORDS.filter(w=>!S.defs.includes(w));
+const others=()=>WORDS.filter(w=>w!==S.defs[S.open]);
+const PC={notice:50,'point out':20};
+const saved=()=>{const n={};S.defs.forEach(d=>n[d]=(n[d]||0)+1);
+return `<div class="bars"><span></span><div class="sc"><i>50%</i><i>100%</i></div><span></span>${Object.entries(n).sort((a,b)=>b[1]-a[1]).map(([w,c])=>{const p=PC[w]||0;return `<div class="pill">${w}<b>${c}</b></div><div class="tr"><i style="--w:${Math.min(100,p*2)}%;--c:${p>=50?'#a3e635':'#fdcb6e'}"></i><i style="--w:0%"></i></div><span class="pc">${p}%</span>`}).join('')}</div>`};
+const card=(k,inList,now)=>{const c=CTX[k],on=S.open===k,h=`<header>${i(c.ic)}<span>${c.t} <em>· ${c.a}</em></span>${i('chevron-forward')}${i('close')}</header>`;
+const body=on?`<div class="box ${S.hit===k?'hit':''}">${i('happy-outline')}<span>${S.defs[k]}</span></div><div class="ty"><i>verb ${i('chevron-down')}</i><i>${i('eye-outline')} above</i><i style="border-style:dashed">+ IPA</i></div>${inList?`<div><div class="lab">Wiktionary</div>${group(now?others():WORDS,pick)}</div>`:''}<div class="ac"><i>${i('logo-google')} Explain in Google</i></div>`
+:`<div class="fd">${S.defs[k]} <i>verb</i></div>`;
+return `<article class="ctx ${on?'on':''}">${h}<div class="in"><p class="s">${c.s}</p><p class="tl">${S.defs[k]===c.m?c.tr:c.tr.replace(/<.?b>/g,'')}</p>${body}</div><button class="arr" data-arr="${k}" aria-label="${on?'Close':'Open'} context">${i(on?'chevron-up':'chevron-down')}</button></article>`};
+const page=now=>{const closed=S.open<0,w=S.where;let top='',strip='',hint='';
+if(now){hint='<span>dashed = from Wiktionary</span>';top=group(unused(),look)}
+else if(w==='card'){if(closed&&S.none==='line')top=`<button class="more" data-more aria-expanded="${S.list}">${i('book-outline')}${unused().length} more on Wiktionary ${i(S.list?'chevron-up':'chevron-down')}</button>${S.list?group(unused(),look):''}`}
+else if(w==='top')top=`<div class="lab top1">Wiktionary <span>${closed?'open a context to use one':'tap to use in the open context'}</span></div>${group(closed?unused():WORDS,closed?look:pick)}`;
+else if(!closed)strip=S.all?`<div class="strip all"><div class="lab">Wiktionary<button class="x" data-all aria-label="Show one row">${i('chevron-down')}</button></div>${group(WORDS,pick)}</div>`:`<div class="strip"><div class="row" tabindex="0"><span>verb</span>${WORDS.map(pick).join('')}</div><button class="x" data-all aria-label="Show all">${i('chevron-up')}</button></div>`;
+return `<div class="head"><div class="t">${i('arrow-back')}remarquions${i('ellipsis-vertical')}</div><div class="pr"><u>13%</u>🇫🇷 /ʁə.maʁ.kjɔ̃/<i>${i('volume-high-outline')}</i><i>${i('mic-outline')}</i></div><div class="tabs"><div>Aa Word</div><div class="on">${i('document-text-outline')}Meanings</div><div>${i('barbell-outline')}Skills</div></div></div>
+<div class="body" tabindex="0" aria-label="Meanings"><div class="h">Meanings${hint}</div>${saved()}<div style="${top?'padding-top:8px':''}">${top}</div><h4>Contexts</h4>${S.defs.map((_,k)=>card(k,now||w==='card',now)).join('')}<div class="addc">${i('add-circle-outline')}Add context</div></div>${strip}<div class="foot"><div class="src"><div>${i('book-outline')}Wiktionary</div><div>${i('logo-google')}Google</div></div></div>`};
+const ask=(k,q,o,off,small)=>`<fieldset ${off?'disabled':''}><legend>${q}</legend><div class="opts">${o.map(([v,t,d,s])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${S[k]===v}">${s?'<b>Suggested</b>':''}${t}<span>${d}</span></button>`).join('')}</div>${off&&small?`<small>${small}</small>`:''}<p class="note">${off?small:o.find(x=>x[0]===S[k])[2]}</p></fieldset>`;
+const seg=(k,o)=>o.map(([v,t])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${S[k]===v}">${t}</button>`).join('');
+const draw=()=>{
+[0,1].forEach(n=>{const e=$('p'+n),b=e.querySelector('.body'),y=b?b.scrollTop:0,r=e.querySelector('.row'),x=r?r.scrollLeft:0;e.innerHTML=page(n===0);e.querySelector('.body').scrollTop=y;const q=e.querySelector('.row');if(q)q.scrollLeft=x});
+S.hit=-1;
+$('ctl').innerHTML=`<fieldset class="scene0"><legend>Show the word with</legend><div class="seg">${seg('scene',[['one','1 context'],['three','3 contexts'],['words','All closed']])}</div></fieldset>`
++ask('where','1. Where the list goes',[['card','A. In the open context','Right under the meaning it fills in, with the sentence still in view.',1],['top','B. At the top','One tap fills in the open context, but its sentence can be off screen.'],['strip','C. In a row above the buttons','Always in reach and the shortest page. You swipe, or open it to see all.']])
++ask('none','2. When every context is closed',[['line','A. One line at the top','“14 more on Wiktionary”, and a tap opens the list.',1],['hide','B. Nothing','The list only shows once you open a context.']],S.where!=='card','Only matters with 1A.');
+$('which').innerHTML=seg('show',[['new','New'],['old','Today']]);$('wrap').classList.toggle('sh',S.show==='old');
+[0,1].forEach(n=>{const b=$('p'+n).querySelector('.body');$('c'+n).innerHTML=(n?'New':'Today')+(b.clientHeight?`<span>${(b.scrollHeight/b.clientHeight).toFixed(1)} screens long</span>`:'')});
+};
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.closest('fieldset:disabled'))return;const d=t.dataset,f=t.closest('#p0,#p1,#ctl,#which');
+if(d.k){S[d.k]=d.v;if(d.k==='scene')reset();if(d.k==='none'&&S.open>=0){S.scene='words';reset()}}
+else if(d.pick){if(S.defs[S.open]===d.pick)return;S.defs[S.open]=d.pick;S.hit=S.open}
+else if(d.arr){S.open=S.open===+d.arr?-1:+d.arr}
+else if('more'in d)S.list=!S.list;
+else if('all'in d)S.all=!S.all;else return;
+draw();const s=d.k?`[data-k="${d.k}"][data-v="${d.v}"]`:d.arr?`[data-arr="${d.arr}"]`:'more'in d?'[data-more]':d.pick?`[data-pick="${d.pick}"]`:'all'in d?'[data-all]':0;if(s&&f){const q=$(f.id).querySelector(s);if(q)q.focus({preventScroll:true})}});
+draw();if(document.fonts)document.fonts.ready.then(draw);
+}</script></body></html>
