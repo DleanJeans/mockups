@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recupero iPhone time picker</title>
+<meta name="mockup-date" content="2026-12-30T00:29:00+07:00">
+<meta name="mockup-tag" content="iPhone">
+<meta name="claude:search" content="A clickable mockup of a time and date picker sheet for the Recupero app on iPhone. Tap the boxes on the drawn phone to open wheels or a calendar, and switch between two layouts for the date and for the buttons. Dark, sample data only.">
+<style>
+/* layout: choices on top, one phone below */
+:root{--page:#121212;--card:#1e1e1e;--input:#2a2a2a;--line:#333;--ink:#fff;--soft:#aaa;--accent:#5ab0ff;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);color:var(--ink);font:15px/1.45 system-ui,-apple-system,sans-serif;padding:20px 16px 40px}
+main{max-width:412px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+h1{font-size:20px}
+p{color:var(--soft);font-size:13px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,.wheel:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.choice{display:flex;align-items:center;gap:8px}
+.choice span{width:70px;color:var(--soft);font-size:13px}
+.seg{display:flex;flex:1;background:var(--card);border-radius:10px;padding:3px}
+.seg button{flex:1;padding:7px;border-radius:8px;font-size:13px;color:var(--soft)}
+.seg button[aria-pressed=true]{background:var(--line);color:var(--ink);font-weight:600}
+.phone{position:relative;width:100%;aspect-ratio:412/915;border:8px solid #000;border-radius:44px;overflow:hidden;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.screen{padding:54px 16px 16px;display:flex;flex-direction:column;gap:10px}
+.screen h2{font-size:18px}
+.label{color:var(--soft);font-size:12px;font-weight:600;margin-top:8px}
+.row{display:flex;gap:8px}
+.box{flex:1;min-width:0;height:44px;border-radius:10px;background:var(--input);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.55);display:flex;flex-direction:column;justify-content:flex-end}
+.scrim[hidden]{display:none}
+.sheet{background:#262626;border-radius:22px 22px 0 0;padding:8px 14px 26px}
+.bar{display:grid;grid-template-columns:70px 1fr 70px;align-items:center;min-height:44px}
+.bar b{text-align:center;font-size:16px}
+.bar button{color:var(--accent);min-height:44px;font-size:16px}
+.bar .done{font-weight:700;text-align:right}
+.bar .cancel{text-align:left}
+.bar .x{justify-self:end;width:44px;color:var(--soft);font-size:20px}
+.big{width:100%;min-height:48px;border-radius:12px;background:var(--accent);color:#06121f;font-weight:700;font-size:16px;margin-top:10px}
+.wheels{position:relative;display:flex;justify-content:center;gap:6px;height:200px}
+.wheels::before{content:"";position:absolute;left:8px;right:8px;top:80px;height:40px;border-radius:10px;background:rgba(255,255,255,.08)}
+.wheel{width:64px;height:200px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;padding:80px 0;position:relative;-webkit-mask-image:linear-gradient(transparent,#000 35%,#000 65%,transparent);mask-image:linear-gradient(transparent,#000 35%,#000 65%,transparent)}
+.wheel.wide{width:120px}
+.wheel div{height:40px;line-height:40px;text-align:center;font-size:21px;scroll-snap-align:center;font-variant-numeric:tabular-nums;cursor:pointer}
+.month{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.month button{width:44px;height:44px;color:var(--accent);font-size:22px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;row-gap:2px}
+.days small{color:var(--soft);font-size:11px;font-weight:600;padding-bottom:4px}
+.days button{height:40px;border-radius:20px;font-size:17px}
+.days button[aria-pressed=true]{background:var(--accent);color:#06121f;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<h1>iPhone time and date picker</h1>
+<p>Tap any box on the phone. The real wheels and calendar are Apple's own, so they will look a little different from these drawings.</p>
+<div class="choice"><span>Date</span><div class="seg"><button id="date-a" aria-pressed="true">A: Calendar</button><button id="date-b" aria-pressed="false">B: Wheels</button></div></div>
+<div class="choice"><span>Buttons</span><div class="seg"><button id="btn-a" aria-pressed="true">A: Top bar</button><button id="btn-b" aria-pressed="false">B: Big Done</button></div></div>
+<div class="phone">
+  <div class="screen">
+    <h2>Log: Morning stretch</h2>
+    <div class="label">Start and end</div>
+    <div class="row"><button class="box" id="start"></button><button class="box" id="end"></button></div>
+    <div class="label">Task date</div>
+    <div class="row"><button class="box" id="date"></button></div>
+    <div class="label">Needs: date and time, one after the other</div>
+    <div class="row"><button class="box" id="both"></button></div>
+    <div class="label">Person's birthday (always wheels)</div>
+    <div class="row"><button class="box" id="birthday"></button></div>
+  </div>
+  <div class="scrim" id="scrim"><div class="sheet" id="sheet" role="dialog" aria-label="Picker"></div></div>
+</div>
+<p>Same sheet everywhere a time or date box does nothing today. It follows your 12 or 24 hour setting. A birthday uses wheels because scrolling a calendar back to a birth year is slow.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const pick = { date: 'a', btn: 'a' };
+const values = {
+  start: new Date(2026,11,30,7,30), end: new Date(2026,11,30,7,45),
+  date: new Date(2026,11,30), both: new Date(2026,11,30,8,0), birthday: new Date(1998,3,12)
+};
+const TITLES = { start:'Start', end:'End', date:'Date', both:'Date', birthday:'Birthday' };
+let open = null; // { key, step, draft, month }
+
+const time = d => `${d.getHours()%12||12}:${String(d.getMinutes()).padStart(2,'0')} ${d.getHours()<12?'AM':'PM'}`;
+const day = d => `${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+function labels(){
+  $('start').textContent = time(values.start);
+  $('end').textContent = time(values.end);
+  $('date').textContent = day(values.date);
+  $('both').textContent = `${day(values.both)} · ${time(values.both)}`;
+  $('birthday').textContent = day(values.birthday);
+}
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+function wheel(items, index, onPick, cls){
+  const w = el('div', 'wheel' + (cls ? ' ' + cls : ''));
+  w.tabIndex = 0;
+  items.forEach((t, i) => { const r = el('div', '', t); r.onclick = () => w.scrollTo({ top: i*40, behavior: 'smooth' }); w.append(r); });
+  requestAnimationFrame(() => {
+    w.scrollTop = index*40;
+    w.addEventListener('scroll', () => onPick(Math.max(0, Math.min(items.length-1, Math.round(w.scrollTop/40)))));
+  });
+  return w;
+}
+function timeWheels(d){
+  const row = el('div', 'wheels');
+  const set = (h, m, pm) => d.setHours((h % 12) + (pm ? 12 : 0), m);
+  let h = d.getHours() % 12 || 12, m = d.getMinutes(), pm = d.getHours() >= 12;
+  row.append(
+    wheel([...Array(12)].map((_, i) => i+1), h-1, i => { h = i+1; set(h,m,pm); }),
+    wheel([...Array(60)].map((_, i) => String(i).padStart(2,'0')), m, i => { m = i; set(h,m,pm); }),
+    wheel(['AM','PM'], pm ? 1 : 0, i => { pm = i === 1; set(h,m,pm); })
+  );
+  return row;
+}
+function dateWheels(d){
+  const row = el('div', 'wheels');
+  let y = d.getFullYear(), m = d.getMonth(), n = d.getDate();
+  const set = () => d.setFullYear(y, m, Math.min(n, new Date(y, m+1, 0).getDate()));
+  row.append(
+    wheel(MONTHS, m, i => { m = i; set(); }, 'wide'),
+    wheel([...Array(31)].map((_, i) => i+1), n-1, i => { n = i+1; set(); }),
+    wheel([...Array(131)].map((_, i) => 1900+i), y-1900, i => { y = 1900+i; set(); }, 'wide')
+  );
+  return row;
+}
+function calendar(d){
+  const box = el('div');
+  const m = open.month, head = el('div', 'month');
+  const nav = (text, step, label) => { const b = el('button', '', text); b.setAttribute('aria-label', label); b.onclick = () => { open.month = new Date(m.getFullYear(), m.getMonth()+step, 1); draw(); }; return b; };
+  head.append(nav('‹', -1, 'Previous month'), el('span', '', `${MONTHS[m.getMonth()]} ${m.getFullYear()}`), nav('›', 1, 'Next month'));
+  const grid = el('div', 'days');
+  'SMTWTFS'.split('').forEach(c => grid.append(el('small', '', c)));
+  for (let i = 0; i < m.getDay(); i++) grid.append(el('span'));
+  const count = new Date(m.getFullYear(), m.getMonth()+1, 0).getDate();
+  for (let n = 1; n <= count; n++) {
+    const b = el('button', '', n);
+    b.setAttribute('aria-pressed', d.getFullYear()===m.getFullYear() && d.getMonth()===m.getMonth() && d.getDate()===n);
+    b.onclick = () => { d.setFullYear(m.getFullYear(), m.getMonth(), n); draw(); };
+    grid.append(b);
+  }
+  box.append(head, grid);
+  return box;
+}
+function close(){ open = null; $('scrim').hidden = true; }
+function draw(){
+  const s = $('sheet'); s.replaceChildren(); $('scrim').hidden = false;
+  const { key, step, draft } = open;
+  const isTime = key === 'start' || key === 'end' || step === 'time';
+  const title = step === 'time' ? 'Time' : TITLES[key];
+  const action = key === 'both' && step === 'date' ? 'Next' : 'Done';
+  const confirm = () => {
+    if (action === 'Next') { open.step = 'time'; draw(); return; }
+    values[key] = draft; labels(); close();
+  };
+  const bar = el('div', 'bar');
+  if (pick.btn === 'a') {
+    const c = el('button', 'cancel', 'Cancel'); c.onclick = close;
+    const d = el('button', 'done', action); d.onclick = confirm;
+    bar.append(c, el('b', '', title), d);
+  } else {
+    const x = el('button', 'x', '✕'); x.setAttribute('aria-label', 'Close'); x.onclick = close;
+    bar.append(el('span'), el('b', '', title), x);
+  }
+  s.append(bar);
+  s.append(isTime ? timeWheels(draft) : (pick.date === 'b' || key === 'birthday') ? dateWheels(draft) : calendar(draft));
+  if (pick.btn === 'b') { const d = el('button', 'big', action); d.onclick = confirm; s.append(d); }
+}
+function start(key){
+  const draft = new Date(values[key]);
+  open = { key, step: key === 'start' || key === 'end' ? 'time' : 'date', draft, month: new Date(draft.getFullYear(), draft.getMonth(), 1) };
+  draw();
+}
+['start','end','date','both','birthday'].forEach(k => $(k).onclick = () => start(k));
+$('scrim').onclick = e => { if (e.target === $('scrim')) close(); };
+function choose(group, v){
+  pick[group] = v;
+  const p = group === 'date' ? 'date-' : 'btn-';
+  ['a','b'].forEach(x => $(p+x).setAttribute('aria-pressed', x === v));
+  if (open) draw();
+}
+['a','b'].forEach(v => {
+  $('date-'+v).onclick = () => { choose('date', v); if (!open) start('date'); else if (open.key !== 'date') start('date'); };
+  $('btn-'+v).onclick = () => { choose('btn', v); if (!open) start('start'); };
+});
+function boot(saved){
+  labels();
+  if (saved && saved.date) { choose('date', saved.date); choose('btn', saved.btn); }
+  start('start');
+}
+window.claude?.hot?.snapshot(() => pick);
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data);
+</script>
+</body>
+</html>
