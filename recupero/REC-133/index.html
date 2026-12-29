@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recupero social profile mockup</title>
+<meta name="mockup-date" content="2026-12-30T01:19:00+07:00">
+<meta name="mockup-tag" content="Social">
+<meta name="claude:search" content="Clickable dark phone mockup of a person's profile form in Recupero: picking a phone number from contacts, a birthday that adds its own slashes, a linked place instead of an address box, and preferences as tagged rows. Sample data only.">
+<style>
+*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,Roboto,sans-serif}
+body{background:#000;color:#fff;display:flex;justify-content:center;padding:16px 8px 40px}
+.wrap{width:100%;max-width:412px}
+.note{color:#aaa;font-size:13px;margin-bottom:10px;line-height:1.4}
+.seg{display:flex;gap:4px;margin-bottom:10px;flex-wrap:wrap}
+.seg button{background:#1e1e1e;color:#aaa;border:1px solid #333;border-radius:14px;padding:6px 10px;font-size:12px}
+.seg button[aria-pressed=true]{background:#fff;color:#000}
+.phone{background:#121212;border:1px solid #333;border-radius:24px;padding:14px 16px 20px;position:relative;overflow:hidden;min-height:760px}
+h1{font-size:20px;margin-bottom:14px}
+.label{color:#888;font-size:11px;font-weight:700;letter-spacing:.4px;margin:12px 0 4px}
+.row{display:flex;gap:8px;align-items:center}
+input{background:#2a2a2a;color:#fff;border:1px solid transparent;border-radius:10px;padding:10px 12px;font-size:15px;width:100%;min-width:0;outline:none}
+input:focus{border-color:#3a6ea5}
+input.bad{border-color:#f87171}
+.icon{background:#2a2a2a;border:0;border-radius:10px;width:44px;height:42px;font-size:18px;color:#ccc;flex:none}
+.card{background:#1e1e1e;border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:center}
+.card .t{flex:1;min-width:0}
+.card b{font-size:14px;display:block}
+.card small{color:#888;font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.x{background:none;border:0;color:#888;font-size:18px;padding:4px 6px;flex:none}
+.link{background:#2a2a2a;color:#4ade80;border:0;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600;width:100%}
+.stack{display:flex;flex-direction:column;gap:6px}
+.pref{display:flex;gap:8px;align-items:center}
+.tag{border:0;border-radius:8px;font-size:11px;font-weight:700;padding:6px 0;width:64px;flex:none;background:#333;color:#ccc}
+.tag[data-t=Like]{color:#4ade80}.tag[data-t=Dislike]{color:#f87171}.tag[data-t=Gift]{color:#f472b6}.tag[data-t=Allergy]{color:#fbbf24}
+.add{background:none;border:1px dashed #444;border-radius:10px;color:#aaa;padding:10px;font-size:14px;width:100%}
+.sheet{position:absolute;inset:0;background:#000a;display:none;align-items:flex-end}
+.sheet.on{display:flex}
+.sheet>div{background:#1e1e1e;width:100%;border-radius:20px 20px 0 0;padding:14px}
+.sheet button{display:block;width:100%;text-align:left;background:none;border:0;color:#fff;padding:11px 4px;font-size:15px}
+.sheet small{color:#888}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="note">Sample data. Try the contacts button, type a birthday, switch the place examples, and add preference rows.</p>
+<div class="seg" id="seg">
+  <button data-s="none" aria-pressed="true">No place yet</button>
+  <button data-s="old" aria-pressed="false">Old saved address</button>
+  <button data-s="linked" aria-pressed="false">Place linked</button>
+</div>
+<div class="phone">
+  <h1>Sample Sam</h1>
+  <div class="label">PHONE</div>
+  <div class="row"><input id="ph" placeholder="+84 912 345 678" inputmode="tel"><button class="icon" id="pick" aria-label="Pick from contacts">👤</button></div>
+  <div class="label">BIRTHDAY</div>
+  <div class="row"><input id="bd" placeholder="DD/MM/YYYY" inputmode="numeric"><button class="icon" aria-label="Open calendar">📅</button></div>
+  <div class="label">LIVES AT</div>
+  <div id="place" class="stack"></div>
+  <div class="label">PREFERENCES</div>
+  <div class="stack" id="prefs"></div>
+  <button class="add" id="add" style="margin-top:6px">+ Add</button>
+  <div class="sheet" id="sheet"><div id="sheetBody"></div></div>
+</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const sheet=$('sheet'),body=$('sheetBody');
+sheet.onclick=e=>{if(e.target===sheet)sheet.classList.remove('on')};
+function open(title,items){
+  body.innerHTML='<small></small>';body.firstChild.textContent=title;
+  items.forEach(([text,fn])=>{const b=document.createElement('button');b.textContent=text;b.onclick=()=>{sheet.classList.remove('on');fn()};body.appendChild(b)});
+  sheet.classList.add('on');
+}
+$('pick').onclick=()=>open('Your contacts (the phone asks permission first)',[
+  ['Sample Sam · 0900 000 001',()=>$('ph').value='0900 000 001'],
+  ['Test Taylor · 0900 000 002',()=>$('ph').value='0900 000 002']]);
+$('bd').oninput=e=>{
+  const g=[''],s=[2,2,4];
+  for(const c of e.target.value){const l=g.length-1;
+    if(!/\d/.test(c)){if(g[l]&&g.length<3)g.push('')}else if(g[l].length<s[l])g[l]+=c;else if(g.length<3)g.push(c)}
+  e.target.value=g.join('/');
+};
+let state='none';
+const P={
+  none:'<div class="row"><button class="link" data-a="new">+ Add place</button><button class="link" data-a="choose">Choose saved</button></div>',
+  old:'<div class="card"><div class="t"><b>12 Sample Street</b><small>Saved address, not a place yet</small></div></div><button class="link" data-a="new">Save as place</button>',
+  linked:'<div class="card"><span>🏡</span><div class="t"><b>Sam’s place</b><small>12 Sample Street · opens in Places</small></div><button class="x" data-a="unlink" aria-label="Unlink place">✕</button></div>'};
+function show(s){state=s;$('place').innerHTML=P[s];document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s))}
+$('seg').onclick=e=>{if(e.target.dataset.s)show(e.target.dataset.s)};
+$('place').onclick=e=>{
+  const a=e.target.dataset.a;
+  if(a==='unlink')show('none');
+  if(a==='new')open('Places screen opens. Save the place there and you come back here.',[['Save “Sam’s place”',()=>show('linked')]]);
+  if(a==='choose')open('Places screen opens. Tap a place, then Use for Sam.',[['🏡 Sam’s place',()=>show('linked')]]);
+};
+const TAGS=['Note','Like','Dislike','Gift','Allergy'];
+function row(tag,text){
+  const d=document.createElement('div');d.className='pref';
+  const t=document.createElement('button');t.className='tag';t.textContent=t.dataset.t=tag;
+  t.onclick=()=>open('Label',TAGS.map(x=>[x,()=>{t.textContent=t.dataset.t=x}]));
+  const i=document.createElement('input');i.value=text;i.placeholder='Likes, gift idea…';
+  i.onkeydown=e=>{if(e.key==='Enter')row(t.dataset.t,'').querySelector('input').focus()};
+  const x=document.createElement('button');x.className='x';x.textContent='✕';x.setAttribute('aria-label','Remove');x.onclick=()=>d.remove();
+  d.append(t,i,x);$('prefs').appendChild(d);return d;
+}
+row('Like','Iced coffee, hiking');row('Gift','A good notebook');row('Allergy','Peanuts');
+$('add').onclick=()=>row('Note','').querySelector('input').focus();
+show('none');
+</script>
+</body>
+</html>
