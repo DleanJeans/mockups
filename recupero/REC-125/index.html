@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recupero person screen mockup</title>
+<meta name="mockup-date" content="2026-12-30T00:50:00+07:00">
+<meta name="mockup-tag" content="Social">
+<meta name="claude:search" content="Phone mockup of a person's profile as a full screen in a habit tracking app, replacing a pop-up dialog. Tap a person in the list to open it, log a talk, and go back. Dark interface with made-up sample people.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0a0a0a; color: #fff; font-family: system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 16px 8px; gap: 12px; }
+  .note { max-width: 412px; color: #aaa; font-size: 13px; line-height: 1.5; text-align: center; }
+  .fit { width: 100%; max-width: 412px; }
+  .phone { width: 412px; height: 915px; background: #121212; border-radius: 28px; border: 1px solid #333; overflow: hidden; display: flex; flex-direction: column; transform-origin: top left; }
+  .view { flex: 1; min-height: 0; display: none; flex-direction: column; }
+  .view.on { display: flex; }
+  .status { height: 28px; flex: none; }
+  .bar { display: flex; align-items: center; gap: 4px; padding: 0 8px; height: 52px; flex: none; }
+  .bar h1 { flex: 1; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar h1.big { font-size: 26px; padding-left: 8px; }
+  .ib { background: none; border: 0; color: #ccc; width: 44px; height: 44px; font-size: 22px; cursor: pointer; }
+  .back { font-size: 34px; color: #fff; line-height: 1; }
+  .scroll { flex: 1; overflow-y: auto; padding: 8px 16px 20px; display: flex; flex-direction: column; gap: 14px; }
+  .scroll > * { flex: none; }
+  .label { color: #888; font-size: 11px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  input, textarea { background: #2a2a2a; color: #fff; border: 0; border-radius: 10px; padding: 11px 12px; font-size: 15px; font-family: inherit; width: 100%; min-width: 0; }
+  textarea { min-height: 72px; resize: none; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .avatar { width: 46px; height: 46px; flex: none; background: #2a2a2a; border-radius: 10px; display: grid; place-items: center; font-size: 24px; }
+  .kinds { display: flex; gap: 8px; }
+  .kc { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+  .kind, .timer { border: 0; border-radius: 10px; background: #2a2a2a; color: #fff; cursor: pointer; font-family: inherit; }
+  .kind { padding: 8px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .kind .e { font-size: 20px; }
+  .kind .a { color: #4ade80; font-size: 11px; font-weight: 700; }
+  .timer { color: #4ade80; font-size: 12px; font-weight: 600; padding: 5px; border-radius: 8px; }
+  .mention { background: #1e1e1e; border-radius: 10px; padding: 8px 10px; }
+  .mention b { display: block; color: #ccc; font-size: 12px; margin-bottom: 2px; }
+  .mention span { color: #888; font-size: 13px; }
+  .link { color: #4ade80; font-size: 13px; font-weight: 600; }
+  .btn { border: 0; background: #2a2a2a; color: #fff; border-radius: 10px; padding: 10px 16px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; white-space: nowrap; }
+  .btn.primary { background: #fff; color: #000; padding: 12px 36px; }
+  .btn.del { background: none; color: #f87171; padding-left: 4px; }
+  .map { height: 220px; border-radius: 12px; background: repeating-linear-gradient(0deg, transparent 0 43px, #2c3440 43px 47px), repeating-linear-gradient(90deg, transparent 0 57px, #2c3440 57px 61px), #1b2027; display: grid; place-items: center; font-size: 32px; }
+  .footer { flex: none; display: flex; justify-content: space-between; align-items: center; padding: 10px 16px 24px; border-top: 1px solid #262626; }
+  .card { background: #1e1e1e; border: 1px solid #333; border-radius: 12px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; cursor: pointer; text-align: left; color: #fff; width: 100%; font-family: inherit; }
+  .card b { flex: 1; font-size: 15px; }
+  .card small { font-size: 12px; font-weight: 600; }
+  .new .only-old { display: none; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<p class="note">Tap a person, or the add button. Sample data only. ‹ goes back, and so does Android Back, the iPhone edge swipe and the browser's Back.</p>
+<div class="fit"><div class="phone" id="phone">
+  <div class="status"></div>
+
+  <section class="view" id="list">
+    <div class="bar"><h1 class="big">Social</h1><button class="ib" data-open="new" aria-label="Add a person">＋</button></div>
+    <div class="scroll">
+      <div class="label">Reach out</div>
+      <button class="card" data-open="old"><span class="avatar">🦊</span><b>Alex Chen</b><small id="rowLast" style="color:#f87171">18 days ago</small></button>
+      <div class="label">In touch</div>
+      <button class="card" data-open="old"><span class="avatar">🌻</span><b>Sam Rivera</b><small style="color:#4ade80">2 days ago</small></button>
+    </div>
+  </section>
+
+  <section class="view on" id="person">
+    <div class="bar"><button class="ib back" id="back" aria-label="Back">‹</button><h1 id="title">Alex Chen</h1></div>
+    <div class="scroll" id="form">
+      <div class="field only-old">
+        <div class="label" id="last">Last contact · 18 days ago</div>
+        <div class="kinds">
+          <div class="kc"><button class="kind" data-log><span class="e">🤝</span>In person<span class="a">+100%</span></button><button class="timer">⏱ Timer</button></div>
+          <div class="kc"><button class="kind" data-log><span class="e">📞</span>Call<span class="a">+60%</span></button><button class="timer">⏱ Timer</button></div>
+          <div class="kc"><button class="kind" data-log><span class="e">💬</span>Message<span class="a">+25%</span></button><button class="timer">⏱ Timer</button></div>
+        </div>
+      </div>
+      <div class="field only-old">
+        <div class="label">In your journal · 2</div>
+        <div class="mention"><b>Yesterday · Dec 29</b><span>Thought about calling Alex after the move.</span></div>
+        <div class="mention"><b>Saturday · Dec 12</b><span>Coffee with Alex, talked about the new flat.</span></div>
+      </div>
+      <div class="row"><span class="avatar" id="av">🦊</span><input id="name" value="Alex Chen" placeholder="Name" aria-label="Name"></div>
+      <span class="link">📷 Use a chat pic</span>
+      <div class="field"><div class="label">Also known as</div><input data-v="Lex, Alexander" placeholder="Nicknames, chat names"></div>
+      <div class="field"><div class="label">Phone</div><input data-v="+00 000 000 000" placeholder="Phone number"></div>
+      <div class="field"><div class="label">Birthday</div><div class="row"><input data-v="14/03/1996" placeholder="DD/MM/YYYY"><button class="btn" aria-label="Open calendar">📅</button></div></div>
+      <div class="field"><div class="label">Address</div><div class="row"><input data-v="Sample Street, Sample Town" placeholder="Search address or place"><button class="btn">Find</button></div></div>
+      <div class="map">📍</div>
+      <div class="field"><div class="label">Preferences</div><textarea data-v="Oat milk, board games. Gift idea: a plant." placeholder="Likes, dislikes, gift ideas"></textarea></div>
+      <div class="row"><span style="color:#aaa;font-size:13px">Turns red after</span><input style="width:64px;text-align:center" value="14"><span style="color:#aaa;font-size:13px">days</span></div>
+    </div>
+    <div class="footer"><button class="btn del only-old" id="del">Delete</button><span style="flex:1"></span><button class="btn primary" id="save">Save</button></div>
+  </section>
+</div></div>
+<script>
+  const $ = id => document.getElementById(id);
+  const fit = () => {
+    const box = document.querySelector('.fit');
+    const s = Math.min(1, box.clientWidth / 412);
+    $('phone').style.transform = 'scale(' + s + ')';
+    box.style.height = 915 * s + 'px';
+  };
+  addEventListener('resize', fit); fit();
+  const show = id => document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === id));
+  const open = kind => {
+    const isNew = kind === 'new';
+    $('person').classList.toggle('new', isNew);
+    $('title').textContent = isNew ? 'Add a person' : 'Alex Chen';
+    $('name').value = isNew ? '' : 'Alex Chen';
+    $('av').textContent = isNew ? '🧑' : '🦊';
+    document.querySelectorAll('[data-v]').forEach(e => e.value = isNew ? '' : e.dataset.v);
+    $('del').textContent = 'Delete';
+    show('person'); $('form').scrollTop = 0;
+  };
+  open('old');
+  document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => open(b.dataset.open));
+  $('back').onclick = $('save').onclick = () => show('list');
+  $('del').onclick = () => { if ($('del').textContent === 'Delete') $('del').textContent = 'Tap again to delete'; else show('list'); };
+  document.querySelectorAll('[data-log]').forEach(b => b.onclick = () => {
+    $('last').textContent = 'Last contact · today';
+    $('rowLast').textContent = 'today'; $('rowLast').style.color = '#4ade80';
+  });
+</script>
+</body>
+</html>
