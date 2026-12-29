@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skill panel follows the scroll</title>
+<meta name="claude:search" content="A phone mockup of a vocabulary quiz whose skill panel slides down and back up exactly as far as the screen is scrolled. Drag or scroll the phone to try it, and switch to Today to compare with a panel that pops in and out.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#08080f;color:#fff;font-family:'Google Sans',Roboto,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 8px}
+.top{width:100%;max-width:390px;display:flex;flex-direction:column;gap:10px}
+.seg{display:flex;background:#1A1A2E;border-radius:10px;padding:3px}
+.seg button{flex:1;border:0;background:none;color:#A0A0B8;font:600 14px inherit;font-family:inherit;padding:8px;border-radius:8px;cursor:pointer}
+.seg button.on{background:#6C5CE7;color:#fff}
+.hint{font-size:13px;color:#A0A0B8;line-height:1.4}
+.meter{font-size:13px;color:#A29BFE;font-variant-numeric:tabular-nums}
+.phone{position:relative;width:100%;max-width:390px;height:700px;background:#0F0F1A;border:1px solid #2D2D44;border-radius:28px;overflow:hidden;touch-action:none;user-select:none;cursor:grab}
+.head{position:absolute;top:0;left:0;right:0;height:56px;background:#0F0F1A;z-index:3;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:13px;color:#A0A0B8}
+.head .bar{flex:1;height:6px;border-radius:3px;background:#25253D;overflow:hidden}
+.head .bar i{display:block;width:40%;height:100%;background:#6C5CE7}
+.content{position:absolute;top:56px;left:0;right:0;padding:4px 12px 10px;display:flex;flex-direction:column;gap:10px;will-change:transform}
+.card{background:#1A1A2E;border:1px solid #2D2D44;border-radius:12px;padding:14px}
+.word{font-size:30px;font-weight:700;text-align:center}
+.ipa{color:#A0A0B8;text-align:center;font-size:14px;margin-top:4px}
+.line{font-size:17px;line-height:1.5}
+.line b{color:#A29BFE}
+.sub{color:#A0A0B8;font-size:13px;margin-top:6px;line-height:1.4}
+.opt{border:1px solid #2D2D44;background:#1A1A2E;border-radius:12px;padding:14px;font-size:16px;text-align:center}
+.opt.ok{border-color:#00B894;color:#00B894;font-weight:700}
+.say .r{display:flex;gap:12px;align-items:center}
+.mic{width:48px;height:48px;border-radius:24px;background:#6C5CE7;display:flex;align-items:center;justify-content:center;flex:none}
+.say .t{flex:1;font-size:16px}.say .t small{display:block;color:#A0A0B8;font-size:13px;margin-top:3px}
+.pill{background:#25253D;color:#A29BFE;font-weight:700;border-radius:12px;padding:4px 10px;font-size:13px}
+.two{display:flex;gap:8px;margin-top:12px}
+.two div{flex:1;border:1px solid #6C5CE7;color:#A29BFE;border-radius:14px;padding:9px;text-align:center;font-size:14px}
+.two span{color:#6C6C80}
+.dock{position:absolute;left:0;right:0;bottom:0;padding:0 12px;will-change:transform;z-index:2}
+.row{display:flex;gap:10px;padding:10px 0 0;background:#0F0F1A;margin:0 -12px;padding-left:12px;padding-right:12px;padding-bottom:10px}
+.btn{border-radius:12px;height:44px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:600}
+.look{width:112px;border:1.5px solid #6C5CE7;color:#A29BFE}
+.next{flex:1;background:#6C5CE7}
+.panelWrap{background:#0F0F1A;margin:0 -12px;padding:2px 12px 30px}
+.panel{background:#1A1A2E;border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.sk{display:flex;align-items:center;gap:6px;font-size:12px;color:#A0A0B8}
+.st{flex:1;display:flex;gap:3px}
+.st i{flex:1;height:7px;border-radius:4px;background:#25253D}
+.st i.on{background:#2f6b66}.st i.new{background:#4fb597}
+.sk b{width:22px;text-align:right;font-weight:400}
+.score{grid-column:1/-1;border-top:1px solid #2D2D44;padding-top:8px}
+.sb{flex:1;height:7px;border-radius:4px;background:#25253D;overflow:hidden}
+.sb i{display:block;width:25%;height:100%;background:linear-gradient(90deg,#FF6B6B,#FDCB6E)}
+.nav{position:absolute;bottom:0;left:0;right:0;height:22px;background:#0F0F1A;z-index:4}.nav::after{content:"";position:absolute;bottom:8px;left:35%;right:35%;height:4px;border-radius:2px;background:#888}
+.smooth .content,.smooth .dock{transition:transform .26s cubic-bezier(.33,1,.68,1)}
+.smooth .content{transition:none}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="seg"><button id="bNew" class="on">Follows the scroll (new)</button><button id="bOld">Today</button></div>
+  <div class="hint">Drag the phone up and down, or use the mouse wheel. At the bottom, keep dragging up to pull the panel back.</div>
+  <div class="meter" id="meter"></div>
+</div>
+<div class="phone" id="phone">
+  <div class="head"><span>Review 2 of 5</span><span class="bar"><i></i></span></div>
+  <div class="content" id="content">
+    <div class="card"><div class="word">esperar</div><div class="ipa">[espeˈɾaɾ]</div></div>
+    <div class="card"><div class="line">No puedo <b>esperar</b> más por ti</div><div class="sub">I can't wait for you any longer</div></div>
+    <div class="opt">to hope for nothing</div>
+    <div class="opt ok">to wait</div>
+    <div class="opt">to begin</div>
+    <div class="opt">to forget</div>
+    <div class="card"><div class="sub" style="margin:0">In 3 songs · 4 sentences. Next quiz for this word counts tomorrow.</div></div>
+    <div class="card"><div class="line">Meaning kept</div><div class="sub">esperar · to wait · verb<br>Also means to hope or to expect, depending on the line.</div></div>
+    <div class="card"><div class="line">Seen in your songs</div><div class="sub">Voy a <b>esperar</b> aquí hasta el amanecer<br>I will wait here until dawn</div></div>
+    <div class="card say">
+      <div class="r"><div class="mic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+      <div class="t">Say <b>esperar</b> for Speaking<small>Tap the mic and say it</small></div><div class="pill">+25</div></div>
+      <div class="two"><div>Aa Show IPA <span>−5</span></div><div><svg viewBox="0 0 24 24" style="vertical-align:-4px;margin-right:4px"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6"/></svg>Play audio <span>−5</span></div></div>
+    </div>
+  </div>
+  <div class="dock" id="dock">
+    <div class="row">
+      <div class="btn look"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Look up</div>
+      <div class="btn next">Next</div>
+    </div>
+    <div class="panelWrap" id="pw"><div class="panel" id="panel">
+      <div class="sk"><svg viewBox="0 0 24 24"><path d="M3 5h6a3 3 0 0 1 3 3v11a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v11a2 2 0 0 1 2-2h7z"/></svg><span class="st"><i class="on"></i><i class="on"></i><i class="new"></i><i></i></span><b>75</b></div>
+      <div class="sk"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 4-4 5-4 8a3 3 0 0 1-6 0M9 9a3 3 0 0 1 6 0"/></svg><span class="st"><i></i><i></i><i></i><i></i></span><b>0</b></div>
+      <div class="sk"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/></svg><span class="st"><i></i><i></i><i></i><i></i></span><b>0</b></div>
+      <div class="sk"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span class="st"><i class="on"></i><i></i><i></i><i></i></span><b>25</b></div>
+      <div class="sk score"><svg viewBox="0 0 24 24"><path d="M5 20v-6M10 20V4M15 20v-9M20 20V8"/></svg>25%<span class="sb"><i></i></span><span class="pill" style="font-size:12px">+6%</span></div>
+    </div></div>
+  </div>
+  <div class="nav"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id), phone=$('phone'), content=$('content'), dock=$('dock');
+let pos=0, mode='new', oldDown=false, asked=false, P=0, max=0, vel=0, raf=0, lastY=null, lastT=0;
+function measure(){
+  P=$('pw').offsetHeight-22;              // how far the panel can go: all but the nav bar strip
+  const row=dock.offsetHeight-$('pw').offsetHeight;
+  const rest=row+22;                      // what stays at the bottom with the panel gone
+  max=Math.max(P,56+content.offsetHeight+rest-phone.clientHeight);
+}
+function render(){
+  let hidden,scroll=Math.min(pos,max);
+  if(mode==='new'){
+    const over=Math.max(0,pos-max);
+    hidden=over>0?P-over:Math.min(P,Math.max(0,pos-(max-P)));
+    scroll+=over;
+  }else{
+    const cardBottomGone=pos>max-P-40;
+    if(!cardBottomGone){oldDown=false;asked=false}
+    else if(!asked)oldDown=true;
+    hidden=oldDown?P:0;
+    if(oldDown) scroll=Math.min(pos,max); else if(asked) scroll=max+P;
+  }
+  content.style.transform=`translateY(${-scroll}px)`;
+  dock.style.transform=`translateY(${hidden}px)`;
+  $('meter').textContent=`Panel hidden: ${Math.round(hidden/P*100)}%`;
+}
+function move(d){
+  const top=mode==='new'?max+P:max;
+  const before=pos;
+  pos=Math.min(top,Math.max(0,pos+d));
+  if(mode==='old'){
+    if(oldDown&&d>0&&before>=max){oldDown=false;asked=true}
+    if(asked&&d<0){asked=false}
+  }
+  render();
+}
+function stop(){cancelAnimationFrame(raf);vel=0}
+phone.addEventListener('pointerdown',e=>{stop();lastY=e.clientY;lastT=e.timeStamp;phone.setPointerCapture(e.pointerId)});
+phone.addEventListener('pointermove',e=>{if(lastY===null)return;const d=lastY-e.clientY,dt=Math.max(1,e.timeStamp-lastT);vel=d/dt*16;lastY=e.clientY;lastT=e.timeStamp;move(d)});
+function up(e){if(lastY===null)return;lastY=null;if(e.timeStamp-lastT>80)vel=0;(function fling(){vel*=.93;if(Math.abs(vel)<.5)return;move(vel);raf=requestAnimationFrame(fling)})()}
+phone.addEventListener('pointerup',up);phone.addEventListener('pointercancel',up);
+phone.addEventListener('wheel',e=>{e.preventDefault();stop();move(e.deltaY*.5)},{passive:false});
+function set(m){stop();mode=m;pos=0;oldDown=asked=false;phone.classList.toggle('smooth',m==='old');$('bNew').classList.toggle('on',m==='new');$('bOld').classList.toggle('on',m==='old');measure();render()}
+$('bNew').onclick=()=>set('new');$('bOld').onclick=()=>set('old');
+addEventListener('resize',()=>{measure();render()});
+measure();render();
+window.__go=v=>{pos=v;render()};window.__info=()=>({P,max});
+</script>
+</body>
+</html>
