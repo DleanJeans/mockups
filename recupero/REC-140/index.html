@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recupero people map mockup</title>
+<meta name="mockup-date" content="2026-12-30T13:29:00+07:00">
+<meta name="mockup-tag" content="Social">
+<meta name="claude:search" content="Phone mockup of a people map in a habit tracking app: a family tree and a friend circle with you in the middle, where lines between people are green for good, red for bad, thin for weak and thick for strong. Tap people and lines to see and edit how two people get along. Dark interface with made-up sample people.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+  body { background: #0a0a0a; color: #fff; font-family: system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 16px 8px 40px; gap: 12px; color-scheme: dark; }
+  .note { max-width: 412px; color: #aaa; font-size: 13px; line-height: 1.5; text-align: center; }
+  .demo { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .fit { width: 100%; max-width: 412px; }
+  .phone { width: 412px; height: 915px; background: #121212; border-radius: 28px; border: 1px solid #333; overflow: hidden; display: flex; flex-direction: column; transform-origin: top left; position: relative; }
+  .status { height: 28px; flex: none; }
+  .bar { display: flex; align-items: center; gap: 4px; padding: 0 8px 0 16px; height: 52px; flex: none; }
+  .tabs { flex: 1; display: flex; gap: 18px; align-items: baseline; }
+  .tab { background: none; border: 0; color: #666; font: 700 24px system-ui, sans-serif; cursor: pointer; padding: 4px 0; }
+  .tab.on { color: #fff; }
+  .ib { background: none; border: 0; color: #ccc; width: 44px; height: 44px; font-size: 20px; cursor: pointer; }
+  .view { flex: 1; min-height: 0; display: none; flex-direction: column; }
+  .view.on { display: flex; }
+  .scroll { flex: 1; overflow-y: auto; padding: 4px 16px 20px; display: flex; flex-direction: column; gap: 12px; }
+  .label { color: #888; font-size: 11px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; }
+  .card { background: #1e1e1e; border: 1px solid #333; border-radius: 12px; padding: 10px 12px; }
+  .need { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+  .track { flex: 1; height: 6px; background: #2a2a2a; border-radius: 3px; overflow: hidden; }
+  .track i { display: block; height: 100%; background: #4ade80; border-radius: 3px; }
+  .prow { display: flex; align-items: center; gap: 10px; background: #1e1e1e; border-radius: 12px; padding: 10px 12px; }
+  .prow .av { font-size: 22px; }
+  .prow b { display: block; font-size: 15px; font-weight: 600; }
+  .prow span { color: #888; font-size: 12px; }
+  .prow .track { flex: none; width: 64px; }
+  .modes { display: flex; gap: 6px; padding: 0 16px 8px; flex: none; }
+  .seg { flex: 1; display: flex; background: #1e1e1e; border-radius: 10px; padding: 3px; }
+  .seg button { flex: 1; border: 0; background: none; color: #888; font: 600 13px system-ui, sans-serif; padding: 8px 4px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+  .seg button.on { background: #333; color: #fff; }
+  .seg.small { flex: none; }
+  .seg.small button { font-size: 12px; padding: 6px 9px; }
+  .linesrow { display: flex; align-items: center; gap: 8px; padding: 0 16px 6px; flex: none; color: #888; font-size: 12px; }
+  .mapwrap { flex: 1; min-height: 0; position: relative; background: #121212; border-top: 1px solid #1e1e1e; }
+  svg { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; user-select: none; }
+  .legend { position: absolute; left: 10px; bottom: 10px; display: flex; gap: 10px; align-items: center; background: #1a1a1acc; border-radius: 8px; padding: 6px 9px; color: #aaa; font-size: 11px; pointer-events: none; }
+  .legend i { display: inline-block; width: 18px; border-radius: 3px; vertical-align: middle; margin-right: 4px; }
+  .zoom { position: absolute; right: 10px; bottom: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .zoom button { width: 40px; height: 40px; border-radius: 10px; border: 1px solid #333; background: #1e1e1e; color: #ccc; font-size: 18px; cursor: pointer; }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 62%; overflow-y: auto; background: #1e1e1e; border-top: 1px solid #333; border-radius: 16px 16px 0 0; padding: 12px 16px 24px; display: none; flex-direction: column; gap: 10px; box-shadow: 0 -8px 24px #000a; }
+  .sheet.on { display: flex; }
+  .sh { display: flex; align-items: center; gap: 10px; }
+  .sh .av { width: 42px; height: 42px; background: #2a2a2a; border-radius: 10px; display: grid; place-items: center; font-size: 22px; flex: none; }
+  .sh div { flex: 1; }
+  .sh b { display: block; font-size: 16px; }
+  .sh span { color: #888; font-size: 12px; }
+  .x { background: none; border: 0; color: #888; font-size: 18px; width: 40px; height: 40px; cursor: pointer; flex: none; }
+  .tie { display: flex; align-items: center; gap: 8px; width: 100%; background: #2a2a2a; border: 0; border-radius: 10px; padding: 9px 10px; color: #fff; font: 14px system-ui, sans-serif; cursor: pointer; text-align: left; }
+  .tie .nm { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tie .k { color: #888; font-size: 12px; white-space: nowrap; }
+  .tie .fw { font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .tie .st { display: flex; gap: 2px; }
+  .tie .st i { width: 4px; height: 12px; border-radius: 1px; background: #444; }
+  .tie .st i.on { background: #ccc; }
+  .btns { display: flex; gap: 8px; }
+  .btn { border: 0; background: #2a2a2a; color: #fff; border-radius: 10px; padding: 10px 14px; font: 600 14px system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
+  .btn.primary { background: #fff; color: #000; }
+  .btn.grow { flex: 1; }
+  .btn.del { background: none; color: #f87171; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip { border: 1px solid #333; background: #2a2a2a; color: #ccc; border-radius: 16px; padding: 7px 11px; font: 600 12px system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
+  .chip.on { background: #fff; color: #000; border-color: #fff; }
+  .feel { display: flex; gap: 4px; }
+  .feel button { flex: 1; border: 2px solid transparent; border-radius: 10px; background: #2a2a2a; color: #ccc; font: 600 12px system-ui, sans-serif; padding: 8px 2px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; white-space: nowrap; }
+  .feel button i { width: 22px; height: 5px; border-radius: 3px; }
+  .feel button.on { border-color: #fff; color: #fff; }
+  .hint { color: #888; font-size: 12px; line-height: 1.45; }
+  .hint a { color: #4ade80; cursor: pointer; text-decoration: none; font-weight: 600; }
+  select { background: #2a2a2a; color: #fff; border: 0; border-radius: 10px; padding: 10px; font: 15px system-ui, sans-serif; width: 100%; }
+  .toggle { display: flex; align-items: center; justify-content: space-between; color: #ccc; font-size: 13px; }
+  .sw { width: 42px; height: 24px; border-radius: 12px; background: #444; border: 0; position: relative; cursor: pointer; flex: none; }
+  .sw::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #ccc; transition: left .15s; }
+  .sw.on { background: #2E7D32; }
+  .sw.on::after { left: 21px; background: #fff; }
+  .toast { position: absolute; left: 50%; top: 96px; transform: translateX(-50%); background: #333; color: #fff; padding: 8px 14px; border-radius: 10px; font-size: 13px; display: none; white-space: nowrap; z-index: 5; }
+  .picks { max-width: 640px; width: 100%; color: #ccc; font-size: 15px; line-height: 1.5; display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+  .picks h2 { font-size: 20px; color: #fff; }
+  .picks ol { padding-left: 22px; display: flex; flex-direction: column; gap: 8px; }
+  .picks b { color: #fff; }
+  .picks .sug { color: #4ade80; }
+  @media (prefers-reduced-motion: reduce) { .sw::after { transition: none; } }
+</style>
+</head>
+<body>
+<p class="note">Social gets a second tab, Map. Tap a person to see their ties, tap a line to change it, drag to move around. The family tree uses plain lines; tap someone to see how they get along. All names are made up.</p>
+<div class="demo">
+  <button class="btn" id="many">Try with many people</button>
+</div>
+<div class="fit"><div class="phone" id="phone">
+  <div class="status"></div>
+  <div class="bar">
+    <div class="tabs"><button class="tab" data-tab="list">People</button><button class="tab on" data-tab="map">Map</button></div>
+    <button class="ib" aria-label="Add a person">👤+</button>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <section class="view" id="list">
+    <div class="scroll">
+      <div class="card need"><span>🫂 Social</span><div class="track"><i style="width:62%"></i></div><span style="color:#888;font-size:12px">62%</span></div>
+      <div class="label">Reach out</div>
+      <div class="prow"><span class="av">🎲</span><div style="flex:1"><b>Kiet</b><span>12 days ago</span></div><div class="track"><i style="width:100%;background:#f87171"></i></div></div>
+      <div class="prow"><span class="av">👵</span><div style="flex:1"><b>Grandma Hoa</b><span>9 days ago</span></div><div class="track"><i style="width:90%;background:#F9A825"></i></div></div>
+      <div class="label">In touch</div>
+      <div class="prow"><span class="av">🧑‍🎤</span><div style="flex:1"><b>Phuc</b><span>today</span></div><div class="track"><i style="width:8%"></i></div></div>
+      <div class="prow"><span class="av">👩</span><div style="flex:1"><b>Mom</b><span>yesterday</span></div><div class="track"><i style="width:15%"></i></div></div>
+      <div class="prow"><span class="av">🧑</span><div style="flex:1"><b>Long</b><span>2 days ago</span></div><div class="track"><i style="width:28%"></i></div></div>
+    </div>
+  </section>
+
+  <section class="view on" id="mapview">
+    <div class="modes">
+      <div class="seg" id="modeSeg"><button data-mode="tree">🌳 Family tree</button><button data-mode="circle" class="on">⭕ Friend circle</button></div>
+    </div>
+    <div class="linesrow" id="linesrow"><span>Lines</span>
+      <div class="seg small" id="lineSeg"><button data-lines="mine">Mine</button><button data-lines="group" class="on">In groups</button><button data-lines="all">All</button></div>
+    </div>
+    <div class="mapwrap" id="mapwrap">
+      <svg id="svg" aria-label="People map"></svg>
+      <div class="legend" id="treeLegend" style="display:none">Tap a person to see how they get along</div>
+      <div class="legend" id="circleLegend"><span><i style="height:3px;background:#4ade80"></i>Good</span><span><i style="height:3px;background:#f87171"></i>Bad</span><span><i style="height:1.5px;background:#aaa"></i>Weak</span><span><i style="height:6px;background:#aaa"></i>Strong</span></div>
+      <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Fit everyone">⤢</button></div>
+      <div class="sheet" id="sheet"></div>
+    </div>
+  </section>
+</div></div>
+
+<section class="picks">
+  <h2>Your picks</h2>
+  <ol>
+    <li><b>Where it lives:</b> a Map tab beside People in Social's header, the way Routines has Behaviors and Timeline. <span class="sug">Suggested.</span> The other way is a separate People map screen opened from Social.</li>
+    <li><b>Feeling scale:</b> five steps, Bad, Tense, Okay, Good, Great, from red through grey to green. <span class="sug">Suggested.</span> The other way is only good or bad.</li>
+    <li><b>Each way:</b> one feeling per line, with an "each way" switch that splits the line in two colours when two people feel differently about each other. <span class="sug">Suggested.</span></li>
+    <li><b>Thickness of your own lines:</b> set by how often you talk (the talks you already log), with "Set by hand" to override. <span class="sug">Suggested.</span> Lines between other people are always set by hand.</li>
+    <li><b>Groups:</b> named groups you make (your family, the Tran family, High school), and a person can be in several. <span class="sug">Suggested.</span> A family group draws as a small tree inside the friend circle.</li>
+    <li><b>Lines shown at first:</b> yours plus the lines inside each group, and a tap on a person shows all of theirs. <span class="sug">Suggested.</span></li>
+  </ol>
+</section>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const FC = { '-2': '#f87171', '-1': '#f6a7a7', '0': '#8a8a8a', '1': '#86e3a5', '2': '#4ade80' };
+const FW = { '-2': 'Bad', '-1': 'Tense', '0': 'Okay', '1': 'Good', '2': 'Great' };
+const SW = { 1: 1.6, 2: 3.4, 3: 6 };
+const KINDS = { parent: 'Parent', partner: 'Partner', sibling: 'Sibling', relative: 'Relative', friend: 'Friend', other: 'Other' };
+const FAM = ['parent', 'partner', 'sibling', 'relative'];
+
+const GROUPS = [
+  { id: 'family', name: 'Family', kind: 'family', mine: true },
+  { id: 'tran', name: 'Tran family', kind: 'family' },
+  { id: 'school', name: 'High school' },
+  { id: 'work', name: 'Old work' },
+  { id: 'dance', name: 'Dance crew' },
+  { id: 'games', name: 'Game night' },
+  { id: 'hood', name: 'Neighbors' },
+];
+const BASE_PEOPLE = [
+  ['me', 'You', '🙂', ''],
+  ['dad', 'Dad', '👨', 'family'], ['mom', 'Mom', '👩', 'family'], ['an', 'An', '👧', 'family'],
+  ['gpa', 'Grandpa Son', '👴', 'family'], ['gma', 'Grandma Hoa', '👵', 'family'], ['glien', 'Grandma Lien', '👵', 'family'],
+  ['mai', 'Aunt Mai', '👩‍🦱', 'family'], ['bao', 'Uncle Bao', '👨‍🦲', 'family'], ['tai', 'Uncle Tai', '🧔', 'family'],
+  ['khoa', 'Khoa', '🧑', 'family'], ['vy', 'Vy', '👧', 'family'], ['bin', 'Bin', '👦', 'family'],
+  ['hung', 'Hung', '👨‍💼', 'tran'], ['thu', 'Thu', '👩‍🍳', 'tran'], ['phuc', 'Phuc', '🧑‍🎤', 'tran'], ['nhi', 'Nhi', '👧', 'tran'],
+  ['long', 'Long', '🧑', 'school'], ['hanh', 'Ms. Hanh', '👩‍🏫', 'school'], ['quynh', 'Quynh', '👩', 'school'], ['tuan', 'Tuan', '🧑‍🦱', 'school'],
+  ['hieu', 'Hieu', '🧑‍💻', 'work'], ['thao', 'Thao', '👩‍💻', 'work'],
+  ['minh', 'Minh', '🕺', 'dance'], ['lan', 'Lan', '💃', 'dance'],
+  ['kiet', 'Kiet', '🎲', 'games'], ['ngoc', 'Ngoc', '🦊', 'games'],
+];
+// a, b, kind, feeling (a about b), strength, feeling b about a when it differs
+const BASE_TIES = [
+  ['gpa', 'gma', 'partner', 1, 3], ['gpa', 'dad', 'parent', 1, 2], ['gma', 'dad', 'parent', 2, 3], ['gpa', 'mai', 'parent', 0, 2], ['gma', 'mai', 'parent', 1, 2],
+  ['mai', 'bao', 'partner', -1, 2], ['mai', 'khoa', 'parent', 2, 3], ['mai', 'vy', 'parent', 1, 3], ['bao', 'khoa', 'parent', -1, 2], ['bao', 'vy', 'parent', 0, 2],
+  ['glien', 'mom', 'parent', 2, 3], ['glien', 'tai', 'parent', 1, 2], ['tai', 'bin', 'parent', 2, 3],
+  ['dad', 'mom', 'partner', 2, 3], ['dad', 'me', 'parent', 1, 2], ['mom', 'me', 'parent', 2, 3], ['dad', 'an', 'parent', 2, 3], ['mom', 'an', 'parent', 1, 3],
+  ['me', 'an', 'sibling', 1, 2], ['me', 'khoa', 'relative', 2, 2], ['mai', 'mom', 'relative', -2, 1, 0], ['dad', 'tai', 'relative', -1, 1],
+  ['hung', 'thu', 'partner', 1, 3], ['hung', 'phuc', 'parent', 1, 2], ['thu', 'phuc', 'parent', 2, 3], ['hung', 'nhi', 'parent', 2, 2], ['thu', 'nhi', 'parent', 1, 3],
+  ['dad', 'hung', 'friend', 2, 3], ['mom', 'thu', 'friend', 2, 2], ['me', 'phuc', 'friend', 2, 3], ['an', 'nhi', 'friend', 1, 2], ['phuc', 'nhi', 'sibling', -1, 2],
+  ['me', 'long', 'friend', 2, 3], ['hanh', 'long', 'parent', 1, 3], ['me', 'hanh', 'friend', 1, 1], ['me', 'quynh', 'friend', 1, 2], ['me', 'tuan', 'friend', -1, 1],
+  ['long', 'quynh', 'friend', 2, 2], ['quynh', 'tuan', 'friend', -2, 2, 1],
+  ['me', 'hieu', 'friend', 1, 2], ['me', 'thao', 'friend', 0, 1], ['hieu', 'thao', 'friend', -1, 2],
+  ['me', 'minh', 'friend', 2, 2], ['me', 'lan', 'friend', 1, 1], ['minh', 'lan', 'partner', 2, 3],
+  ['me', 'kiet', 'friend', 1, 2], ['me', 'ngoc', 'friend', 2, 1], ['kiet', 'ngoc', 'friend', 1, 1], ['ngoc', 'phuc', 'friend', 1, 1],
+];
+const TREE = {
+  gpa: [110, 50], gma: [190, 50], glien: [330, 50],
+  bao: [20, 170], mai: [90, 170], dad: [180, 170], mom: [260, 170], tai: [350, 170],
+  khoa: [40, 290], vy: [110, 290], me: [190, 290], an: [260, 290], bin: [350, 290],
+  hung: [540, 170], thu: [610, 170], phuc: [540, 290], nhi: [610, 290],
+};
+const NAMES = ['Anh', 'Bich', 'Chau', 'Dung', 'Giang', 'Ha', 'Hai', 'Huy', 'Kim', 'Linh', 'Loc', 'Nam', 'Nga', 'Oanh', 'Phong', 'Quang', 'Sang', 'Tam', 'Thanh', 'Trang', 'Trung', 'Uyen', 'Van', 'Viet', 'Xuan', 'Yen', 'Duc', 'Hoang', 'Khanh', 'Lam', 'My', 'Nhung', 'Son', 'Tien', 'Vinh', 'Hue', 'Dat', 'Phat', 'Thy', 'Hien', 'Ky'];
+const EMO = ['🧑', '👩', '👨', '🧑‍🦰', '👩‍🦱', '🧔', '👱', '🧑‍🦱', '👩‍🦰', '👦', '👧'];
+
+const state = { mode: 'circle', lines: 'group', focus: null, open: new Set(), fold: new Set(), many: false, view: { cx: 0, cy: 0, k: 1 }, people: [], ties: [] };
+const byId = id => state.people.find(p => p.id === id);
+const tieOf = ([a, b, kind, f, s, f2]) => ({ a, b, kind, f, s, f2: f2 ?? null, hand: false });
+
+function build() {
+  state.people = BASE_PEOPLE.map(([id, name, emoji, g]) => ({ id, name, emoji, g }));
+  state.ties = BASE_TIES.map(tieOf);
+  state.open = new Set();
+  state.fold = new Set();
+  if (state.many) {
+    let n = 0;
+    const add = (g, parent) => {
+      const id = 'x' + n;
+      state.people.push({ id, name: NAMES[n % NAMES.length], emoji: EMO[n % EMO.length], g, parent });
+      n++;
+      return id;
+    };
+    [['mai', 2], ['tai', 3]].forEach(([parent, count]) => {
+      for (let i = 0; i < count; i++) {
+        const id = add('family', parent);
+        state.ties.push(tieOf([parent, id, 'parent', [2, 1, 0][i % 3], 2 + (i % 2)]));
+      }
+    });
+    [['school', 11], ['work', 9], ['dance', 7], ['games', 7], ['hood', 6]].forEach(([g, count]) => {
+      let prev = null;
+      for (let i = 0; i < count; i++) {
+        const id = add(g);
+        state.ties.push(tieOf(['me', id, 'friend', [1, 2, 0, 1, -1, 2, 1, 0][i % 8], [1, 2, 1, 1, 2, 3, 1, 1][i % 8]]));
+        if (prev && i % 2) state.ties.push(tieOf([prev, id, 'friend', [1, 2, -1, 1][i % 4], 1 + (i % 3)]));
+        prev = id;
+      }
+    });
+    state.fold = new Set(['mai', 'tai']);
+  }
+  $('many').textContent = state.many ? 'Back to ' + BASE_PEOPLE.length + ' people' : 'Try with ' + (BASE_PEOPLE.length + 52) + ' people';
+}
+
+const myS = id => {
+  const t = state.ties.find(t => (t.a === 'me' && t.b === id) || (t.b === 'me' && t.a === id));
+  return t ? t.s : 0;
+};
+const members = g => state.people.filter(p => p.g === g);
+const parentsIn = list => list.filter(x => state.ties.some(t => t.kind === 'parent' && t.a === x.id && list.some(y => y.id === t.b)));
+
+function circleLayout() {
+  const pos = { me: { x: 0, y: 0 } };
+  // with many people each group shows its 3 closest, the rest wait behind a +N bubble
+  const cap = state.people.length > 30 ? 3 : 5;
+  const plan = GROUPS.filter(g => members(g.id).length).map(g => {
+    const m = members(g.id);
+    if (g.kind === 'family' && !g.mine) return { g, tree: true, m, w: 4.5 };
+    const open = state.open.has(g.id);
+    const sorted = m.slice().sort((a, b) => myS(b.id) - myS(a.id));
+    const shown = open ? sorted : sorted.filter(p => myS(p.id) > 0).slice(0, cap);
+    const hidden = m.length - shown.length;
+    return { g, shown, hidden, w: Math.max(2, shown.length + (hidden ? 1 : 0)) * (open ? 1.25 : 1) };
+  });
+  const total = plan.reduce((a, p) => a + p.w, 0);
+  let ang = -Math.PI / 2 - (plan[0].w / total) * Math.PI;
+  const R = { 3: 72, 2: 118, 1: 162, 0: 162 };
+  const sectors = [], mores = [], boxes = [];
+  plan.forEach(p => {
+    const span = (p.w / total) * 2 * Math.PI;
+    const mid = ang + span / 2;
+    sectors.push({ g: p.g, a0: ang, mid });
+    if (p.tree) {
+      const r = 140, cx = Math.cos(mid) * r, cy = Math.sin(mid) * r;
+      const parents = parentsIn(p.m), kids = p.m.filter(x => !parents.includes(x));
+      parents.forEach((x, i) => { pos[x.id] = { x: cx + (i - (parents.length - 1) / 2) * 42, y: cy - 22 }; });
+      kids.forEach((x, i) => { pos[x.id] = { x: cx + (i - (kids.length - 1) / 2) * 42, y: cy + 24 }; });
+      boxes.push({ x: cx, y: cy, w: 42 * Math.max(parents.length, kids.length) + 32, h: 118, name: p.g.name });
+    } else {
+      const n = p.shown.length + (p.hidden ? 1 : 0);
+      let last = null, flip = 1;
+      p.shown.forEach((x, i) => {
+        const a = ang + ((i + 0.5) / n) * span;
+        const base = R[myS(x.id)];
+        let r = base;
+        if (last === base) { r += flip * 20; flip = -flip; } else flip = 1;
+        last = base;
+        pos[x.id] = { x: Math.cos(a) * r, y: Math.sin(a) * r };
+      });
+      if (p.hidden) {
+        const a = ang + ((n - 0.5) / n) * span;
+        mores.push({ x: Math.cos(a) * 176, y: Math.sin(a) * 176, n: p.hidden, g: p.g.id });
+      }
+    }
+    ang += span;
+  });
+  return { pos, sectors, mores, boxes, folds: [] };
+}
+
+function treeLayout() {
+  const pos = {}, folds = [];
+  const hiddenKids = new Set();
+  state.fold.forEach(pid => {
+    const kids = state.ties.filter(t => t.kind === 'parent' && t.a === pid).map(t => t.b);
+    kids.forEach(k => hiddenKids.add(k));
+    if (kids.length) folds.push({ id: pid, n: kids.length });
+  });
+  // a hidden child's other parent stays, the child goes
+  const extraX = { mai: [-30, -75], tai: [400, 445, 490] }, used = { mai: 0, tai: 0 };
+  state.people.forEach(p => {
+    if (hiddenKids.has(p.id)) return;
+    if (TREE[p.id]) pos[p.id] = { x: TREE[p.id][0], y: TREE[p.id][1] };
+    else if (p.parent) pos[p.id] = { x: extraX[p.parent][used[p.parent]++], y: 290 };
+  });
+  folds.forEach(f => { f.x = pos[f.id].x; f.y = pos[f.id].y + 62; });
+  const tranIds = members('tran').map(p => p.id);
+  const boxes = [{ x: 575, y: 230, w: 150, h: 200, name: 'Tran family' }].filter(() => tranIds.some(id => pos[id]));
+  return { pos, sectors: [], mores: [], boxes, folds };
+}
+
+function base(t) {
+  const mine = t.a === 'me' || t.b === 'me';
+  if (state.lines === 'mine') return mine;
+  if (state.lines === 'all') return true;
+  if (state.mode === 'tree') return mine || FAM.includes(t.kind);
+  const pa = byId(t.a), pb = byId(t.b);
+  return mine || (pa.g && pa.g === pb.g);
+}
+
+const otherFamily = id => { const g = GROUPS.find(x => x.id === byId(id).g); return !!g && g.kind === 'family' && !g.mine; };
+// A classic family tree: plain grey lines, partners joined side by side, and one drop from each couple
+// to a bar over their children. How people get along shows only when a person is tapped.
+function classicLines(pos, keep) {
+  const ok = id => pos[id] && keep(id);
+  const line = d => `<path d="${d}" fill="none" stroke="#6b6b6b" stroke-width="1.6"/>`;
+  const out = [];
+  state.ties.filter(t => t.kind === 'partner' && ok(t.a) && ok(t.b) && Math.abs(pos[t.a].y - pos[t.b].y) < 1)
+    .forEach(t => out.push(line(`M${pos[t.a].x} ${pos[t.a].y}H${pos[t.b].x}`)));
+  const parentsOf = {};
+  state.ties.filter(t => t.kind === 'parent' && ok(t.a) && ok(t.b)).forEach(t => (parentsOf[t.b] = parentsOf[t.b] || []).push(t.a));
+  const families = {};
+  Object.entries(parentsOf).forEach(([kid, ps]) => (families[ps.sort().join('+')] = families[ps.sort().join('+')] || []).push(kid));
+  Object.entries(families).forEach(([key, kids]) => {
+    const ps = key.split('+').map(id => pos[id]);
+    const ox = ps.reduce((a, p) => a + p.x, 0) / ps.length, oy = ps[0].y;
+    const ky = Math.min(...kids.map(k => pos[k].y));
+    const bar = oy + (ky - oy) * (ps.length > 1 ? 0.5 : 0.4);
+    const xs = kids.map(k => pos[k].x).concat(ox);
+    out.push(line(`M${ox} ${oy}V${bar}`), line(`M${Math.min(...xs)} ${bar}H${Math.max(...xs)}`));
+    kids.forEach(k => out.push(line(`M${pos[k].x} ${bar}V${pos[k].y}`)));
+  });
+  return out.join('');
+}
+
+function curve(p, q, t) {
+  if (state.mode === 'tree') {
+    if (t.kind === 'parent') return `M${p.x} ${p.y}C${p.x} ${p.y + 60} ${q.x} ${q.y - 60} ${q.x} ${q.y}`;
+    if (Math.abs(p.y - q.y) < 1) {
+      const dx = Math.abs(q.x - p.x);
+      if (t.kind === 'partner' && dx < 100) return `M${p.x} ${p.y}L${q.x} ${q.y}`;
+      return `M${p.x} ${p.y}Q${(p.x + q.x) / 2} ${p.y - Math.min(80, dx * 0.3) - 18} ${q.x} ${q.y}`;
+    }
+    return `M${p.x} ${p.y}C${p.x} ${(p.y + q.y) / 2} ${q.x} ${(p.y + q.y) / 2} ${q.x} ${q.y}`;
+  }
+  return `M${p.x} ${p.y}L${q.x} ${q.y}`;
+}
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+let layout = null;
+
+function render() {
+  $('linesrow').style.display = state.mode === 'tree' ? 'none' : 'flex';
+  $('treeLegend').style.display = state.mode === 'tree' ? 'flex' : 'none';
+  $('circleLegend').style.display = state.mode === 'tree' ? 'none' : 'flex';
+  layout = state.mode === 'circle' ? circleLayout() : treeLayout();
+  const { pos, sectors, mores, boxes, folds } = layout;
+  const f = state.focus && pos[state.focus] ? state.focus : null;
+  const near = new Set(f ? [f] : []);
+  const out = [];
+  if (state.mode === 'circle') {
+    [72, 118, 162].forEach(r => out.push(`<circle r="${r}" fill="none" stroke="#1f1f1f" stroke-dasharray="3 5"/>`));
+    sectors.forEach(s => {
+      out.push(`<line x1="${Math.cos(s.a0) * 36}" y1="${Math.sin(s.a0) * 36}" x2="${Math.cos(s.a0) * 188}" y2="${Math.sin(s.a0) * 188}" stroke="#1c1c1c" stroke-width="1.5"/>`);
+      if (s.g.kind === 'family' && !s.g.mine) return;
+      const c = Math.cos(s.mid), tx = c * 204, ty = Math.sin(s.mid) * 200 + 4;
+      out.push(`<text x="${tx}" y="${ty}" text-anchor="${c > 0.4 ? 'end' : c < -0.4 ? 'start' : 'middle'}" font-size="12" fill="#777" font-weight="600">${esc(s.g.name)}</text>`);
+    });
+  }
+  boxes.forEach(b => {
+    out.push(`<rect x="${b.x - b.w / 2}" y="${b.y - b.h / 2}" width="${b.w}" height="${b.h}" rx="22" fill="#181818" stroke="#2c2c2c" stroke-dasharray="4 4"/>`);
+    out.push(`<text x="${b.x}" y="${b.y - b.h / 2 - 8}" text-anchor="middle" font-size="12" fill="#777" font-weight="600">${esc(b.name)}${state.mode === 'tree' ? ' · friends of the family' : ''}</text>`);
+  });
+  out.push(`<g opacity="${f ? 0.3 : 1}">${state.mode === 'tree' ? classicLines(pos, () => true) : classicLines(pos, otherFamily)}</g>`);
+  const shown = [];
+  state.ties.forEach((t, i) => {
+    const p = pos[t.a], q = pos[t.b];
+    if (!p || !q) return;
+    const hit = f && (t.a === f || t.b === f);
+    // family links drawn by the classic tree only get a colour line when one of the two is tapped
+    const inTree = FAM.includes(t.kind) && (state.mode === 'tree' || (otherFamily(t.a) && byId(t.a).g === byId(t.b).g));
+    const crossFamily = state.mode === 'tree' && t.kind === 'friend' && byId(t.a).g !== byId(t.b).g;
+    if (!hit && (inTree || (state.mode === 'tree' && !crossFamily) || !base(t))) return;
+    if (hit) { near.add(t.a); near.add(t.b); }
+    shown.push({ t, i, p, q, hit });
+  });
+  // family pairs inside a friend group get a soft capsule, so a parent and child read as a pair
+  if (state.mode === 'circle') shown.forEach(({ t, p, q }) => {
+    const pa = byId(t.a), pb = byId(t.b);
+    const g = GROUPS.find(x => x.id === pa.g);
+    if (FAM.includes(t.kind) && pa.g === pb.g && g && g.kind !== 'family')
+      out.push(`<line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke="#ffffff12" stroke-width="40" stroke-linecap="round"/>`);
+  });
+  shown.sort((a, b) => a.hit - b.hit).forEach(({ t, i, p, q, hit }) => {
+    const op = f && !hit ? 0.12 : 1;
+    const d = curve(p, q, t);
+    const w = SW[t.s];
+    let vis;
+    if (state.mode === 'tree' && !hit) {
+      // friends between two families: a plain dashed line, coloured only when tapped
+      vis = `<path d="${d}" fill="none" stroke="#6b6b6b" stroke-width="1.4" stroke-dasharray="5 5"/>`;
+    } else if (t.f2 != null && t.f2 !== t.f) {
+      vis = `<path d="${d}" fill="none" stroke="${FC[t.f]}" stroke-width="${w}" stroke-linecap="round" pathLength="2" stroke-dasharray="1 1"/>` +
+            `<path d="${d}" fill="none" stroke="${FC[t.f2]}" stroke-width="${w}" stroke-linecap="round" pathLength="2" stroke-dasharray="0 1 1 0"/>`;
+    } else vis = `<path d="${d}" fill="none" stroke="${FC[t.f]}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    out.push(`<g data-t="${i}" opacity="${op}">${vis}<path d="${d}" fill="none" stroke="transparent" stroke-width="16"/></g>`);
+  });
+  const ids = Object.keys(pos);
+  const k = state.view.k;
+  const crowded = ids.length > 30;
+  ids.forEach(id => {
+    const p = pos[id], person = byId(id), isMe = id === 'me';
+    const r = isMe ? 21 : 16;
+    const op = f && !near.has(id) ? 0.22 : 1;
+    const ring = id === f ? '#fff' : isMe ? '#fbbf24' : '#444';
+    const label = !crowded || k >= 1.4 || myS(id) >= 2 || id === f || isMe || state.mode === 'tree';
+    out.push(`<g data-p="${id}" opacity="${op}" style="cursor:pointer"><circle cx="${p.x}" cy="${p.y}" r="${r}" fill="#262626" stroke="${ring}" stroke-width="${id === f || isMe ? 2.5 : 1.5}"/>` +
+      `<text x="${p.x}" y="${p.y + (isMe ? 7 : 6)}" text-anchor="middle" font-size="${isMe ? 20 : 16}">${person.emoji}</text>` +
+      (label ? `<text x="${p.x}" y="${p.y + r + 13}" text-anchor="middle" font-size="12" fill="${isMe ? '#fbbf24' : '#ccc'}" font-weight="600" paint-order="stroke" stroke="#121212" stroke-width="3">${esc(person.name)}</text>` : '') + `</g>`);
+  });
+  mores.forEach(m => out.push(`<g data-more="${m.g}" style="cursor:pointer"><circle cx="${m.x}" cy="${m.y}" r="17" fill="#1e1e1e" stroke="#555" stroke-dasharray="3 3"/><text x="${m.x}" y="${m.y + 4}" text-anchor="middle" font-size="12" fill="#ccc" font-weight="700">+${m.n}</text></g>`));
+  folds.forEach(m => out.push(`<g data-unfold="${m.id}" style="cursor:pointer"><rect x="${m.x - 26}" y="${m.y - 13}" width="52" height="26" rx="13" fill="#1e1e1e" stroke="#555" stroke-dasharray="3 3"/><text x="${m.x}" y="${m.y + 4}" text-anchor="middle" font-size="12" fill="#ccc" font-weight="700">+${m.n} ▾</text></g>`));
+  svg.innerHTML = out.join('');
+  applyView();
+}
+
+const svg = $('svg');
+let phoneScale = 1;
+function size() { return { w: svg.clientWidth || 412, h: svg.clientHeight || 600 }; }
+function applyView() {
+  const { w, h } = size(), { cx, cy, k } = state.view;
+  svg.setAttribute('viewBox', `${cx - w / 2 / k} ${cy - h / 2 / k} ${w / k} ${h / k}`);
+}
+function fitTo(ids, pad = state.mode === 'circle' ? 6 : 30, ring = false) {
+  const pts = ids.map(id => layout.pos[id]).filter(Boolean);
+  if (state.mode === 'circle' && ring) pts.push({ x: -212, y: -212 }, { x: 212, y: 212 });
+  layout.boxes.forEach(b => { if (state.mode === 'tree' && ids.some(id => byId(id).g === 'tran')) pts.push({ x: b.x - b.w / 2, y: b.y - b.h / 2 - 20 }, { x: b.x + b.w / 2, y: b.y + b.h / 2 }); });
+  const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const { w, h } = size();
+  const k = Math.max(0.45, Math.min(2.2, Math.min(w / (x1 - x0 + pad * 2), (h - 60) / (y1 - y0 + pad * 2))));
+  state.view = { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 + 20 / k, k };
+}
+function fit(all) { fitTo(state.mode === 'tree' && !all ? Object.keys(layout.pos).filter(id => id === 'me' || byId(id).g === 'family') : Object.keys(layout.pos), undefined, state.mode === 'circle'); render(); }
+
+// Drag to move, tap to pick
+let drag = null;
+svg.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, cx: state.view.cx, cy: state.view.cy, moved: false }; svg.setPointerCapture(e.pointerId); });
+svg.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const dx = (e.clientX - drag.x) / phoneScale, dy = (e.clientY - drag.y) / phoneScale;
+  if (Math.abs(dx) + Math.abs(dy) > 6) drag.moved = true;
+  if (drag.moved) { state.view.cx = drag.cx - dx / state.view.k; state.view.cy = drag.cy - dy / state.view.k; applyView(); }
+});
+svg.addEventListener('pointerup', e => {
+  const d = drag; drag = null;
+  if (!d || d.moved) return;
+  const el = document.elementFromPoint(e.clientX, e.clientY);
+  const hit = el && el.closest('[data-p],[data-t],[data-more],[data-unfold]');
+  if (!hit) { state.focus = null; closeSheet(); render(); return; }
+  if (hit.dataset.p) { state.focus = hit.dataset.p; render(); personSheet(hit.dataset.p); }
+  else if (hit.dataset.t) editSheet(+hit.dataset.t);
+  else if (hit.dataset.more) {
+    state.open.add(hit.dataset.more); render();
+    fitTo(members(hit.dataset.more).map(p => p.id).concat('me'), 30); render();
+    toast(GROUPS.find(g => g.id === hit.dataset.more).name + ': everyone shown');
+  } else if (hit.dataset.unfold) { state.fold.delete(hit.dataset.unfold); render(); }
+});
+svg.addEventListener('wheel', e => { e.preventDefault(); zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15); }, { passive: false });
+function zoom(m) { state.view.k = Math.max(0.4, Math.min(3.5, state.view.k * m)); render(); }
+$('zin').onclick = () => zoom(1.3);
+$('zout').onclick = () => zoom(1 / 1.3);
+$('zfit').onclick = () => { state.open.clear(); fit(true); };
+
+const sheet = $('sheet');
+function closeSheet() { sheet.classList.remove('on'); }
+const bars = s => `<span class="st">${[1, 2, 3].map(n => `<i class="${n <= s ? 'on' : ''}"></i>`).join('')}</span>`;
+const feelText = (t, who) => {
+  if (t.f2 == null || t.f2 === t.f) return `<span class="fw" style="color:${FC[t.f]}">${FW[t.f]}</span>`;
+  const mineFirst = t.a === who;
+  const [x, y] = mineFirst ? [t.f, t.f2] : [t.f2, t.f];
+  return `<span class="fw"><span style="color:${FC[x]}">${FW[x]}</span> / <span style="color:${FC[y]}">${FW[y]}</span></span>`;
+};
+function kindFor(t, who) {
+  if (t.kind === 'parent') return t.a === who ? 'Child' : 'Parent';
+  return KINDS[t.kind];
+}
+function personSheet(id) {
+  const p = byId(id);
+  const groups = GROUPS.filter(g => g.id === p.g).map(g => g.name);
+  const list = state.ties.map((t, i) => ({ t, i })).filter(({ t }) => t.a === id || t.b === id);
+  const kids = state.ties.some(t => t.kind === 'parent' && t.a === id);
+  sheet.innerHTML = `<div class="sh"><span class="av">${p.emoji}</span><div><b>${esc(p.name)}</b><span>${id === 'me' ? 'You' : esc(groups.join(', ') || 'No group')} · ${list.length} ties</span></div><button class="x" data-close aria-label="Close">✕</button></div>` +
+    list.map(({ t, i }) => {
+      const o = byId(t.a === id ? t.b : t.a);
+      return `<button class="tie" data-edit="${i}"><span>${o.emoji}</span><span class="nm">${esc(o.name)}</span><span class="k">${kindFor(t, id)}</span>${feelText(t, id)}${bars(t.s)}</button>`;
+    }).join('') +
+    `<div class="btns">${id === 'me' ? '' : '<button class="btn grow" data-profile>Open profile</button>'}<button class="btn grow" data-add="${id}">Add a tie</button>` +
+    (state.mode === 'tree' && kids ? `<button class="btn" data-fold="${id}">${state.fold.has(id) ? 'Show kids' : 'Hide kids'}</button>` : '') + `</div>`;
+  sheet.classList.add('on');
+  sheet.scrollTop = 0;
+}
+
+let draft = null;
+function editSheet(i, fresh) {
+  const t = fresh || state.ties[i];
+  draft = { ...t, i: fresh ? -1 : i };
+  drawEdit();
+}
+function drawEdit() {
+  const t = draft, a = byId(t.a), b = byId(t.b);
+  const split = t.f2 != null;
+  const others = state.people.filter(p => p.id !== t.a);
+  const feelRow = (key, v) => `<div class="feel">${[-2, -1, 0, 1, 2].map(n => `<button class="${n === v ? 'on' : ''}" data-set="${key}" data-v="${n}"><i style="background:${FC[n]}"></i>${FW[n]}</button>`).join('')}</div>`;
+  const withMe = t.a === 'me' || t.b === 'me';
+  const talks = t.s * 4 + 2;
+  sheet.innerHTML = `<div class="sh"><span class="av">${a.emoji}</span><div><b>${esc(a.name)} and ${esc(b.name)}</b><span>${t.i < 0 ? 'New tie' : 'Tie'}</span></div><button class="x" data-close aria-label="Close">✕</button></div>` +
+    (t.i < 0 ? `<div class="label">With</div><select id="withSel">${others.map(p => `<option value="${p.id}" ${p.id === t.b ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>` : '') +
+    `<div class="label">${t.a === 'me' ? 'You are' : esc(a.name) + ' is'} ${t.b === 'me' ? 'your' : esc(b.name) + "'s"}</div><div class="chips">${Object.keys(KINDS).map(k => `<button class="chip ${k === t.kind ? 'on' : ''}" data-kind="${k}">${k === 'parent' ? 'Parent' : KINDS[k]}</button>`).join('')}</div>` +
+    `<div class="label">${split ? esc(a.name) + ' about ' + esc(b.name) : 'How they get along'}</div>${feelRow('f', t.f)}` +
+    (split ? `<div class="label">${esc(b.name)} about ${esc(a.name)}</div>${feelRow('f2', t.f2)}` : '') +
+    `<div class="toggle"><span>Feels different each way</span><button class="sw ${split ? 'on' : ''}" data-split aria-label="Feels different each way"></button></div>` +
+    `<div class="label">How strong</div>` +
+    (withMe && !t.hand
+      ? `<p class="hint">Follows how often you talk: ${talks} talks in the last 90 days, so ${['', 'weak', 'medium', 'strong'][t.s]}. <a data-hand>Set by hand</a></p>`
+      : `<div class="chips">${[1, 2, 3].map(n => `<button class="chip ${n === t.s ? 'on' : ''}" data-s="${n}">${['', 'Weak', 'Medium', 'Strong'][n]}</button>`).join('')}</div>`) +
+    `<div class="btns">${t.i >= 0 ? '<button class="btn del" data-remove>Remove</button>' : ''}<span style="flex:1"></span><button class="btn primary" data-save>Save</button></div>`;
+  sheet.classList.add('on');
+}
+sheet.addEventListener('change', e => { if (e.target.id === 'withSel') { draft.b = e.target.value; drawEdit(); } });
+sheet.addEventListener('click', e => {
+  const b = e.target.closest('button,a');
+  if (!b) return;
+  const d = b.dataset;
+  if ('close' in d) { closeSheet(); state.focus = null; render(); }
+  else if ('edit' in d) editSheet(+d.edit);
+  else if ('profile' in d) toast('Opens ' + byId(state.focus).name + "'s profile, with a Ties section");
+  else if ('add' in d) editSheet(-1, { a: d.add, b: state.people.find(p => p.id !== d.add).id, kind: 'friend', f: 1, s: 2, f2: null, hand: true });
+  else if ('fold' in d) { state.fold.has(d.fold) ? state.fold.delete(d.fold) : state.fold.add(d.fold); render(); personSheet(d.fold); }
+  else if ('set' in d) { draft[d.set] = +d.v; drawEdit(); }
+  else if ('kind' in d) { draft.kind = d.kind; drawEdit(); }
+  else if ('split' in d) { draft.f2 = draft.f2 == null ? draft.f : null; drawEdit(); }
+  else if ('hand' in d) { draft.hand = true; drawEdit(); }
+  else if ('s' in d) { draft.s = +d.s; drawEdit(); }
+  else if ('remove' in d) { state.ties.splice(draft.i, 1); after(); }
+  else if ('save' in d) {
+    const { i, ...t } = draft;
+    if (i < 0) state.ties.push(t); else state.ties[i] = t;
+    after();
+  }
+});
+function after() {
+  render();
+  if (state.focus) personSheet(state.focus); else closeSheet();
+}
+
+let tt;
+function toast(text) { const el = $('toast'); el.textContent = text; el.style.display = 'block'; clearTimeout(tt); tt = setTimeout(() => { el.style.display = 'none'; }, 2200); }
+
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
+  state.mode = b.dataset.mode; state.focus = null; closeSheet();
+  state.lines = state.mode === 'tree' ? 'all' : 'group';
+  document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('[data-lines]').forEach(x => x.classList.toggle('on', x.dataset.lines === state.lines));
+  render(); fit();
+});
+document.querySelectorAll('[data-lines]').forEach(b => b.onclick = () => {
+  state.lines = b.dataset.lines;
+  document.querySelectorAll('[data-lines]').forEach(x => x.classList.toggle('on', x === b));
+  render();
+});
+document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('on', x === b));
+  $('list').classList.toggle('on', b.dataset.tab === 'list');
+  $('mapview').classList.toggle('on', b.dataset.tab === 'map');
+  if (b.dataset.tab === 'map') fit();
+});
+$('many').onclick = () => { state.many = !state.many; state.focus = null; closeSheet(); build(); render(); fit(); };
+
+function scale() {
+  const box = document.querySelector('.fit');
+  phoneScale = Math.min(1, box.clientWidth / 412);
+  $('phone').style.transform = 'scale(' + phoneScale + ')';
+  box.style.height = 915 * phoneScale + 'px';
+}
+addEventListener('resize', scale);
+scale();
+build();
+render();
+fit();
+}
+</script>
+</body>
+</html>
