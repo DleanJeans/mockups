@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REC-138 Date format mockup</title>
+<meta name="mockup-date" content="2026-12-30T01:27:00+07:00">
+<meta name="mockup-tag" content="Social">
+<meta name="claude:search" content="Mockup of a date format setting in a phone app. Tap one of four formats on the Settings screen and the birthday field on a person's profile screen changes to match. Dark phone screens.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #000; color: #fff; font-family: Roboto, system-ui, sans-serif; padding: 16px 0 32px; }
+  .wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+  .col { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .cap { color: #aaa; font-size: 13px; }
+  .phone { width: 412px; height: 915px; background: #121212; border: 1px solid #333; border-radius: 28px; overflow: hidden; position: relative; }
+  .status { height: 32px; }
+  .head { display: flex; align-items: center; padding: 0 16px 8px; gap: 16px; height: 48px; }
+  .head b { flex: 1; font-size: 20px; }
+  .head span { font-size: 22px; color: #ccc; }
+  .tabs { display: flex; }
+  .tab { flex: 1; text-align: center; padding: 8px 0 7px; font-size: 12px; font-weight: 600; color: #888; border-bottom: 3px solid #1e1e1e; line-height: 1.6; }
+  .tab i { display: block; font-style: normal; font-size: 18px; }
+  .tab.on { color: #fff; border-color: #fff; }
+  .section { margin: 24px 16px 0; }
+  .title { color: #666; font-size: 12px; font-weight: 600; letter-spacing: .5px; margin: 0 0 8px 4px; }
+  .card { background: #1e1e1e; border-radius: 12px; padding: 16px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .opt { background: #1e1e1e; border: 1.5px solid #1e1e1e; border-radius: 10px; padding: 16px 8px; color: inherit; font: inherit; text-align: center; cursor: pointer; }
+  .opt .l { display: block; color: #888; font-size: 16px; font-weight: 600; margin-bottom: 4px; white-space: nowrap; }
+  .opt .d { display: block; color: #555; font-weight: 300; white-space: nowrap; }
+  .time .d { font-size: 24px; }
+  .date .d { font-size: 20px; }
+  .opt.on { border-color: #fff; background: #2a2a2a; }
+  .opt.on .l { color: #fff; }
+  .opt.on .d { color: #ccc; }
+  .flex { display: flex; justify-content: space-between; font-size: 14px; color: #ccc; }
+  .track { height: 4px; background: #333; border-radius: 2px; margin: 22px 8px 10px; position: relative; }
+  .track::after { content: ""; position: absolute; left: -8px; top: -10px; width: 24px; height: 24px; border-radius: 12px; background: #fff; }
+  .form { padding: 4px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .lab { color: #888; font-size: 11px; font-weight: 700; letter-spacing: .4px; margin-bottom: 4px; }
+  .in { background: #2a2a2a; border-radius: 10px; padding: 10px 12px; font-size: 15px; min-height: 40px; display: flex; align-items: center; }
+  .faint { color: #666; }
+  .line { display: flex; gap: 8px; align-items: center; }
+  .line .in { flex: 1; }
+  .hl { outline: 1.5px dashed #4ade80; outline-offset: 4px; border-radius: 8px; }
+  .cal { width: 36px; text-align: center; font-size: 22px; }
+  .foot { position: absolute; left: 0; right: 0; bottom: 0; border-top: 1px solid #333; padding: 12px 16px 24px; display: flex; justify-content: space-between; align-items: center; }
+  .btn { background: #fff; color: #000; font-weight: 700; border-radius: 10px; padding: 10px 40px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="col">
+    <div class="cap">Settings → General. Tap a date format.</div>
+    <div class="phone">
+      <div class="status"></div>
+      <div class="head"><span>‹</span><b>Settings</b><span>☰</span></div>
+      <div class="tabs">
+        <div class="tab on"><i>⚙</i>General</div><div class="tab"><i>🏆</i>XP</div><div class="tab"><i>📈</i>Tracking</div><div class="tab"><i>📱</i>App</div>
+      </div>
+      <div class="section"><div class="title">CLOUD SYNC</div><div class="card flex"><span>Synced</span><span class="faint">just now</span></div></div>
+      <div class="section">
+        <div class="title">TIME FORMAT</div>
+        <div class="row2 time">
+          <button class="opt on" type="button"><span class="l">12-hour</span><span class="d">09:41 PM</span></button>
+          <button class="opt" type="button"><span class="l">24-hour</span><span class="d">21:41</span></button>
+        </div>
+      </div>
+      <div class="section hl">
+        <div class="title">DATE FORMAT · NEW</div>
+        <div class="row2 date" id="opts">
+          <button class="opt on" type="button" data-f="auto"><span class="l">Phone's own</span><span class="d">29/12/2026</span></button>
+          <button class="opt" type="button" data-f="dmy"><span class="l">Day first</span><span class="d">29/12/2026</span></button>
+          <button class="opt" type="button" data-f="mdy"><span class="l">Month first</span><span class="d">12/29/2026</span></button>
+          <button class="opt" type="button" data-f="ymd"><span class="l">Year first</span><span class="d">2026-12-29</span></button>
+        </div>
+      </div>
+      <div class="section"><div class="title">DAY CUTOFF</div><div class="card"><div class="flex"><span>Start new day at</span><span>Midnight</span></div><div class="track"></div></div></div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="cap">Social → a person's profile.</div>
+    <div class="phone">
+      <div class="status"></div>
+      <div class="head"><span>‹</span><b>Alex</b><span>☰</span></div>
+      <div class="form">
+        <div class="line"><div class="in" style="flex:0 0 46px;justify-content:center">🧑</div><div class="in">Alex</div></div>
+        <div><div class="lab">ALSO KNOWN AS</div><div class="in faint">Lex, Alexander</div></div>
+        <div><div class="lab">PHONE</div><div class="in faint">+84 912 345 678</div></div>
+        <div class="hl"><div class="lab">BIRTHDAY</div><div class="line"><div class="in" id="bday">14/05/1992</div><div class="cal">📅</div></div></div>
+        <div><div class="lab">ADDRESS</div><div class="in faint">Search address or place</div></div>
+        <div><div class="lab">PREFERENCES (LIKES, DISLIKES, GIFT IDEAS)</div><div class="in" style="min-height:64px"></div></div>
+      </div>
+      <div class="foot"><span class="faint">Delete</span><span class="btn">Save</span></div>
+    </div>
+  </div>
+</div>
+<script>
+  var shown = { auto: '14/05/1992', dmy: '14/05/1992', mdy: '05/14/1992', ymd: '1992-05-14' };
+  var opts = document.getElementById('opts');
+  opts.addEventListener('click', function (e) {
+    var b = e.target.closest('.opt');
+    if (!b) return;
+    opts.querySelectorAll('.opt').forEach(function (o) { o.classList.toggle('on', o === b); });
+    document.getElementById('bday').textContent = shown[b.dataset.f];
+  });
+  function fit() {
+    var z = Math.min(1, (window.innerWidth - 16) / 412);
+    document.querySelectorAll('.phone').forEach(function (p) { p.style.zoom = z; });
+  }
+  addEventListener('resize', fit);
+  fit();
+</script>
+</body>
+</html>
