@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="mockup-date" content="2026-12-26T15:46:00+07:00"><meta name="mockup-tag" content="Read">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LYR-419 Listen in Read</title>
+<meta name="claude:search" content="Clickable mockup of a Listen feature for the Read screen of the Lyricsionary app, on phone and web. Press Listen to hear a sample German book page in the browser's own voice, with the sentence and word marked. Below it, a comparison of AI voices by sound, cost per book, languages and word timing. Dark purple app look.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0F0F1A;--sf:#1A1A2E;--sl:#25253D;--bd:#2D2D44;--tx:#fff;--t2:#A0A0B8;--tm:#6C6C80;--pr:#6C5CE7;--pl:#A29BFE;--ok:#00B894;--wa:#FDCB6E;--re:#FF6B6B;--li:#A3E635;--tint:rgba(108,92,231,.18)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#07070e;color:var(--tx);font:16px/1.55 "Google Sans Flex","Google Sans",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+button:focus-visible,input:focus-visible{outline:2px solid var(--pl);outline-offset:2px}
+svg{flex:none;display:block;fill:currentColor}
+.in{max-width:1180px;margin:0 auto;padding:0 16px}
+section{padding:40px 0 8px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:32px 0 12px;font-weight:700}
+h2{font-size:26px;line-height:1.15;margin:0 0 8px;font-weight:700}
+h3{font-size:18px;margin:0 0 4px;font-weight:600}
+p{margin:0 0 12px;max-width:68ch}
+.t2{color:var(--t2)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 362px;gap:48px;align-items:start}
+.hero .txt{padding-top:12px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:24px}.hero .dev{justify-self:center}}
+.try{display:grid;gap:14px;margin:20px 0 0;padding:0;list-style:none;max-width:62ch}
+.try b{display:block}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.pick button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--bd);background:var(--sf);color:var(--t2);font-weight:600;font-size:15px}
+.pick button[aria-pressed=true]{background:var(--pr);border-color:var(--pr);color:#fff}
+#voiceNote{font-size:14px;color:var(--t2);margin-top:12px}
+.stills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:20px}
+@media(max-width:1100px){.stills{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}}
+figure{margin:0}figcaption{font-size:15px;color:var(--t2);margin-bottom:12px;max-width:360px;min-height:4.6em}figcaption b{color:#fff;display:block;font-size:17px}
+/* device */
+.fit{width:100%;max-width:362px}
+.ph{position:relative;width:100%;max-width:362px;height:740px;border:1px solid var(--bd);border-radius:34px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column;line-height:1.35}
+.scr{flex:1;min-height:0;display:flex;flex-direction:column;padding:22px 16px 0;position:relative}
+.hd{display:grid;gap:8px;padding-bottom:12px}
+.r{display:flex;align-items:center;gap:8px}
+.cov{width:44px;height:62px;border-radius:5px;background:linear-gradient(160deg,#3b5b54,#1f332f);display:grid;place-items:center;font-size:9px;font-weight:700;text-align:center;flex:none;color:#e9e4d4;line-height:1.2}
+.ti{font-size:20px;font-weight:700;line-height:1.2}.au{font-size:13px;color:var(--t2)}
+.pills{display:flex;gap:6px;justify-content:flex-end}
+.pl{height:32px;width:44px;flex:0 1 44px;border-radius:16px;border:1px solid var(--bd);background:var(--sf);color:var(--t2);display:grid;place-items:center}
+.pl.on{background:var(--pr);border-color:var(--pr);color:#fff}
+.pl.new{border-color:var(--pl);color:var(--pl)}.pl.new.on{color:#fff;border-color:var(--pr)}
+.ib{width:40px;height:40px;border-radius:8px;background:var(--sf);display:grid;place-items:center;flex:none}
+.chb{flex:1;min-height:40px;border-radius:8px;background:var(--sf);color:var(--t2);display:flex;align-items:center;gap:6px;padding:2px 12px;font-size:14px}.chb span{flex:1}
+.tm{min-height:40px;border-radius:8px;background:var(--sf);display:flex;align-items:center;gap:7px;padding:0 11px;font-size:14px;font-weight:700;flex:none}
+.pg{flex:1;overflow-y:auto;scrollbar-width:none;position:relative;padding-bottom:120px}.pg::-webkit-scrollbar{display:none}
+.pp{font-size:18px;line-height:1.6;margin:0 0 16px}
+.s{border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:2px 0}
+.s.now{background:var(--tint)}
+.w{cursor:pointer;border-radius:4px}
+.w.sv{text-decoration:underline;text-underline-offset:3px}
+.w.l1{color:var(--re)}.w.l2{color:var(--wa)}.w.l3{color:var(--li)}
+.w.sel{color:var(--pl)}
+.w.say{background:var(--pr);color:#fff;text-decoration-color:#fff}
+.tr{color:var(--t2);font-size:18px;line-height:1.6;margin:0 0 16px}
+.tr .s.now{background:none;color:#fff}
+.split{flex:1;min-height:0;display:flex;flex-direction:column}
+.split .pg{padding-bottom:16px}.split .low{flex:.72;padding-bottom:104px}
+.sbar{border-top:1px solid var(--bd);padding:12px 0 6px;position:relative;display:flex;gap:8px;align-items:center}
+.sbar:before{content:"";position:absolute;top:4px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--bd)}
+.mc{width:26px;height:37px;border-radius:3px;background:linear-gradient(160deg,#6a4a3a,#33231b);flex:none}
+.tabs{display:flex;border-top:1px solid var(--bd);background:var(--sf);padding:8px 0 16px;flex:none}
+.tabs div{flex:1;display:grid;justify-items:center;gap:3px;font-size:11px;color:var(--tm)}.tabs .on{color:var(--pr)}
+/* the player */
+.bar{position:absolute;left:16px;right:16px;bottom:10px;background:var(--sl);border:1px solid var(--bd);border-radius:14px;overflow:hidden;box-shadow:0 6px 20px #0009;z-index:5}
+.bar .ln{height:3px;background:var(--bd)}.bar .ln i{display:block;height:3px;background:var(--pl)}
+.bar .st{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--t2);padding:7px 14px 0}
+.bar .ct{display:flex;align-items:center;justify-content:space-between;padding:2px 6px 6px}
+.k{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:#fff}
+.k.go{background:var(--pr);border-radius:22px}.k.sp{font-size:14px;font-weight:700;width:50px}.k.q{color:var(--t2)}
+.fol{position:absolute;left:50%;transform:translateX(-50%);bottom:104px;z-index:5;height:36px;padding:0 14px;border-radius:18px;background:var(--pr);font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.fol[hidden]{display:none}
+.cor{position:absolute;right:12px;bottom:14px;display:flex;gap:6px;z-index:5}
+.cb{height:36px;min-width:36px;border-radius:18px;border:1px solid var(--bd);background:rgba(26,26,46,.92);display:flex;align-items:center;justify-content:center;gap:7px;padding:0 9px;font-size:14px;font-weight:700}
+.cb.go{background:var(--pr);border-color:var(--pr)}
+/* sheets */
+.sh{position:absolute;left:0;right:0;bottom:0;background:var(--sf);border-top:1px solid var(--bd);border-radius:18px 18px 0 0;box-shadow:0 -4px 12px #0006;z-index:8;padding:0 20px 18px;max-height:92%;overflow-y:auto;scrollbar-width:none}
+.sh:before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--sl);margin:8px auto 6px}
+.sh .hh{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700;padding:4px 0 12px;border-bottom:1px solid var(--bd)}
+.lab{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--t2);margin:16px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.ch{height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--bd);background:var(--sf);color:var(--t2);font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.ch.on{background:var(--pr);border-color:var(--pr);color:#fff}
+.sw{display:flex;align-items:center;gap:12px;min-height:44px;width:100%}.sw span{flex:1;font-size:15px}.sw small{display:block;font-size:12px;line-height:17px;color:var(--t2)}
+.sw i{width:36px;height:14px;border-radius:7px;background:var(--bd);position:relative;flex:none}.sw i:after{content:"";position:absolute;top:-3px;left:-2px;width:20px;height:20px;border-radius:10px;background:#fff}
+.sw[aria-checked=true] i{background:var(--pr)}.sw[aria-checked=true] i:after{left:18px}
+.ob{min-height:44px;border:1px solid var(--pr);border-radius:12px;color:var(--pl);font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px;flex:1;padding:0 10px}
+.fb{min-height:44px;border-radius:12px;background:var(--pr);font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px;flex:1;padding:0 10px}
+.vr{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd);width:100%;font-size:15px}.vr span{flex:1}.vr small{display:block;font-size:12px;color:var(--t2)}
+.dot{width:18px;height:18px;border-radius:9px;border:2px solid var(--tm);flex:none}.dot.on{border:5px solid var(--pr);background:#fff}
+.key{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--t2);padding:0 12px;font-size:14px;display:flex;align-items:center;gap:8px}
+.mt{height:8px;border-radius:4px;background:var(--bd);overflow:hidden;margin:6px 0}.mt i{display:block;height:8px;background:var(--pl)}
+.bdg{padding:2px 8px;border-radius:8px;background:rgba(253,203,110,.18);color:var(--wa);font-size:12px;font-weight:700}
+/* web */
+.wb{width:100%;overflow:hidden;margin-top:18px}
+.wn{width:1180px;height:700px;transform-origin:0 0;background:var(--bg);border:1px solid var(--bd);border-radius:12px;overflow:hidden;display:flex;line-height:1.35}
+.sd{width:210px;background:var(--sf);border-right:1px solid var(--bd);padding:20px 12px;flex:none}
+.sd .lo{display:flex;gap:8px;align-items:center;font-weight:700;font-size:17px;padding:0 4px 16px;color:#fff}.sd .lo svg{color:var(--pr)}
+.sd div.n{display:flex;gap:12px;align-items:center;min-height:46px;padding:0 12px;border-radius:10px;font-size:15px;color:var(--tm)}.sd .n.on{color:#fff;background:var(--sl)}.sd .n.on svg{color:var(--pr)}
+.mn{flex:1;padding:20px 24px 0;display:flex;flex-direction:column;position:relative}
+.mn .cols{flex:1;display:grid;grid-template-columns:1fr;overflow:hidden}
+.mn .bar{left:50%;right:auto;width:440px;transform:translateX(-50%);bottom:16px}
+.wd{width:350px;flex:none;border-left:1px solid var(--bd);padding:20px}
+/* tables */
+.tw{overflow-x:auto;margin:18px 0 10px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font-size:14px;color:var(--t2);font-weight:600;text-align:left;padding:8px 14px 8px 0;vertical-align:bottom;border-bottom:1px solid var(--bd)}
+td{padding:12px 14px 12px 0;vertical-align:top;border-bottom:1px solid var(--bd)}
+td small{display:block;color:var(--t2);font-size:13px}
+tr.best td{background:var(--tint)}tr.best td:first-child{padding-left:12px;border-radius:10px 0 0 10px}tr.best td:last-child{border-radius:0 10px 10px 0}
+.num{font-size:19px;font-weight:700;white-space:nowrap}
+@media(max-width:760px){.stack thead{display:none}.stack tr{display:block;padding:14px 0;border-bottom:1px solid var(--bd)}.stack tr.best{background:var(--tint);padding:14px 12px;border-radius:12px}.stack tr.best td{background:none}.stack td,.stack tr.best td:first-child{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:8px;border:0;padding:4px 0;font-size:15px}.stack td::before{content:attr(data-l);color:var(--t2);font-size:14px}.stack td:first-child{display:block!important;font-size:17px}.stack td:first-child::before{display:none}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px;margin-top:18px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.stp{background:var(--sf);border-radius:16px;padding:22px}
+.stp .big{font-size:30px;font-weight:700;line-height:1.1;margin:6px 0 10px}
+ul.c{margin:0;padding-left:18px}ul.c li{margin:0 0 8px}
+footer{padding:28px 0 56px;color:var(--t2);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<div class="in">
+<h1>Listen to a book in Read</h1>
+<div class="hero">
+ <div class="txt">
+  <p>Start with the voice already in the phone or browser. It's free, and it tells the app which word it's saying. Then add Google's Chirp 3 HD for a realistic voice: the first 1 million characters each month are free, which is about two novels.</p>
+  <p class="t2">The phone here works. Press the headset, or Play.</p>
+  <div class="pick" role="group" aria-label="What the phone shows">
+   <button id="mAlone" aria-pressed="true">Book alone</button><button id="mSide" aria-pressed="false">Side by side</button><button id="mHide" aria-pressed="false">Menus hidden</button>
+  </div>
+  <ul class="try">
+   <li><b>Press the headset</b><span class="t2">It reads from the first sentence on screen, or from the word you've tapped. The page follows.</span></li>
+   <li><b>Tap a word while it reads</b><span class="t2">The voice pauses and the word's card opens. Close it and the voice says that sentence again from its start.</span></li>
+   <li><b>Scroll away</b><span class="t2">The voice keeps going, and a button brings you back to it.</span></li>
+   <li><b>Back button</b><span class="t2">Says the sentence again. Press it twice for the one before.</span></li>
+  </ul>
+  <p id="voiceNote">The sound is your browser's own voice, not one of the AI voices below.</p>
+ </div>
+ <div class="dev fit"><div class="ph" id="live"></div></div>
+</div>
+</div>
+
+<section class="in">
+ <h2>Three more phone screens</h2>
+ <div class="stills" id="stills"></div>
+</section>
+
+<section class="in">
+ <h2>On the web</h2>
+ <p class="t2">The player sits under the page, and Word Details stays in its usual place. Space plays and pauses, and the left and right arrows step by sentence.</p>
+ <div class="wb" id="wb"><div class="wn" id="web"></div></div>
+</section>
+
+<section class="in">
+ <h2>What happens when</h2>
+ <div class="tw"><table class="stack"><thead><tr><th>When</th><th>What the app does</th></tr></thead><tbody id="beh"></tbody></table></div>
+</section>
+
+<section class="in">
+ <h2>Google Chirp 3 HD costs nothing for two novels a month</h2>
+ <p>Cost is for one novel of 500,000 characters, about 9 to 10 hours of listening. Sound is each voice's score in Artificial Analysis' blind listening test, where people pick the more natural of two clips. Those tests use American and British accents, so French or German may rank differently.</p>
+ <div class="tw"><table class="stack"><thead><tr><th>Voice</th><th>Sound</th><th>One novel</th><th>Languages</th><th>Marks each word</th><th>Without internet</th></tr></thead><tbody id="vo"></tbody></table></div>
+ <p class="t2">Prices, scores and features come from each company's own page and Artificial Analysis, read on Dec 26, 2026. The Azure and Google prices came from the live pages. The rest came from saved copies of the pages, most from this week and the oldest from Nov 2.</p>
+</section>
+
+<section class="in">
+ <h2>Build it in two steps</h2>
+ <div class="two">
+  <div class="stp"><h3>The voice in the phone</h3><div class="big">$0</div>
+   <ul class="c"><li>Everything drawn on this page except the AI voice.</li><li>Arrives as a normal update. The app already has the speech part it needs.</li><li>Gives up a realistic sound, and the screen has to stay on.</li></ul></div>
+  <div class="stp"><h3>Google Chirp 3 HD</h3><div class="big">$0 up to 1 million characters a month</div>
+   <ul class="c"><li>After that $30 per million, so about $15 a novel. The app stops at the free limit unless you turn that off.</li><li>Plays with the screen off, from the lock screen.</li><li>Needs a new Android app and a new iPhone install, because it adds a sound player.</li><li>Gives up the word mark. Only the sentence lights up.</li></ul></div>
+ </div>
+ <p style="margin-top:20px">If Chirp isn't real enough for you, Fish Audio S3 Pro scores near the top and times each word, for about $8 a novel. The player stays the same, and only the voice behind it changes.</p>
+</section>
+
+<section class="in">
+ <h2>Your key and the saved sound</h2>
+ <div class="two">
+  <div><h3>The key never goes in the app</h3><p class="t2">The code is public, so a key in it would be anyone's to use. You paste your own Google key in Settings, on each device. It stays out of the sync and out of backups. In Google you limit it to Text-to-Speech, and the web one to the app's address.</p></div>
+  <div><h3>Google makes you turn on billing</h3><p class="t2">Google asks for a payment method even for the free part, and charges by itself past it. That's why the app counts the characters across your devices and stops at 950,000.</p></div>
+  <div><h3>Each sentence is made once</h3><p class="t2">The sound is kept on the device, so hearing a chapter again costs nothing and works offline. A whole novel takes roughly 140 MB, by my estimate. A chapter's sound can be cleared once you've finished it.</p></div>
+  <div><h3>The book's text goes to Google</h3><p class="t2">One sentence at a time, only while you listen with that voice. Google says it doesn't log text sent to this service.</p></div>
+ </div>
+</section>
+
+<section class="in">
+ <h2>What I couldn't check</h2>
+ <ul class="c t2">
+  <li>I can't hear sound, so no voice here was judged by ear. Google's Chirp 3 HD page has a Play button for each of its 30 voices, and Mistral's Voices page has French and German clips.</li>
+  <li>Whether the phone's voice keeps going with the screen locked. One developer reports that the iPhone's pauses at lock, which is why the first step keeps the screen on.</li>
+  <li>The voice on iOS 27 hasn't been tried on your iPhone yet.</li>
+  <li>Each company's terms on keeping the sound. I found no rule about it on the pages I read, and I'll read Google's in full before the second step.</li>
+  <li>Whether Mistral, Fish Audio, ElevenLabs and Azure answer a web page directly. Google does; I checked.</li>
+  <li>How well small on-device models run on your phones.</li>
+ </ul>
+</section>
+<footer class="in">Sample page: the opening of Kafka's Die Verwandlung, with a translation written for this mockup. The word card, times and counts are samples.</footer>
+</main>
+<script>
+{
+const IC={"headset-outline":"<path d=\"M83 384c-13-33-35-93.37-35-128C48 141.12 149.33 48 256 48s208 93.12 208 208c0 34.63-23 97-35 128\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path d=\"M108.39 270.13l-13.69 8h0c-30.23 17.7-31.7 72.41-3.38 122.2s75.87 75.81 106.1 58.12h0l13.69-8a16.16 16.16 0 005.78-21.87L130 276a15.74 15.74 0 00-21.61-5.87zM403.61 270.13l13.69 8h0c30.23 17.69 31.74 72.4 3.38 122.19s-75.87 75.81-106.1 58.12h0l-13.69-8a16.16 16.16 0 01-5.78-21.87L382 276a15.74 15.74 0 0121.61-5.87z\" fill=\"none\" stroke=\"currentColor\" stroke-miterlimit=\"10\" stroke-width=\"32\"/>","language-outline":"<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M48 112h288M192 64v48M272 448l96-224 96 224M301.5 384h133M281.3 112S257 206 199 277 80 384 80 384\"/><path d=\"M256 336s-35-27-72-75-56-85-56-85\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/>","reorder-two-outline":"<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M112 304h288M112 208h288\"/>","search-outline":"<path d=\"M221.09 64a157.09 157.09 0 10157.09 157.09A157.1 157.1 0 00221.09 64z\" fill=\"none\" stroke=\"currentColor\" stroke-miterlimit=\"10\" stroke-width=\"32\"/><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"32\" d=\"M338.29 338.29L448 448\"/>","checkmark-done-outline":"<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M464 128L240 384l-96-96M144 384l-96-96M368 128L232 284\"/>","settings-outline":"<path d=\"M262.29 192.31a64 64 0 1057.4 57.4 64.13 64.13 0 00-57.4-57.4zM416.39 256a154.34 154.34 0 01-1.53 20.79l45.21 35.46a10.81 10.81 0 012.45 13.75l-42.77 74a10.81 10.81 0 01-13.14 4.59l-44.9-18.08a16.11 16.11 0 00-15.17 1.75A164.48 164.48 0 01325 400.8a15.94 15.94 0 00-8.82 12.14l-6.73 47.89a11.08 11.08 0 01-10.68 9.17h-85.54a11.11 11.11 0 01-10.69-8.87l-6.72-47.82a16.07 16.07 0 00-9-12.22 155.3 155.3 0 01-21.46-12.57 16 16 0 00-15.11-1.71l-44.89 18.07a10.81 10.81 0 01-13.14-4.58l-42.77-74a10.8 10.8 0 012.45-13.75l38.21-30a16.05 16.05 0 006-14.08c-.36-4.17-.58-8.33-.58-12.5s.21-8.27.58-12.35a16 16 0 00-6.07-13.94l-38.19-30A10.81 10.81 0 0149.48 186l42.77-74a10.81 10.81 0 0113.14-4.59l44.9 18.08a16.11 16.11 0 0015.17-1.75A164.48 164.48 0 01187 111.2a15.94 15.94 0 008.82-12.14l6.73-47.89A11.08 11.08 0 01213.23 42h85.54a11.11 11.11 0 0110.69 8.87l6.72 47.82a16.07 16.07 0 009 12.22 155.3 155.3 0 0121.46 12.57 16 16 0 0015.11 1.71l44.89-18.07a10.81 10.81 0 0113.14 4.58l42.77 74a10.8 10.8 0 01-2.45 13.75l-38.21 30a16.05 16.05 0 00-6.05 14.08c.33 4.14.55 8.3.55 12.47z\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/>","expand-outline":"<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M432 320v112H320M421.8 421.77L304 304M80 192V80h112M90.2 90.23L208 208M320 80h112v112M421.77 90.2L304 208M192 432H80V320M90.23 421.8L208 304\"/>","contract-outline":"<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M304 416V304h112M314.2 314.23L432 432M208 96v112H96M197.8 197.77L80 80M416 208H304V96M314.23 197.8L432 80M96 304h112v112M197.77 314.2L80 432\"/>","chevron-back":"<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"48\" d=\"M328 112L184 256l144 144\"/>","chevron-forward":"<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"48\" d=\"M184 112l144 144-144 144\"/>","chevron-down":"<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"48\" d=\"M112 184l144 144 144-144\"/>","timer-outline":"<path d=\"M112.91 128A191.85 191.85 0 0064 254c-1.18 106.35 85.65 193.8 192 194 106.2.2 192-85.83 192-192 0-104.54-83.55-189.61-187.5-192a4.36 4.36 0 00-4.5 4.37V152\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path d=\"M233.38 278.63l-79-113a8.13 8.13 0 0111.32-11.32l113 79a32.5 32.5 0 01-37.25 53.26 33.21 33.21 0 01-8.07-7.94z\"/>","play":"<path d=\"M133 440a35.37 35.37 0 01-17.5-4.67c-12-6.8-19.46-20-19.46-34.33V111c0-14.37 7.46-27.53 19.46-34.33a35.13 35.13 0 0135.77.45l247.85 148.36a36 36 0 010 61l-247.89 148.4A35.5 35.5 0 01133 440z\"/>","pause":"<path d=\"M208 432h-48a16 16 0 01-16-16V96a16 16 0 0116-16h48a16 16 0 0116 16v320a16 16 0 01-16 16zM352 432h-48a16 16 0 01-16-16V96a16 16 0 0116-16h48a16 16 0 0116 16v320a16 16 0 01-16 16z\"/>","play-skip-back":"<path d=\"M112 64a16 16 0 0116 16v136.43L360.77 77.11a35.13 35.13 0 0135.77-.44c12 6.8 19.46 20 19.46 34.33v290c0 14.37-7.46 27.53-19.46 34.33a35.14 35.14 0 01-35.77-.45L128 295.57V432a16 16 0 01-32 0V80a16 16 0 0116-16z\"/>","play-skip-forward":"<path d=\"M400 64a16 16 0 00-16 16v136.43L151.23 77.11a35.13 35.13 0 00-35.77-.44C103.46 83.47 96 96.63 96 111v290c0 14.37 7.46 27.53 19.46 34.33a35.14 35.14 0 0035.77-.45L384 295.57V432a16 16 0 0032 0V80a16 16 0 00-16-16z\"/>","options-outline":"<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M368 128h80M64 128h240M368 384h80M64 384h240M208 256h240M64 256h80\"/><circle cx=\"336\" cy=\"128\" r=\"32\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><circle cx=\"176\" cy=\"256\" r=\"32\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><circle cx=\"336\" cy=\"384\" r=\"32\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/>","close":"<path d=\"M289.94 256l95-95A24 24 0 00351 127l-95 95-95-95a24 24 0 00-34 34l95 95-95 95a24 24 0 1034 34l95-95 95 95a24 24 0 0034-34z\"/>","volume-medium-outline":"<path d=\"M157.65 192H88a8 8 0 00-8 8v112a8 8 0 008 8h69.65a16 16 0 0110.14 3.63l91.47 75a8 8 0 0012.74-6.46V119.83a8 8 0 00-12.74-6.44l-91.47 75a16 16 0 01-10.14 3.61zM352 320c9.74-19.41 16-40.81 16-64 0-23.51-6-44.4-16-64M400 368c19.48-34 32-64 32-112s-12-77.7-32-112\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/>","trash-outline":"<path d=\"M112 112l20 320c.95 18.49 14.4 32 32 32h184c17.67 0 30.87-13.51 32-32l20-320\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"32\" d=\"M80 112h352\"/><path d=\"M192 112V72h0a23.93 23.93 0 0124-24h80a23.93 23.93 0 0124 24h0v40M256 176v224M184 176l8 224M328 176l-8 224\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/>","library-outline":"<rect x=\"32\" y=\"96\" width=\"64\" height=\"368\" rx=\"16\" ry=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M112 224h128M112 400h128\"/><rect x=\"112\" y=\"160\" width=\"128\" height=\"304\" rx=\"16\" ry=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-width=\"32\"/><rect x=\"256\" y=\"48\" width=\"96\" height=\"416\" rx=\"16\" ry=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path d=\"M422.46 96.11l-40.4 4.25c-11.12 1.17-19.18 11.57-17.93 23.1l34.92 321.59c1.26 11.53 11.37 20 22.49 18.84l40.4-4.25c11.12-1.17 19.18-11.57 17.93-23.1L445 115c-1.31-11.58-11.42-20.06-22.54-18.89z\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-width=\"32\"/>","book-outline":"<path d=\"M256 160c16-63.16 76.43-95.41 208-96a15.94 15.94 0 0116 16v288a16 16 0 01-16 16c-128 0-177.45 25.81-208 64-30.37-38-80-64-208-64-9.88 0-16-8.05-16-17.93V80a15.94 15.94 0 0116-16c131.57.59 192 32.84 208 96zM256 160v288\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/>","menu":"<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"48\" d=\"M88 152h336M88 256h336M88 360h336\"/>","key-outline":"<path d=\"M218.1 167.17c0 13 0 25.6 4.1 37.4-43.1 50.6-156.9 184.3-167.5 194.5a20.17 20.17 0 00-6.7 15c0 8.5 5.2 16.7 9.6 21.3 6.6 6.9 34.8 33 40 28 15.4-15 18.5-19 24.8-25.2 9.5-9.3-1-28.3 2.3-36s6.8-9.2 12.5-10.4 15.8 2.9 23.7 3c8.3.1 12.8-3.4 19-9.2 5-4.6 8.6-8.9 8.7-15.6.2-9-12.8-20.9-3.1-30.4s23.7 6.2 34 5 22.8-15.5 24.1-21.6-11.7-21.8-9.7-30.7c.7-3 6.8-10 11.4-11s25 6.9 29.6 5.9c5.6-1.2 12.1-7.1 17.4-10.4 15.5 6.7 29.6 9.4 47.7 9.4 68.5 0 124-53.4 124-119.2S408.5 48 340 48s-121.9 53.37-121.9 119.17zM400 144a32 32 0 11-32-32 32 32 0 0132 32z\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-width=\"32\"/>","arrow-forward":"<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"48\" d=\"M268 112l144 144-144 144M392 256H100\"/>","school-outline":"<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M32 192L256 64l224 128-224 128L32 192z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M112 240v128l144 80 144-80V240M480 368V192M256 320v128\"/>","reader":"<path d=\"M368 32H144a64.07 64.07 0 00-64 64v320a64.07 64.07 0 0064 64h224a64.07 64.07 0 0064-64V96a64.07 64.07 0 00-64-64zM256 304h-80a16 16 0 010-32h80a16 16 0 010 32zm80-80H176a16 16 0 010-32h160a16 16 0 010 32zm0-80H176a16 16 0 010-32h160a16 16 0 010 32z\"/>","reader-outline":"<rect x=\"96\" y=\"48\" width=\"320\" height=\"416\" rx=\"48\" ry=\"48\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M176 128h160M176 208h160M176 288h80\"/>","musical-notes":"<path d=\"M421.84 37.37a25.86 25.86 0 00-22.6-4.46L199.92 86.49A32.3 32.3 0 00176 118v226c0 6.74-4.36 12.56-11.11 14.83l-.12.05-52 18C92.88 383.53 80 402 80 423.91a55.54 55.54 0 0023.23 45.63A54.78 54.78 0 00135.34 480a55.82 55.82 0 0017.75-2.93l.38-.13 21.84-7.94A47.84 47.84 0 00208 423.91v-212c0-7.29 4.77-13.21 12.16-15.07l.21-.06L395 150.14a4 4 0 015 3.86v141.93c0 6.75-4.25 12.38-11.11 14.68l-.25.09-50.89 18.11A49.09 49.09 0 00304 375.92a55.67 55.67 0 0023.23 45.8 54.63 54.63 0 0049.88 7.35l.36-.12 21.84-7.95A47.83 47.83 0 00432 375.92V58a25.74 25.74 0 00-10.16-20.63z\"/>","globe-outline":"<path d=\"M256 48C141.13 48 48 141.13 48 256s93.13 208 208 208 208-93.13 208-208S370.87 48 256 48z\" fill=\"none\" stroke=\"currentColor\" stroke-miterlimit=\"10\" stroke-width=\"32\"/><path d=\"M256 48c-58.07 0-112.67 93.13-112.67 208S197.93 464 256 464s112.67-93.13 112.67-208S314.07 48 256 48z\" fill=\"none\" stroke=\"currentColor\" stroke-miterlimit=\"10\" stroke-width=\"32\"/><path d=\"M117.33 117.33c38.24 27.15 86.38 43.34 138.67 43.34s100.43-16.19 138.67-43.34M394.67 394.67c-38.24-27.15-86.38-43.34-138.67-43.34s-100.43 16.19-138.67 43.34\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path fill=\"none\" stroke=\"currentColor\" stroke-miterlimit=\"10\" stroke-width=\"32\" d=\"M256 48v416M464 256H48\"/>"};
+const ic=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 512 512" aria-hidden="true">${IC[n]}</svg>`;
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=(q,r=document)=>r.querySelector(q);
+const DE=[["Als Gregor Samsa eines Morgens aus unruhigen Träumen erwachte, fand er sich in seinem Bett zu einem ungeheueren Ungeziefer verwandelt.","Er lag auf seinem panzerartig harten Rücken und sah, wenn er den Kopf ein wenig hob, seinen gewölbten, braunen, von bogenförmigen Versteifungen geteilten Bauch.","Seine vielen, im Vergleich zu seinem sonstigen Umfang kläglich dünnen Beine flimmerten ihm hilflos vor den Augen."],["»Was ist mit mir geschehen?« dachte er.","Es war kein Traum.","Sein Zimmer, ein richtiges, nur etwas zu kleines Menschenzimmer, lag ruhig zwischen den vier wohlbekannten Wänden."],["Gregors Blick richtete sich dann zum Fenster, und das trübe Wetter machte ihn ganz melancholisch.","»Wie wäre es, wenn ich noch ein wenig weiterschliefe und alle Narrheiten vergäße«, dachte er."]];
+const EN=[["When Gregor Samsa woke one morning from uneasy dreams, he found himself in his bed changed into a monstrous vermin.","He lay on his back, hard as armour, and when he lifted his head a little he saw his domed brown belly, divided by stiff arches.","His many legs, pitifully thin beside the rest of him, flickered helplessly before his eyes."],["“What has happened to me?” he thought.","It was no dream.","His room, a proper human room, only a little too small, lay quiet between its four familiar walls."],["Gregor’s eyes then turned to the window, and the dull weather made him quite melancholy.","“What if I slept a little longer and forgot all this nonsense,” he thought."]];
+const FLAT=DE.flatMap((p,i)=>p.map((t,j)=>({p:i,s:j,t})));
+const SAVED={unruhigen:1,erwachte:3,Rücken:3,Bauch:2,dünnen:2,hilflos:1,geschehen:3,Traum:3,ruhig:3,Fenster:3,trübe:1,vergäße:1};
+const INFO={unruhigen:['/ˈʊnˌʁuːɪɡn̩/','restless, uneasy',25],erwachte:['/ɛɐ̯ˈvaxtə/','woke up',50],Rücken:['/ˈʁʏkn̩/','back',75],Bauch:['/baʊ̯x/','belly',50],dünnen:['/ˈdʏnən/','thin',50],hilflos:['/ˈhɪlfloːs/','helpless',25],geschehen:['/ɡəˈʃeːən/','to happen',75],Traum:['/tʁaʊ̯m/','dream',75],ruhig:['/ˈʁuːɪç/','quiet, calm',75],Fenster:['/ˈfɛnstɐ/','window',75],trübe:['/ˈtʁyːbə/','dull, gloomy',25]};
+const bare=w=>w.replace(/[^\p{L}-]/gu,'');
+const sent=(t,k,o)=>{let at=0;const h=t.split(' ').map(w=>{const b=bare(w),l=SAVED[b],i=t.indexOf(w,at);at=i+w.length;return `<span class="w${l?' sv l'+l:''}${o.sel===k+':'+i?' sel':''}${o.say===k+':'+i?' say':''}" data-k="${k}" data-i="${i}" data-e="${at}" data-w="${esc(b)}">${esc(w)}</span>`}).join(' ');return `<span class="s${o.now===k?' now':''}" data-s="${k}">${h}</span>`};
+const page=o=>{let k=0;return DE.map(p=>`<p class="pp" lang="de">${p.map(t=>sent(t,k++,o)).join(' ')}</p>`).join('')};
+const beside=o=>{let k=0;return EN.map(p=>`<p class="tr">${p.map(t=>{const h=`<span class="s${o.now===k?' now':''}" data-v="${k}">${esc(t)}</span>`;k++;return h}).join(' ')}</p>`).join('')};
+const head=o=>`<div class="hd"><div class="r" style="align-items:flex-start;gap:10px"><div class="cov">Die Ver&shy;wandlung</div><div style="flex:1"><div class="ti">Die Verwandlung</div><div class="au">Franz Kafka</div></div></div><div class="pills"><button class="pl new${o.on?' on':''}" data-a="listen" aria-label="Listen">${ic('headset-outline',17)}</button><span class="pl${o.side?' on':''}">${ic('language-outline',16)}</span><span class="pl">${ic('search-outline',16)}</span><span class="pl">${ic('checkmark-done-outline',16)}</span><span class="pl">${ic('settings-outline',16)}</span><button class="pl" data-a="hide" aria-label="Hide the menus">${ic('expand-outline',16)}</button></div><div class="r" style="gap:6px"><span class="ib" style="color:var(--tm)">${ic('chevron-back',18)}</span><span class="chb"><span>Erstes Kapitel · 1/3</span>${ic('chevron-down',14)}</span><span class="ib">${ic('chevron-forward',18)}</span><span class="tm">${ic('timer-outline',18)}12m</span></div></div>`;
+const bar=o=>`<div class="bar" role="group" aria-label="Listening"><div class="ln"><i style="width:${Math.round((o.now+1)/FLAT.length*100)}%"></i></div><div class="st"><span>Sentence ${o.now+1} of ${FLAT.length}</span><span>${o.voice||"Phone's voice"}</span></div><div class="ct"><button class="k sp" data-a="speed" aria-label="Speed ${o.rate}, press to change">${o.rate}×</button><button class="k" data-a="prev" aria-label="Say the sentence again">${ic('play-skip-back',21)}</button><button class="k go" data-a="play" aria-label="${o.play?'Pause':'Play'}">${ic(o.play?'pause':'play',21)}</button><button class="k" data-a="next" aria-label="Next sentence">${ic('play-skip-forward',21)}</button><button class="k q" data-a="opts" aria-label="Listening settings">${ic('options-outline',21)}</button><button class="k q" data-a="stop" aria-label="Stop listening">${ic('close',22)}</button></div></div>`;
+const tabs=`<div class="tabs"><div>${ic('globe-outline',22)}Web</div><div>${ic('library-outline',22)}Books</div><div>${ic('school-outline',22)}Learn</div><div class="on">${ic('reader',22)}Read</div><div>${ic('book-outline',22)}Words</div></div>`;
+const sw=(t,h,on,a)=>`<button class="sw" role="switch" aria-checked="${on}" data-a="${a}"><span>${t}<small>${h}</small></span><i></i></button>`;
+const chips=(a,all,on)=>`<div class="chips">${all.map(x=>`<button class="ch${x===on?' on':''}" data-a="${a}" data-v="${x}">${x}</button>`).join('')}</div>`;
+const listenSheet=o=>`<div class="sh"><div class="hh">Listening<button data-a="shut" aria-label="Close">${ic('close',24)}</button></div>
+<div class="lab">German voice</div>
+<button class="vr" data-a="vo" data-v="0"><i class="dot${o.vo?'':' on'}"></i><span>Phone's voice<small>Free, marks each word</small></span></button>
+<button class="vr" data-a="vo" data-v="1"><i class="dot${o.vo?' on':''}"></i><span>Google, Kore<small>Realistic, marks each sentence</small></span></button>
+<div class="lab">Speed</div>${chips('rate',['0.6×','0.8×','1×','1.2×','1.5×'],o.rate+'×')}
+<div class="lab">Pause after each sentence</div>${chips('gap',['None','1s','2s','4s'],o.gap)}
+<div class="lab">With a version beside</div>${chips('ver',['Book only','Then the translation'],o.ver)}
+<div style="margin-top:10px">${sw('Go on to the next chapter','Off stops at the chapter’s end',o.nextc,'nextc')}</div></div>`;
+const wordSheet=o=>{const f=INFO[o.word];return `<div class="sh"><div class="r" style="justify-content:space-between;padding:2px 0 6px"><span class="bdg">${f?f[2]:0}%</span><span class="r" style="gap:16px;color:var(--t2)">${ic('trash-outline',20)}<button data-a="shutw" aria-label="Close ${esc(o.word)}">${ic('close',22)}</button></span></div><div class="r" style="flex-wrap:wrap;margin-bottom:10px"><b style="font-size:21px">${esc(o.word)}</b>${f?`<span class="t2">${f[0]}</span>`:''}<span class="ch" style="height:28px">🇩🇪 German</span></div><p style="font-size:15px;margin-bottom:14px">${f?f[1]:'The meaning shows here, as today.'}</p><div class="r"><button class="ob" data-a="from">${ic('headset-outline',17)}Listen from here</button><span class="fb">${ic('search-outline',16)}Look up</span></div>${o.held?`<p class="t2" style="font-size:13px;margin:12px 0 0">Paused. Close this and the voice goes on.</p>`:''}</div>`};
+
+/* the live phone */
+const S={now:0,on:false,play:false,rate:1,gap:'None',ver:'Book only',nextc:true,vo:0,side:false,hidden:false,sheet:'',word:'',sel:'',held:false,follow:true,say:''};
+const live=$('#live');let run=0,timers=[],voices=[],auto=0;
+const syn=window.speechSynthesis;
+const loadV=()=>{try{voices=syn?syn.getVoices():[]}catch{voices=[]}};loadV();try{syn?.addEventListener('voiceschanged',()=>{loadV();note()})}catch{}
+const voiceOf=l=>voices.find(v=>v.lang.toLowerCase().replace('_','-').startsWith(l));
+function note(){$('#voiceNote').textContent=voiceOf('de')?"The sound is your browser's own German voice, not one of the AI voices below.":"This browser has no German voice, so the marks move without sound. None of this is one of the AI voices below."}
+note();
+const quiet=()=>{run++;timers.forEach(clearTimeout);timers=[];try{syn?.cancel()}catch{}};
+function draw(){const o={...S,now:S.on?S.now:-1};const top=$('.pg',live)?.scrollTop||0,low=$('.low',live)?.scrollTop||0;
+ const main=S.side?`<div class="split"><div class="pg">${page(o)}</div><div class="sbar"><span class="mc"></span><span class="chb"><span>🇬🇧 Chapter 1 · 1/3</span>${ic('chevron-down',14)}</span><span class="pl">${ic('search-outline',16)}</span></div><div class="pg low">${beside(o)}</div></div>`:`<div class="pg">${page(o)}</div>`;
+ live.innerHTML=`<div class="scr">${S.hidden?'':head(S)}${main}<button class="fol" data-a="follow" ${S.on&&!S.follow&&!S.sheet?'':'hidden'}>Back to the voice</button>${S.hidden?`<div class="cor">${S.on?`<button class="cb go" data-a="play" aria-label="${S.play?'Pause':'Play'}">${ic(S.play?'pause':'play',17)}</button>`:''}<span class="cb">${ic('timer-outline',16)}12m</span><button class="cb" data-a="hide" aria-label="Show the menus">${ic('contract-outline',17)}</button></div>`:S.on?bar(S):''}</div>${S.hidden?'':tabs}${S.sheet==='opts'?listenSheet(S):S.sheet==='word'?wordSheet(S):''}`;
+ $('.pg',live).scrollTop=top;if(S.side)$('.low',live).scrollTop=low;
+ live.querySelectorAll('.pg').forEach(p=>['wheel','touchmove'].forEach(e=>p.addEventListener(e,()=>{if(S.on&&S.follow){S.follow=false;const f=$('.fol',live);if(f)f.hidden=false}},{passive:true})));
+ for(const [b,a] of [['mAlone',!S.side&&!S.hidden],['mSide',S.side],['mHide',S.hidden]])$('#'+b).setAttribute('aria-pressed',a)}
+function follow(){if(!S.follow)return;const go=(box,el)=>{if(box&&el)box.scrollTo({top:el.offsetTop-box.offsetTop-24,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+ const p=$('.pg',live);const el=$(`[data-s="${S.now}"]`,p);if(p&&el){const y=el.getBoundingClientRect().top-p.getBoundingClientRect().top+p.scrollTop;p.scrollTo({top:Math.max(0,y-24),behavior:'smooth'})}
+ const l=$('.low',live),v=l&&$(`[data-v="${S.now}"]`,l);if(v){const y=v.getBoundingClientRect().top-l.getBoundingClientRect().top+l.scrollTop;l.scrollTo({top:Math.max(0,y-12),behavior:'smooth'})}}
+const mark=i=>{live.querySelectorAll('.say').forEach(x=>x.classList.remove('say'));if(S.vo)return;const el=[...live.querySelectorAll(`.w[data-k="${S.now}"]`)].find(x=>+x.dataset.i<=i&&i<=+x.dataset.e);el?.classList.add('say')};
+function utter(text,lang,onWord,done){const id=run,v=voiceOf(lang);let ended=false;const end=()=>{if(ended||id!==run)return;ended=true;done()};
+ const words=[...text.matchAll(/\S+/g)];const sim=()=>{let t=0;for(const m of words){const at=t;timers.push(setTimeout(()=>id===run&&onWord(m.index),at));t+=(110+m[0].length*62)/S.rate}timers.push(setTimeout(end,t+150))};
+ if(!syn||!v)return sim();
+ try{const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=S.rate;u.onboundary=e=>id===run&&onWord(e.charIndex);u.onend=end;u.onerror=()=>{if(id===run&&!ended){ended=true;S.play=false;draw()}};syn.speak(u);timers.push(setTimeout(end,6000+text.length*170/S.rate))}catch{sim()}}
+function speak(){quiet();S.on=true;S.play=true;S.sheet='';S.held=false;S.sel='';draw();follow();const id=run,cur=FLAT[S.now];
+ const next=()=>{if(id!==run)return;const wait=S.gap==='None'?120:parseInt(S.gap)*1000;timers.push(setTimeout(()=>{if(id!==run)return;if(S.now<FLAT.length-1){S.now++;speak()}else{S.play=false;draw()}},wait))};
+ utter(cur.t,'de',mark,()=>{if(S.side&&S.ver!=='Book only'){live.querySelectorAll('.say').forEach(x=>x.classList.remove('say'));utter(EN[cur.p][cur.s],'en',()=>{},next)}else next()})}
+const pause=()=>{quiet();S.play=false};
+live.addEventListener('click',e=>{const a=e.target.closest('[data-a]'),w=e.target.closest('.w');
+ if(a){const k=a.dataset.a,v=a.dataset.v;
+  if(k==='listen'){if(S.on){pause();S.on=false;draw()}else{const p=$('.pg',live),t=p.getBoundingClientRect().top;const f=[...p.querySelectorAll('.s')].find(x=>x.getBoundingClientRect().bottom>t+20);S.now=f?+f.dataset.s:0;S.follow=true;speak()}}
+  else if(k==='play'){if(S.play){pause();draw()}else{S.follow=true;speak()}}
+  else if(k==='prev'){const t=Date.now();if(t-auto<900)S.now=Math.max(0,S.now-1);auto=t;S.follow=true;speak()}
+  else if(k==='next'){S.now=Math.min(FLAT.length-1,S.now+1);S.follow=true;speak()}
+  else if(k==='speed'){const r=[.6,.8,1,1.2,1.5];S.rate=r[(r.indexOf(S.rate)+1)%r.length];S.play?speak():draw()}
+  else if(k==='opts'){pause();S.sheet='opts';draw()}
+  else if(k==='shut'){S.sheet='';speak()}
+  else if(k==='stop'){pause();S.on=false;draw()}
+  else if(k==='follow'){S.follow=true;draw();follow()}
+  else if(k==='hide'){S.hidden=!S.hidden;S.side=S.side&&!S.hidden?S.side:S.side;draw();if(S.on)follow()}
+  else if(k==='rate'){S.rate=parseFloat(v);draw()}
+  else if(k==='gap'){S.gap=v;draw()}
+  else if(k==='ver'){S.ver=v;draw()}
+  else if(k==='vo'){S.vo=+v;S.voice=S.vo?'Google, Kore':'';draw()}
+  else if(k==='nextc'){S.nextc=!S.nextc;draw()}
+  else if(k==='shutw'){S.sheet='';S.sel='';if(S.held)speak();else draw()}
+  else if(k==='from'){S.now=+S.sel.split(':')[0];S.follow=true;speak()}
+  return}
+ if(w&&w.dataset.w){const was=S.play;if(was)pause();S.held=was||(S.held&&S.sheet==='word');S.word=w.dataset.w;S.sel=w.dataset.k+':'+w.dataset.i;S.sheet='word';draw()}});
+$('#mAlone').onclick=()=>{S.side=false;S.hidden=false;draw();if(S.on)follow()};
+$('#mSide').onclick=()=>{S.side=true;S.hidden=false;draw();if(S.on)follow()};
+$('#mHide').onclick=()=>{S.hidden=true;S.side=false;if(!S.on)S.on=true;draw();follow()};
+addEventListener('pagehide',quiet);
+S.on=true;S.now=1;draw();mark(FLAT[1].t.indexOf('Rücken'));
+
+/* stills */
+const still=(t,c,h)=>`<figure><figcaption><b>${t}</b>${c}</figcaption><div class="ph" inert>${h}</div></figure>`;
+const o1={now:3,on:true,play:true,rate:1,side:true,say:'3:'+FLAT[3].t.indexOf('geschehen')};
+const o2={now:4,rate:1,gap:'1s',ver:'Then the translation',nextc:true,vo:1,on:true};
+$('#stills').innerHTML=still('Side by side','The matching sentence lights up in the version. The voice can also read the translation after each sentence.',`<div class="scr">${head(o1)}<div class="split"><div class="pg">${page(o1)}</div><div class="sbar"><span class="mc"></span><span class="chb"><span>🇬🇧 Chapter 1 · 1/3</span>${ic('chevron-down',14)}</span><span class="pl">${ic('search-outline',16)}</span></div><div class="pg low">${beside(o1)}</div></div>${bar(o1)}</div>${tabs}`)
++still('The player’s settings','What you change while listening: voice, speed, pauses, the translation and the chapter’s end.',`<div class="scr">${head({on:true})}<div class="pg">${page({now:4})}</div></div>${listenSheet(o2)}`)
++still('Settings, Books tab','What you set once: a voice for each language, your Google key, and the space the sound takes.',`<div class="scr" style="overflow:hidden"><div class="r" style="padding-bottom:12px">${ic('chevron-back',22)}<b style="font-size:20px">Settings</b></div><div class="chips"><span class="ch">General</span><span class="ch">Learning</span><span class="ch on">Books</span><span class="ch">Anki</span><span class="ch">Data</span></div>
+<div class="lab" style="margin-top:22px">Listening</div>
+<div class="vr"><span>🇩🇪 German<small>Google, Kore</small></span>${ic('volume-medium-outline',20)}${ic('chevron-forward',16)}</div>
+<div class="vr"><span>🇫🇷 French<small>Google, Charon</small></span>${ic('volume-medium-outline',20)}${ic('chevron-forward',16)}</div>
+<div class="vr"><span>🇬🇧 English<small>Phone's voice</small></span>${ic('volume-medium-outline',20)}${ic('chevron-forward',16)}</div>
+<div class="lab">Google key</div><div class="key">${ic('key-outline',18)}Saved on this device only</div>
+<div style="font-size:14px;margin-top:16px" class="r"><span style="flex:1">312,000 of 1,000,000 characters</span><span class="t2">December</span></div><div class="mt"><i style="width:31%"></i></div>
+${sw('Stop at the free limit','Then the phone’s voice takes over',true,'')}
+<div class="lab">Saved sound</div><div class="r" style="font-size:15px"><span style="flex:1">96 MB, 14 chapters</span><span class="ob" style="flex:none;min-height:40px;padding:0 16px">Clear</span></div>
+${sw('Clear a chapter once it’s finished','Hearing it again uses characters again',true,'')}</div>`);
+
+/* web */
+const o3={now:1,on:true,play:false,rate:1,voice:'Google, Kore',sel:'1:'+FLAT[1].t.indexOf('Bauch')};
+$('#web').innerHTML=`<div class="sd"><div class="lo">${ic('musical-notes',24)}Lyricsionary</div><div class="n">${ic('library-outline')}Books</div><div class="n">${ic('school-outline')}Learn</div><div class="n on">${ic('reader')}Read</div><div class="n">${ic('book-outline')}Words</div></div><div class="mn">${head(o3)}<div class="cols"><div class="pg" style="overflow:hidden">${page(o3)}</div></div>${bar(o3)}</div><div class="wd"><div class="r" style="justify-content:space-between;margin-bottom:12px"><span class="bdg">50%</span>${ic('close',22)}</div><b style="font-size:26px">Bauch</b><p class="t2" style="margin:2px 0 14px">/baʊ̯x/ · 🇩🇪 German</p><div class="chips" style="margin-bottom:16px"><span class="ch on">Word</span><span class="ch">Meanings</span><span class="ch">Skills</span></div><p style="font-size:15px">belly, stomach</p><div class="r" style="margin-top:18px"><span class="ob">${ic('headset-outline',17)}Listen from here</span></div><p class="t2" style="font-size:13px;margin-top:12px">Paused. Close this, or press Play, and the voice goes on.</p></div>`;
+$('#web').inert=true;
+const wb=$('#wb'),fit=()=>{const k=Math.min(1,wb.clientWidth/1180);$('#web').style.transform=`scale(${k})`;wb.style.height=700*k+'px'};fit();new ResizeObserver(fit).observe(wb);
+
+$('#beh').innerHTML=[
+['A chapter ends','It waits two seconds, opens the next chapter, says its title and goes on. You can have it stop instead.'],
+['Only part of the chapter is on the page yet','It reads from the book’s text, not from what is drawn, so it never stops halfway. The page draws the next lines as it gets there.'],
+['The menus are hidden','The player shrinks to one Play and Pause button in the corner, beside the timer.'],
+['The phone’s screen is off','With the phone’s voice, the screen stays on while it reads. With Google’s, it plays on with the screen off and shows on the lock screen.'],
+['The version beside is blurred','The matching sentence clears as the voice reaches it.'],
+['A word’s own recording plays','The voice is already paused by the tap, so the two never talk over each other.'],
+['Two languages in one book','It follows the book’s language. A footnote is skipped, and its mark isn’t read out.'],
+['The phone has no voice for the language','The headset opens the voice settings, with what to install or the Google voice.'],
+['You come back later','It starts from the sentence it stopped at if that’s on screen. Listening counts in the reading timer.'],
+['The internet drops','Sentences already saved keep playing. Then the phone’s voice takes over, and the player says so.']
+].map(([a,b])=>`<tr><td><b>${a}</b></td><td data-l="">${b}</td></tr>`).join('').replaceAll(' data-l=""','');
+const L=['Voice','Sound','One novel','Languages','Marks each word','Without internet'];
+$('#vo').innerHTML=[
+[1,'Google Chirp 3 HD','My pick for the AI voice','1062','$0','First two each month, then $15','53 languages and accents','No, by sentence','Once saved'],
+[0,'Phone or browser voice','Already in the app, my pick to start','Not scored','$0','','Whatever the phone has','Yes, with most voices','Yes'],
+[0,'Fish Audio S3 Pro','Best sound that also times words','1344','About $8','','68','Yes','Once saved'],
+[0,'Mistral Voxtral 3.1','Best sound for the price','1348','$6.50','','39','No','Once saved'],
+[0,'ElevenLabs v4','','1342','$40','','More than 90','Yes','Once saved'],
+[0,'Gemini 3.8 Flash TTS','Google’s newer voice, in preview','1288','About $8','About $16 from Jan 1','More than 130','No','Once saved'],
+[0,'Azure Neural','','1033','$0','First one each month, then $7.50','Not counted','Yes','Once saved'],
+[0,'Supertonic 3','Runs on the phone','Not scored','$0','','31','No','Yes, after a 398 MB download. Its makers stopped work on it in September'],
+[0,'Kokoro','Runs on the phone','1060','$0','','8, without German','Not checked','Yes, after a download']
+].map(([b,n,s,sc,p,pn,l,w,f])=>`<tr class="${b?'best':''}"><td><b>${n}</b>${s?`<small>${s}</small>`:''}</td><td data-l="${L[1]}"><span class="${sc>0?'num':''}">${sc}</span></td><td data-l="${L[2]}"><span><span class="num">${p}</span>${pn?`<small>${pn}</small>`:''}</span></td><td data-l="${L[3]}">${l}</td><td data-l="${L[4]}">${w}</td><td data-l="${L[5]}">${f}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

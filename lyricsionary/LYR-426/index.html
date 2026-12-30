@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="mockup-date" content="2026-12-26T23:42:00+07:00"><meta name="mockup-tag" content="Word Details">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LYR-426: Collapse the context card</title>
+<meta name="claude:search" content="A tappable mockup of a dark Word Details panel with a button that collapses the context card. Switch between collapsing the whole card and collapsing only the sentence details, or put the button in the bottom right corner. All sample text is made up.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0F0F1A;color:#fff;font:15px/1.35 "Google Sans",Roboto,system-ui,sans-serif;padding:16px 12px 40px}
+main{max-width:400px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+button:focus-visible{outline:2px solid #A29BFE;outline-offset:2px}
+.seg{display:flex;background:#1A1A2E;border:1px solid #2D2D44;border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;text-align:center;padding:8px;border-radius:9px;font-size:13px;color:#A0A0B8}
+.seg button[aria-pressed=true]{background:#6C5CE7;color:#fff}
+.hint{font-size:12px;color:#A0A0B8}
+h1{font-size:24px;text-align:center}
+.card{background:#1A1A2E;border:1px solid #2D2D44;border-radius:14px;overflow:hidden}
+.head{display:flex;align-items:center;gap:8px;background:#25253D;padding:8px 12px}
+.src{display:flex;align-items:center;gap:8px;flex:1;min-width:0;font-size:13px;font-weight:600}
+.src span{color:#A0A0B8;font-weight:400}
+.ic{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.head .hb{display:flex;padding:4px;margin:-4px;color:#6C6C80;border-radius:6px}
+.head .hb.col{color:#A29BFE;margin:-4px 2px}
+.head .hb .ic{width:18px;height:18px}
+.body{padding:12px;display:flex;flex-direction:column;gap:8px}
+.sent{font-size:17px}.sent b{font-weight:600;color:#FDCB6E}
+.tr{font-size:13px;color:#A0A0B8;font-style:italic;margin-top:4px}.tr b{color:#FDCB6E;font-weight:400}
+.from{display:flex;align-items:center;gap:5px;font-size:12px;color:#6C6C80;margin-top:6px}.from .ic{color:#A29BFE;width:13px;height:13px}
+.chap{font-size:12px;color:#6C6C80;margin-top:6px}
+.field{display:flex;height:44px;background:#0F0F1A;border:1px solid #2D2D44;border-radius:10px;align-items:center}
+.field i{width:44px;text-align:center;font-style:normal;font-size:22px;border-right:1px solid #2D2D44;line-height:42px}
+.field p{padding:0 12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12px;color:#A0A0B8;background:#0F0F1A;border:1px solid #2D2D44;border-radius:8px;padding:3px 8px}
+.chip.un{border:1px dashed #6C5CE7}
+.label{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#6C6C80}
+.sug{align-self:flex-start;background:#0F0F1A;border:1px solid #2D2D44;border-radius:12px;padding:8px 12px;font-size:14px}.sug em{color:#6C6C80;font-size:12px}
+.links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;color:#A29BFE;font-size:14px;font-weight:500}
+.links span{display:flex;align-items:center;gap:4px;padding:6px 0}.links .ic{width:16px;height:16px}
+.fold{display:flex;flex-direction:column;gap:8px;width:100%;cursor:pointer}
+.sum{display:flex;align-items:center;gap:8px;margin-top:2px}.sum .m{flex:1}.sum small{color:#6C6C80;font-size:12px}.sum .ic{color:#6C6C80;width:16px;height:16px}
+.body{position:relative}
+.body .br{position:absolute;right:8px;bottom:8px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:#25253D;border-radius:50%;color:#A29BFE}.br .ic{width:18px;height:18px}
+.body:has(>.br) .links{padding:0 32px}.body:has(>.br) .fold .sum{padding-right:36px;min-height:30px}.gap{display:none}
+</style>
+</head>
+<body>
+<main>
+<div class="seg" role="group" aria-label="What the button collapses">
+<button data-v="a" aria-pressed="false">A · Whole card</button>
+<button data-v="b" aria-pressed="false">B · Sentence details</button>
+<button data-v="c" aria-pressed="true">C · Bottom right</button>
+</div>
+<p class="hint" id="hint"></p>
+<h1>allumons</h1>
+<div class="card" id="card"></div>
+<p class="hint">Tap the arrow to collapse and expand. Tapping the book title still opens the sentence.</p>
+<p class="hint" id="note" role="status"></p>
+</main>
+<script>
+const svg=p=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const I={book:'<path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>',right:'<path d="m9 6 6 6-6 6"/>',up:'<path d="m6 15 6-6 6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',swap:'<path d="M4 8h16l-4-4M20 16H4l4 4"/>',g:'<path d="M20 12h-8M20 12a8 8 0 1 1-2.5-5.8"/>'};
+let mode='c',open=true;
+const hints={a:'The card folds to the sentence, its translation and one line with the meaning. This is the same folded look a word with several contexts already uses.',b:'Only the translation, the "From" line and the chapter hide. The meaning field and everything below stay.',c:'Same collapsing as A, with the arrow in the bottom right corner of the card instead of next to ✕.'};
+function render(){
+ const folded=mode!=='b'&&!open, slim=mode==='b'&&!open;
+ const sent='<p class="sent">Nous <b>allumons</b> les lanternes quand le soir tombe sur le port.</p>';
+ const tr='<p class="tr"><b>We light</b> the lanterns when evening falls over the harbour.</p>';
+ const toggle=`<button class="hb col${mode==='c'?' br':''}" id="col" aria-expanded="${open}" aria-label="${open?'Collapse context':'Expand context'}">${svg(open?I.up:I.down)}</button>`;
+ const head=`<div class="head"><button class="src" id="src">${svg(I.book)}<div style="flex:1">The Quiet Harbour <span>· A. Martin</span></div>${svg(I.right)}</button>
+ ${mode==='c'?'':toggle}
+ <button class="hb" aria-label="Remove context">${svg(I.x)}</button></div>`;
+ let body;
+ if(folded) body=`<div class="body"><div class="fold" id="fold" role="button" tabindex="0" aria-label="Edit context">${sent}${tr}<div class="sum"><span style="font-size:18px">🏮</span><span class="m">we light</span><small>verb</small>${mode==='c'?'<span class="gap"></span>':svg(I.down)}</div></div>${mode==='c'?toggle:''}</div>`;
+ else body=`<div class="body"><div>${sent}${slim?'':tr+`<p class="from">${svg(I.book)}From The Quiet Harbour, matched</p><p class="chap">1 - Les lumières du port</p>`}</div>
+ <div class="field"><i>🏮</i><p>we light</p></div>
+ <div class="chips"><span class="chip">verb ▾</span><span class="chip">👁 above</span><span class="chip un">+ IPA</span></div>
+ <p class="label">Wiktionary</p><div class="sug"><em>verb</em> to light, to switch on</div>
+ <div class="links"><span>${svg(I.g)}Explain in Google</span><span>${svg(I.swap)}Pick sentence</span></div>${mode==='c'?toggle:''}</div>`;
+ card.innerHTML=head+body;
+ card.style.borderColor=folded?'#2D2D44':'#6C5CE7';
+ hint.textContent=hints[mode];
+ document.getElementById('col').onclick=()=>{open=!open;note.textContent='';render();document.getElementById('col').focus()};
+ src.onclick=()=>note.textContent='In the app this opens the reader at this sentence.';
+ const f=document.getElementById('fold');
+ if(f){f.onclick=()=>{open=true;render()};f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f.onclick()}}}
+}
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{mode=b.dataset.v;open=true;note.textContent='';document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+render();
+</script>
+</body>
+</html>

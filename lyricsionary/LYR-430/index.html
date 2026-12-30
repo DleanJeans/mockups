@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="mockup-date" content="2026-12-27T00:12:00+07:00"><meta name="mockup-tag" content="Review quiz">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LYR-430: 100% celebrations</title>
+<meta name="claude:search" content="Playable mockup of the Lyricsionary review screen with an animation for each skill that reaches 100%: a book for Meaning, an ear for Listening, a pencil for Writing and a microphone for Speaking, plus a bigger one when the whole word reaches 100%. Buttons play each case, and a switch compares the whole-word celebration in place with a full-screen one. Dark purple app look.">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0F0F1A;--sf:#1A1A2E;--sl:#25253D;--bd:#2D2D44;--tx:#fff;--t2:#A0A0B8;--tm:#6C6C80;--pr:#6C5CE7;--pl:#A29BFE;--ok:#00B894}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#07070e;color:var(--tx);font:16px/1.45 "Google Sans",GoogleSans,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--pl);outline-offset:2px}
+main{max-width:980px;margin:0 auto;padding:10px 8px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;justify-items:center}
+h1{font-size:20px;line-height:1.15;margin:2px 4px 0}
+.ctl{width:100%;max-width:392px;display:grid;gap:6px}
+.row{display:flex;gap:6px}
+.row button{flex:1 1 0;min-height:44px;border-radius:12px;border:1px solid var(--bd);background:var(--sf);color:var(--t2);font-size:13px;font-weight:600;line-height:1.15;padding:3px 4px;display:flex;align-items:center;justify-content:center;gap:5px}
+.row.sk button{flex-direction:column;gap:2px;font-size:12px}
+.row button[aria-pressed=true]{background:var(--pr);border-color:var(--pr);color:#fff}
+.row svg{width:16px;height:16px;flex:none}
+.sw{border:1px solid var(--bd);border-radius:22px;padding:2px;background:var(--sf);gap:0}
+.row.sw button{border:0;background:none;border-radius:20px;min-height:40px}
+.row.sw button[aria-pressed=true]{background:var(--pr)}
+.lab{font-size:13px;color:var(--t2);margin:4px 4px -2px}
+.ph{position:relative;width:100%;max-width:392px;height:560px;background:var(--bg);border:1px solid var(--bd);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;padding:14px 12px 12px;gap:10px;user-select:none;-webkit-user-select:none}
+.hd{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;white-space:nowrap}
+.hd small{font-size:12px;font-weight:500;color:var(--t2)}.hd small+small{color:#FF6B6B;font-weight:700}
+.hd svg{width:20px;height:20px;margin-left:auto;color:var(--t2)}
+.prog{display:flex;gap:3px}.prog i{flex:1;height:4px;border-radius:2px;background:var(--sl)}.prog i.on{background:var(--ok)}
+.quiz{flex:1;display:flex;flex-direction:column;gap:10px}
+.lang{align-self:center;font-size:13px;color:var(--t2);background:var(--sf);border-radius:12px;padding:3px 12px}
+.card{position:relative;background:#1F3040;border:1px solid rgba(0,184,148,.55);border-radius:14px;padding:12px;display:grid;gap:6px}
+.ct{display:flex;align-items:center;gap:8px;min-height:26px}
+.chip{position:relative;border-radius:8px;padding:3px 7px;font-size:11px;font-weight:700;letter-spacing:.3px;color:var(--bg);line-height:1.3}
+.ver{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--ok);background:rgba(0,184,148,.16);border-radius:8px;padding:2px 9px 2px 6px}
+.ver svg{width:14px;height:14px}.ct>svg{width:20px;height:20px;margin-left:auto;color:var(--pl)}
+.wd{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:10px}
+.wd b{font-size:24px;line-height:1.25}.wd b span{display:inline-block}
+.wd i{font-style:normal;font-size:15px;color:var(--t2)}
+.mn{font-size:15px}
+.fx2{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--t2)}
+.fx2 span{border:1px solid var(--bd);border-radius:8px;padding:2px 8px}
+.fx2 button{font-size:13px;color:var(--pl);font-weight:600;min-height:28px;padding:0 4px}
+.line{background:var(--sf);border-radius:12px;padding:12px;font-size:17px}
+.line b{color:var(--ok)}.line small{display:block;color:var(--t2);font-size:13px;font-style:italic;margin-top:3px}
+.act{display:flex;gap:10px}
+.act button{min-height:44px;border-radius:12px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}
+.act .lu{border:1px solid var(--pr);color:var(--pl);padding:0 16px}.act .lu svg{width:16px;height:16px}
+.act .nx{flex:1;background:var(--pr)}
+.strip{position:relative;background:var(--sf);border-radius:12px;padding:10px 12px}
+.sb{display:flex;flex-wrap:wrap;gap:8px 14px}
+.cell{flex:1 1 44%;display:flex;align-items:center;gap:6px;height:16px}
+.ico{position:relative;width:16px;height:16px;flex:none;color:var(--tm)}
+.ico svg{position:absolute;inset:0;width:100%;height:100%}.ico .f{color:var(--ok);opacity:0}
+.ico.act1{color:var(--pl)}.ico.full .f{opacity:1}.ico.full .o{opacity:0}
+.steps{flex:1;display:flex;gap:2px}
+.step{position:relative;flex:1;height:6px;border-radius:3px;background:var(--sl);overflow:hidden}
+.step i{position:absolute;inset:0 auto 0 0;background:rgba(0,184,148,.45)}.step u{position:absolute;inset:0 auto 0 0;background:var(--ok)}
+.val{font-size:12px;color:var(--t2);min-width:22px;text-align:right;font-variant-numeric:tabular-nums}
+.val.full{color:var(--ok);font-weight:700}
+.sc{flex-basis:100%;display:flex;align-items:center;gap:8px;border-top:1px solid var(--bd);padding-top:8px;font-size:12px;color:var(--t2)}
+.sc svg{width:16px;height:16px}
+.grad{position:relative;flex:1;height:6px;border-radius:3px;overflow:hidden;background:linear-gradient(90deg,#FF6B6B 0,#FDCB6E 25%,#A3E635 50%,#00B894 100%)}
+.grad i{position:absolute;inset:0 0 0 auto;background:var(--sl)}
+.gain{min-width:44px;text-align:center;font-weight:700;background:rgba(160,160,184,.12);border-radius:8px;padding:2px 6px}
+svg path:not([fill]),svg rect:not([fill]){fill:currentColor}
+.fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fx>*,.unit>*{position:absolute}
+.big svg{display:block;width:100%;height:100%}
+.ring{border-radius:50%;border:2px solid}
+.txt{font-weight:700;white-space:nowrap;display:flex;line-height:1}
+.txt span{display:inline-block;white-space:pre}
+.cap{font-size:12px;font-weight:600;color:var(--t2);text-align:center;white-space:nowrap}
+.bub{border-radius:12px;color:#25180a;font-weight:700;padding:0 12px;height:32px;display:flex;align-items:center;white-space:nowrap}
+.bub::before{content:"";position:absolute;left:-4px;top:11px;width:10px;height:10px;transform:rotate(45deg);background:inherit;border-radius:2px}
+.over{inset:0;background:rgba(15,15,26,.97);pointer-events:auto;display:block;width:100%;height:100%;text-align:center}
+.over>*{position:absolute}
+.q{width:200px;height:200px;border-radius:50%;border:11px solid transparent}
+.note{width:100%;max-width:392px;color:var(--t2);font-size:14px;margin:0;padding:0 6px;min-height:40px}
+.rules{width:100%;max-width:392px}
+.rules h2{font-size:17px;margin:14px 4px 6px}
+.rules dl{margin:0;display:grid;gap:8px}
+.rules dl div{background:var(--sf);border-radius:12px;padding:10px 12px}
+.rules dt{font-weight:600;font-size:15px}.rules dd{margin:2px 0 0;color:var(--t2);font-size:14px}
+.rules p{color:var(--t2);font-size:14px;margin:10px 4px}
+@media(min-width:840px){
+ main{grid-template-columns:392px 392px;justify-content:center;column-gap:48px;align-items:start;padding-top:28px}
+ .ph{grid-column:1;grid-row:1/9;height:640px;position:sticky;top:28px}.ctl,.note,.rules{grid-column:2}h1{font-size:26px}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="ctl">
+<h1>100% celebrations</h1>
+<div class="row sk" id="sk" role="group" aria-label="One skill reaches 100%"></div>
+<div class="row" id="mix" role="group" aria-label="More than one at once"></div>
+</div>
+<div class="ph" id="ph"></div>
+<p class="note" id="note" aria-live="polite"></p>
+<div class="ctl">
+<p class="lab">Whole word</p>
+<div class="row sw" id="word" role="group" aria-label="Whole word design"><button data-v="a" aria-pressed="true">A: In place (my pick)</button><button data-v="b" aria-pressed="false">B: Full screen</button></div>
+<div class="row"><button id="slow" aria-pressed="false">Slow motion</button><button id="calm" aria-pressed="false">Reduced motion</button></div>
+</div>
+<section class="rules">
+<h2>How it behaves</h2>
+<dl>
+<div><dt>Next never waits</dt><dd>Next works from the first moment and ends the animation. Nothing moves the buttons or catches a tap. Only B covers the screen, and it closes on a tap or after 2.5 seconds.</dd></div>
+<div><dt>Several at once</dt><dd>Skills that fill on the same answer share the panel side by side. If that also makes the word 100%, the skills go first and flow into the word.</dd></div>
+<div><dt>What sets it off</dt><dd>Any answer that takes a skill to 100%: a quiz, a quick answer that skips ahead, or saying the word afterwards.</dd></div>
+<div><dt>Set by hand</dt><dd>No celebration. Setting a skill, marking a word 100% or changing many words at once stays as quick as now.</dd></div>
+<div><dt>Dropping and climbing back</dt><dd>A skill celebrates again. The whole word doesn’t when it only recovers from a missed refresh quiz, and passing a refresh isn’t a new 100%.</dd></div>
+<div><dt>Saying it after the answer</dt><dd>The skills panel is tucked away then, so Speaking plays on the green “Said it” row instead.</dd></div>
+<div><dt>Other words in the line</dt><dd>If one reaches 100% Meaning from your answer, its book icon fills in green, with no animation.</dd></div>
+<div><dt>Don’t count</dt><dd>Ends the animation and puts the bars back.</dd></div>
+<div><dt>Reduced motion</dt><dd>With the phone’s “Remove animations” on, icons and the score only change color.</dd></div>
+<div><dt>What stays after</dt><dd>A full skill keeps a solid green icon in the panel, so you can see at a glance which are done.</dd></div>
+</dl>
+<p>Sample words and scores. No sound of its own, since the word’s recording plays at that moment.</p>
+</section>
+</main>
+<script>
+{
+const I={"book":"<path d=\"M202.24 74C166.11 56.75 115.61 48.3 48 48a31.36 31.36 0 00-17.92 5.33A32 32 0 0016 79.9V366c0 19.34 13.76 33.93 32 33.93 71.07 0 142.36 6.64 185.06 47a4.11 4.11 0 006.94-3V106.82a15.89 15.89 0 00-5.46-12A143 143 0 00202.24 74zM481.92 53.3A31.33 31.33 0 00464 48c-67.61.3-118.11 8.71-154.24 26a143.31 143.31 0 00-32.31 20.78 15.93 15.93 0 00-5.45 12v337.13a3.93 3.93 0 006.68 2.81c25.67-25.5 70.72-46.82 185.36-46.81a32 32 0 0032-32v-288a32 32 0 00-14.12-26.61z\"/>","book-outline":"<path d=\"M256 160c16-63.16 76.43-95.41 208-96a15.94 15.94 0 0116 16v288a16 16 0 01-16 16c-128 0-177.45 25.81-208 64-30.37-38-80-64-208-64-9.88 0-16-8.05-16-17.93V80a15.94 15.94 0 0116-16c131.57.59 192 32.84 208 96zM256 160v288\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/>","ear":"<path d=\"M256 16C159 16 80 95 80 192v206.57a97.59 97.59 0 0028 68.49A94.51 94.51 0 00176 496c36.86 0 67.18-15.62 90.12-46.42 4.48-6 9.55-14.74 15.42-24.85 15.32-26.37 36.29-62.47 63.17-80.74 25.77-17.51 47.23-39.54 62-63.72C423.51 252.94 432 223.24 432 192c0-97-78.95-176-176-176zm96 184a16 16 0 01-16-16c0-39.7-35.89-72-80-72s-80 32.3-80 72v30.42c27.19-7.84 58.4-6.72 64.28-6.42a48 48 0 0138.6 75.9c-.3.41-.61.81-.95 1.2-16.55 19-36 45.48-38.46 55a16 16 0 01-30.94-8.14c5.51-20.94 36.93-58.2 44.66-67.15A16 16 0 00239.82 240h-.88c-16.6-.89-45.89.8-62.94 8.31V304a16 16 0 01-32 0V184c0-57.35 50.24-104 112-104s112 46.65 112 104a16 16 0 01-16 16z\"/>","ear-outline":"<path d=\"M335.72 330.76C381.73 299.5 416 251.34 416 192a160 160 0 00-320 0v206.57c0 44.26 35.74 81.43 80 81.43h0c44.26 0 66.83-25.94 77.29-40 14.77-19.81 41.71-81.56 82.43-109.24z\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path d=\"M160 304V184c0-48.4 43.2-88 96-88h0c52.8 0 96 39.6 96 88\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path d=\"M160 239c25-18 79.82-15 79.82-15 26 0 41.17 29.42 26 50.6 0 0-36.86 42.4-41.86 61.4\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/>","pencil":"<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"44\" d=\"M358.62 129.28L86.49 402.08 70 442l39.92-16.49 272.8-272.13-24.1-24.1zM413.07 74.84l-11.79 11.78 24.1 24.1 11.79-11.79a16.51 16.51 0 000-23.34l-.75-.75a16.51 16.51 0 00-23.35 0z\"/>","pencil-outline":"<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M364.13 125.25L87 403l-23 45 44.99-23 277.76-277.13-22.62-22.62zM420.69 68.69l-22.62 22.62 22.62 22.63 22.62-22.63a16 16 0 000-22.62h0a16 16 0 00-22.62 0z\"/>","mic":"<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M192 448h128M384 208v32c0 70.4-57.6 128-128 128h0c-70.4 0-128-57.6-128-128v-32M256 368v80\"/><path d=\"M256 320a78.83 78.83 0 01-56.55-24.1A80.89 80.89 0 01176 239V128a79.69 79.69 0 0180-80c44.86 0 80 35.14 80 80v111c0 44.66-35.89 81-80 81z\"/>","mic-outline":"<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M192 448h128M384 208v32c0 70.4-57.6 128-128 128h0c-70.4 0-128-57.6-128-128v-32M256 368v80\"/><path d=\"M256 64a63.68 63.68 0 00-64 64v111c0 35.2 29 65 64 65s64-29 64-65V128c0-36-28-64-64-64z\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/>","stats-chart-outline":"<rect x=\"64\" y=\"320\" width=\"48\" height=\"160\" rx=\"8\" ry=\"8\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><rect x=\"288\" y=\"224\" width=\"48\" height=\"256\" rx=\"8\" ry=\"8\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><rect x=\"400\" y=\"112\" width=\"48\" height=\"368\" rx=\"8\" ry=\"8\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><rect x=\"176\" y=\"32\" width=\"48\" height=\"448\" rx=\"8\" ry=\"8\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/>","checkmark":"<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M416 128L192 384l-96-96\"/>","volume-medium-outline":"<path d=\"M157.65 192H88a8 8 0 00-8 8v112a8 8 0 008 8h69.65a16 16 0 0110.14 3.63l91.47 75a8 8 0 0012.74-6.46V119.83a8 8 0 00-12.74-6.44l-91.47 75a16 16 0 01-10.14 3.61zM352 320c9.74-19.41 16-40.81 16-64 0-23.51-6-44.4-16-64M400 368c19.48-34 32-64 32-112s-12-77.7-32-112\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/>","search":"<path d=\"M456.69 421.39L362.6 327.3a173.81 173.81 0 0034.84-104.58C397.44 126.38 319.06 48 222.72 48S48 126.38 48 222.72s78.38 174.72 174.72 174.72A173.81 173.81 0 00327.3 362.6l94.09 94.09a25 25 0 0035.3-35.3zM97.92 222.72a124.8 124.8 0 11124.8 124.8 124.95 124.95 0 01-124.8-124.8z\"/>","close":"<path d=\"M289.94 256l95-95A24 24 0 00351 127l-95 95-95-95a24 24 0 00-34 34l95 95-95 95a24 24 0 1034 34l95-95 95 95a24 24 0 0034-34z\"/>"};
+const svg=(n,c='')=>`<svg class="${c}" viewBox="0 0 512 512" aria-hidden="true">${I[n]}</svg>`;
+const K=['meaning','listening','writing','speaking'];
+const S={
+ meaning:{n:'Meaning',i:'book',c:'#A29BFE'},listening:{n:'Listening',i:'ear',c:'#00CEC9'},
+ writing:{n:'Writing',i:'pencil',c:'#FDCB6E'},speaking:{n:'Speaking',i:'mic',c:'#FF9F43'}};
+const cases=[
+ {id:'meaning',t:'Meaning from IPA',w:'aube',ipa:'/ob/',m:'dawn',f:'🇫🇷 French',l:['On marche jusqu’à l’','aube','.'],tr:'We walk until dawn.',b:[75,50,25,25],up:['meaning'],
+  say:'The book opens and the meaning comes out of it.'},
+ {id:'listening',t:'Hear the word',w:'chuva',ipa:'/ˈʃu.vɐ/',m:'rain',f:'🇵🇹 Portuguese',l:['A ','chuva',' cai no telhado.'],tr:'The rain falls on the roof.',b:[100,75,50,25],up:['listening'],
+  say:'The sound wave runs into the ear.'},
+ {id:'writing',t:'Type in the blank',w:'lumière',ipa:'/ly.mjɛʁ/',m:'light',f:'🇫🇷 French',l:['Je garde une ','lumière',' allumée.'],tr:'I keep a light on.',b:[100,50,75,50],up:['writing'],
+  say:'The pencil writes the word and underlines it.'},
+ {id:'speaking',t:'Say the word',w:'corazón',ipa:'/ko.ɾaˈson/',m:'heart',f:'🇪🇸 Spanish',l:['Mi ','corazón',' late despacio.'],tr:'My heart beats slowly.',b:[100,50,50,75],up:['speaking'],
+  say:'The mic says the word out loud.'},
+ {id:'two',label:'Two skills',t:'Hear the word',w:'Herbst',ipa:'/hɛʁpst/',m:'autumn',f:'🇩🇪 German',l:['Im ','Herbst',' fallen die Blätter.'],tr:'In autumn the leaves fall.',b:[100,75,75,50],up:['listening','writing'],
+  say:'Two skills filled by one answer play side by side.'},
+ {id:'word',label:'Whole word',t:'Say the word',w:'estrela',ipa:'/ɨʃˈtɾe.lɐ/',m:'star',f:'🇵🇹 Portuguese',l:['Uma ','estrela',' brilha no mar.'],tr:'A star shines on the sea.',b:[100,100,100,75],up:['speaking'],
+  say:'The last skill plays first, then all four go into the word.'},
+ {id:'all',label:'Two skills + word',t:'Hear the word',w:'matin',ipa:'/ma.tɛ̃/',m:'morning',f:'🇫🇷 French',l:['Chaque ','matin',', je cours.'],tr:'Every morning, I run.',b:[100,75,75,100],up:['listening','writing'],
+  say:'Two last skills on one answer, then the whole word.'}];
+const $=id=>document.getElementById(id),ph=$('ph');
+const score=v=>Math.round(v.reduce((a,b)=>a+b)/4);
+const color=s=>s>=100?'#00B894':s>=50?'#A3E635':s>=25?'#FDCB6E':'#FF6B6B';
+let cur=0,design='a',rate=1,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,run=0,live=[],T0=1050;
+
+$('sk').innerHTML=cases.slice(0,4).map((c,i)=>`<button data-i="${i}">${svg(S[c.id].i+'-outline')}${S[c.id].n}</button>`).join('');
+$('mix').innerHTML=cases.slice(4).map((c,i)=>`<button data-i="${i+4}">${c.label}</button>`).join('');
+
+/* ---- the review screen, before or after the answer's points ---- */
+function render(c,after,off){
+ const b=c.b,a=K.map((k,i)=>c.up.includes(k)?100:b[i]),v=after?a:b,s0=score(b),s1=score(a),s=after?s1:s0;
+ const chip=s1>=100||off?s:s1;
+ ph.innerHTML=`<div class="hd">Review ${cur+4} of 12<small>${c.t}</small><small>Hard</small>${svg('close')}</div>
+<div class="prog">${Array.from({length:12},(_,i)=>`<i class="${i<cur+4?'on':''}"></i>`).join('')}</div>
+<div class="quiz"><span class="lang">${c.f}</span>
+<div class="card"><div class="ct"><span class="chip" style="background:${color(chip)}">${chip}%</span><span class="ver">${svg('checkmark')}Correct</span>${svg('volume-medium-outline')}</div>
+<div class="wd"><b>${[...c.w].map(x=>`<span>${x}</span>`).join('')}</b><i>${c.ipa}</i></div><div class="mn">${c.m}</div>
+<div class="fx2"><span>2 songs · Top #${340+cur*57}</span>${off?'Not counted':'<button data-off>Don’t count</button>'}</div></div>
+<div class="line">${c.l[0]}<b>${c.l[1]}</b>${c.l[2]}<small>${c.tr}</small></div></div>
+<div class="act"><button class="lu" tabindex="-1">${svg('search')}Look up</button><button class="nx" data-next>Next ${cur+4}/12</button></div>
+<div class="strip"><div class="sb">${K.map((k,i)=>`<div class="cell" data-k="${k}"><span class="ico ${c.up.includes(k)?'act1':''} ${v[i]>=100?'full':''}">${svg(S[k].i+'-outline','o')}${svg(S[k].i,'f')}</span>
+<span class="steps">${[0,1,2,3].map(n=>{const p=x=>Math.max(0,Math.min(1,(x-n*25)/25))*100;return `<span class="step"><i style="width:${p(b[i])}%"></i><u style="left:${p(b[i])}%;width:${p(v[i])-p(b[i])}%"></u></span>`}).join('')}</span>
+<span class="val ${v[i]>=100?'full':''}">${v[i]}</span></div>`).join('')}
+<div class="sc">${svg('stats-chart-outline')}<span class="sn">${s}%</span><span class="grad"><i style="width:${100-s}%"></i></span><span class="gain">${after?'+'+(s1-s0):'+0'}%</span></div></div></div>
+<div class="fx" id="fx"></div>`;
+ return{b,a,s0,s1};
+}
+
+/* ---- small helpers: every move is a transform, an opacity or a color, so it can be built with Reanimated ---- */
+const seen=new WeakSet(); // only an element's first move holds its start pose while it waits
+function A(el,kf,t,d,e='ease-out',{keep,...o}={}){
+ if(t>0&&el.dataset.fx&&!keep&&!seen.has(el)){const h=el.animate([{visibility:'hidden'},{visibility:'hidden'}],{duration:t});h.playbackRate=rate;live.push(h)}
+ const a=el.animate(kf,{delay:t,duration:d,easing:e,fill:keep||seen.has(el)?'forwards':'both',...o});seen.add(el);a.playbackRate=rate;live.push(a);return a}
+function at(t,fn){const id=run;const x=setTimeout(()=>id===run&&fn(),t/rate);live.push({cancel:()=>clearTimeout(x)})}
+function mk(p,cls,css,html=''){const e=document.createElement('div');e.className=cls;e.style.cssText=css;e.dataset.fx=1;e.innerHTML=html;p.append(e);return e}
+function box(el){const r=el.getBoundingClientRect(),p=$('fx').getBoundingClientRect();return{x:r.left-p.left,y:r.top-p.top,w:r.width,h:r.height,cx:r.left-p.left+r.width/2,cy:r.top-p.top+r.height/2}}
+const BACK='cubic-bezier(.3,1.6,.5,1)',OUT='cubic-bezier(.2,.8,.3,1)',IN='cubic-bezier(.5,0,.8,.4)';
+function count(el,from,to,t,d,suf=''){const id=run,s=performance.now();(function f(){if(id!==run)return;const p=Math.max(0,Math.min(1,((performance.now()-s)*rate-t)/d));el.textContent=Math.round(from+(to-from)*(1-(1-p)**3))+suf;if(p<1)requestAnimationFrame(f)})()}
+function letters(p,word,css,max){const e=mk(p,'txt',css,[...word].map(x=>`<span>${x}</span>`).join(''));const w=e.offsetWidth;if(w>max)e.style.zoom=max/w;return e}
+function sparks(p,x,y,c,t,n=8,r=26){for(let i=0;i<n;i++){const a=i/n*6.283+.3,s=i%2?4:5;const e=mk(p,'',`left:${x-s/2}px;top:${y-s/2}px;width:${s}px;height:${s}px;border-radius:50%;background:${c}`);
+ A(e,[{transform:'scale(0)',opacity:0},{transform:`translate(${Math.cos(a)*r*.6}px,${Math.sin(a)*r*.6}px) scale(1)`,opacity:1,offset:.45},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px) scale(0)`,opacity:0}],t,480)}}
+function confetti(x,y,n,t,up=300){const cs=[...K.map(k=>S[k].c),'#00B894','#fff'];for(let i=0;i<n;i++){
+ const vx=8+Math.random()*(ph.clientWidth-16)-x,vy=-up*(.45+Math.random()*.75),r=(Math.random()*2-1)*720,dot=i%4===0,s=5+Math.random()*3,kf=[];
+ const e=mk($('fx'),'',`left:${x}px;top:${y}px;width:${s}px;height:${dot?s:s*1.7}px;border-radius:${dot?'50%':'1.5px'};background:${cs[i%cs.length]}`);
+ for(let j=0;j<=8;j++){const p=j/8;kf.push({transform:`translate(${vx*p*(1.35-.35*p)}px,${vy*p*1.25+430*p*p}px) rotate(${r*p}deg) rotateX(${r*p*1.3}deg)`,opacity:p<.72?1:(1-p)/.28})}
+ A(e,kf,t+Math.random()*90,1350+Math.random()*250,'linear')}}
+
+/* ---- each skill's own move. x is the middle of its place on the panel, y the icon's middle ---- */
+const G={
+ meaning(u,c,x,y,t){ // pages turn, the meaning rises out of the book
+  const col=S.meaning.c,ix=x-46;
+  for(let i=0;i<4;i++){const e=mk(u,'',`left:${ix}px;top:${y-13}px;width:15px;height:23px;border-radius:1px 4px 4px 1px;background:${i%2?'#D9D5FF':'#fff'};transform-origin:0 50%`);
+   A(e,[{transform:'perspective(120px) rotateY(0) skewY(-6deg)',opacity:0},{transform:'perspective(120px) rotateY(-20deg) skewY(-6deg)',opacity:.95,offset:.15},{transform:'perspective(120px) rotateY(-165deg) skewY(6deg)',opacity:.95,offset:.85},{transform:'perspective(120px) rotateY(-180deg) skewY(6deg)',opacity:0}],t+i*110,380,'ease-in-out')}
+  const w=letters(u,c.m,`left:${ix+30}px;top:${y-12}px;font-size:24px;color:${col}`,96);
+  [...w.children].forEach((e,i)=>A(e,[{transform:`translate(${-30-e.offsetLeft}px,6px) scale(.1) rotate(-40deg)`,opacity:0},{transform:`translate(${-14-e.offsetLeft*.4}px,-24px) scale(.8) rotate(-12deg)`,opacity:1,offset:.5},{transform:'none',opacity:1}],t+140+i*65,430,OUT));
+  sparks(u,ix,y-10,col,t+120,8,30);return ix},
+ listening(u,c,x,y,t){ // the wave ripples toward the ear and goes in
+  const col=S.listening.c,ix=x-46,hs=[10,18,30,20,34,24,14,26,16,9];
+  hs.forEach((h,i)=>{const e=mk(u,'',`left:${ix+34+i*9}px;top:${y-h/2}px;width:5px;height:${h}px;border-radius:3px;background:${col}`),d=(9-i)*28;
+   A(e,[{transform:'scaleY(0)',opacity:0},{transform:'scaleY(1.15)',opacity:1,offset:.18},{transform:'scaleY(.4)',opacity:1,offset:.36},{transform:'scaleY(1.1)',opacity:1,offset:.54},{transform:'scaleY(.6)',opacity:1,offset:.68},{transform:`translateX(${-34-i*9}px) scaleY(.15)`,opacity:0}],t+d*.6,820+i*22,'ease-in-out')});
+  for(let i=0;i<3;i++){const e=mk(u,'ring',`left:${ix-34}px;top:${y-34}px;width:68px;height:68px;border-color:${col}`);A(e,[{transform:'scale(1.15)',opacity:0},{opacity:.8,offset:.4},{transform:'scale(.3)',opacity:0}],t+i*190,480,'ease-in')}
+  return ix},
+ writing(u,c,x,y,t){ // letters appear under the tip, then a line under them
+  const col=S.writing.c,w=letters(u,c.w,`left:0;top:${y-13}px;font-size:25px;font-style:italic;color:${col}`,116),W=Math.min(116,w.offsetWidth*(+w.style.zoom||1)),L=x-W/2+4;w.style.left=(w.style.zoom?L/w.style.zoom:L)+'px';if(w.style.zoom)w.style.top=(y-10)/w.style.zoom+'px';
+  const n=w.children.length;[...w.children].forEach((e,i)=>A(e,[{opacity:0,transform:'translateY(4px) scale(.7)'},{opacity:1,transform:'none'}],t+i*560/n+40,110));
+  const ul=mk(u,'',`left:${L}px;top:${y+17}px;width:${W}px;height:3px;border-radius:2px;background:${col};transform-origin:0 50%`);A(ul,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],t+740,210,'ease-in-out');
+  u.pen=[L-2,W];return L-2},
+ speaking(u,c,x,y,t){ // rings go out of the mic, the word comes out in a bubble
+  const col=S.speaking.c,ix=x-50;
+  for(let i=0;i<3;i++){const e=mk(u,'ring',`left:${ix-30}px;top:${y-30}px;width:60px;height:60px;border-color:${col}`);A(e,[{transform:'scale(.35)',opacity:.9},{transform:'scale(1.25)',opacity:0}],t+i*200,520)}
+  const b=mk(u,'bub',`left:${ix+30}px;top:${y-17}px;font-size:18px;background:${col};transform-origin:-6px 50%`,`<span class="txt">${[...c.w].map(q=>`<span>${q}</span>`).join('')}</span>`);
+  if(b.offsetWidth>120)b.style.fontSize='15px';
+  A(b,[{transform:'scale(0) rotate(-14deg)',opacity:0},{transform:'scale(1.1) rotate(3deg)',opacity:1,offset:.6},{transform:'none',opacity:1}],t+120,360,'ease-out');
+  [...b.firstChild.children].forEach((e,i)=>A(e,[{transform:'none'},{transform:'translateY(-5px)'},{transform:'none'}],t+420+i*45,240,'ease-in-out'));
+  sparks(u,ix+30,y,col,t+130,7,26);return ix}};
+
+/* the panel becomes a small stage: its rows fade back and the full skills play in the middle */
+function stage(c,whole){
+ const fx=$('fx'),sb=ph.querySelector('.sb'),st=box(ph.querySelector('.strip')),n=c.up.length,D=1230,end=T0+D,out={};
+ A(sb,[{opacity:1},{opacity:0}],T0-60,200);
+ c.up.forEach((k,i)=>{
+  const u=mk(fx,'unit','inset:0'),x=st.x+st.w*(i+.5)/n,y=st.y+st.h*.4,t=T0+i*170,g=box(ph.querySelector(`[data-k=${k}] .ico`));
+  const ix=G[k](u,c,x,y,t+230),big=mk(u,'big',`left:${ix-20}px;top:${y-20}px;width:40px;height:40px;color:${S[k].c}`,svg(S[k].i));
+  const home=`translate(${g.cx-ix}px,${g.cy-y}px) scale(.4)`;
+  A(big,[{transform:home,opacity:0},{transform:home,opacity:1,offset:.02},{transform:'none',opacity:1}],t,260,BACK);
+  if(k==='writing'){const[L,W]=u.pen,k2=[];for(let j=0;j<=10;j++)k2.push({transform:`translate(${W*j/10+12}px,${-14+(j%2?-3:3)}px)`});A(big,[{transform:'none'},...k2],t+230,600,'linear',{composite:'replace'});A(big,[{transform:`translate(${W+12}px,-11px)`},{transform:'translate(14px,3px)'}],t+840,130,'ease-in-out');A(big,[{transform:'translate(14px,3px)'},{transform:`translate(${W+16}px,3px)`}],t+970,210,'ease-in-out')}
+  else if(k==='listening')A(big,[{transform:'none'},{transform:'rotate(-9deg) scale(1.06)'},{transform:'rotate(7deg) scale(1.1)'},{transform:'rotate(-5deg) scale(1.08)'},{transform:'scale(1.25)'},{transform:'none'}],t+300,820,'ease-in-out');
+  else if(k==='speaking')A(big,[{transform:'none'},{transform:'scale(1.22)'},{transform:'none'},{transform:'scale(1.14)'},{transform:'none'}],t+230,620,'ease-in-out');
+  else A(big,[{transform:'none'},{transform:'translateY(3px) scale(1.12,.94)'},{transform:'none'}],t+230,420,'ease-in-out');
+  const cap=mk(u,'cap',`left:${x-70}px;width:140px;top:${st.y+st.h*.4+24}px`,`${S[k].n} <span style="color:${S[k].c}">100%</span>`);A(cap,[{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],t+300,220);
+  out[k]={x:ix+(k==='writing'?u.pen[1]+16:0),y};
+  const last=T0+(n-1)*170+D;
+  if(!whole){A(big,[{transform:k==='writing'?`translate(${u.pen[1]+16}px,3px)`:'none',color:S[k].c},{transform:home,color:'#00B894'}],last,240,'ease-in-out');[...u.children].forEach(e=>e!==big&&A(e,[{opacity:1},{opacity:0}],last,120,'linear',{keep:1}))}
+  else A(u,[{opacity:1},{opacity:0}],last,160,'ease-out',{keep:1});
+ });
+ const last=end+(n-1)*170;
+ A(sb,[{opacity:0},{opacity:1}],last+(whole?120:60),240);
+ at(last+30,()=>c.up.forEach(k=>{ph.querySelector(`[data-k=${k}] .ico`).classList.add('full');ph.querySelector(`[data-k=${k}] .val`).classList.add('full')}));
+ return{t:last,out};
+}
+
+/* A: the four skills fly into the word; its letters light up and the score turns green */
+function wordA(c,s,from,t){
+ const fx=$('fx'),card=ph.querySelector('.card'),b=ph.querySelector('.wd b'),wb=box(b),cb=box(card),L=[...b.children],chip=ph.querySelector('.chip');
+ K.forEach((k,i)=>{const p=from[k]||(q=>({x:q.cx,y:q.cy}))(box(ph.querySelector(`[data-k=${k}] .ico`))),big=!!from[k],tx=wb.x+wb.w*(i+.5)/4,ty=wb.cy,dx=p.x-tx,dy=p.y-ty,side=i%2?46:-46;
+  const e=mk(fx,'big',`left:${tx-16}px;top:${ty-16}px;width:32px;height:32px;color:${S[k].c}`,svg(S[k].i));
+  A(e,[{transform:`translate(${dx}px,${dy}px) scale(${big?1.25:.5})`,opacity:0},{opacity:1,offset:.03},{transform:`translate(${dx*.55+side}px,${dy*.5}px) scale(1.2) rotate(${side/3}deg)`,opacity:1,offset:.5},{transform:'scale(.35)',opacity:.9,offset:.96},{transform:'scale(.2)',opacity:0}],t+i*80,640,'cubic-bezier(.5,.1,.5,1)');
+  const hit=t+i*80+610;sparks(fx,tx,ty,S[k].c,hit,7,30)});
+ const h=t+850;
+ L.forEach((e,i)=>A(e,[{transform:'none',color:'#fff'},{transform:'translateY(-11px) scale(1.22)',color:S[K[Math.min(3,Math.floor(i/L.length*4))]].c,offset:.4},{transform:'translateY(2px) scale(1)',color:'#55EFC4',offset:.7},{transform:'none',color:'#fff'}],h+i*45,620,'ease-in-out'));
+ for(let i=0;i<2;i++){const r=mk(fx,'',`left:${cb.x}px;top:${cb.y}px;width:${cb.w}px;height:${cb.h}px;border-radius:14px;border:2px solid #00B894`);A(r,[{transform:'none',opacity:.9},{transform:'scale(1.07,1.2)',opacity:0}],h+i*170,620)}
+ A(card,[{transform:'none'},{transform:'scale(1.025)'},{transform:'none'}],h,360,'ease-in-out');
+ count(chip,s.s0,100,h-120,260,'%');A(chip,[{transform:'none',background:color(s.s0)},{transform:'scale(1.7) translateX(4px)',background:'#00B894',offset:.45},{transform:'none',background:'#00B894'}],h-60,520,'ease-in-out');
+ confetti(wb.cx,wb.cy,40,h);
+ return h+1750;
+}
+
+/* B: the four skills close a ring around the word, over the whole screen */
+function wordB(c,s,from,t){
+ const fx=$('fx'),o=document.createElement('button');o.className='over';o.dataset.fx=1;o.setAttribute('aria-label','Go on');fx.append(o);
+ const W=ph.clientWidth,cx=W/2,cy=ph.clientHeight*.42,pos=[[1,-1],[1,1],[-1,1],[-1,-1]];
+ A(o,[{opacity:0},{opacity:1}],t,240);
+ K.forEach((k,i)=>{const g=mk(o,'q',`left:${cx-100}px;top:${cy-100}px;border-top-color:${S[k].c}`),d=t+330+i*150,r=45+i*90;
+  A(g,[{transform:`rotate(${r-60}deg) scale(1.25)`,opacity:0},{transform:`rotate(${r}deg) scale(1)`,opacity:1}],d,280,BACK);
+  const q=mk(o,'big',`left:${cx+pos[i][0]*88-13}px;top:${cy+pos[i][1]*88-13}px;width:26px;height:26px;color:${S[k].c}`,svg(S[k].i)),p=from[k]||(z=>({x:z.cx,y:z.cy}))(box(ph.querySelector(`[data-k=${k}] .ico`)));
+  A(q,[{transform:`translate(${p.x-cx-pos[i][0]*88}px,${p.y-cy-pos[i][1]*88}px) scale(.6)`,opacity:0},{opacity:1,offset:.05},{transform:'none',opacity:1}],d-260,480,OUT)});
+ const h=t+1130,w=mk(o,'txt',`left:0;width:${W}px;top:${cy-26}px;font-size:34px;justify-content:center;color:#fff`,[...c.w].map(x=>`<span>${x}</span>`).join(''));
+ A(w,[{opacity:0,transform:'scale(.8)'},{opacity:1,transform:'none'}],t+160,260);
+ [...w.children].forEach((e,i)=>A(e,[{transform:'none',color:'#fff'},{transform:'translateY(-12px) scale(1.15)',color:'#55EFC4',offset:.45},{transform:'none',color:'#fff'}],h+i*40,520,'ease-in-out'));
+ const n=mk(o,'cap',`left:0;width:${W}px;top:${cy+16}px;font-size:22px;font-weight:700;color:#00B894`,s.s0+'%');A(n,[{opacity:0},{opacity:1}],t+200,200);count(n,s.s0,100,t+330,780,'%');A(n,[{transform:'none'},{transform:'scale(1.35)'},{transform:'none'}],h,360,'ease-in-out');
+ const z=mk(o,'ring',`left:${cx-100}px;top:${cy-100}px;width:200px;height:200px;border:4px solid #00B894`);A(z,[{transform:'none',opacity:0},{opacity:.9,offset:.05},{transform:'scale(1.55)',opacity:0}],h,700);
+ const m=mk(o,'cap',`left:0;width:${W}px;top:${cy+128}px;font-size:16px;color:#fff`,'All four skills at 100%');A(m,[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],h+100,260);
+ const d=new Date(Date.now()+30*864e5),m2=mk(o,'cap',`left:0;width:${W}px;top:${cy+154}px;font-size:13px`,'Refresh quiz on '+d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}));A(m2,[{opacity:0},{opacity:1}],h+260,260);
+ at(h,()=>confetti(cx,cy,44,0,330));
+ A(o,[{opacity:1},{opacity:0}],h+2500,220);
+ o.onclick=e=>{e.stopPropagation();finish()};
+ return h+2720;
+}
+
+function stop(){run++;live.forEach(a=>a.cancel());live=[]}
+function finish(){const c=cases[cur];stop();render(c,true)}
+function play(i,quiet){
+ stop();cur=i;const c=cases[i],s=render(c,false),whole=s.s1>=100;
+ document.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
+ $('note').textContent=calm?'Reduced motion: nothing flies. The icon turns solid green, and at 100% the score does too.':whole&&design==='b'?'The last skills play first, then the four skills close a ring around the word. Tap it to go on.':c.say;
+ if(quiet)return;
+ if(calm){at(350,()=>{const old=ph.querySelector('.strip');render(c,true);K.forEach(k=>c.up.includes(k)&&A(ph.querySelector(`[data-k=${k}]`),[{opacity:0},{opacity:1}],0,400));if(whole)A(ph.querySelector('.chip'),[{opacity:0},{opacity:1}],0,400)});return}
+ // what the app does today: the answer comes in, then the bars fill and the numbers count up
+ c.up.forEach(k=>{const el=ph.querySelector(`[data-k=${k}]`),u=el.querySelectorAll('u')[3];u.style.left=0;A(u,[{width:'0%'},{width:'100%'}],750,300,OUT);count(el.querySelector('.val'),75,100,750,300)});
+ A(ph.querySelector('.grad i'),[{width:100-s.s0+'%'},{width:100-s.s1+'%'}],750,300,OUT);count(ph.querySelector('.sn'),s.s0,s.s1,750,300,'%');at(750,()=>ph.querySelector('.gain').textContent=`+${s.s1-s.s0}%`);
+ const g=stage(c,whole);let end=g.t+420;
+ if(whole)end=(design==='a'?wordA:wordB)(c,s,g.out,g.t-40);
+ // last, since the stage and the word are measured in place first
+ [['.lang',0],['.card',150],['.line',300]].forEach(([q,t])=>A(ph.querySelector(q),[{opacity:0,transform:'translateY(-14px) scale(.94)'},{opacity:1,transform:'none'}],t*.6,300,BACK));
+ at(end,finish);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.i)play(+b.dataset.i);
+ else if(b.dataset.v){design=b.dataset.v;document.querySelectorAll('#word button').forEach(x=>x.setAttribute('aria-pressed',x===b));play(cur<5?5:cur)}
+ else if('next' in b.dataset)play((cur+1)%cases.length);
+ else if('off' in b.dataset){stop();render(cases[cur],false,true)}
+ else if(b.id==='slow'){rate=rate===1?.35:1;b.setAttribute('aria-pressed',rate!==1);play(cur)}
+ else if(b.id==='calm'){calm=!calm;b.setAttribute('aria-pressed',calm);play(cur)}
+ if(b.closest('.ctl')&&!b.closest('.ctl').querySelector('h1'))ph.scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'});
+});
+$('calm').setAttribute('aria-pressed',calm);
+play(0,true);
+(document.fonts?.ready||Promise.resolve()).then(()=>setTimeout(()=>play(0),400));
+self.__t={play,set:o=>{if('rate'in o)rate=o.rate;if('design'in o)design=o.design;if('calm'in o)calm=o.calm},live:()=>live};
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="mockup-date" content="2026-12-27T03:06:00+07:00"><meta name="mockup-tag" content="Word Details"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Narrow panel, from the three dots</title>
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}button:focus-visible{outline:2px solid #A29BFE}</style></helmet>
+<div style="width:1280px;height:680px;display:flex;background:#0F0F1A;color:#FFFFFF;font-family:system-ui,sans-serif;overflow:hidden">
+<div style="flex:1;box-sizing:border-box;padding:24px;display:flex;flex-direction:column;gap:10px"><h1 style="margin:0 0 8px;font-size:24px">Words</h1><div style="display:flex;justify-content:space-between;padding:14px 16px;background:#1A1A2E;border-radius:12px"><span>lumière</span><span style="color:#A0A0B8">light</span></div><div style="display:flex;justify-content:space-between;padding:14px 16px;background:#1A1A2E;border-radius:12px"><span>nuage</span><span style="color:#A0A0B8">cloud</span></div><div style="display:flex;justify-content:space-between;padding:14px 16px;background:#1A1A2E;border-radius:12px"><span>rivière</span><span style="color:#A0A0B8">river</span></div><div style="display:flex;justify-content:space-between;padding:14px 16px;background:#1A1A2E;border-radius:12px"><span>matin</span><span style="color:#A0A0B8">morning</span></div><div style="display:flex;justify-content:space-between;padding:14px 16px;background:#1A1A2E;border-radius:12px"><span>chemin</span><span style="color:#A0A0B8">path</span></div><div style="display:flex;justify-content:space-between;padding:14px 16px;background:#1A1A2E;border-radius:12px"><span>fenêtre</span><span style="color:#A0A0B8">window</span></div>
+<span style="color:#A0A0B8;font-size:13px">The page is not dimmed. A click anywhere outside the bubble cancels.</span></div>
+<div style="width:420px;position:relative;background:#0F0F1A;border-left:1px solid #2D2D4A;display:flex;flex-direction:column">
+<div style="display:flex;align-items:center;background:#1A1A2E;padding:12px 12px 6px">
+<div style="flex:1;display:flex"><button aria-label="Close"  style="width:44px;height:44px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<h2 style="margin:0;font-size:20px">lumière</h2>
+<div style="flex:1;display:flex;justify-content:flex-end"><button aria-label="More actions" onClick="{{ toggleMenu }}" style="width:44px;height:44px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1.4" fill="#FFFFFF"/><circle cx="12" cy="12" r="1.4" fill="#FFFFFF"/><circle cx="12" cy="19" r="1.4" fill="#FFFFFF"/></svg></button></div></div>
+<div style="background:#1A1A2E;display:flex;justify-content:center;gap:10px;padding:0 0 12px;font-size:13px;color:#A0A0B8"><span style="color:#A29BFE;font-weight:700">60%</span><span>French</span><span>/ly.mjɛʁ/</span></div>
+<div style="display:flex;border-bottom:1px solid #2D2D4A;font-size:14px;font-weight:600;text-align:center"><span style="flex:1;padding:12px;color:#A0A0B8">Word</span><span style="flex:1;padding:12px;border-bottom:2px solid #6C5CE7">Meanings</span><span style="flex:1;padding:12px;color:#A0A0B8">Skills</span></div>
+<div style="padding:16px;display:flex;flex-direction:column;gap:10px">
+<div style="padding:14px;background:#1A1A2E;border-radius:12px">light</div>
+<div style="padding:14px;background:#1A1A2E;border-radius:12px;font-size:14px;line-height:21px">La <b style="color:#A29BFE">lumière</b> du matin<br><span style="color:#A0A0B8">The morning light</span></div>
+<sc-if value="{{ gone }}" hint-placeholder-val="{{ false }}"><button onClick="{{ reset }}" style="padding:12px;border:1px dashed #6C5CE7;border-radius:12px;background:transparent;color:#A29BFE;font:inherit;cursor:pointer">Unsaved. Show the bubble again</button></sc-if>
+</div>
+<sc-if value="{{ menu }}" hint-placeholder-val="{{ false }}">
+<button aria-label="Close menu" onClick="{{ cancel }}" style="position:absolute;inset:0;border:0;background:transparent"></button>
+<div style="position:absolute;top:58px;right:12px;width:220px;display:flex;flex-direction:column;background:#25253D;border:1px solid #3a3a58;border-radius:12px;padding:4px 0;box-shadow:0 8px 24px rgba(0,0,0,.6)">
+<button  style="display:flex;align-items:center;gap:10px;padding:12px 16px;border:0;background:transparent;color:#FFFFFF;font:inherit;font-size:15px;text-align:left;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/></svg>Open in new tab</button><button  style="display:flex;align-items:center;gap:10px;padding:12px 16px;border:0;background:transparent;color:#FFFFFF;font:inherit;font-size:15px;text-align:left;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5h10"/></svg>Copy word</button><button  style="display:flex;align-items:center;gap:10px;padding:12px 16px;border:0;background:transparent;color:#FFFFFF;font:inherit;font-size:15px;text-align:left;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.5 5.2A10 10 0 0 1 22 12a13 13 0 0 1-2.4 3.2M6.6 6.6A13 13 0 0 0 2 12s3.5 7 10 7a10 10 0 0 0 4-.8"/></svg>Ignore</button><button onClick="{{ ask }}" style="display:flex;align-items:center;gap:10px;padding:12px 16px;border:0;background:transparent;color:#FF6B6B;font:inherit;font-size:15px;text-align:left;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Unsave word</button>
+</div></sc-if>
+<sc-if value="{{ bubble }}" hint-placeholder-val="{{ true }}">
+<button aria-label="Cancel" onClick="{{ cancel }}" style="position:fixed;inset:0;border:0;background:transparent;cursor:default"></button>
+<div role="alertdialog" aria-label="Unsave word" style="position:absolute;top:62px;right:12px;width:270px;box-sizing:border-box;background:#25253D;border:1px solid #3a3a58;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;box-shadow:0 0 30px rgba(0,0,0,.6)">
+<div style="position:absolute;top:-7px;right:11px;width:12px;height:12px;background:#25253D;border-left:1px solid #3a3a58;border-top:1px solid #3a3a58;transform:rotate(45deg)"></div>
+<div style="display:flex;gap:10px;align-items:flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:700">Unsave word</span><span style="font-size:12px;line-height:17px;color:#A0A0B8">Unsave "lumière"? This cannot be undone.</span></div></div>
+<div style="display:flex;justify-content:flex-end;gap:8px">
+<button onClick="{{ cancel }}" style="min-height:44px;padding:0 14px;border:0;border-radius:12px;background:transparent;color:#A0A0B8;font:inherit;font-size:14px;font-weight:600;cursor:pointer">Cancel</button>
+<button onClick="{{ done }}" style="min-height:44px;padding:0 18px;border:0;border-radius:12px;background:#FF6B6B;color:#FFFFFF;font:inherit;font-size:14px;font-weight:700;cursor:pointer">Unsave</button>
+</div></div></sc-if>
+</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":680}}'>
+class Component extends DCLogic {
+state = { menu: false, bubble: true, gone: false };
+renderVals() {
+return { menu: this.state.menu, bubble: this.state.bubble, gone: this.state.gone,
+toggleMenu: () => this.setState({ menu: !this.state.menu, bubble: false }),
+ask: () => this.setState({ menu: false, bubble: true }),
+cancel: () => this.setState({ menu: false, bubble: false }),
+done: () => this.setState({ bubble: false, gone: true }),
+reset: () => this.setState({ bubble: true, gone: false }) };
+}
+}
+</script>
+<script src="../../board.js"></script>
+</body>
+</html>
