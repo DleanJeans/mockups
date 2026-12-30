@@ -139,37 +139,13 @@ ol{margin:0;padding-left:22px;color:var(--t2)}li{margin:6px 0}
 </section>
 
 <main>
-  <h2>What each app shows, as far as I can tell</h2>
-  <p>None of this was checked on your phone yet. It comes from public code and notes by people who read these apps the same way.</p>
+  <h2>What your phone showed</h2>
+  <p>From your two test reports.</p>
   <div class="apps">
-    <div><h3>WhatsApp</h3><span class="sure" style="color:var(--green)">Very likely works</span><p>The chat title has its own label, the same one in a recording of version 2.26.38 from this autumn. Groups look different, so they can be told apart.</p></div>
-    <div><h3>Messenger</h3><span class="sure" style="color:var(--green)">Likely works</span><p>The title button reads "Name, Active 2 hours ago, Thread details" in older sample screens. The wording depends on the app's language.</p></div>
-    <div><h3>Claude Duet</h3><span class="sure" style="color:var(--amber)">Good chance</span><p>On the Mac, a channel's empty message box says "Message #channel". Whether Android does the same is a guess.</p></div>
-    <div><h3>Claude</h3><span class="sure" style="color:var(--amber)">Unknown</span><p>Text in the app can be read, but I found nothing on whether a chat shows its project's name. Choice 7 covers the case where it doesn't.</p></div>
-  </div>
-
-  <h2>First, a ten-minute test on your phone</h2>
-  <div class="two">
-    <div class="test">
-      <small>SCREEN READING TEST</small>
-      <p>For 10 minutes, notes the top bar of WhatsApp, Messenger, Claude and Claude Duet. Skips the message list and anything you type.</p>
-      <div class="fake" style="background:#2a2a2a;color:#fff">Stop (07:42 left)</div>
-      <div><em>WhatsApp</em><br><span class="ok">✓ Jordan Lee</span></div>
-      <div><em>Messenger</em><br><span class="ok">✓ Sam</span><br><span class="ok">✓ Board game night</span></div>
-      <div><em>Claude</em><br><small>Saw: Overlay bug</small></div>
-      <div><em>Claude Duet</em><br><span class="ok">✓ recupero</span></div>
-      <div style="display:flex;gap:8px"><span class="chip">Copy report</span><span class="chip">Delete</span></div>
-    </div>
-    <div>
-      <ol>
-        <li>Install the new build, then in Settings tap <b>Start test</b>.</li>
-        <li>Open one chat and one group in WhatsApp and in Messenger.</li>
-        <li>In Claude, open a project, then a chat inside it, then a chat outside any project.</li>
-        <li>In Claude Duet, open the main channel and one other channel.</li>
-        <li>Back in Recupero, tap <b>Copy report</b> and paste it in this task.</li>
-      </ol>
-      <p style="margin-top:12px">The copied report hides people's names and numbers and keeps Claude's titles, so read it before you paste it. The results stay on the phone, Delete removes them, and ones older than a day go when you open Settings.</p>
-    </div>
+    <div><h3>WhatsApp</h3><span class="sure" style="color:var(--green)">Works</span><p>Chat names are read, and a group can be told apart from a person by itself.</p></div>
+    <div><h3>Messenger</h3><span class="sure" style="color:var(--green)">Works</span><p>Chat names are read. No group was in the test, so you may have to mark a group once.</p></div>
+    <div><h3>Claude Duet</h3><span class="sure" style="color:var(--green)">Works</span><p>Channels are read, and most thread screens still show their channel.</p></div>
+    <div><h3>Claude</h3><span class="sure" style="color:var(--green)">Works with codes</span><p>A project page shows its name. A thread shows only its title, so the code in it (REC, LYR) names the project.</p></div>
   </div>
 
   <h2>Eight choices, with my defaults</h2>
@@ -191,10 +167,12 @@ const DATA={people:[
  {n:'Chris (work)',a:'WhatsApp',m:9},
  {n:'Pizza Corner',a:'Messenger',m:3,to:'Ignored'}],
 projects:[
- {n:'recupero',a:'Claude Duet',m:46,to:'Recupero'},
+ {n:'recupero',a:'Claude Duet channel',m:46,to:'Recupero'},
+ {n:'REC',a:'Code in thread titles',m:41,to:'Recupero'},
+ {n:'LYR',a:'Code in thread titles',m:22,to:'Lyricsionary'},
  {n:'Recupero app',a:'Claude',m:64,to:'Recupero'},
  {n:'App Lyricsionary',a:'Claude',m:38,to:'Lyricsionary'},
- {n:'new-job',a:'Claude Duet',m:12}]};
+ {n:'new-job',a:'Claude Duet channel',m:12}]};
 const OPTS={people:[['Jordan Lee','👩','In People'],['Sam','🧋','In People'],['Add as a new person','＋','Opens the person form'],['Group','👥','Own row, no contact for its members'],['Ignored','🚫','Never logged again']],
 projects:[['Recupero','🌰','Claude sub-behaviour'],['Lyricsionary','🎵','Claude sub-behaviour'],['Add as a new sub-behaviour','＋','Under Claude'],['Ignored','🚫','Counts as Other']]};
 let tab='people';
@@ -202,7 +180,7 @@ const dur=m=>m>=60?`${Math.floor(m/60)}h ${m%60}m`:`${m}m`;
 const draw=()=>{
   $('tPeople').className=tab==='people'?'on':'';$('tProjects').className=tab==='projects'?'on':'';
   $('names').innerHTML=DATA[tab].map((x,i)=>`<div class="row"><span class="grow"><b>${esc(x.n)}</b><small>${esc(x.a)} · ${dur(x.m)} this week</small></span><button type="button" class="chip ${!x.to?'new':x.to==='Ignored'?'off':'ok'}" data-i="${i}">${x.to?esc(x.to):'Match'}</button></div>`).join('');
-  $('namesNote').textContent=tab==='people'?'Names that are already in People, or are a nickname there, match by themselves.':'Projects and channels with the same name as a sub-behaviour match by themselves.';
+  $('namesNote').textContent=tab==='people'?'Names that are already in People, or are a nickname there, match by themselves.':'A thread title that starts with a code, like REC-12, counts for that code. You match each code once.';
   const n=[...DATA.people,...DATA.projects].filter(x=>!x.to).length;
   $('newCount').textContent=n?`${n} new name${n>1?'s':''} to match`:'No new names';
   $('names').querySelectorAll('button').forEach(b=>b.onclick=()=>open(+b.dataset.i));
@@ -229,7 +207,7 @@ $('choices').innerHTML=[
  ['What a chat logs','Time under the person, plus one Message contact after a minute','Today only messages you receive count as contact. This also catches chats you start. The app\'s own time log, if you track one, stays as it is.'],
  ['Group chats','One row per group, and it fills no one\'s contact','WhatsApp groups are spotted by themselves. In Messenger you may have to pick Group once.'],
  ['Claude and Duet projects','They switch Claude\'s sub-behaviour, and a chip you tap yourself wins until you open another project','The other option gives every project its own behaviour with its own XP.'],
- ['A Claude chat that hides its project','Remember which project you opened that chat from','If that fails too, the time goes to Other. Staying on the last project is simpler but guesses wrong more often.'],
+ ['A thread that hides its project','Use the code in its title, else the project or channel you opened it from','If both fail, the time goes to Other. Time counts by project, not by single thread.'],
  ['Which apps start on','None, you switch each one on','The Accessibility description will also list exactly what is read in which app.'],
 ].map(([h,d,p],i)=>`<div><h3>${i+1}. ${h}</h3><strong>${d}</strong><p>${p}</p></div>`).join('');
 }
