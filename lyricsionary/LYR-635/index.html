@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LYR-635: points flying to skills</title>
+<meta name="claude:search" content="Animated mockup of a vocabulary review quiz. After a right answer, point pills fly from the quiz type to the skill they raise, one after another, with a per-meaning breakdown for words with several meanings.">
+<style>
+:root{--primary:#6C5CE7;--light:#A29BFE;--bg:#0F0F1A;--surface:#1A1A2E;--surface2:#25253D;--sec:#A0A0B8;--muted:#6C6C80;--border:#2D2D44;--ok:#00B894;--warn:#FDCB6E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#08080f;color:#fff;font:14px/1.35 "Google Sans",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:390px}
+.tabs button{border:1px solid var(--border);border-radius:99px;padding:5px 12px;color:var(--sec)}
+.tabs button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.phone{width:100%;max-width:390px;background:var(--bg);border:1px solid var(--border);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:720px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.title{font-size:18px;font-weight:700}
+.typeRow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:2px;color:var(--sec);min-height:22px}
+.easy{color:var(--ok);font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:3px;border-radius:8px;background:var(--surface2);color:var(--light);font-size:12px;font-weight:700;padding:1px 7px;white-space:nowrap}
+.pill.fly{position:fixed;background:var(--primary);color:#fff;z-index:20;pointer-events:none}
+.seg{display:flex;gap:3px}.seg i{flex:1;height:5px;border-radius:3px;background:var(--surface2)}.seg i.d{background:var(--ok)}.seg i.c{background:var(--primary)}
+.card{background:var(--surface);border-radius:14px;padding:16px;text-align:center}
+.q{font-size:17px}.q b{color:var(--light)}
+.line{margin-top:10px;color:var(--sec)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:11px;text-align:center}
+.opt.right{border-color:var(--ok);background:rgba(0,184,148,.16)}
+.opt.wrong{border-color:#FF6B6B;background:rgba(255,107,107,.16)}
+.spacer{flex:1}
+.say{display:flex;align-items:center;gap:10px;border:1px solid var(--surface2);background:var(--surface);border-radius:12px;padding:10px;text-align:left}
+.say.done{border-color:var(--ok);color:var(--ok);font-weight:600}
+.mic{width:36px;height:36px;border-radius:50%;background:var(--primary);flex:none;display:grid;place-items:center}
+.say small{display:block;color:var(--sec)}
+.actions{display:flex;gap:8px}.actions button{flex:1;border-radius:12px;padding:11px;border:1px solid var(--primary);color:var(--light);font-weight:600}.actions button.next{background:var(--primary);color:#fff}
+.fold{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .3s ease,opacity .3s ease}
+.fold>div{overflow:hidden;min-height:0}.fold.open{grid-template-rows:1fr;opacity:1}
+.skills{background:var(--surface);border-radius:12px;padding:10px 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.cell,.sense{display:flex;align-items:center;gap:6px}
+.ico{width:16px;text-align:center;flex:none;color:var(--light)}
+.bar{flex:1;display:flex;gap:2px;min-width:40px}
+.bar span{flex:1;height:6px;background:var(--surface2);border-radius:3px;overflow:hidden}
+.bar span i{display:block;height:100%;width:0;background:var(--primary);transition:width .45s ease}
+.val{font-size:12px;color:var(--sec);min-width:22px;text-align:right;font-variant-numeric:tabular-nums;position:relative}
+.gain{position:absolute;right:0;bottom:12px;color:var(--ok);font-weight:700;white-space:nowrap}
+.senses{border-top:1px solid var(--border);margin-top:8px;padding-top:8px;display:flex;flex-direction:column;gap:7px}
+.senses .cap{font-size:12px;color:var(--sec)}
+.sense{font-size:12px;color:var(--sec)}
+.sense .name{width:124px;flex:none}
+.sense.asked .name{color:#fff;font-weight:700}
+.score{border-top:1px solid var(--border);margin-top:8px;padding-top:8px;display:flex;gap:8px;align-items:center;font-size:12px;color:var(--sec)}
+.note{display:flex;gap:8px;align-items:flex-start;color:var(--warn);font-weight:600;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid var(--border)}
+.replay{color:var(--light);padding:4px 10px}
+.hint{color:var(--muted);font-size:12px;text-align:center;max-width:390px}
+</style>
+</head>
+<body>
+<div class="tabs" id="tabs"></div>
+<div class="phone">
+  <div class="head">
+    <div>
+      <div class="title">Review 2 of 10</div>
+      <div class="typeRow"><span id="type"></span><span class="easy">Easy</span><span id="pills" style="display:contents"></span></div>
+    </div>
+    <span style="color:var(--sec);font-size:20px">✕</span>
+  </div>
+  <div class="seg"><i class="d"></i><i class="c"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="card"><div class="q" id="q"></div><div class="line" id="line"></div></div>
+  <div class="opts" id="opts"></div>
+  <div class="fold" id="sayFold"><div><div id="say"></div></div></div>
+  <div class="spacer"></div>
+  <div class="fold" id="actions"><div><div class="actions"><button>Look up</button><button class="next" id="next">Next 3/10</button></div></div></div>
+  <div class="skills">
+    <div class="fold" id="noteFold"><div><div class="note"><span class="bolt">⚡</span><span id="note"></span><span style="margin-left:auto;color:var(--sec)">⌄</span></div></div></div>
+    <div class="grid" id="grid"></div>
+    <div class="fold" id="senseFold"><div><div class="senses" id="senses"></div></div></div>
+    <div class="score">▥ <span>Score <b id="score"></b></span></div>
+  </div>
+</div>
+<p class="hint">Tap the right option. After the quick answer, tap the mic to play Bonus Speaking. A wrong option shakes the pill away.</p>
+<button class="replay" id="replay">↻ Replay</button>
+<script>
+const SKILLS=[['meaning','▤','Meaning'],['listening','👂','Listening'],['writing','✎','Writing'],['speaking','🎤','Speaking']];
+const CASES={
+ five:{tab:'5 meanings',type:'Pick the meaning',word:'tirare',line:'Oggi tira un vento freddo',opts:['to carry','to blow','to fall','to turn'],right:1,
+   skills:{meaning:15,listening:0,writing:0,speaking:0},
+   senses:[['to blow (wind)',0],['to pull',50],['to throw',25],['to draw',0],['to shoot',0]],
+   answer:{meaning:25},bonus:{meaning:25}},
+ one:{tab:'1 meaning',type:'Pick the meaning',word:'pioggia',line:'La pioggia cade piano',opts:['cloud','rain','snow','wind'],right:1,
+   skills:{meaning:0,listening:0,writing:0,speaking:0},answer:{meaning:25},bonus:{meaning:25}},
+ two:{tab:'Two skills',type:'Fill in the blank (typed)',word:'piano',line:'La pioggia cade ____',opts:['forte','piano','mai','qui'],right:1,
+   skills:{meaning:50,listening:25,writing:0,speaking:0},answer:{writing:25,meaning:25},bonus:{writing:25}}
+};
+let key='five',run=0,st;
+const $=id=>document.getElementById(id);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const bar=(id,v)=>`<div class="bar" id="${id}">${[0,50].map(a=>`<span><i style="width:${Math.max(0,Math.min(50,v-a))*2}%"></i></span>`).join('')}</div>`;
+const avg=a=>Math.round(a.reduce((x,y)=>x+y,0)/a.length);
+const score=()=>avg(Object.values(st.skills));
+function pill(label,pts){const s=document.createElement('span');s.className='pill';s.textContent=label+'+'+pts;$('pills').appendChild(s);s.animate([{transform:'scale(0)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:320,easing:'ease-out'});return s}
+function reset(){
+  run++;const c=CASES[key];st={skills:{...c.skills},senses:c.senses&&c.senses.map(s=>[...s]),done:false};
+  document.querySelectorAll('.pill.fly').forEach(e=>e.remove());
+  $('tabs').innerHTML='';for(const k in CASES){const b=document.createElement('button');b.textContent=CASES[k].tab;b.className=k===key?'on':'';b.onclick=()=>{key=k;reset()};$('tabs').appendChild(b)}
+  $('type').textContent=c.type;
+  $('pills').innerHTML='';pill('',Object.values(c.answer).reduce((a,b)=>Math.max(a,b)));
+  $('q').innerHTML=key==='two'?'Which word goes in the gap?':`What does <b>${c.word}</b> mean here?`;
+  $('line').textContent=c.line;
+  $('opts').innerHTML='';c.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>answer(i,b);$('opts').appendChild(b)});
+  ['sayFold','actions','senseFold','noteFold'].forEach(i=>$(i).classList.remove('open'));
+  $('grid').innerHTML=SKILLS.map(([k,i,n])=>`<div class="cell" id="c-${k}" title="${n}"><span class="ico">${i}</span>${bar('b-'+k,st.skills[k])}<span class="val"><span id="v-${k}">${st.skills[k]}</span></span></div>`).join('');
+  if(st.senses){const shown=st.senses.slice(0,3),more=st.senses.length-3;
+    $('senses').innerHTML=`<div class="cap">Meaning is the average of ${st.senses.length} meanings</div>`+shown.map(([n,v],i)=>`<div class="sense ${i?'':'asked'}" id="s-${i}"><span class="name">${n}</span>${bar('sb-'+i,v)}<span class="val"><span id="sv-${i}">${v}</span></span></div>`).join('')+(more>0?`<div class="cap">+${more} more meanings</div>`:'')}
+  $('score').textContent=score()+'%';
+}
+function setBar(id,v){$(id).querySelectorAll('i').forEach((e,j)=>e.style.width=Math.max(0,Math.min(50,v-j*50))*2+'%')}
+function count(el,to){const from=+el.textContent,t0=performance.now();(function step(t){const p=Math.min(1,(t-t0)/450);el.textContent=Math.round(from+(to-from)*p);if(p<1)requestAnimationFrame(step)})(t0)}
+function gain(el,n){const g=document.createElement('span');g.className='gain';g.textContent='+'+n;el.parentNode.appendChild(g);g.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none',offset:.2},{opacity:1,offset:.8},{opacity:0}],{duration:1500}).onfinish=()=>g.remove()}
+// Same flight as Reach: grows on the way, shrinks into the target
+function fly(from,target,text){
+  const a=from.getBoundingClientRect(),b=target.getBoundingClientRect();
+  const p=document.createElement('span');p.className='pill fly';p.textContent=text;p.style.left=a.left+'px';p.style.top=a.top+'px';document.body.appendChild(p);
+  const dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2);
+  return new Promise(r=>p.animate([{transform:'none',opacity:1},{transform:`translate(${dx*.35}px,${dy*.75}px) scale(1.5)`,opacity:1,offset:.55},{transform:`translate(${dx}px,${dy}px) scale(.5)`,opacity:.2}],{duration:550,easing:'cubic-bezier(.45,0,.7,1)',fill:'forwards'}).onfinish=()=>{p.remove();r()})
+}
+// Sends one header pill to every skill it raises
+async function send(p,gains,prefix,stays){
+  const mine=run;if(!stays)p.style.visibility='hidden';
+  await Promise.all(Object.entries(gains).map(async([k,n])=>{
+    const sense=k==='meaning'&&st.senses;
+    await fly(p,sense?$('sv-0'):$('v-'+k),prefix+'+'+n);
+    if(mine!==run)return;
+    if(sense){
+      st.senses[0][1]+=n;count($('sv-0'),st.senses[0][1]);setBar('sb-0',st.senses[0][1]);gain($('sv-0'),n);
+      const now=avg(st.senses.map(s=>s[1])),was=st.skills.meaning;await wait(350);if(mine!==run)return;
+      st.skills.meaning=now;count($('v-meaning'),now);setBar('b-meaning',now);gain($('v-meaning'),now-was);
+    }else{
+      st.skills[k]+=n;count($('v-'+k),st.skills[k]);setBar('b-'+k,st.skills[k]);gain($('v-'+k),n);
+    }
+    $('v-'+k).parentNode.animate([{transform:'scale(1)'},{transform:'scale(1.45)'},{transform:'scale(1)'}],{duration:450});
+    $('score').textContent=score()+'%';
+  }));
+  if(!stays)p.remove();
+}
+async function answer(i,btn){
+  if(st.done)return;const c=CASES[key],mine=run;st.done=true;
+  const p=$('pills').firstChild;
+  if(i!==c.right){btn.classList.add('wrong');$('opts').children[c.right].classList.add('right');
+    p.animate([0,-5,5,-4,4,0].map(x=>({transform:`translateX(${x}px)`})),{duration:350});
+    p.animate([{opacity:1},{opacity:0}],{delay:350,duration:300,fill:'forwards'});$('actions').classList.add('open');return}
+  btn.classList.add('right');$('actions').classList.add('open');
+  if(st.senses)$('senseFold').classList.add('open');
+  await wait(400);if(mine!==run)return;
+  await send(p,c.answer,'');await wait(650);if(mine!==run)return;
+  const names=Object.entries(c.bonus).map(([k,n])=>SKILLS.find(x=>x[0]===k)[2]+(k==='meaning'&&st.senses?' “to blow”':'')+' +'+n+'%').join(', ');
+  const total=c.bonus.meaning&&st.senses?avg(st.senses.map((x,i)=>x[1]+(i?0:c.bonus.meaning))):0;
+  $('note').textContent='Quick answer: '+names+(total?` (Meaning is ${total}% over ${st.senses.length} meanings)`:'');
+  $('noteFold').classList.add('open');await wait(700);if(mine!==run)return;
+  await send($('note').previousElementSibling,c.bonus,'⚡ ',true);await wait(500);if(mine!==run)return;
+  $('say').innerHTML=`<div class="say"><button class="mic" aria-label="Say it">🎤</button><div style="flex:1">Say <b>${c.word}</b> for Speaking<small>Tap the mic</small></div><span class="pill">+35</span></div>`;
+  $('sayFold').classList.add('open');
+  $('say').querySelector('.mic').onclick=async()=>{
+    $('say').innerHTML='<div class="say done">✓ Said it<span class="pill" style="margin-left:auto">+35 Speaking</span></div>';
+    await wait(350);if(mine!==run)return;await send($('say').querySelector('.pill'),{speaking:35},'🎤 ',true);
+  };
+}
+$('replay').onclick=reset;
+reset();
+</script>
+</body>
+</html>
