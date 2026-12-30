@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LYR-644: Changelog screen</title>
+<meta name="mockup-date" content="2026-12-30T17:45:00Z">
+<meta name="claude:search" content="Phone mockup of a Changelog screen for the Lyricsionary app, linked from the No updates bubble. It lists changes by ticket code and description, newest first, in a dark layout.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#08080f;color:#fff;font:14px/1.45 "Google Sans",Roboto,system-ui,sans-serif;padding:24px}
+.row{display:flex;flex-wrap:wrap;gap:28px;justify-content:center}
+figure{width:360px;max-width:100%}
+figcaption{color:#A0A0B8;text-align:center;margin-bottom:10px}
+.phone{height:720px;background:#0F0F1A;border:1px solid #2D2D44;border-radius:28px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.side{margin-top:auto;background:#1A1A2E;border-top:1px solid #2D2D44;padding:12px;display:flex;gap:8px}
+.btn{flex:1;border:0;border-radius:12px;padding:10px;color:#fff;font:600 12px inherit;font-family:inherit;background:#25253D}
+.btn.p{background:#6C5CE7}
+.bubble{position:absolute;left:12px;bottom:76px;width:240px;background:#25253D;border:1px solid #3a3a58;border-radius:14px;padding:12px;display:flex;gap:10px;box-shadow:0 0 15px #0009}
+.bubble:after{content:"";position:absolute;bottom:-7px;left:78px;width:12px;height:12px;background:#25253D;border-right:1px solid #3a3a58;border-bottom:1px solid #3a3a58;transform:rotate(45deg)}
+.tick{width:18px;height:18px;border:2px solid #00B894;border-radius:50%;color:#00B894;font-size:11px;line-height:14px;text-align:center;flex:none;margin-top:1px}
+.bubble b{display:block;font-size:14px}
+.bubble span{color:#A0A0B8;font-size:12px;line-height:17px}
+.bubble a{color:#A29BFE;font-weight:700;text-decoration:underline}
+header{display:flex;align-items:center;gap:8px;padding:14px 16px 6px}
+header i{font-style:normal;font-size:30px;line-height:30px}
+header h2{font-size:22px}
+.list{overflow:auto;padding:0 16px 24px}
+h3{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:#6C6C80;margin:14px 0 8px}
+.card{background:#1A1A2E;border:1px solid #2D2D44;border-radius:14px;padding:12px;margin-bottom:8px}
+.code{display:inline-block;font-size:12px;font-weight:700;color:#A29BFE;background:#A29BFE2e;border-radius:8px;padding:2px 8px}
+.area{font-weight:700;margin-top:8px}
+.card p{color:#A0A0B8;margin-top:4px;font-size:13px}
+</style></head><body>
+<div class="row">
+<figure><figcaption>1. The "No updates" bubble</figcaption>
+<div class="phone">
+<div class="bubble"><div class="tick">✓</div><div><b>No updates</b><span>You are already running the latest version. <a href="#log">Changelog</a></span></div></div>
+<div class="side"><button class="btn p">⟳ Check updates</button><button class="btn">⏻ Restart</button></div>
+</div></figure>
+<figure id="log"><figcaption>2. The new Changelog screen (newest first)</figcaption>
+<div class="phone"><header><i>‹</i><h2>Changelog</h2></header><div class="list">
+<h3>31 Dec</h3>
+<div class="card"><span class="code">LYR-610</span><div class="area">New profile setup</div><p>A preview of one line in every language, Review open right after it, and the sidebar lists the picked languages</p><div class="area">New profile</div><p>Ask its native language and the languages to learn, and a switch for the Russian alphabet</p></div>
+<div class="card"><span class="code">LYR-639</span><div class="area">Skill bars</div><p>Locked skills show a lock and &quot;Unlocked at Meaning n%&quot; instead of bars, and bars animate as they&#x27;re set and unlock</p></div>
+<h3>30 Dec</h3>
+<div class="card"><span class="code">LYR-638</span><div class="area">Review result</div><p>Look up and Next scroll with the quiz instead of staying docked</p></div>
+<div class="card"><span class="code">LYR-635</span><div class="area">Review</div><p>Points fly from the quiz type, quick answer and Bonus Speaking bar to the skill they raise</p></div>
+<div class="card"><span class="code">LYR-636</span><div class="area">New profile</div><p>Ask its native language and the languages to learn, and a switch for the Russian alphabet</p></div>
+<div class="card"><span class="code">LYR-637</span><div class="area">Word Editor Meanings tab</div><p>No empty space above Meanings after looking up another word from a context card</p></div>
+<div class="card"><span class="code">LYR-631</span><div class="area">Quick quiz</div><p>Song icon before the song and artist</p><p>Show which song and artist the lyric line is from</p></div>
+<div class="card"><span class="code">LYR-634</span><div class="area">Get lyrics, iPhone</div><p>DeepL translates behind Learn again: the Web view stays in the window</p></div>
+<div class="card"><span class="code">LYR-633</span><div class="area">Learn: Get lyrics card</div><p>Tappable again and no longer covered by the lyrics on phones</p></div>
+<div class="card"><span class="code">LYR-632</span><div class="area">Now playing card</div><p>Open instead of Learn; the playing song&#x27;s card is left out of the list</p></div>
+<h3>29 Dec</h3>
+<div class="card"><span class="code">LYR-630</span><div class="area">Review done: Level progress</div><p>The level up pill waits until the whole card is in view</p></div>
+<div class="card"><span class="code">LYR-629</span><div class="area">Word Editor Meanings tab</div><p>Folding a long context brings the meanings above it back into view</p><p>Wiktionary suggestions show once, the picked one stays outlined</p></div>
+<div class="card"><span class="code">LYR-628</span><div class="area">iPhone</div><p>Full page screenshots: iOS&#x27;s Full Page option captures the whole scrolling page</p></div>
+<div class="card"><span class="code">LYR-627</span><div class="area">Review</div><p>Bonus Speaking gives 35 points, 25 after both hints</p></div>
+<div class="card"><span class="code">LYR-626</span><div class="area">Review</div><p>Say another word asks for the whole word, like C&#x27;è</p></div>
+<div class="card"><span class="code">LYR-623</span><div class="area">Learn Song</div><p>The Words review card replaces the Go back banner</p></div>
+<div class="card"><span class="code">LYR-625</span><div class="area">Review quiz</div><p>Pick the meaning shows the word&#x27;s context below A1</p></div>
+<div class="card"><span class="code">LYR-620</span><div class="area">Review header</div><p>Points, quizzes and words to go stay counted after Next</p><p>Quizzes to go on the left of the words to go</p><p>A right answer sends the +n pill into the points left</p><p>A +n pill beside the quiz type says what a right answer adds</p><p>Quiz type on the left, centered only for centered quizzes</p><p>Skill and points over the bar between the level steps, words to go on the right, quiz type centered</p><p>Names the skill, or Average, beside the step bar</p><p>The step bar starts empty at each review</p><p>The points left count down as the bar fills</p><p>Points left, language flag and a bar of the level step</p></div>
+<div class="card"><span class="code">LYR-624</span><div class="area">Quiz options</div><p>Never offer a wrong choice with the same meaning as the answer</p></div>
+<div class="card"><span class="code">LYR-622</span><div class="area">Review quiz scroll</div><p>The scrollbar runs beside the cards, not over them</p></div>
+<div class="card"><span class="code">LYR-621</span><div class="area">Review, Skills panel</div><p>Follows the scroll instead of popping down and up</p></div>
+<div class="card"><span class="code">LYR-619</span><div class="area">Review, Quick Bonus</div><p>None for a word an earlier quiz&#x27;s line showed</p></div>
+<h3>28 Dec</h3>
+<div class="card"><span class="code">LYR-618</span><div class="area">Library, now playing</div><p>A card above the saved songs with cover, progress, Learn and Pause</p></div>
+<div class="card"><span class="code">LYR-611</span><div class="area">Review, Russian letters</div><p>Alphabet course with seven lessons, tracing, and letter quizzes beside words</p></div>
+<div class="card"><span class="code">LYR-617</span><div class="area">iOS, top bar</div><p>Liquid Glass stays after switching screens</p></div>
+<div class="card"><span class="code">LYR-616</span><div class="area">Learn, Spotify controls</div><p>A swiped-away bar comes back from the header icon, and the track the app started counts as this song</p></div>
+<div class="card"><span class="code">LYR-615</span><div class="area">Vocabulary test</div><p>English goes to 30,000 words, adding words from books and writing and hyphenated words</p></div>
+<div class="card"><span class="code">LYR-613</span><div class="area">Swipe back, iPhone</div><p>Works from any empty spot, not only the left edge</p></div>
+<div class="card"><span class="code">LYR-614</span><div class="area">Word Editor, iPhone</div><p>Leaves to the right on back instead of down</p></div>
+<div class="card"><span class="code">LYR-612</span><div class="area">Learn</div><p>Follow Spotify switch opens each song as it plays</p></div>
+<div class="card"><span class="code">LYR-609</span><div class="area">Sidebar, phone</div><p>You in the bottom bar opens it, and a slanted swipe from the right edge does too instead of selecting words</p></div>
+<div class="card"><span class="code">LYR-608</span><div class="area">Vocabulary test</div><p>Next page loads in one Wiktionary request, and says so</p></div>
+<div class="card"><span class="code">LYR-606</span><div class="area">Vocabulary test</div><p>Lists go to 20,000 words, and a finished test can continue from word 15,001</p></div>
+<div class="card"><span class="code">LYR-607</span><div class="area">Vocabulary test</div><p>Lists go to 20,000 words, and a finished test can continue from word 15,001</p></div>
+<div class="card"><span class="code">LYR-605</span><div class="area">English level</div><p>Words per level follow the French chart</p><div class="area">Vocabulary test</div><p>Add English</p></div>
+<div class="card"><span class="code">LYR-602</span><div class="area">Profiles</div><p>Add, open, rename and remove profiles, each with its own data and Google account</p></div>
+<div class="card"><span class="code">LYR-604</span><div class="area">Word Editor</div><p>Wiktionary | Google buttons hide while the keyboard is up over a page</p></div>
+<div class="card"><span class="code">LYR-603</span><div class="area">Say the word</div><p>A First try bonus replaces the timed Quick Bonus on Speaking quizzes</p><p>The Quick Bonus timer keeps running when the mic stops without your answer</p></div>
+<div class="card"><span class="code">LYR-600</span><div class="area">Say the word</div><p>A heard word that sounds the same by its IPA is accepted</p></div>
+<div class="card"><span class="code">LYR-601</span><div class="area">Library, All</div><p>Songs show their cover</p></div>
+<div class="card"><span class="code">LYR-599</span><div class="area">Review setup</div><p>The Reach next level card is above the skill selector</p></div>
+<div class="card"><span class="code">LYR-598</span><div class="area">Say the whole line</div><p>Each word said right shows its Speaking bar, filling with animation</p></div>
+<div class="card"><span class="code">LYR-597</span><div class="area">Say the whole line</div><p>A word&#x27;s IPA shows once it&#x27;s been said right on its own</p></div>
+<div class="card"><span class="code">LYR-596</span><div class="area">Say the whole line</div><p>Tap a missed word that still has points to say it on its own</p></div>
+<div class="card"><span class="code">LYR-591</span><div class="area">Review setup</div><p>With several skills ticked, the rows and the button to the next tenth go by their average</p><div class="area">Vocabulary level, Review setup</div><p>The button to the next tenth of a level always shows, near or far; Review setup shows the one ticked skill&#x27;s level</p><p>Reach keeps asking due words until you level up, in place of a fixed count</p><p>A button that starts a review of just enough words to reach the next tenth of a level</p></div>
+<div class="card"><span class="code">LYR-595</span><div class="area">Say the whole line</div><p>The mic starts with the press that opens the panel</p></div>
+<div class="card"><span class="code">LYR-594</span><div class="area">Speaking quizzes</div><p>A word is marked right as soon as it&#x27;s heard, a line once all of it is</p></div>
+<div class="card"><span class="code">LYR-593</span><div class="area">Vocabulary level</div><p>A word counts by its points, so 25 points are a quarter of a word</p></div>
+<div class="card"><span class="code">LYR-592</span><div class="area">Review, Quick quiz</div><p>Below A1 a word is asked by itself first: Pick the meaning without its line, and a new Pick the word</p></div>
+<div class="card"><span class="code">LYR-588</span><div class="area">Language list, Android</div><p>Ends over the system buttons</p><div class="area">Language fields</div><p>The dropdown everywhere, no more Select language dialog</p></div>
+<div class="card"><span class="code">LYR-580</span><div class="area">Review done</div><p>A new level is celebrated once, on its graph, with no banner first; its pieces never flash before they move</p><div class="area">New level</div><p>A new CEFR level is celebrated after a review or a quiz: in place for a skill, on a staircase for the average</p></div>
+<div class="card"><span class="code">LYR-578</span><div class="area">Buttons test</div><p>A running check is left to finish when new pushes arrive</p><p>A cancelled run&#x27;s changes are still pressed by the next one</p><p>Presses every button of the web app and reports crashes, after each push and nightly</p><div class="area">Unit tests</div><p>Coverage report with pnpm test:coverage, counting every source file</p></div>
+<div class="card"><span class="code">LYR-590</span><div class="area">Vocabulary level</div><p>Shows about how many points are left to the next tenth of a level, beside the words left</p></div>
+<div class="card"><span class="code">LYR-585</span><div class="area">Learn line menu, Android</div><p>Closing it brings the lyrics back to where they were, not near the top</p><div class="area">Learn line menu</div><p>Opens from a held translation too, shows only that line over it, with no dimmed lyrics, copied line or empty space</p></div>
+<div class="card"><span class="code">LYR-528</span><div class="area">iPhone popups and file picker</div><p>The file picker, Add menu and &quot;Link a song&quot; no longer get stuck (LYR-529, LYR-530)</p></div>
+<div class="card"><span class="code">LYR-584</span><div class="area">Library, Word Editor</div><p>No flicker while the tabs slide</p></div>
+<div class="card"><span class="code">LYR-583</span><div class="area">Levels</div><p>Ten steps in every CEFR level, with a mini pop at each</p></div>
+<div class="card"><span class="code">LYR-574</span><div class="area">Typing quizzes, Android</div><p>Check closes the keyboard</p><div class="area">Typing quizzes, phones</div><p>No Gboard suggestions on Android, and accent keys under the box</p><div class="area">Settings, Dev, iPhone</div><p>Keyboard test boxes on iOS too</p><div class="area">Settings, Dev</div><p>Temporary boxes to try hiding Gboard suggestions</p></div>
+<div class="card"><span class="code">LYR-587</span><div class="area">Learn line menu</div><p>Language on top, Edit translation right under Edit line</p></div>
+<div class="card"><span class="code">LYR-586</span><div class="area">Learn line menu</div><p>Say this line shows how many Speaking points the line can earn</p></div>
+<div class="card"><span class="code">LYR-577</span><div class="area">Streak calendar, Android</div><p>Switching language no longer crashes the app when a partly done day becomes a goal day</p></div>
+<div class="card"><span class="code">LYR-582</span><div class="area">Skill bars</div><p>Percentages in a right-aligned column, each bar a solid color for its value</p></div>
+<div class="card"><span class="code">LYR-581</span><div class="area">Review done</div><p>The down arrow floats over the cards, without the solid bar above the nav bar</p></div>
+<div class="card"><span class="code">LYR-579</span><div class="area">Listening quizzes</div><p>No wrong answers that sound the same as the right one</p></div>
+<div class="card"><span class="code">LYR-564</span><div class="area">Word Editor context card</div><p>Stays put in the very frame a Meanings row comes or goes, and the Wiktionary | Google bar rises with Save instead of blinking</p></div>
+<div class="card"><span class="code">LYR-566</span><div class="area">Android top bar</div><p>No row of text showing over it at the screen&#x27;s edge</p><div class="area">Read, Song, Library, Words, Word Editor, Android</div><p>Solid bars that stay at the top and bottom, with the text running behind them, no blur</p><div class="area">Library, Words, Word Editor, iPhone</div><p>Liquid Glass filters, buttons and Wiktionary, Google and Save, with the lists running behind them</p><div class="area">Read and Song headers, iPhone</div><p>Liquid Glass buttons with the text scrolling behind them, and Web leaves the phone&#x27;s tab bar</p></div>
+<div class="card"><span class="code">LYR-576</span><div class="area">Review quiz, Bonus Speaking</div><p>A locked tap scrolls the say-it row into view</p><p>Lock the word, line, Look up and songs until said, with Skip bonus and open</p></div>
+<div class="card"><span class="code">LYR-575</span><div class="area">Review, Speaking quiz</div><p>A swipe up brings the skills panel back when nothing is left to scroll</p></div>
+<div class="card"><span class="code">LYR-572</span><div class="area">Word Editor</div><p>Back returns to the screen it was opened from, not the Editor</p></div>
+<div class="card"><span class="code">LYR-573</span><div class="area">Learn, Review</div><p>All | Songs | Books | Snippets folds away once a review starts</p></div>
+<div class="card"><span class="code">LYR-571</span><div class="area">Total bar</div><p>Split into two halves like the skill bars</p><div class="area">Skill bars</div><p>Every skill % is set by tapping its bar, with Undo, as on the Meanings tab</p></div>
+<div class="card"><span class="code">LYR-570</span><div class="area">Meaning quiz result</div><p>A right synonym shows in the green box as typed, the saved meaning below it</p></div>
+<div class="card"><span class="code">LYR-537</span><div class="area">Emulator panel test</div><p>No screen recording, it brought the emulator down</p></div>
+</div></div></figure>
+</div>
+</body></html>
