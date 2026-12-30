@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REC-149 social rows and autofill</title>
+<meta name="claude:search" content="Phone-size mockup of a person's edit form in the Recupero app. Social media rows with icons replace the old nickname field, names can be picked from a list read from chat apps, and the WhatsApp number fills in. Dark interactive prototype with sample data.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+[hidden]{display:none!important}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Roboto,system-ui,sans-serif}
+body{background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;padding:12px;gap:10px}
+.intro{width:412px;max-width:100%;color:#aaa;font-size:13px;line-height:1.45}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{background:#2a2a2a;color:#ccc;border:0;border-radius:16px;padding:7px 12px;font-size:13px}
+.tabs button.on{background:#fbbf24;color:#000;font-weight:700}
+.phone{width:412px;max-width:100%;height:915px;background:#121212;border-radius:28px;border:1px solid #333;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.head{display:flex;align-items:center;gap:12px;padding:18px 16px 10px;font-size:20px;font-weight:700}
+.head span{flex:1}
+.form{flex:1;overflow-y:auto;padding:4px 16px 16px;display:flex;flex-direction:column;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.label{color:#888;font-size:11px;font-weight:700;letter-spacing:.4px}
+.row{display:flex;align-items:center;gap:8px}
+.in{flex:1;min-width:0;background:#2a2a2a;border:0;color:#fff;border-radius:10px;padding:11px 12px;font-size:15px;outline:0}
+.net{width:48px;height:40px;border:0;border-radius:8px;background:#333;font-size:19px;display:flex;align-items:center;justify-content:center;gap:3px;flex-shrink:0;color:#fff}
+.net small{font-size:8px;color:#888}
+.ic{border:0;background:none;color:#ccc;font-size:18px;width:28px;height:36px;flex-shrink:0}
+.ic.x{color:#888}
+.add{background:#2a2a2a;border:0;border-radius:10px;color:#ccc;padding:10px;font-size:14px;font-weight:600}
+.hint{font-size:12px;color:#888;display:flex;align-items:center;gap:6px}
+.hint i{color:#25d366}
+.foot{padding:12px 16px 24px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #222}
+.save{background:#fbbf24;border:0;border-radius:10px;padding:11px 28px;font-weight:700;font-size:15px}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end}
+.scrim.on{display:flex}
+.scrim.top{align-items:flex-start}
+.sheet{width:100%;background:#1e1e1e;border-radius:18px 18px 0 0;padding:16px 16px 28px;display:flex;flex-direction:column;gap:8px;max-height:75%}
+.top .sheet{border-radius:0 0 18px 18px;max-height:58%;padding-top:28px}
+.sheet h3{font-size:17px;display:flex;justify-content:space-between}
+.sheet h3 button{background:none;border:0;color:#888;font-size:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choice{background:#2a2a2a;border:0;border-radius:10px;padding:12px;color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px;text-align:left}
+.choice i,.choice .z{font-size:20px;width:22px;text-align:center}
+.z{display:inline-flex;align-items:center;justify-content:center;background:#0068ff;color:#fff;border-radius:6px;font:800 13px/20px Roboto;height:20px}
+.list{overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.person{background:#2a2a2a;border:0;border-radius:10px;padding:10px 12px;color:#fff;text-align:left;display:flex;flex-direction:column;gap:2px}
+.person b{font-size:15px}
+.person span{font-size:12px;color:#888}
+.empty{color:#888;font-size:13px;padding:10px 2px;line-height:1.5}
+.notes{width:412px;max-width:100%;color:#ccc;font-size:13px;line-height:1.5;padding-left:18px}
+.notes li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="intro">REC-149. Edit a person: tap a row's icon to change the app, or the list button to fill the name in. Sample data only.</div>
+<div class="tabs">
+<button data-s="form" class="on">Form</button><button data-s="net">Choose app</button><button data-s="list">Fill from list</button><button data-s="num">Choose number</button>
+</div>
+<div class="phone">
+  <div class="head">←<span>Alex Sample</span>☰</div>
+  <div class="form">
+    <div class="row"><button class="net" style="width:46px;height:46px;font-size:22px">🧑</button><input class="in" value="Alex Sample"></div>
+    <div class="field"><div class="label">ALSO KNOWN AS</div><div id="rows" class="field"></div><button class="add" id="add">+ Add</button></div>
+    <div class="field">
+      <div class="label">PHONE</div>
+      <div class="row"><input class="in" id="phone" placeholder="+84 912 345 678"><button class="ic" id="pickNum" title="Numbers read from WhatsApp"><i class="fa-solid fa-list-ul"></i></button><button class="ic" title="Pick from contacts"><i class="fa-regular fa-circle-user" style="font-size:22px"></i></button></div>
+      <div class="hint" id="from" hidden><i class="fa-brands fa-whatsapp"></i>Filled from WhatsApp</div>
+    </div>
+    <div class="field"><div class="label">BIRTHDAY</div><div class="row"><input class="in" placeholder="dd/mm/yyyy"><button class="ic"><i class="fa-regular fa-calendar"></i></button></div></div>
+    <div class="field"><div class="label">PREFERENCES</div><div class="row"><button class="net" style="width:68px;font-size:12px;color:#4ade80;font-weight:700">Like</button><input class="in" value="Iced coffee"><button class="ic x">✕</button></div></div>
+  </div>
+  <div class="foot"><span style="color:#ccc">Delete</span><button class="save">Save</button></div>
+  <div class="scrim" id="scrim"><div class="sheet" id="sheet"></div></div>
+</div>
+<ul class="notes">
+<li>These rows replace the "Also known as" text field. Your existing nicknames become <b>Nickname</b> rows.</li>
+<li>The list is saved on the phone only. WhatsApp and Messenger names come from the chat's top bar and notifications. Instagram, Telegram and Zalo names come from notifications only (new). Message text is never read.</li>
+<li>A WhatsApp number is read when you open that chat's contact info page in WhatsApp (new: today only the top bar is read). Picking a name fills an empty Phone field. A typed number is never overwritten.</li>
+<li>Android only, needs a new APK.</li>
+</ul>
+<script>
+const NETS={nick:['Nickname','fa-solid fa-signature','#ccc'],wa:['WhatsApp','fa-brands fa-whatsapp','#25d366'],ms:['Messenger','fa-brands fa-facebook-messenger','#0a84ff'],ig:['Instagram','fa-brands fa-instagram','#e1306c'],tg:['Telegram','fa-brands fa-telegram','#29a9eb'],za:['Zalo',null,'#0068ff'],tt:['TikTok','fa-brands fa-tiktok','#fff'],dc:['Discord','fa-brands fa-discord','#5865f2'],sc:['Snapchat','fa-brands fa-snapchat','#fffc00'],li:['LinkedIn','fa-brands fa-linkedin','#0a66c2']};
+const LISTS={wa:[['Alex S.','Chat opened today','+84 900 000 111'],['Sam Demo','Notification yesterday','+84 900 000 222'],['+84 900 000 333','Notification Monday','+84 900 000 333']],ms:[['Alexander Sample','Chat opened today'],['Robin Test','Notification Sunday']],ig:[['alex.sample','Notification today']],tg:[['Alex','Notification Friday']],za:[['Alex Mẫu','Notification today']]};
+const $=id=>document.getElementById(id);
+let rows=[{n:'nick',v:'Lex'},{n:'wa',v:''},{n:'ms',v:'Alexander Sample'}];
+const icon=k=>NETS[k][1]?`<i class="${NETS[k][1]}" style="color:${NETS[k][2]}"></i>`:'<span class="z">Z</span>';
+function draw(){
+ $('rows').innerHTML=rows.map((r,i)=>`<div class="row"><button class="net" data-net="${i}" aria-label="${NETS[r.n][0]}">${icon(r.n)}<small>▼</small></button><input class="in" data-in="${i}" placeholder="${r.n==='nick'?'Nickname':'Name on '+NETS[r.n][0]}" value="${r.v}">${LISTS[r.n]?`<button class="ic" data-list="${i}" title="Fill from list"><i class="fa-solid fa-list-ul"></i></button>`:''}<button class="ic x" data-del="${i}">✕</button></div>`).join('');
+}
+function close(){$('scrim').className='scrim';tab('form')}
+function tab(s){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.s===s))}
+function sheet(title,body,top){$('sheet').innerHTML=`<h3>${title}<button id="close">✕</button></h3>${body}`;$('scrim').className='scrim on'+(top?' top':'');$('close').onclick=close}
+function chooseNet(i){tab('net');sheet('Where is this name from?','<div class="grid">'+Object.keys(NETS).map(k=>`<button class="choice" data-k="${k}">${icon(k)}${NETS[k][0]}</button>`).join('')+'</div>');
+ $('sheet').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(i==null)rows.push({n:b.dataset.k,v:''});else rows[i].n=b.dataset.k;draw();close()})}
+function fill(i){tab('list');const k=rows[i].n,all=LISTS[k]||[];
+ sheet(`Names from ${NETS[k][0]}`,'<input class="in" id="q" placeholder="Search" style="flex:none"><div class="list" id="list"></div>');
+ const show=()=>{const q=$('q').value.toLowerCase();const m=all.filter(p=>p[0].toLowerCase().includes(q));
+  $('list').innerHTML=m.map(p=>`<button class="person" data-p="${all.indexOf(p)}"><b>${p[0]}</b><span>${p[1]}${p[2]&&p[2]!==p[0]?' · '+p[2]:''}</span></button>`).join('')||'<div class="empty">No names match.</div>';
+  $('list').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=all[b.dataset.p];rows[i].v=p[0];if(p[2]&&!$('phone').value){$('phone').value=p[2];$('from').hidden=false}draw();close()})};
+ $('q').oninput=show;$('q').onfocus=()=>$('scrim').classList.add('top');show()}
+function nums(){tab('num');sheet('Numbers from WhatsApp','<div class="list">'+LISTS.wa.map(p=>`<button class="person" data-num="${p[2]}"><b>${p[2]}</b><span>${p[0]===p[2]?'Not in your contacts':p[0]}</span></button>`).join('')+'</div>');
+ $('sheet').querySelectorAll('[data-num]').forEach(b=>b.onclick=()=>{$('phone').value=b.dataset.num;$('from').hidden=false;close()})}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.net!=null)chooseNet(+d.net);else if(d.list!=null)fill(+d.list);else if(d.del!=null){rows.splice(+d.del,1);draw()}
+ else if(b.id==='add')chooseNet(null);else if(b.id==='pickNum')nums();
+ else if(d.s){$('scrim').className='scrim';tab(d.s);if(d.s==='net')chooseNet(1);if(d.s==='list')fill(rows.findIndex(r=>LISTS[r.n])>=0?rows.findIndex(r=>LISTS[r.n]):(rows.push({n:'wa',v:''}),draw(),rows.length-1));if(d.s==='num')nums()}});
+document.addEventListener('input',e=>{if(e.target.dataset.in!=null)rows[e.target.dataset.in].v=e.target.value;if(e.target.id==='phone')$('from').hidden=true});
+draw();
+</script>
+</body>
+</html>
