@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Recupero social profile mockup</title>
-<meta name="mockup-date" content="2026-12-30T01:19:00+07:00">
+<meta name="mockup-date" content="2026-12-30T12:52:00+07:00">
 <meta name="mockup-tag" content="Social">
-<meta name="claude:search" content="Clickable dark phone mockup of a person's profile form in Recupero: picking a phone number from contacts, a birthday that adds its own slashes, a linked place instead of an address box, and preferences as tagged rows. Sample data only.">
+<meta name="claude:search" content="Clickable dark phone mockup of a person's profile form in Recupero with a progress bar for how filled it is: picking a phone number from contacts, a birthday that adds its own slashes, a linked place instead of an address box, and preferences as tagged rows. Sample data only.">
 <style>
 *{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,Roboto,sans-serif}
 body{background:#000;color:#fff;display:flex;justify-content:center;padding:16px 8px 40px}
@@ -34,16 +34,29 @@ input.bad{border-color:#f87171}
 .tag{border:0;border-radius:8px;font-size:11px;font-weight:700;padding:6px 0;width:64px;flex:none;background:#333;color:#ccc}
 .tag[data-t=Like]{color:#4ade80}.tag[data-t=Dislike]{color:#f87171}.tag[data-t=Gift]{color:#f472b6}.tag[data-t=Allergy]{color:#fbbf24}
 .add{background:none;border:1px dashed #444;border-radius:10px;color:#aaa;padding:10px;font-size:14px;width:100%}
-.sheet{position:absolute;inset:0;background:#000a;display:none;align-items:flex-end}
+.sheet{position:fixed;z-index:2;inset:0;background:#000a;display:none;align-items:flex-end}
 .sheet.on{display:flex}
 .sheet>div{background:#1e1e1e;width:100%;border-radius:20px 20px 0 0;padding:14px}
 .sheet button{display:block;width:100%;text-align:left;background:none;border:0;color:#fff;padding:11px 4px;font-size:15px}
 .sheet small{color:#888}
+.prog{background:#1e1e1e;border-radius:12px;padding:10px 12px;margin-bottom:4px}
+.phead{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px}
+.phead span{color:#888}
+.track{height:8px;border-radius:4px;background:#2a2a2a;overflow:hidden}
+.fill{height:8px;border-radius:4px;background:#fbbf24;transition:width .25s}
+.prog.done .fill{background:#4ade80}
+.prog.done .phead span{color:#4ade80}
+.miss{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.miss button{background:#2a2a2a;color:#ccc;border:0;border-radius:999px;font-size:12px;font-weight:600;padding:5px 10px}
+.list{margin-top:14px}
+.pr{display:flex;align-items:center;gap:6px;color:#888;font-size:11px;margin-top:4px}
+.pr .track{flex:1;height:5px}.pr .fill{height:5px}
+.list .card{border:1px solid #333}
 </style>
 </head>
 <body>
 <div class="wrap">
-<p class="note">Sample data. Try the contacts button, type a birthday, switch the place examples, and add preference rows.</p>
+<p class="note">Sample data. New: the progress bar at the top. Fill fields in and watch it, or tap a missing item to jump to it.</p>
 <div class="seg" id="seg">
   <button data-s="none" aria-pressed="true">No place yet</button>
   <button data-s="old" aria-pressed="false">Old saved address</button>
@@ -51,6 +64,11 @@ input.bad{border-color:#f87171}
 </div>
 <div class="phone">
   <h1>Sample Sam</h1>
+  <div class="prog" id="prog"><div class="phead"><b id="pn"></b><span id="pc"></span></div><div class="track"><div class="fill" id="fill"></div></div><div class="miss" id="miss"></div></div>
+  <div class="label">PHOTO AND NAME</div>
+  <div class="row"><button class="icon" id="photo" aria-label="Pick a photo or emoji">🧑</button><input value="Sample Sam" aria-label="Name"></div>
+  <div class="label">ALSO KNOWN AS</div>
+  <input id="nick" placeholder="Sammy, Sam Sample">
   <div class="label">PHONE</div>
   <div class="row"><input id="ph" placeholder="+84 912 345 678" inputmode="tel"><button class="icon" id="pick" aria-label="Pick from contacts">👤</button></div>
   <div class="label">BIRTHDAY</div>
@@ -61,6 +79,10 @@ input.bad{border-color:#f87171}
   <div class="stack" id="prefs"></div>
   <button class="add" id="add" style="margin-top:6px">+ Add</button>
   <div class="sheet" id="sheet"><div id="sheetBody"></div></div>
+</div>
+<div class="list">
+  <p class="note">On the Social list, each person shows the same bar:</p>
+  <div class="card"><span id="av">🧑</span><div class="t"><b>Sample Sam</b><small id="row"></small><div class="pr" id="pr">Profile<div class="track"><div class="fill" id="lf"></div></div><span id="lc"></span></div></div></div>
 </div>
 </div>
 <script>
@@ -104,9 +126,35 @@ function row(tag,text){
   const x=document.createElement('button');x.className='x';x.textContent='✕';x.setAttribute('aria-label','Remove');x.onclick=()=>d.remove();
   d.append(t,i,x);$('prefs').appendChild(d);return d;
 }
-row('Like','Iced coffee, hiking');row('Gift','A good notebook');row('Allergy','Peanuts');
+row('Like','Iced coffee, hiking');
 $('add').onclick=()=>row('Note','').querySelector('input').focus();
+const FIELDS=[
+  ['Photo',()=>$('photo').textContent!=='🧑',()=>$('photo').click()],
+  ['Nickname',()=>$('nick').value.trim(),()=>$('nick').focus()],
+  ['Phone',()=>$('ph').value.trim(),()=>$('ph').focus()],
+  ['Birthday',()=>/^\d\d\/\d\d(\/\d{4})?$/.test($('bd').value),()=>$('bd').focus()],
+  ['Lives at',()=>state==='linked',()=>$('place').querySelector('button').click()],
+  ['Preferences',()=>[...$('prefs').querySelectorAll('input')].some(i=>i.value.trim()),()=>{const i=[...$('prefs').querySelectorAll('input')].find(x=>!x.value.trim());(i||row('Note','').querySelector('input')).focus()}]
+];
+function progress(){
+  const left=FIELDS.filter(f=>!f[1]()),n=FIELDS.length-left.length;
+  $('pn').textContent='Profile '+n+' of '+FIELDS.length;
+  $('pc').textContent=left.length?Math.round(n/FIELDS.length*100)+'%':'All filled in 🎉';
+  $('fill').style.width=n/FIELDS.length*100+'%';
+  $('prog').classList.toggle('done',!left.length);
+  $('miss').innerHTML='';
+  left.forEach(f=>{const b=document.createElement('button');b.textContent='+ '+f[0];b.onclick=f[2];$('miss').appendChild(b)});
+  $('av').textContent=$('photo').textContent;
+  $('row').textContent='Called 3 days ago';
+  $('lc').textContent=n+'/'+FIELDS.length;
+  $('lf').style.width=n/FIELDS.length*100+'%';
+  $('lf').style.background=left.length?'#fbbf24':'#4ade80';
+}
+$('photo').onclick=()=>open('Pick a photo or emoji',['👩','🧔','🐱'].map(x=>[x,()=>$('photo').textContent=x]));
+document.addEventListener('input',progress);
+document.addEventListener('click',()=>setTimeout(progress));
 show('none');
+progress();
 </script>
 </body>
 </html>
