@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mockup-date" content="2026-12-31T12:23:00+07:00">
+<meta name="mockup-tag" content="Review setup &amp; results">
+<title>LYR-611 Words you can read</title>
+<meta name="claude:search" content="Working phone mockup of a word list in a language learning app's Russian alphabet course. Pressing the count of readable words opens the words you can read, with IPA and meaning, then words you can partly read. Letters are green when known, orange while being learned and red when new. One design choice to switch. Dark purple app colours, sample progress.">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0F0F1A;--sf:#1A1A2E;--sl:#25253D;--bd:#2D2D44;--tx:#fff;--t2:#A0A0B8;--tm:#8787a0;--pr:#6C5CE7;--pl:#A29BFE;--ok:#00B894;--red:#FF6B6B;--or:#ff9f43}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#07070e;color:var(--tx);font:16px/1.4 "Google Sans",GoogleSans,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit;touch-action:manipulation}
+button:focus-visible{outline:2px solid var(--pl);outline-offset:2px}
+svg{display:block;fill:currentColor;width:20px;height:20px;flex:none}
+main{max-width:1280px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:28px;line-height:1.1;margin:0 0 6px}h2{font-size:18px;line-height:1.2;margin:0 0 8px}p{margin:0}
+.lead{color:var(--t2);max-width:66ch;margin-bottom:22px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:38px 22px;align-items:start}
+section{max-width:393px;width:100%;margin:0 auto}
+.sw{display:flex;gap:6px;margin-bottom:8px}
+.sw button{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--bd);background:var(--sf);color:var(--t2);font-size:14px;line-height:1.2;padding:4px 10px}
+.sw button[aria-pressed=true]{border-color:var(--pr);background:rgba(108,92,231,.28);color:#fff}.sw b{color:var(--pl)}
+.why{color:var(--t2);font-size:14px;margin:0 2px 10px}
+@media(min-width:1100px){.why{min-height:60px}.one .why{min-height:114px}}
+.ph{height:780px;background:var(--bg);border:1px solid var(--bd);border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
+.sc{flex:1;overflow:auto;padding:0 16px 14px;scrollbar-width:none}.sc::-webkit-scrollbar{display:none}
+.hd{display:flex;align-items:center;gap:10px;padding:10px 16px 4px}.hd b{font-size:20px}.hd small{flex:1;font-size:13px;color:var(--t2)}
+.x{width:44px;height:44px;margin-right:-10px;display:grid;place-items:center;color:var(--t2)}.x svg{width:24px;height:24px}
+.count{display:block;width:100%;background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:9px 12px 12px;margin:4px 0 12px}
+.count span{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.3;margin-bottom:8px}.count span svg{color:var(--pl);margin-left:auto}.count b{font-size:22px}
+.bar{display:block;height:6px;border-radius:3px;background:var(--sl);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.cap{font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--tm)}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0 10px}
+.lt{background:var(--sf);border:1px solid var(--bd);border-radius:12px;min-height:54px;padding:6px 4px;display:grid;justify-items:center;align-content:space-between}
+.lt b{font-size:19px;font-weight:600}.lt.new b{color:var(--t2)}
+.st{display:flex;gap:2px;width:100%}.st i{flex:1;height:3px;border-radius:2px;background:#ffffff1c}.st i.y{background:var(--ok)}
+.tabs{display:flex;margin:4px 16px 6px;border:1px solid var(--bd);border-radius:20px;background:var(--sf);padding:3px}
+.tabs button{flex:1;min-height:38px;border-radius:17px;text-align:center;font-size:14px;font-weight:600;color:var(--t2)}.tabs [aria-selected=true]{background:var(--pr);color:#fff}.tabs em{font-style:normal;font-size:12px;background:rgba(255,255,255,.18);border-radius:8px;padding:1px 6px;margin-left:5px}
+.lg{display:flex;flex-wrap:wrap;gap:2px 16px;padding:4px 16px 6px;font-size:13px;color:var(--t2)}.lg b{margin-right:5px;font-size:16px;line-height:1}
+.gh{position:sticky;top:0;background:var(--bg);padding:9px 0 6px;font-size:14px;font-weight:600;display:flex;justify-content:space-between;color:#fff;z-index:1}.gh small{font-size:13px;font-weight:400;color:var(--t2)}
+.w{display:flex;align-items:center;gap:8px;border-top:1px solid var(--bd);padding:5px 0;min-height:54px}
+.w div{flex:1}.w p{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:9px}.w b{font-size:20px;line-height:1.25;font-weight:600}.w i{font-style:normal;font-size:14px;color:var(--tm)}.w span{font-size:14px;color:var(--t2);line-height:1.25;display:block}
+.w .x{color:var(--pl);margin-right:-12px}.w .x svg{width:21px;height:21px}
+.k,.w b .k{color:var(--ok)}.o,.w b .o{color:var(--or)}.r,.w b .r{color:var(--red)}
+.bn u{display:block;height:13px;border-radius:6px;background:var(--sl);margin:5px 0}
+.more{font-size:13px;color:var(--t2);padding:9px 0;border-top:1px solid var(--bd)}
+.ts{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;width:max-content;max-width:calc(100% - 32px);background:#33334f;border-radius:12px;padding:10px 14px;font-size:14px;z-index:9}
+.facts{margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px 22px;color:var(--t2);font-size:15px}.facts b{color:#fff;display:block}
+.pick{margin-top:26px;font-size:18px}.pick b{color:var(--pl)}
+</style>
+</head>
+<body>
+<main>
+<h1>Press the count, see the words</h1>
+<p class="lead">The words you can read now, each with its IPA and meaning, then the words you can partly read. Letters are green once known, orange while you learn them and red when new. Sample progress: two lessons done, with в, р and с still being learned.</p>
+<div class="cols">
+<section class="one"><h2>Try it: press the count</h2><p class="why">The line becomes a button with an arrow. It works the same on the page that ends a lesson. Close brings you back.</p><div class="ph" id="p0"></div></section>
+<section><h2>How the list is split</h2><div class="sw" id="s1"></div><p class="why" id="w1"></p><div class="ph" id="p1"></div></section>
+<section class="one"><h2>The colors</h2><p class="why">Green letters are known, all four quizzes right. Orange ones you’ve met and are still learning. Red ones you haven’t learned yet.</p><div class="ph" id="p2"></div></section>
+</div>
+<div class="facts">
+<p><b>Order</b>Most common words first. Partly readable words go by how many different letters are missing, so the closest come first.</p>
+<p><b>Where IPA and meanings come from</b>Your saved words use what you saved. The rest are read from Wiktionary as they come on screen, then kept, so each word loads once.</p>
+<p><b>The speaker</b>Read the word yourself, then hear it to check.</p>
+<p><b>As you learn</b>Words move up on their own when a lesson adds letters, and letters turn from red to orange to green.</p>
+</div>
+<p class="pick">Your pick: <b id="picks"></b></p>
+</main>
+<script>
+{
+const I={"volume-high":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path d=\"M232 416a23.88 23.88 0 01-14.2-4.68 8.27 8.27 0 01-.66-.51L125.76 336H56a24 24 0 01-24-24V200a24 24 0 0124-24h69.75l91.37-74.81a8.27 8.27 0 01.66-.51A24 24 0 01256 120v272a24 24 0 01-24 24zm-106.18-80zm-.27-159.86zM320 336a16 16 0 01-14.29-23.19c9.49-18.87 14.3-38 14.3-56.81 0-19.38-4.66-37.94-14.25-56.73a16 16 0 0128.5-14.54C346.19 208.12 352 231.44 352 256c0 23.86-6 47.81-17.7 71.19A16 16 0 01320 336z\"/><path d=\"M368 384a16 16 0 01-13.86-24C373.05 327.09 384 299.51 384 256c0-44.17-10.93-71.56-29.82-103.94a16 16 0 0127.64-16.12C402.92 172.11 416 204.81 416 256c0 50.43-13.06 83.29-34.13 120a16 16 0 01-13.87 8z\"/><path d=\"M416 432a16 16 0 01-13.39-24.74C429.85 365.47 448 323.76 448 256c0-66.5-18.18-108.62-45.49-151.39a16 16 0 1127-17.22C459.81 134.89 480 181.74 480 256c0 64.75-14.66 113.63-50.6 168.74A16 16 0 01416 432z\"/></svg>","close":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path d=\"M289.94 256l95-95A24 24 0 00351 127l-95 95-95-95a24 24 0 00-34 34l95 95-95 95a24 24 0 1034 34l95-95 95 95a24 24 0 0034-34z\"/></svg>","chevron-forward":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"48\" d=\"M184 112l144 144-144 144\"/></svg>","open":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path d=\"M224 304a16 16 0 01-11.31-27.31l157.94-157.94A55.7 55.7 0 00344 112H104a56.06 56.06 0 00-56 56v240a56.06 56.06 0 0056 56h240a56.06 56.06 0 0056-56V168a55.7 55.7 0 00-6.75-26.63L235.31 299.31A15.92 15.92 0 01224 304z\"/><path d=\"M448 48H336a16 16 0 000 32h73.37l-38.74 38.75a56.35 56.35 0 0122.62 22.62L432 102.63V176a16 16 0 0032 0V64a16 16 0 00-16-16z\"/></svg>"};const ic=n=>I[n]||'';
+const $=i=>document.getElementById(i);
+const KNOWN='акмоетн',LEARN='врс';
+const parse=t=>t.trim().split('\n').map(l=>l.split('|'));
+const ALL=parse(`не|nʲe|not
+на|na|on, at
+он|on|he
+как|kak|how, like
+мне|mnʲe|to me
+нет|nʲet|no
+так|tak|so
+но|no|but
+все|fsʲe|everyone, all
+она|ɐˈna|she
+то|to|that
+вас|vas|you
+нас|nas|us
+вот|vot|here is
+от|ot|from
+кто|kto|who
+вам|vam|to you
+нам|nam|to us
+там|tam|there
+ее|jɪˈjɵ|her
+со|so|with
+том|tom|that
+во|vo|in
+такое|tɐˈkojə|such
+мама|ˈmamə|mom
+вместе|ˈvmʲesʲtʲe|together
+тот|tot|that one
+снова|ˈsnovə|again
+место|ˈmʲestə|place
+всем|fsʲem|to everyone
+сам|sam|himself
+тем|tʲem|by that
+совсем|sɐfˈsʲem|completely
+оно|ɐˈno|it
+самом|ˈsaməm|the very
+верно|ˈvʲernə|correct
+нее|nʲɪˈjɵ|her
+наверное|nɐˈvʲernəjə|probably
+ко|ko|to, towards
+равно|rɐvˈno|equal
+скоро|ˈskorə|soon
+самое|ˈsaməjə|the most
+месте|ˈmʲesʲtʲe|place
+мое|mɐˈjɵ|my, mine
+кем|kʲem|by whom
+сама|sɐˈma|herself
+кроме|ˈkromʲe|except
+номер|ˈnomʲɪr|number
+те|tʲe|those
+момент|mɐˈmʲent|moment
+скорее|skɐˈrʲejə|sooner, rather
+твое|tvɐˈjɵ|your, yours
+вон|von|over there
+странно|ˈstrannə|strange
+та|ta|that
+свое|svɐˈjɵ|one's own
+мам|mam|mom!
+нем|nʲɵm|him
+сестра|sʲɪˈstra|sister
+места|ˈmʲestə|of the place
+которое|kɐˈtorəjə|which
+какое|kɐˈkojə|what kind of
+мере|ˈmʲerʲe|measure
+комнате|ˈkomnətʲe|room
+свет|svʲet|light
+вместо|ˈvmʲestə|instead of
+ответ|ɐtˈvʲet|answer
+моем|mɐˈjɵm|my
+таком|tɐˈkom|such
+рано|ˈranə|early
+стороне|stərɐˈnʲe|side
+котором|kɐˈtorəm|which`);
+const PART=[['1 letter to go',264,parse(`что|ʂto|what
+ты|tɨ|you
+это|ˈɛtə|this
+мы|mɨ|we
+вы|vɨ|you
+да|da|yes
+меня|mʲɪˈnʲa|me
+его|jɪˈvo|his, him
+за|za|behind, for
+тебе|tʲɪˈbʲe|to you
+они|ɐˈnʲi|they
+есть|jesʲtʲ|there is; to eat
+просто|ˈprostə|just, simply
+ну|nu|well
+по|po|along, by
+может|ˈmoʐɨt|maybe; can
+еще|jɪˈɕːɵ|still, more
+мой|moj|my
+время|ˈvrʲemʲə|time`)],['2 letters to go',320,parse(`тебя|tʲɪˈbʲa|you
+если|ˈjesʲlʲɪ|if
+из|iz|from, out of
+когда|kɐɡˈda|when
+хорошо|xərɐˈʂo|good, well
+только|ˈtolʲkə|only
+их|ix|them, their
+очень|ˈot͡ɕɪnʲ|very
+могу|mɐˈɡu|I can
+или|ˈilʲɪ|or`)],['3 or more to go',336,parse(`чтобы|ˈʂtobɨ|so that
+для|dlʲa|for
+здесь|zʲdʲesʲ|here
+быть|bɨtʲ|to be
+почему|pət͡ɕɪˈmu|why
+спасибо|spɐˈsʲibə|thank you`)]];
+const S={1:'A',open:false,tab:{p0:0,p1:0,p2:1}};
+const cls=c=>KNOWN.includes(c)?'k':LEARN.includes(c)?'o':'r';
+const col=w=>[...w].map(c=>{const k=cls(c);return k?`<span style="display:inline;font:inherit" class="${k}">${c}</span>`:c}).join('');
+const row=([w,i,m])=>`<div class="w"><div><p><b lang="ru">${col(w)}</b><i>/${i}/</i></p><span>${m}</span></div><button class="x" data-say="${w}" aria-label="Hear ${w}">${ic('volume-high')}</button></div>`;
+const legend=()=>'<div class="lg"><span><b class="k">а</b>known</span><span><b class="o">а</b>still learning</span><span><b class="r">а</b>not learned yet</span></div>';
+const head=(t,s)=>`<div class="hd"><b>${t}</b><small>${s}</small><button class="x" data-close aria-label="Close">${ic('close')}</button></div>`;
+const bone=`<div class="w bn"><div><u style="width:42%"></u><u style="width:28%"></u></div></div>`;
+const part=()=>PART.map(([t,n,ws])=>`<div class="gh">${t}<small>${n} words</small></div>${ws.map(row).join('')}${bone}<p class="more">${n-ws.length} more load as you scroll</p>`).join('');
+const list=id=>{const t=S.tab[id];return head('Russian words','1,000 most common')+(S[1]==='A'
+ ?`<div class="tabs" role="tablist"><button role="tab" data-tab="0" aria-selected="${!t}">Can read<em>72</em></button><button role="tab" data-tab="1" aria-selected="${!!t}">Partly<em>920</em></button></div>${legend()}<div class="sc">${t?part():ALL.map(row).join('')}</div>`
+ :`${legend()}<div class="sc"><div class="gh">You can read<small>72 words</small></div>${ALL.map(row).join('')}${part()}</div>`)};
+const LS=[['Same as Latin','акмот'],['Look Latin, sound different','еврсн'],['Easy sounds','ухипл'],['Easy sounds, new shapes','бгдзф'],['Vowels with a y, and э','эйёюя'],['Hissing sounds','жчшщц']];
+const steps=c=>KNOWN.includes(c)?4:LEARN.includes(c)?2:0;
+const grid=()=>head('Russian letters','7 of 33 known')+`<div class="sc"><button class="count" data-open><span><span style="display:inline;margin:0"><b>72</b> of the 1,000 most common words are readable for you now</span>${ic('chevron-forward')}</span><span class="bar" style="margin:0"><i style="width:7.2%"></i></span></button>${LS.map(([t,l],i)=>`<p class="cap">${i+1}. ${t}</p><div class="g5">${[...l].map(c=>`<div class="lt ${steps(c)?'':'new'}"><b>${c.toUpperCase()} ${c}</b><div class="st">${[1,2,3,4].map(k=>`<i class="${steps(c)>=k?'y':''}"></i>`).join('')}</div></div>`).join('')}</div>`).join('')}</div>`;
+const W={1:{A:'Two tabs, each with its count. The partly readable words are one press away.',B:'One long list. You scroll past all the words you can read to reach the partly readable ones.'}};
+const T={1:{A:'Two tabs',B:'One list'}};
+const draw=(keep)=>{
+ for(const n of [1]){$('s'+n).innerHTML=['A','B'].map(k=>`<button data-s="${n}" data-v="${k}" aria-pressed="${S[n]===k}"><b>${k}</b> ${T[n][k]}</button>`).join('');$('w'+n).textContent=W[n][S[n]]}
+ for(const id of ['p0','p1','p2']){const y=keep?$(id).querySelector('.sc')?.scrollTop||0:0;$(id).innerHTML=id==='p0'&&!S.open?grid():list(id);$(id).querySelector('.sc').scrollTop=y}
+ if(S[1]==='B'){const sc=$('p2').querySelector('.sc');sc.scrollTop=sc.querySelectorAll('.w')[72].offsetTop-sc.offsetTop-44}
+ $('picks').textContent=`${S[1]}, ${T[1][S[1]].toLowerCase()}`};
+let tm;const toast=t=>{document.querySelector('.ts')?.remove();document.body.insertAdjacentHTML('beforeend','<div class="ts" role="status"></div>');const e=document.body.lastElementChild;e.textContent=t;clearTimeout(tm);tm=setTimeout(()=>e.remove(),2600)};
+const say=t=>{const sp=self.speechSynthesis,v=sp?.getVoices().find(v=>/^ru/i.test(v.lang));if(!v)return toast(`This browser has no Russian voice. The app says “${t}” here.`);sp.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=.8;sp.speak(u)};
+self.speechSynthesis?.getVoices();
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,ph=b.closest('.ph')?.id;
+ if(d.s){S[d.s]=d.v;draw()}
+ else if(d.say)say(d.say);
+ else if('open' in d){S.open=true;draw(true);$('p0').querySelector('.sc').scrollTop=0}
+ else if('close' in d){if(ph==='p0'&&S.open){S.open=false;draw(true)}else toast('Close goes back to the letters')}
+ else if(d.tab){S.tab[ph]=+d.tab;const el=$(ph);el.innerHTML=list(ph)}});
+draw();
+}
+</script>
+</body>
+</html>
