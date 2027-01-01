@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="mockup-date" content="2027-01-02T04:02:00+07:00">
+<meta name="mockup-tag" content="Routines">
+<title>Behavior card quick menu</title>
+<meta name="claude:search" content="Interactive mockup of a habit list where tapping a card opens a small dropdown menu. Shows phone and wide layouts with two variants of the menu.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0a0a;color:#fff;font-family:system-ui,Roboto,sans-serif;padding:16px}
+h1{font-size:18px}p.sub{color:#aaa;font-size:13px;margin:4px 0 12px;max-width:640px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.bar button{background:#1e1e1e;color:#ccc;border:1px solid #333;border-radius:18px;padding:8px 14px;font-size:13px;cursor:pointer}
+.bar button.on{background:#fbbf24;color:#000;border-color:#fbbf24;font-weight:700}
+.screen{position:relative;background:#121212;border:1px solid #333;border-radius:28px;overflow:hidden;width:412px;max-width:100%;height:760px}
+.screen.wide{width:900px;height:460px;border-radius:16px}
+header{font-size:28px;font-weight:700;padding:22px 16px 12px}
+.list{display:grid;grid-template-columns:1fr;gap:11px;padding:0 16px}
+.wide .list{grid-template-columns:1fr 1fr}
+.card{position:relative;background:#1e1e1e;border:1px solid #333;border-radius:18px;padding:14px 14px 14px 20px;display:flex;gap:12px;cursor:pointer}
+.card.open{border-color:#fbbf24}
+.card:before{content:"";position:absolute;left:8px;top:12px;bottom:12px;width:4px;border-radius:4px;background:var(--c)}
+.tile{width:46px;height:46px;border-radius:13px;background:#2a2a2a;display:flex;align-items:center;justify-content:center;font-size:26px;flex:none}
+.info{flex:1;min-width:0}.row{display:flex;justify-content:space-between;gap:8px;white-space:nowrap}
+.name{font-size:16px;font-weight:700;overflow:hidden;text-overflow:ellipsis}.ago{color:#888;font-size:12px}
+.cat{color:#888;font-size:12px;margin:2px 0 8px}
+.xp{height:7px;border-radius:4px;background:#333}.xp i{display:block;height:100%;border-radius:4px;background:var(--c);width:var(--w)}
+.menu{position:absolute;z-index:3;width:190px;background:#333;border:1px solid #4a4a4a;border-radius:14px;padding:5px;box-shadow:0 10px 28px rgba(0,0,0,.65)}
+.menu button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:0 12px;border:0;background:none;color:#fff;font-size:15px;font-weight:600;border-radius:10px;cursor:pointer;white-space:nowrap}
+.menu button:hover,.menu button:active{background:rgba(255,255,255,.1)}
+.menu .mdi{font-size:20px;color:#ccc}.menu hr{border:0;border-top:1px solid #4a4a4a;margin:4px 8px}
+.toast{position:absolute;left:16px;right:16px;bottom:16px;background:#2a2a2a;border-radius:12px;padding:12px;font-size:13px;text-align:center;display:none;z-index:4}
+</style></head><body>
+<h1>Behavior card quick menu</h1>
+<p class="sub">Tap anywhere on a card. Tap outside to close. Long-press keeps opening the same sheet as today. "Make bed" has the 2-minute timer switched off, so its menu has no 2 minute row. Sample data.</p>
+<div class="bar"><button data-v="b" class="on">A: Edit + Details (recommended)</button><button data-v="a">B: three rows only</button><button data-w="0" class="on">Phone</button><button data-w="1">Web / landscape</button></div>
+<div class="screen" id="screen"><header>Routines</header><div class="list" id="list"></div><div class="toast" id="toast"></div></div>
+<script>
+const items=[['📚','Read','Learning','2h ago','#4ade80','62%',1],['🏋️','Push-ups','Workout','Yesterday','#4ade80','38%',1],['🛏️','Make bed','Home','5h ago','#4ade80','80%',0],['🧘','Stretch','Health','3d ago','#4ade80','20%',1],['☕','Coffee','Food','1h ago','#fbbf24','45%',1]];
+let v='b',open=null;const screen=document.getElementById('screen'),list=document.getElementById('list'),toast=document.getElementById('toast');
+items.forEach((it,i)=>{const d=document.createElement('div');d.className='card';d.tabIndex=0;d.style.cssText=`--c:${it[4]};--w:${it[5]}`;
+d.innerHTML=`<div class="tile">${it[0]}</div><div class="info"><div class="row"><span class="name">${it[1]}</span><span class="ago">${it[3]}</span></div><div class="cat">${it[2]}</div><div class="xp"><i></i></div></div>`;
+d.onclick=e=>{e.stopPropagation();const r=screen.getBoundingClientRect();show(i,d,e.clientX?e.clientX-r.left:200,e.clientY?e.clientY-r.top:d.getBoundingClientRect().top-r.top+30)};
+d.onkeydown=e=>{if(e.key==='Enter')d.click()};list.appendChild(d)});
+function close(){if(open){open.m.remove();open.c.classList.remove('open');open=null}}
+function say(t){toast.textContent=t;toast.style.display='block';clearTimeout(say.t);say.t=setTimeout(()=>toast.style.display='none',2200)}
+function show(i,card,x,y){close();const it=items[i],m=document.createElement('div');m.className='menu';
+const rows=[];if(it[6])rows.push(['timer-outline','2 minute','Starts the 2-minute timer']);
+rows.push(['pencil-outline','Edit',v==='b'?'Opens the edit form':'Opens history and stats (editing is in its ⋯ menu)']);
+rows.push(['plus-circle-outline','Log','Opens the log form']);
+if(v==='b')rows.push(null,['history','Details','Opens history and stats']);
+rows.forEach(r=>{if(!r){m.appendChild(document.createElement('hr'));return}const b=document.createElement('button');b.innerHTML=`<i class="mdi mdi-${r[0]}"></i>${r[1]}`;b.onclick=e=>{e.stopPropagation();close();say(r[2])};m.appendChild(b)});
+m.onclick=e=>e.stopPropagation();screen.appendChild(m);const w=screen.clientWidth,h=screen.clientHeight;
+m.style.left=Math.max(8,Math.min(x-20,w-m.offsetWidth-8))+'px';m.style.top=(y+8+m.offsetHeight>h-8?Math.max(8,y-8-m.offsetHeight):y+8)+'px';
+card.classList.add('open');open={m,c:card}}
+document.addEventListener('click',close);
+document.querySelectorAll('.bar button').forEach(b=>b.onclick=e=>{e.stopPropagation();close();const k=b.dataset.v?'v':'w';if(k==='v')v=b.dataset.v;else screen.classList.toggle('wide',b.dataset.w==='1');
+document.querySelectorAll(`.bar button[data-${k}]`).forEach(o=>o.classList.toggle('on',o===b));demo()});
+function demo(){const c=list.children[0],r=screen.getBoundingClientRect(),q=c.getBoundingClientRect();show(0,c,q.left-r.left+130,q.top-r.top+44)}
+demo();
+</script></body></html>
