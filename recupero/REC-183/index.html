@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Describe an identity</title>
+<meta name="mockup-date" content="2027-01-01T18:27:00+07:00">
+<meta name="mockup-tag" content="Progress &amp; history">
+<meta name="claude:search" content="A clickable mockup of the New identity screen in a habit app. You describe yourself in your own words, Google's AI answers inside the app, and the name, icon and behaviors fill in. Play the phone version with an AI Overview, with AI Mode, or when the answer can't be read, and the web version that uses a new browser tab. Dark screens.">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0b;--app:#121212;--card:#1e1e1e;--input:#2a2a2a;--line:#333;--text:#fff;--soft:#ccc;--muted:#a0a0a0;--sun:#fbbf24;--c:#fb923c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);color-scheme:dark;font:16px/1.5 "Google Sans",Figtree,system-ui,sans-serif;overflow-x:clip}
+button,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+svg{width:1em;height:1em;fill:currentColor;flex:none;display:block}
+main{max-width:1240px;margin:0 auto;padding:24px 16px 56px}
+h1{font-size:32px;line-height:1.1;margin:0 0 6px}
+.lead{margin:0 0 18px;color:var(--soft);max-width:64ch}
+.seg{display:flex;background:var(--card);border-radius:12px;padding:3px}
+.seg button{min-height:38px;padding:0 12px;border-radius:9px;color:var(--soft);font-size:14px;font-weight:500;white-space:nowrap;text-align:center}
+.seg button[aria-pressed=true]{background:#444;color:#fff}
+#tabs{display:inline-flex;margin-bottom:18px}#tabs button{min-height:44px;padding:0 18px;font-size:15px}#tabs button[aria-pressed=true]{background:var(--sun);color:#111}
+.ctl{display:flex;gap:8px;align-items:center;min-height:44px;margin-bottom:10px;flex-wrap:wrap}
+.play{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;background:var(--sun);color:#111;font-weight:700;white-space:nowrap}
+.stage{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;justify-items:center}.stage>div:first-child{width:100%;max-width:412px}.stage.wb>div:first-child{max-width:none}
+.view{width:100%;max-width:412px}.side{width:100%;max-width:600px}
+@media(min-width:860px){.stage.ph{grid-template-columns:412px minmax(0,1fr);gap:48px;align-items:start;justify-items:start}.ph .side{padding-top:54px}}
+.stage.wb .view{max-width:none;overflow-x:auto}.stage.wb .side{max-width:none}
+.side h2{font-size:22px;line-height:1.2;margin:0 0 10px}.side p{margin:0 0 12px;color:var(--soft);max-width:66ch}.side b{color:#fff}
+.side h3{font-size:16px;margin:20px 0 4px}
+.ask{background:var(--card);border-radius:14px;padding:14px 16px;color:#ddd;font-size:15px;line-height:1.5;margin:8px 0 12px;white-space:pre-line;max-width:66ch}.ask em{font-style:normal;color:var(--sun)}
+.small{font-size:13px;color:var(--muted);margin-top:28px}
+/* app */
+.phone{width:412px;height:915px;zoom:var(--z,1);background:var(--app);border-radius:36px;overflow:hidden;position:relative;display:flex;flex-direction:column;box-shadow:0 0 0 2px #3a3a3a}
+.stat{height:36px;padding:8px 22px 0;display:flex;justify-content:space-between;font-size:13px;font-weight:500;flex:none}
+.scr{flex:1;min-height:0;overflow-y:auto;padding:4px 16px 40px;scrollbar-width:none}
+.head{display:flex;align-items:center;min-height:56px;padding:0 6px;gap:2px;flex:none}.head b{flex:1;font-size:20px;white-space:nowrap}
+.ib{width:44px;height:44px;display:grid;place-items:center;font-size:23px;border-radius:22px;color:var(--soft);flex:none}
+.sec{display:flex;justify-content:space-between;align-items:center;color:#8c8c8c;font-size:13px;font-weight:600;letter-spacing:.8px;margin:20px 0 10px}
+.desc{background:var(--card);border-radius:18px;padding:14px;display:grid;gap:12px}
+.desc label{font-weight:600;font-size:16px}
+.desc textarea{width:100%;height:96px;resize:none;border:0;border-radius:12px;background:var(--input);padding:11px 13px;font-size:16px;line-height:1.4;display:block}
+.desc .hint{font-size:13px;color:var(--muted);line-height:1.4}
+.btn{min-height:48px;border-radius:14px;background:#fff;color:#111;font-weight:700;display:flex;align-items:center;justify-content:center;gap:9px;padding:0 16px;white-space:nowrap}
+.btn.g{background:var(--input);color:#fff;font-weight:600}
+.two{display:flex;gap:8px}.two .btn{flex:1}
+.done{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:6px 6px 6px 14px;font-size:14px;color:var(--soft)}
+.done span{flex:1;line-height:1.3}.done button{min-height:40px;padding:0 12px;border-radius:12px;background:var(--input);font-weight:600;color:#fff;white-space:nowrap}
+.prev{position:relative;border-radius:20px;overflow:hidden;background:color-mix(in srgb,var(--c) 13%,#171717);min-height:112px;margin-top:14px}
+.prev>i{position:absolute;inset:0 auto 0 0;width:calc(var(--p)*1%);background:color-mix(in srgb,var(--c) 42%,#121212);transition:width .6s}
+.prev .in{position:relative;display:flex;gap:13px;align-items:center;padding:15px 16px 9px}.prev .in>div{flex:1}
+.prev small{display:block;font-size:13px;color:#ffffffc4;line-height:1.3}.prev strong{display:block;font-size:19px;line-height:1.22}
+.prev .ft{position:relative;display:flex;justify-content:flex-end;gap:8px;align-items:center;padding:0 16px 12px;font-size:14px;font-weight:500}
+.rp{padding:0 7px;min-width:22px;text-align:center;border-radius:6px;font-size:13px;line-height:20px;font-weight:800;color:#e0b080;background:#141414c0}
+.tile{width:var(--s,46px);height:var(--s,46px);border-radius:28%;background:#ffffff14;display:grid;place-items:center;font-size:calc(var(--s,46px)*.56);line-height:1;flex:none}
+.say{display:flex;gap:10px;align-items:flex-end;margin-top:16px}.say>div{flex:1}.say small{display:block;font-size:13px;color:#aaa;margin-bottom:4px}
+.say input{width:100%;height:48px;border:0;border-radius:10px;background:var(--input);padding:0 12px;font-size:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{min-height:40px;padding:0 13px;border-radius:20px;background:var(--input);color:var(--soft);font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:#fff;color:#111}
+.sws{display:flex;gap:10px;flex-wrap:wrap}.sws button{width:38px;height:38px;border-radius:19px;border:3px solid transparent}.sws button[aria-pressed=true]{border-color:#fff}
+.vr{background:var(--card);border-radius:16px;padding:12px;display:grid;gap:10px;margin-bottom:10px}.vr .t{display:flex;gap:12px;align-items:center}.vr .t>div{flex:1;line-height:1.3}.vr b{font-weight:600;display:block}.vr small{font-size:13px;color:#aaa}
+.vr .seg{background:#111}.vr .seg button{flex:1;padding:0 4px}
+.new{display:flex;gap:12px;align-items:center;border:1px dashed #555;border-radius:16px;padding:10px 12px;margin-bottom:10px;width:100%}.new span:nth-child(2){flex:1;line-height:1.3}.new small{display:block;color:#aaa;font-size:13px}.new>svg{font-size:22px;color:var(--soft)}
+.pop{animation:pop .45s}@keyframes pop{0%{transform:scale(.96);opacity:.2}}
+/* google page */
+.sheet{position:absolute;inset:0;background:var(--app);display:flex;flex-direction:column;z-index:3;animation:up .3s}@keyframes up{0%{transform:translateY(60%)}}
+.goo{flex:1;min-height:0;background:#1f1f1f;padding:16px;overflow:hidden;color:#e8e8e8;position:relative}
+.q{border:1px solid #4a4a4a;border-radius:24px;min-height:48px;padding:0 16px;display:flex;gap:10px;align-items:center;font-size:15px}.q span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.q svg{color:#aaa;font-size:20px}
+.gt{display:flex;gap:22px;font-size:14px;color:#aaa;margin:14px 0;border-bottom:1px solid #3a3a3a;position:relative}.gt span{padding-bottom:10px;border-bottom:3px solid transparent;white-space:nowrap}.gt .on{color:#fff;border-color:#fff}
+.tap:after{content:"";position:absolute;width:44px;height:44px;border-radius:50%;background:#fbbf2466;border:2px solid var(--sun);left:-4px;top:-12px;animation:tp 1s infinite}@keyframes tp{50%{transform:scale(.75)}}
+.ov{background:#292b30;border-radius:18px;padding:16px;min-height:200px}.ov h4{margin:0 0 10px;font-size:15px;display:flex;gap:8px;align-items:center;font-weight:500}.ov h4 svg{color:#8ab4f8}
+.ov p{margin:0 0 8px;font-size:15px;line-height:1.45}.ov .cp{display:inline-flex;gap:7px;align-items:center;font-size:14px;min-height:40px;padding:0 14px;border-radius:20px;background:#3b3d43;margin-top:6px;font-weight:500}
+.res{margin-top:22px}.res i{display:block;height:11px;border-radius:6px;background:#3a3a3a;margin-bottom:10px}
+.bar{padding:14px 16px 30px;display:grid;gap:12px;flex:none;border-top:1px solid var(--line)}.bar p{margin:0;display:flex;gap:11px;align-items:center;font-size:15px;line-height:1.35}
+.sp{width:20px;height:20px;border-radius:50%;border:3px solid #555;border-top-color:var(--sun);animation:sp 1s linear infinite;flex:none}@keyframes sp{to{transform:rotate(1turn)}}
+.ok{color:#4ade80;font-size:22px;display:flex}.no{color:var(--sun);font-size:22px;display:flex}
+/* web */
+.brow{width:1200px;zoom:var(--z,1);background:var(--app);border-radius:14px;overflow:hidden;box-shadow:0 0 0 2px #3a3a3a;height:780px;display:flex;flex-direction:column;position:relative}
+.bt{background:#2b2b2b;display:flex;gap:6px;padding:8px 10px 0;align-items:end}.bt button{width:230px;height:38px;border-radius:10px 10px 0 0;padding:0 14px;font-size:14px;color:#bbb;display:flex;gap:9px;align-items:center;white-space:nowrap}.bt button[aria-pressed=true]{background:#3c3c3c;color:#fff}
+.ad{background:#3c3c3c;padding:7px 14px}.ad span{display:block;background:#252525;border-radius:16px;padding:4px 16px;font-size:13px;color:#bbb}
+.wapp{flex:1;min-height:0;overflow:auto;padding:0 24px 30px}.wapp .head{margin:0 -16px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}.cols .sec:first-child{margin-top:4px}
+.brow .goo{padding:22px 90px}.brow .q,.brow .ov,.brow .res{max-width:720px}
+.toast{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);background:#3a3a3a;border-radius:14px;padding:11px 18px;font-size:15px;z-index:6;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Describe an identity</h1>
+  <p class="lead">Say it messily. Google’s AI turns it into an identity, and you fix anything before you create it.</p>
+  <div class="seg" id="tabs"></div>
+  <div class="stage" id="stage"><div><div class="ctl" id="ctl"></div><div class="view" id="view"></div></div><div class="side" id="side"></div></div>
+  <p class="small">Sample text, answers and votes are made up. The Google pages are drawn, not real.</p>
+</main>
+<script>
+{
+const I={"play": "<svg aria-hidden=\"true\" viewBox=\"0 0 512 512\"><path d=\"M133 440a35.37 35.37 0 01-17.5-4.67c-12-6.8-19.46-20-19.46-34.33V111c0-14.37 7.46-27.53 19.46-34.33a35.13 35.13 0 0135.77.45l247.85 148.36a36 36 0 010 61l-247.89 148.4A35.5 35.5 0 01133 440z\"/></svg>", "add": "<svg aria-hidden=\"true\" viewBox=\"0 0 512 512\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M256 112v288M400 256H112\"/></svg>", "arrow-back": "<svg aria-hidden=\"true\" viewBox=\"0 0 512 512\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"48\" d=\"M244 400L100 256l144-144M120 256h292\"/></svg>", "close": "<svg aria-hidden=\"true\" viewBox=\"0 0 512 512\"><path d=\"M289.94 256l95-95A24 24 0 00351 127l-95 95-95-95a24 24 0 00-34 34l95 95-95 95a24 24 0 1034 34l95-95 95 95a24 24 0 0034-34z\"/></svg>", "menu": "<svg aria-hidden=\"true\" viewBox=\"0 0 512 512\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"48\" d=\"M88 152h336M88 256h336M88 360h336\"/></svg>", "search": "<svg aria-hidden=\"true\" viewBox=\"0 0 512 512\"><path d=\"M456.69 421.39L362.6 327.3a173.81 173.81 0 0034.84-104.58C397.44 126.38 319.06 48 222.72 48S48 126.38 48 222.72s78.38 174.72 174.72 174.72A173.81 173.81 0 00327.3 362.6l94.09 94.09a25 25 0 0035.3-35.3zM97.92 222.72a124.8 124.8 0 11124.8 124.8 124.95 124.95 0 01-124.8-124.8z\"/></svg>", "logo-google": "<svg aria-hidden=\"true\" viewBox=\"0 0 512 512\"><path d=\"M473.16 221.48l-2.26-9.59H262.46v88.22H387c-12.93 61.4-72.93 93.72-121.94 93.72-35.66 0-73.25-15-98.13-39.11a140.08 140.08 0 01-41.8-98.88c0-37.16 16.7-74.33 41-98.78s61-38.13 97.49-38.13c41.79 0 71.74 22.19 82.94 32.31l62.69-62.36C390.86 72.72 340.34 32 261.6 32c-60.75 0-119 23.27-161.58 65.71C58 139.5 36.25 199.93 36.25 256s20.58 113.48 61.3 155.6c43.51 44.92 105.13 68.4 168.58 68.4 57.73 0 112.45-22.62 151.45-63.66 38.34-40.4 58.17-96.3 58.17-154.9 0-24.67-2.48-39.32-2.59-39.96z\"/></svg>", "sparkles": "<svg aria-hidden=\"true\" viewBox=\"0 0 512 512\"><path d=\"M208 512a24.84 24.84 0 01-23.34-16l-39.84-103.6a16.06 16.06 0 00-9.19-9.19L32 343.34a25 25 0 010-46.68l103.6-39.84a16.06 16.06 0 009.19-9.19L184.66 144a25 25 0 0146.68 0l39.84 103.6a16.06 16.06 0 009.19 9.19l103 39.63a25.49 25.49 0 0116.63 24.1 24.82 24.82 0 01-16 22.82l-103.6 39.84a16.06 16.06 0 00-9.19 9.19L231.34 496A24.84 24.84 0 01208 512zm66.85-254.84zM88 176a14.67 14.67 0 01-13.69-9.4l-16.86-43.84a7.28 7.28 0 00-4.21-4.21L9.4 101.69a14.67 14.67 0 010-27.38l43.84-16.86a7.31 7.31 0 004.21-4.21L74.16 9.79A15 15 0 0186.23.11a14.67 14.67 0 0115.46 9.29l16.86 43.84a7.31 7.31 0 004.21 4.21l43.84 16.86a14.67 14.67 0 010 27.38l-43.84 16.86a7.28 7.28 0 00-4.21 4.21l-16.86 43.84A14.67 14.67 0 0188 176zM400 256a16 16 0 01-14.93-10.26l-22.84-59.37a8 8 0 00-4.6-4.6l-59.37-22.84a16 16 0 010-29.86l59.37-22.84a8 8 0 004.6-4.6l22.67-58.95a16.45 16.45 0 0113.17-10.57 16 16 0 0116.86 10.15l22.84 59.37a8 8 0 004.6 4.6l59.37 22.84a16 16 0 010 29.86l-59.37 22.84a8 8 0 00-4.6 4.6l-22.84 59.37A16 16 0 01400 256z\"/></svg>", "copy-outline": "<svg aria-hidden=\"true\" viewBox=\"0 0 512 512\"><rect x=\"128\" y=\"128\" width=\"336\" height=\"336\" rx=\"57\" ry=\"57\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path d=\"M383.5 128l.5-24a56.16 56.16 0 00-56-56H112a64.19 64.19 0 00-64 64v216a56.16 56.16 0 0056 56h24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/></svg>", "clipboard-outline": "<svg aria-hidden=\"true\" viewBox=\"0 0 512 512\"><path d=\"M336 64h32a48 48 0 0148 48v320a48 48 0 01-48 48H144a48 48 0 01-48-48V112a48 48 0 0148-48h32\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-width=\"32\"/><rect x=\"176\" y=\"32\" width=\"160\" height=\"64\" rx=\"26.13\" ry=\"26.13\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-width=\"32\"/></svg>", "alert-circle-outline": "<svg aria-hidden=\"true\" viewBox=\"0 0 512 512\"><path d=\"M448 256c0-106-86-192-192-192S64 150 64 256s86 192 192 192 192-86 192-192z\" fill=\"none\" stroke=\"currentColor\" stroke-miterlimit=\"10\" stroke-width=\"32\"/><path d=\"M250.26 166.05L256 288l5.73-121.95a5.74 5.74 0 00-5.79-6h0a5.74 5.74 0 00-5.68 6z\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path d=\"M256 367.91a20 20 0 1120-20 20 20 0 01-20 20z\"/></svg>", "checkmark-circle": "<svg aria-hidden=\"true\" viewBox=\"0 0 512 512\"><path d=\"M256 48C141.31 48 48 141.31 48 256s93.31 208 208 208 208-93.31 208-208S370.69 48 256 48zm108.25 138.29l-134.4 160a16 16 0 01-12 5.71h-.27a16 16 0 01-11.89-5.3l-57.6-64a16 16 0 1123.78-21.4l45.29 50.32 122.59-145.91a16 16 0 0124.5 20.58z\"/></svg>"},ic=n=>I[n]||'',$=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const COL=['#4ade80','#60a5fa','#b388ff','#f472b6','#fb923c','#fbbf24','#2dd4bf'];
+const SAY=['who cooks real food','who eats well at home','who looks after my body'];
+const MODE={log:'Each log',day:'1 a day',urge:'Urge resisted'};
+const ALL=[{i:'🍳',n:'Cook a meal',m:'log',v:{log:24,day:21}},{i:'🛒',n:'Grocery shopping',m:'log',v:{log:9,day:9}},{i:'🛵',n:'Order food',m:'urge',v:{log:31,day:26,urge:4}}];
+const ANS=['<b>Identity:</b> I’m someone who cooks real food','<b>Or:</b> who eats well at home / who looks after my body','<b>Emoji:</b> 🍳','<b>Do:</b> cook a meal, buy groceries, pack a lunch','<b>Avoid:</b> ordering food'];
+const TXT='I keep ordering food and feel gross after. I want to cook more and stop wasting money.';
+let st={tab:'phone',sc:'ok'},T=[];
+const P=()=>st.pop?'pop':'';
+const blank=()=>({step:'form',n:0,txt:TXT,filled:false,say:'',icon:'🧭',col:'#fb923c',v:[],made:false,ai:false,toast:'',wtab:'app'});
+Object.assign(st,blank());
+const later=(f,ms)=>T.push(setTimeout(f,ms)),stop=()=>{T.forEach(clearTimeout);T=[]};
+const fill=()=>Object.assign(st,{step:'form',filled:true,pop:true,say:SAY[0],icon:'🍳',v:ALL.map(x=>({...x})),made:false,wtab:'app'});
+const seg=(o,cur,k)=>`<div class="seg">${o.map(([v,l])=>`<button data-${k}="${v}" aria-pressed="${v===cur}">${l}</button>`).join('')}</div>`;
+function rank(n){const s=[['F',0,10],['E',10,25],['D',25,45],['C',45,75],['B',75,115]];const r=s.find(x=>n<x[2])||s[4];return{l:r[0],a:n-r[1],o:r[2]-r[1]}}
+function desc(){
+ if(st.filled)return `<div class="done ${P()}"><span>Filled in from Google</span><button data-do="again">Edit text</button><button data-do="undo">Undo</button></div>`;
+ if(st.step==='wait')return `<div class="desc"><label>Waiting for Google’s answer</label><span class="hint">Copy the answer in the Google tab, then come back here. It fills in by itself, or press Paste answer.</span><div class="two"><button class="btn" data-do="paste">${ic('clipboard-outline')}Paste answer</button><button class="btn g" data-do="undo">Cancel</button></div></div>`;
+ return `<div class="desc"><label for="tx">Describe it in your own words</label><textarea id="tx" placeholder="What keeps happening, and who would you rather be?">${esc(st.txt)}</textarea><button class="btn" id="ask" data-do="ask" ${st.txt.trim()?'':'disabled'}>${ic('logo-google')}Ask Google</button></div>`}
+function left(){
+ const n=st.v.reduce((a,x)=>a+x.v[x.m],0),r=rank(n);
+ return desc()+`<div class="prev ${P()}" style="--c:${st.col};--p:${r.a/r.o*100}"><i></i><div class="in"><span class="tile" style="--s:54px">${st.icon}</span><div><small>I’m someone</small><strong id="pv">${esc(st.say)||'…'}</strong></div></div><div class="ft"><span class="rp">${r.l}</span>${r.a}/${r.o}</div></div>
+ <div class="say"><span class="tile" style="--s:48px">${st.icon}</span><div><small>I’m someone</small><input id="say" aria-label="I’m someone" placeholder="who…" maxlength="60" value="${esc(st.say)}"></div></div>
+ <div class="chips">${st.filled?SAY.map(s=>`<button class="chip" data-say="${s}" aria-pressed="${s===st.say}">${s}</button>`).join(''):st.say?'':['who takes care of','who finishes','people can count on'].map(s=>`<button class="chip" data-say="${s} ">${s}…</button>`).join('')}</div>
+ <div class="sec">COLOUR</div><div class="sws">${COL.map(c=>`<button data-col="${c}" aria-label="Colour ${c}" aria-pressed="${c===st.col}" style="background:${c}"></button>`).join('')}</div>`}
+function right(){return `<div class="sec">WHAT COUNTS AS A VOTE</div>${st.v.map((x,i)=>`<div class="vr ${P()}"><div class="t"><span class="tile" style="--s:38px">${x.i}</span><div><b>${x.n}</b><small>${x.v[x.m]} votes</small></div><button class="ib" data-rm="${i}" aria-label="Remove ${x.n}">${ic('close')}</button></div><div class="seg">${Object.keys(x.v).map(m=>`<button data-vm="${i},${m}" aria-pressed="${m===x.m}">${MODE[m]}</button>`).join('')}</div></div>`).join('')}
+ ${st.filled&&!st.made?`<button class="new" data-do="make"><span class="tile" style="--s:38px">🥪</span><span>Pack a lunch<small>Not in Recupero yet. Tap to create it.</small></span>${ic('add')}</button>`:''}
+ <button class="btn g" style="width:100%" data-toast="Opens the behavior picker">${ic('add')}Add behaviors</button><p style="font-size:13px;color:#aaa;margin:10px 4px">Logs you already have count too.</p>`}
+const create=()=>`<button class="btn" style="width:100%;margin-top:14px" data-toast="Identity created" ${st.say.trim()?'':'disabled'}>Create identity</button>`;
+const head=()=>`<div class="head"><button class="ib" data-do="undo" aria-label="Back">${ic('arrow-back')}</button><b>New identity</b><button class="ib" aria-label="Menu" data-toast="Opens the sidebar">${ic('menu')}</button></div>`;
+function google(web){
+ const ov=st.n>0;
+ return `<div class="goo"><div class="q"><span>${esc('Turn this into an identity: '+st.txt)}</span>${ic('search')}</div><div class="gt"><span class="${st.step==='tap'?'tap ':''}${st.ai?'on':''}" style="position:relative">AI Mode</span><span class="${st.ai?'':'on'}">All</span><span>Images</span><span>Videos</span></div>
+ ${ov?`<div class="ov"><h4>${ic('sparkles')}${st.ai?'AI Mode':'AI Overview'}</h4>${ANS.slice(0,st.n).map(a=>`<p>${a}</p>`).join('')}${st.n>4&&(web||st.step==='fail')?`<button class="cp" data-do="copy">${ic('copy-outline')}Copy</button>`:''}</div>`:''}
+ ${st.ai?'':[1,2,3,4].map(()=>'<div class="res"><i style="width:38%"></i><i style="width:92%"></i><i style="width:74%"></i></div>').join('')}</div>`}
+function bar(){
+ if(st.step==='fail')return `<div class="bar"><p><span class="no">${ic('alert-circle-outline')}</span>Couldn’t read the answer. Copy it above, then paste it here.</p><div class="two"><button class="btn g" data-do="ask">Try again</button><button class="btn" data-do="paste">${ic('clipboard-outline')}Paste answer</button></div></div>`;
+ if(st.step==='got')return `<div class="bar"><p><span class="ok">${ic('checkmark-circle')}</span>Got it. Filling in your identity.</p></div>`;
+ return `<div class="bar"><p><span class="sp"></span>${st.step==='tap'?'No AI Overview. Opening AI Mode.':'Reading Google’s answer'}</p></div>`}
+function phone(){return `<div class="phone" id="dev"><div class="stat"><span>6:24</span><span>82%</span></div>${head()}<div class="scr" id="scr">${left()}${right()}${create()}</div>
+ ${st.step==='form'?'':`<div class="sheet"><div class="stat"><span>6:24</span><span>82%</span></div><div class="head"><button class="ib" data-do="undo" aria-label="Close">${ic('close')}</button><b>Ask Google</b></div>${google()}${bar()}</div>`}${toast()}</div>`}
+const toast=()=>st.toast?`<div class="toast" role="status">${st.toast}</div>`:'';
+function web(){const g=st.wtab==='g',has=st.step==='wait'||g;
+ return `<div class="brow" id="dev"><div class="bt"><button data-wt="app" aria-pressed="${!g}">Recupero</button>${has?`<button data-wt="g" aria-pressed="${g}">${ic('logo-google')}Google Search</button>`:''}</div><div class="ad"><span>${g?'google.com/search':'Recupero / New identity'}</span></div>${g?google(1):`<div class="wapp" id="scr">${head()}<div class="cols"><div>${left()}</div><div>${right()}${create()}</div></div></div>`}${toast()}</div>`}
+const ASK=`<div class="ask">Turn this into an identity: “<em>your text</em>”. Answer only in this format.
+Identity: I’m someone who… (6 words or fewer)
+Or: two other ways to say it
+Emoji: one
+Do: three short habits
+Avoid: one habit to resist</div>`;
+const SIDE={phone:()=>`<h2>${{ok:'The AI Overview is there, so it’s read and closed',ai:'No AI Overview, so the app taps AI Mode',bad:'Google changed something, so you paste it'}[st.sc]}</h2>
+<p>${{ok:'You press one button. Google opens over the form, the app reads the answer as it appears, and the form comes back filled in.',ai:'If no AI Overview has appeared after about 5 seconds, the app opens AI Mode with the same question and reads that instead.',bad:'If nothing readable appears after about 30 seconds, or Google asks if you’re a robot, the page stays open for you. Copy the answer and press Paste answer.'}[st.sc]}</p>
+<h3>What Google is asked</h3>${ASK}
+<p><b>Your behaviors stay private.</b> Google suggests habits, and the app looks for matching ones you already have. What it can’t find shows as a dashed row you can create.</p>
+<p><b>Habits to avoid</b> start on Urge resisted, like in the form today.</p><p><b>Nothing is saved</b> until you press Create identity. Undo brings back what was there before.</p>`,
+web:()=>`<h2>Google opens in a new tab, and you copy the answer back</h2><p>A web page can’t read another tab, so this takes one Copy. When you return, the form fills in by itself if the browser lets the app read what you copied. Otherwise, press Paste answer. If Google shows no AI Overview, press AI Mode there yourself.</p><p>The form keeps its two columns here, and on a phone held sideways. There, Google opens inside the app as usual.</p>`};
+function draw(){
+ const y=$('scr')?.scrollTop||0;
+ $('tabs').innerHTML=[['phone','Phone'],['web','Web']].map(([v,l])=>`<button data-tab="${v}" aria-pressed="${v===st.tab}">${l}</button>`).join('');
+ $('stage').className='stage '+(st.tab==='phone'?'ph':'wb');
+ $('ctl').innerHTML=`<button class="play" data-do="play">${ic('play')}Play</button>`+(st.tab==='phone'?seg([['ok','AI Overview'],['ai','AI Mode'],['bad','Can’t read']],st.sc,'sc'):'');
+ $('view').innerHTML=st.tab==='phone'?phone():web();$('side').innerHTML=SIDE[st.tab]();fit();if($('scr'))$('scr').scrollTop=y;st.pop=false}
+const fit=()=>{const w=$('view').clientWidth;$('dev').style.setProperty('--z',st.tab==='phone'?Math.min(1,w/412):Math.max(.6,Math.min(1,(w-4)/1200)))};
+const stream=(then,d=600)=>{for(let k=1;k<6;k++)later(()=>{st.n=k;draw()},d+k*330);later(then,d+2300)};
+function ask(){stop();st.n=0;st.ai=false;
+ if(st.tab==='web'){st.step='wait';st.wtab='g';draw();stream(()=>{});return}
+ st.step='load';draw();
+ const got=()=>{st.step='got';draw();later(()=>{fill();if($('scr'))$('scr').scrollTop=0;draw()},900)};
+ if(st.sc==='ok')stream(got);
+ if(st.sc==='ai'){later(()=>{st.step='tap';draw()},1500);later(()=>{st.step='load';st.ai=true;draw();stream(got,300)},3000)}
+ if(st.sc==='bad')stream(()=>{st.step='fail';draw()})}
+const say=t=>{st.toast=t;draw();later(()=>{st.toast='';draw()},1600)};
+const reset=o=>{stop();Object.assign(st,blank(),o)};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.tab){reset({tab:d.tab})}
+ else if(d.sc){reset({sc:d.sc});ask();return}
+ else if(d.wt){if(d.wt==='app'&&st.copied){fill();st.copied=false}else st.wtab=d.wt}
+ else if(d.do==='play'){reset();draw();later(()=>{ask();if(st.tab==='web'){later(()=>{st.copied=true;say('Copied')},3900);later(()=>{fill();st.copied=false;draw()},5300)}},700);return}
+ else if(d.do==='ask'){ask();return}
+ else if(d.do==='copy'){st.copied=true;say('Copied');return}
+ else if(d.do==='paste'){stop();fill()}
+ else if(d.do==='undo'){const t=st.txt;reset({txt:t})}
+ else if(d.do==='again'){st.filled=false}
+ else if(d.do==='make'){st.made=true;st.v.push({i:'🥪',n:'Pack a lunch',m:'log',v:{log:0,day:0}})}
+ else if(d.say){st.say=d.say}
+ else if(d.col)st.col=d.col;
+ else if(d.rm)st.v.splice(+d.rm,1);
+ else if(d.vm){const[i,m]=d.vm.split(',');st.v[i].m=m}
+ else if(d.toast){say(d.toast);return}
+ else return;draw()});
+document.addEventListener('input',e=>{if(e.target.id==='tx'){st.txt=e.target.value;$('ask').disabled=!st.txt.trim()}if(e.target.id==='say'){st.say=e.target.value;$('pv').textContent=st.say||'…'}});
+addEventListener('resize',fit);draw();
+}
+</script>
+</body>
+</html>
