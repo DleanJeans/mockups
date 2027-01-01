@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identity bars</title>
+<meta name="mockup-date" content="2027-01-01T17:00:00+07:00">
+<meta name="mockup-tag" content="Progress &amp; history">
+<meta name="claude:search" content="A clickable phone mockup of identity bars in a habit app. Each identity, such as someone who takes care of their body, is a bar that fills with one vote per logged behavior. Play the fill animation, open the list of votes, edit an identity and its icon, and compare it with the star ratings it could replace. Dark screens with coloured bars.">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* One fixed dark theme: the app's own (src/utils/colors.ts). The phone is drawn at 412x915 and zoomed to fit. */
+:root{--bg:#0b0b0b;--app:#121212;--card:#1e1e1e;--input:#2a2a2a;--line:#333;--text:#fff;--soft:#ccc;--muted:#999;--sun:#fbbf24}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);color-scheme:dark;font:16px/1.5 Roboto,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit}
+:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+svg{width:1em;height:1em;fill:currentColor;flex:none;display:block}
+main{max-width:1120px;margin:0 auto;padding:24px 16px 56px}
+h1{font-size:32px;line-height:1.1;margin:0 0 6px}
+.lead{margin:0 0 18px;color:var(--soft);max-width:62ch}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;background:var(--card);color:var(--soft);font-weight:500;white-space:nowrap}
+.tabs button[aria-pressed=true]{background:var(--sun);color:#111}
+.stage{display:grid;gap:20px;justify-items:center;margin-top:6px}
+.side{width:100%;max-width:560px}
+@media(min-width:860px){.stage{grid-template-columns:412px minmax(0,1fr);gap:48px;align-items:start;justify-items:start}.side{padding-top:56px}}
+.view{width:100%;max-width:412px}
+.ctl{display:flex;gap:8px;align-items:center;min-height:44px;margin-bottom:10px;flex-wrap:wrap}
+.play{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;background:var(--sun);color:#111;font-weight:700;white-space:nowrap}
+.seg{display:flex;background:var(--card);border-radius:12px;padding:3px}
+.seg button{min-height:38px;padding:0 11px;border-radius:9px;color:var(--soft);font-size:14px;font-weight:500;white-space:nowrap}
+.seg button[aria-pressed=true]{background:#444;color:#fff}
+.side h2{font-size:21px;line-height:1.2;margin:0 0 8px}
+.side h3{font-size:16px;margin:20px 0 4px}
+.side p{margin:0 0 10px;color:var(--soft)}
+.side ul{margin:0;padding-left:20px;color:var(--soft)}
+.side li{margin-bottom:6px}
+.side b{color:#fff}
+.swap{display:grid;gap:1px;background:var(--line);border-radius:14px;overflow:hidden;margin:12px 0}
+.swap div{background:var(--card);padding:11px 14px;color:var(--soft);font-size:15px;line-height:1.4}
+.swap div b{display:block}
+.build{margin-top:44px;border-top:1px solid var(--line);padding-top:24px}
+.build h2{margin:0 0 14px;font-size:24px}
+.cols{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.cols section{background:var(--card);border-radius:16px;padding:18px}
+.cols h3{margin:0 0 8px;font-size:17px}
+.cols p{margin:0;color:var(--soft)}
+.small{font-size:13px;color:var(--muted);margin-top:18px}
+
+/* phone */
+.phone{width:412px;height:915px;zoom:var(--z,1);background:var(--app);border-radius:36px;overflow:hidden;position:relative;display:flex;flex-direction:column;box-shadow:0 0 0 2px #3a3a3a}
+.stat{height:36px;padding:8px 22px 0;display:flex;justify-content:space-between;font-size:13px;font-weight:500;flex:none}
+.scr{flex:1;min-height:0;overflow-y:auto;padding:4px 16px 40px;scrollbar-width:none}
+.head{display:flex;align-items:center;min-height:56px;padding:0 6px 0 16px;gap:2px;flex:none}
+.head b{flex:1;font-size:26px;white-space:nowrap}
+.head.sub{padding-left:6px}.head.sub b{font-size:18px}
+.ib{width:44px;height:44px;display:grid;place-items:center;font-size:23px;border-radius:22px;color:var(--soft);flex:none}
+.foot{padding:12px 16px 34px;display:flex;gap:10px;flex:none}
+.big{flex:1;min-height:52px;border-radius:14px;background:#fff;color:#111;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;padding:0 14px}
+.big:disabled{opacity:.35;cursor:default}
+.tile{width:var(--s,46px);height:var(--s,46px);border-radius:28%;background:#ffffff14;display:grid;place-items:center;font-size:calc(var(--s,46px)*.56);line-height:1;flex:none;overflow:hidden}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.nw{white-space:nowrap}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* identity bars. --c is the identity's colour, --p the fill, --t the part added today */
+.sum{display:flex;justify-content:space-between;align-items:baseline;margin:2px 2px 12px;color:#aaa;font-size:15px}
+.sum b{color:#fff;font-size:17px}
+.full{display:block;width:100%;position:relative;border-radius:20px;overflow:hidden;background:color-mix(in srgb,var(--c) 13%,#171717);margin-bottom:12px;min-height:112px}
+.full>i,.slim .tr i,.tube .tr i{position:absolute;display:block}
+.full>i{inset:0 auto 0 0;width:calc(var(--p)*1%);background:color-mix(in srgb,var(--c) 42%,#121212)}
+.full>i.t{left:calc((var(--p) - var(--t))*1%);width:calc(var(--t)*1%);background:color-mix(in srgb,var(--c) 64%,#121212)}
+.full .in{position:relative;display:flex;gap:13px;align-items:center;padding:15px 16px 9px}
+.full .tx{flex:1}
+.full small,.who small{display:block;font-size:13px;color:#ffffffc4;line-height:1.3}
+.full strong{display:block;font-size:19px;line-height:1.22;text-wrap:balance}
+.full .ft{position:relative;display:flex;align-items:center;justify-content:space-between;padding:0 16px 12px;font-size:14px;font-weight:500;color:#fffffFdd}
+.slim{display:flex;width:100%;gap:13px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 14px;margin-bottom:10px}
+.slim .tx{flex:1}.slim strong{display:block;font-size:17px;line-height:1.25}
+.tr{position:relative;height:10px;border-radius:5px;background:#3a3a3a;overflow:hidden}
+.tr i{inset:0 auto 0 0;position:absolute;width:calc(var(--p)*1%);background:color-mix(in srgb,var(--c) 62%,#121212)}
+.tr i.t{left:calc((var(--p) - var(--t))*1%);width:calc(var(--t)*1%);background:var(--c)}
+.slim .tr{margin:8px 0 6px}
+.rw{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#bbb}
+.tubes{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 10px}
+.tube{text-align:center;display:flex;flex-direction:column;align-items:center}
+.tube .tr{width:64px;height:360px;border-radius:32px;margin-bottom:10px;background:color-mix(in srgb,var(--c) 14%,#1b1b1b)}
+.tube .tr i{inset:auto 0 0 0;width:auto;height:calc(var(--p)*1%)}
+.tube .tr i.t{left:0;width:auto;bottom:calc((var(--p) - var(--t))*1%);height:calc(var(--t)*1%)}
+.tube .tile{position:absolute;left:9px;bottom:10px;background:#0006;border-radius:50%}
+.tube strong{font-size:14px;line-height:1.3;margin-top:4px;text-wrap:balance}
+.tube>span{font-size:13px;color:#bbb}
+
+/* routines */
+.sec{display:flex;align-items:center;gap:8px;color:#8c8c8c;font-size:12px;font-weight:600;margin:10px 0 8px;letter-spacing:.5px}
+.badge{display:flex;gap:4px;align-items:center;background:var(--input);color:#fff;border-radius:6px;padding:2px 7px;font-size:11px;font-weight:700;letter-spacing:0}
+.badge svg{color:var(--sun);font-size:12px}
+.beh{display:flex;width:100%;gap:13px;align-items:center;position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 14px 14px 20px;margin-bottom:11px}
+.beh:before{content:"";position:absolute;left:8px;top:12px;bottom:12px;width:4px;border-radius:4px;background:#4ade80}
+.beh.bad:before{background:#f87171}
+.beh .tx{flex:1}.beh .nm{display:flex;gap:8px;align-items:baseline;font-size:17px;font-weight:700;line-height:1.3}
+.beh .nm em{margin-left:auto;font:400 11px Roboto,sans-serif;color:#999;white-space:nowrap}
+.ln{display:flex;align-items:center;font-size:11px;color:#8c8c8c;margin-top:4px;min-height:16px}
+.ln>span:first-child{width:40px;font-weight:600;display:flex;gap:3px;align-items:center}
+.ln>span:last-child{min-width:42px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rk{padding:0 6px;border-radius:5px;font-weight:800;font-size:11px;line-height:16px;background:color-mix(in srgb,var(--k) 20%,transparent);color:var(--k)}
+.sg{flex:1;display:flex;gap:3px}.sg i{display:block;height:4px;border-radius:2px;background:#333;overflow:hidden;position:relative}
+.sg i:after{content:"";position:absolute;inset:0 auto 0 0;width:calc(var(--f)*100%);background:var(--k)}
+.mk{margin:3px 0 -5px}.mk .sg b{font-size:10px;line-height:11px;text-align:right;font-weight:500;color:#8c8c8c}.mk .sg b.on{color:var(--k);font-weight:700}
+.mini{font-size:15px;line-height:1;width:17px;height:17px;border-radius:5px;overflow:hidden;display:inline-grid;place-items:center}.mini img{width:100%;height:100%;object-fit:cover}
+.vt{display:flex;gap:8px;align-items:center;font-size:12.5px;color:#ccc;margin-top:6px}
+
+/* vote card */
+.fill{position:absolute;left:10px;right:10px;top:98px;background:#242424;border:1px solid #3a3a3a;border-radius:22px;padding:14px;box-shadow:0 14px 34px #000c;transform:translateY(-340px);transition:transform .34s cubic-bezier(.2,.85,.25,1);z-index:3}
+.fill.in{transform:none}
+.who{display:flex;gap:12px;align-items:center;position:relative}
+.who+.who{margin-top:14px}
+.who .tx{flex:1}.who strong{display:block;font-size:16px;line-height:1.25}
+.who .tr{height:16px;border-radius:8px;margin:7px 0 5px}
+.who .tr i{transition:width .7s cubic-bezier(.3,.9,.3,1)}
+.who .tr.now i{transition:none}
+.who .tr:after{content:"";position:absolute;inset:0;background:#fff;opacity:0}
+.who.flash .tr:after{animation:fl .6s}
+.who.hit .tile{animation:hit .4s}
+.plus{font-weight:800;color:var(--c);opacity:0;display:inline-block}
+.who.hit .plus{opacity:1;animation:pop .45s}
+.lv{display:flex;gap:6px;align-items:center}.who.flash .lv .up{animation:pop .55s;transform-origin:left}.rp.up{font-size:17px;line-height:24px;padding:0 10px}
+.rp{display:inline-block;flex:none;padding:0 7px;min-width:22px;text-align:center;border-radius:6px;font-size:13px;line-height:20px;font-weight:800;color:var(--k);background:color-mix(in srgb,var(--k) 20%,#141414);white-space:nowrap}
+.tube>.rp{margin-bottom:4px;font-size:15px;line-height:24px}
+.rk2{display:flex;gap:7px;align-items:center}
+.ladder{display:flex;flex-wrap:wrap;gap:12px 10px;margin:12px 0}.ladder div{text-align:center;font-size:13px;color:#bbb;min-width:42px}.ladder .rp{display:block;font-size:15px;line-height:26px;margin-bottom:3px}
+@keyframes hit{40%{transform:scale(1.18)}}@keyframes pop{0%{transform:scale(.3)}60%{transform:scale(1.35)}}@keyframes fl{20%{opacity:.85}}
+.tok{position:absolute;z-index:5;width:40px;height:40px;border-radius:50%;background:#3b3b3b;display:grid;place-items:center;font-size:23px;line-height:1;box-shadow:0 4px 14px #000a;pointer-events:none}
+.cf{position:absolute;z-index:4;width:8px;height:12px;border-radius:2px;pointer-events:none}
+
+/* votes */
+.hero{text-align:center;padding:2px 0 14px}
+.hero .ed{position:relative;display:inline-block}
+.hero .ed>span:last-child{position:absolute;right:-7px;bottom:-5px;width:28px;height:28px;border-radius:14px;background:#fff;color:#111;display:grid;place-items:center;font-size:15px}
+.hero small{display:block;color:#bbb;font-size:15px;margin-top:12px}
+.hero strong{display:block;font-size:25px;line-height:1.18;margin:0 0 14px;text-wrap:balance}
+.hero .tr{height:20px;border-radius:10px;margin-bottom:8px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 8px}
+.chips.wrap{flex-wrap:wrap;overflow:visible}
+.chip{flex:none;min-height:40px;padding:0 13px;border-radius:20px;background:var(--input);color:var(--soft);font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.chip[aria-pressed=true]{background:#fff;color:#111}
+.day{display:flex;justify-content:space-between;color:#aaa;font-size:13px;font-weight:500;margin:14px 2px 6px}
+.vote{display:flex;width:100%;gap:12px;align-items:center;min-height:52px;padding:6px 12px;background:var(--card);border-bottom:1px solid #2c2c2c}
+.day+.vote{border-radius:14px 14px 0 0}.vote.z{border-radius:0 0 14px 14px;border:0}.day+.vote.z{border-radius:14px}
+.vote span:nth-child(2){flex:1;font-weight:500}.vote .num{color:#aaa;font-size:14px}
+.toast{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);background:#3a3a3a;border-radius:14px;padding:10px 18px;white-space:nowrap;font-size:15px;z-index:6}
+
+/* editor */
+.lab{font-size:14px;color:#aaa;margin:18px 0 8px}
+.say{display:flex;gap:12px;align-items:center}
+.say label{flex:1;background:var(--input);border-radius:14px;padding:9px 14px;display:block}
+.say label:focus-within{box-shadow:0 0 0 2px var(--sun)}
+.say small{display:block;color:#aaa;font-size:13px}
+.say input{width:100%;border:0;background:none;outline:0;font-size:17px;font-weight:500;padding:2px 0}
+.sws{display:flex;justify-content:space-between}
+.sws button{width:40px;height:40px;border-radius:20px;background:var(--c);border:4px solid var(--app);box-shadow:0 0 0 2px transparent}
+.sws button[aria-pressed=true]{box-shadow:0 0 0 2px #fff}
+.src{background:var(--card);border-radius:16px;padding:11px 8px 11px 12px;margin-bottom:8px;display:flex;gap:11px;align-items:center}
+.src .tx{flex:1}.src .tx b{display:block;font-size:15px;line-height:1.3;font-weight:500}.src .tx span{font-size:13px;color:#aaa}
+.src .seg{background:#111}.src .seg button{font-size:13px;padding:0 9px}
+.src .ib{width:34px;font-size:20px;margin:0 -2px 0 -6px}
+.dim{position:absolute;inset:0;background:#0009;z-index:7;display:flex;flex-direction:column;justify-content:flex-end}
+.pick{background:var(--card);height:100%;padding:44px 12px 24px;display:flex;flex-direction:column;gap:12px}
+.pick .top{display:flex;gap:6px;align-items:center}.pick .top .seg{flex:1;background:#111}.pick .top .seg button{flex:1;text-align:center}
+.find{background:var(--input);border-radius:12px;min-height:44px;display:flex;gap:10px;align-items:center;padding:0 14px;color:#999}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.grid button{height:50px;font-size:29px;text-align:center;border-radius:12px;line-height:1}
+.grid.im{grid-template-columns:repeat(3,1fr);gap:10px}.grid.im button{height:118px;overflow:hidden;border-radius:16px}.grid.im img{width:100%;height:100%;object-fit:cover;display:block}
+.pick p{color:#aaa;margin:10px 4px;font-size:15px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Identity bars</h1>
+  <p class="lead">Decide who you want to be. Every log is a vote for that person, and votes fill the bar. Everything is clickable, and what you log or edit carries over to the other screens.</p>
+  <div class="tabs" id="tabs" role="group" aria-label="Part of the design"></div>
+  <div class="stage">
+    <div class="view" id="view">
+      <div class="ctl" id="ctl"></div>
+      <div class="phone" id="phone"></div>
+    </div>
+    <div class="side" id="side"></div>
+  </div>
+  <section class="build">
+    <h2>How it fits the rest</h2>
+    <div class="cols">
+      <section><h3>Arrives as a normal update</h3><p>No new APK. Votes are counted from the logs you already have, so deleting or editing a log fixes the bar by itself, and your bars start with your history in them.</p></section>
+      <section><h3>Intention reminders</h3><p>“I want to be someone who…” in that exercise would create an identity here. The reminder then shows your sentence, and the small thing it asks for fills this bar.</p></section>
+      <section><h3>2-minute version</h3><p>A 2-minute log is one full vote, the same as an hour. Showing up is what counts here. XP still rewards the longer session.</p></section>
+    </div>
+    <p class="small">All identities, behaviors and counts here are made-up samples.</p>
+  </section>
+</main>
+<script>
+{
+const IC={"play": "<svg aria-hidden=\"true\" viewBox=\"0 0 512 512\"><path d=\"M133 440a35.37 35.37 0 01-17.5-4.67c-12-6.8-19.46-20-19.46-34.33V111c0-14.37 7.46-27.53 19.46-34.33a35.13 35.13 0 0135.77.45l247.85 148.36a36 36 0 010 61l-247.89 148.4A35.5 35.5 0 01133 440z\"/></svg>", "add": "<svg aria-hidden=\"true\" viewBox=\"0 0 512 512\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\" d=\"M256 112v288M400 256H112\"/></svg>", "arrow-back": "<svg aria-hidden=\"true\" viewBox=\"0 0 512 512\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"48\" d=\"M244 400L100 256l144-144M120 256h292\"/></svg>", "close": "<svg aria-hidden=\"true\" viewBox=\"0 0 512 512\"><path d=\"M289.94 256l95-95A24 24 0 00351 127l-95 95-95-95a24 24 0 00-34 34l95 95-95 95a24 24 0 1034 34l95-95 95 95a24 24 0 0034-34z\"/></svg>", "menu": "<svg aria-hidden=\"true\" viewBox=\"0 0 512 512\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"48\" d=\"M88 152h336M88 256h336M88 360h336\"/></svg>", "star": "<svg aria-hidden=\"true\" viewBox=\"0 0 512 512\"><path d=\"M394 480a16 16 0 01-9.39-3L256 383.76 127.39 477a16 16 0 01-24.55-18.08L153 310.35 23 221.2a16 16 0 019-29.2h160.38l48.4-148.95a16 16 0 0130.44 0l48.4 149H480a16 16 0 019.05 29.2L359 310.35l50.13 148.53A16 16 0 01394 480z\"/></svg>", "finger-print": "<svg aria-hidden=\"true\" viewBox=\"0 0 512 512\"><path d=\"M63.28 202a15.29 15.29 0 01-7.7-2 14.84 14.84 0 01-5.52-20.46C69.34 147.36 128 72.25 256 72.25c55.47 0 104.12 14.57 144.53 43.29 33.26 23.57 51.9 50.25 60.78 63.1a14.79 14.79 0 01-4 20.79 15.52 15.52 0 01-21.24-4C420 172.32 371 102 256 102c-112.25 0-163 64.71-179.53 92.46A15 15 0 0163.28 202z\"/><path d=\"M320.49 496a15.31 15.31 0 01-3.79-.43c-92.85-23-127.52-115.82-128.93-119.68l-.22-.85c-.76-2.68-19.39-66.33 9.21-103.61 13.11-17 33.05-25.72 59.38-25.72 24.48 0 42.14 7.61 54.28 23.36 10 12.86 14 28.72 17.87 44 8.13 31.82 14 48.53 47.79 50.25 14.84.75 24.59-7.93 30.12-15.32 14.95-20.15 17.55-53 6.28-82C398 228.57 346.61 158 256 158c-38.68 0-74.22 12.43-102.72 35.79-23.59 19.35-42.28 46.67-51.28 74.75-16.69 52.28 5.2 134.46 5.41 135.21A14.83 14.83 0 0196.54 422a15.39 15.39 0 01-18.74-10.6c-1-3.75-24.38-91.4-5.1-151.82 21-65.47 85.81-131.47 183.33-131.47 45.07 0 87.65 15.32 123.19 44.25 27.52 22.5 50 52.72 61.76 82.93 14.95 38.57 10.94 81.86-10.19 110.14-14.08 18.86-34.13 28.72-56.34 27.65-57.86-2.9-68.26-43.29-75.84-72.75-7.8-30.22-12.79-44.79-42.58-44.79-16.36 0-27.85 4.5-35 13.82-9.75 12.75-10.51 32.68-9.43 47.14a152.44 152.44 0 005.1 29.79c2.38 6 33.37 82 107.59 100.39a14.88 14.88 0 0111 18.11 15.36 15.36 0 01-14.8 11.21z\"/><path d=\"M201.31 489.14a15.5 15.5 0 01-11.16-4.71c-37.16-39-58.18-82.61-66.09-137.14V347c-4.44-36.1 2.06-87.21 33.91-122.35 23.51-25.93 56.56-39.11 98.06-39.11 49.08 0 87.65 22.82 111.7 65.89 17.45 31.29 20.91 62.47 21 63.75a15.07 15.07 0 01-13.65 16.4 15.26 15.26 0 01-16.79-13.29A154 154 0 00340.43 265c-18.64-32.89-47-49.61-84.51-49.61-32.4 0-57.75 9.75-75.19 29-25.14 27.75-30 70.5-26.55 98.78 6.93 48.22 25.46 86.58 58.18 120.86a14.7 14.7 0 01-.76 21.11 15.44 15.44 0 01-10.29 4z\"/><path d=\"M372.5 446.18c-32.5 0-60.13-9-82.24-26.89-44.42-35.79-49.4-94.08-49.62-96.54a15.27 15.27 0 0130.45-2.36c.11.86 4.55 48.54 38.79 76 20.26 16.18 47.34 22.6 80.71 18.85a15.2 15.2 0 0116.91 13.18 14.92 14.92 0 01-13.44 16.5 187 187 0 01-21.56 1.26zM398.18 48.79C385.5 40.54 340.54 16 256 16c-88.74 0-133.81 27.11-143.78 34a11.59 11.59 0 00-1.84 1.4.36.36 0 01-.22.1 14.87 14.87 0 00-5.09 11.15 15.06 15.06 0 0015.31 14.85 15.56 15.56 0 008.88-2.79c.43-.32 39.22-28.82 126.77-28.82S382.58 74.29 383 74.5a15.25 15.25 0 009.21 3 15.06 15.06 0 0015.29-14.89 14.9 14.9 0 00-9.32-13.82z\"/></svg>", "create-outline": "<svg aria-hidden=\"true\" viewBox=\"0 0 512 512\"><path d=\"M384 224v184a40 40 0 01-40 40H104a40 40 0 01-40-40V168a40 40 0 0140-40h167.48\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path d=\"M459.94 53.25a16.06 16.06 0 00-23.22-.56L424.35 65a8 8 0 000 11.31l11.34 11.32a8 8 0 0011.34 0l12.06-12c6.1-6.09 6.67-16.01.85-22.38zM399.34 90L218.82 270.2a9 9 0 00-2.31 3.93L208.16 299a3.91 3.91 0 004.86 4.86l24.85-8.35a9 9 0 003.93-2.31L422 112.66a9 9 0 000-12.66l-9.95-10a9 9 0 00-12.71 0z\"/></svg>", "trash-outline": "<svg aria-hidden=\"true\" viewBox=\"0 0 512 512\"><path d=\"M112 112l20 320c.95 18.49 14.4 32 32 32h184c17.67 0 30.87-13.51 32-32l20-320\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"32\" d=\"M80 112h352\"/><path d=\"M192 112V72h0a23.93 23.93 0 0124-24h80a23.93 23.93 0 0124 24h0v40M256 176v224M184 176l8 224M328 176l-8 224\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"32\"/></svg>", "search": "<svg aria-hidden=\"true\" viewBox=\"0 0 512 512\"><path d=\"M456.69 421.39L362.6 327.3a173.81 173.81 0 0034.84-104.58C397.44 126.38 319.06 48 222.72 48S48 126.38 48 222.72s78.38 174.72 174.72 174.72A173.81 173.81 0 00327.3 362.6l94.09 94.09a25 25 0 0035.3-35.3zM97.92 222.72a124.8 124.8 0 11124.8 124.8 124.95 124.95 0 01-124.8-124.8z\"/></svg>"};
+const ic=n=>IC[n];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pic=(a,b,c,d)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="${a}"/>${d}<circle cx="38" cy="45" r="13" fill="${b}"/><path d="M14 100c0-26 10-38 24-38s24 12 24 38z" fill="${c}"/><circle cx="66" cy="52" r="11" fill="#e9b48f"/><path d="M44 100c0-22 9-33 22-33s21 11 21 33z" fill="#f472b6"/></svg>`);
+const PICS=[pic('#7fb4d8','#d79b74','#3b5b8c','<path d="M0 62l30-20 30 16 40-24v66H0z" fill="#5d9a6b"/><circle cx="80" cy="20" r="9" fill="#ffe08a"/>'),pic('#f0a868','#8a5a3c','#5a3a66','<path d="M0 70h100v30H0z" fill="#c96f4a"/><circle cx="50" cy="66" r="18" fill="#ffd9a0"/>'),pic('#2f3a5c','#c98e6a','#3f8f86','<circle cx="76" cy="20" r="10" fill="#f3ecd2"/><circle cx="20" cy="16" r="1.5" fill="#fff"/><circle cx="44" cy="10" r="1.5" fill="#fff"/>')];
+// The app's icon component: an icon is an emoji or a picture link, never assumed to be text
+const icon=v=>/^(data|https?):/.test(v)?`<img src="${esc(v)}" alt="">`:`<span>${esc(v)}</span>`;
+const tile=(v,s=46)=>`<span class="tile" style="--s:${s}px">${icon(v)}</span>`;
+
+// n = days with a log, gap = days between them, from = days ago of the newest, per = logs on such a day
+const B={water:['💧','Glass of water',34,1,1,5,9],workout:['🏋️','Workout',36,1.5,1,1,18],walk:['🚶','Walk',20,2,0,1,13],cook:['🍳','Cook at home',16,3,0,1,12],
+ sis:['👭','Walk with my sister',6,8,4,1,17],text:['💬','Text my sister',31,1.6,0,1,11],game:['🎮','Work on my game',63,1,0,1,14],
+ read:['📖','Read a book',5,3,2,1,22],urge:['🌊','Rode out an urge',2,5,3,1,20],
+ sleep:['😴','In bed by midnight',28,1.5,1,1,23],stretch:['🧘','Stretch',12,3,1,1,8],teeth:['🪥','Brush teeth',45,1,0,2,7]};
+const COL=['#4ade80','#60a5fa','#b388ff','#f472b6','#fb923c','#fbbf24','#2dd4bf'];
+let st={tab:'bars',paint:'own',lay:'tube',sc:'one',star:'keep',open:'body',filter:'',logs:[],extra:0,edit:null,
+ ids:[{id:'body',icon:'🌱',say:'who takes care of my body',c:COL[0],b:{water:'day',workout:'each',walk:'each',cook:'each',sis:'each'}},
+ {id:'maker',icon:'🎮',say:'who finishes the games I start',c:COL[2],b:{game:'each'}},
+ {id:'sister',icon:PICS[0],say:'my sister can count on',c:COL[3],b:{text:'each',sis:'each'}},
+ {id:'reader',icon:'📖',say:'who reads instead of scrolling',c:COL[1],b:{read:'each',urge:'each'}}]};
+let picker=null,toast='',timers=[],busy=0;
+const later=(f,ms)=>timers.push(setTimeout(f,ms)),stop=()=>{timers.forEach(clearTimeout);timers=[];busy++};
+// all votes of a behavior as {k, d: days ago, m: minute of the day}
+const logsOf=(k,mode)=>{const[, ,n,gap,from,per,h]=B[k],out=[];
+ st.logs.filter(l=>l===k).forEach((_,i)=>out.push({k,d:0,m:940-i}));
+ if(k==='workout')for(let i=0;i<st.extra;i++)out.push({k,d:1+i,m:600});
+ for(let i=0;i<n;i++)for(let j=0;j<per;j++)out.push({k,d:from+Math.floor(i*gap),m:Math.min(1430,h*60+(i*37+j*131)%53+j*95)});
+ if(mode!=='day')return out;
+ const seen=new Set();return out.filter(v=>!seen.has(v.d)&&seen.add(v.d))};
+const votes=x=>Object.entries(x.b).flatMap(([k,m])=>logsOf(k,m)).sort((a,b)=>a.d-b.d||b.m-a.m);
+// The app's ranks and colours (src/utils/rank-utils.ts). STEP = votes from each rank to the next; past SSS+ every 100 add a plus
+const RANKS=['F','E','D','C','B','A','S','SS','SSS','SSS+'],RC=['#a3a3ad','#d4a373','#60a5fa','#4ade80','#e2e8f0','#b388ff','#f472b6','#fb923c','#ff5a5a','#fbbf24'];
+const STEP=[10,15,20,30,40,50,60,75,100],need=l=>STEP[l]||100;
+const lev=n=>{let l=0;while(n>=need(l))n-=need(l++);return{l,at:n,of:need(l)}};
+const rcol=l=>RC[Math.min(9,l)],rname=l=>RANKS[l]||'SSS+'+'+'.repeat(l-9);
+const pill=(l,cls='')=>`<span class="rp ${cls}" style="--k:${rcol(l)}" aria-label="Rank ${rname(l)}">${rname(l)}</span>`;
+const paint=(x,i)=>st.paint==='rank'?rcol(i.l):x.c;
+const info=x=>{const v=votes(x),t=v.filter(i=>!i.d).length,L=lev(v.length);return{n:v.length,today:t,...L,p:L.at/L.of*100,t:Math.min(t,L.at)/L.of*100}};
+const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+const vars=(x,i)=>`--c:${paint(x,i)};--p:${i.p};--t:${i.t}`;
+const clock=m=>`${(Math.floor(m/60)+11)%12+1}:${String(m%60).padStart(2,'0')} ${m<720?'AM':'PM'}`;
+const dayName=d=>d===0?'Today':d===1?'Yesterday':new Date(2027,0,1-d).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+const stat=()=>`<div class="stat"><span>3:40</span><span>82%</span></div>`;
+const head=(t,add='')=>`<div class="head"><b>${t}</b>${add}<button class="ib" aria-label="Menu" data-toast="Opens the sidebar">${ic('menu')}</button></div>`;
+const tr=(cls='')=>`<div class="tr ${cls}"><i></i><i class="t"></i></div>`;
+const todayT=i=>i.today?`+${i.today} today`:'None yet today';
+
+function bars(){
+ const all=st.ids.map(x=>[x,info(x)]),sum=all.reduce((a,[,i])=>a+i.today,0);
+ const L={
+ full:([x,i])=>`<button class="full" style="${vars(x,i)}" data-open="${x.id}"><i></i><i class="t"></i><span class="in">${tile(x.icon,54)}<span class="tx"><small>I’m someone</small><strong>${esc(x.say)}</strong></span></span><span class="ft num"><span>${todayT(i)}</span><span class="rk2">${pill(i.l)}${i.at}/${i.of}</span></span></button>`,
+ slim:([x,i])=>`<button class="slim" style="${vars(x,i)}" data-open="${x.id}">${tile(x.icon)}<span class="tx"><strong>${esc(x.say)}</strong>${tr()}<span class="rw num"><span>${todayT(i)}</span><span class="rk2">${pill(i.l)}${i.at}/${i.of}</span></span></span></button>`,
+ tube:([x,i])=>`<button class="tube" style="${vars(x,i)}" data-open="${x.id}"><div class="tr"><i></i><i class="t"></i>${tile(x.icon)}</div>${pill(i.l)}<span class="num">${i.at}/${i.of}</span><strong>${esc(x.say)}</strong></button>`};
+ return stat()+head('Identity',`<button class="ib" data-new="1" aria-label="New identity">${ic('add')}</button>`)+`<div class="scr"><div class="sum"><b>${plural(sum,'vote')} today</b><span>${plural(all.length,'identity').replace('identitys','identities')}</span></div>${st.lay==='tube'?`<div class="tubes">${all.map(L.tube).join('')}</div>`:all.map(L[st.lay]).join('')}</div>`;
+}
+const RK={F:'#a3a3ad',E:'#d4a373',D:'#60a5fa',C:'#4ade80',B:'#e2e8f0'};
+// key, rank, xp, needed, star targets, done today, time since
+const CARDS=[['water','C',62,100,[1,3,5],0,'Yesterday'],['workout','D',31,65,[1],0,'Yesterday'],['sis','E',12,40,null,0,'4d ago'],['walk','C',18,100,[1,2],1,'2h ago'],['cook','D',44,65,null,1,'3h ago']];
+const idsOf=k=>st.ids.filter(x=>k in x.b);
+const mini=v=>`<span class="mini">${icon(v)}</span>`;
+function beh([k,r,xp,of,stars,done,ago],mode){
+ const extra=st.logs.filter(l=>l===k).length,n=done+extra,ids=idsOf(k),col=mode==='stars'?'#fbbf24':(ids[0]?paint(ids[0],info(ids[0])):'#fbbf24');
+ let prev=0;const sg=(stars||[]).map(t=>{const s={w:t-prev,f:Math.max(0,Math.min(1,(n-prev)/(t-prev))),t,on:n>=t};prev=t;return s});
+ const next=(stars||[]).find(t=>n<t)||(stars||[]).at(-1);
+ const target=stars?`<div style="--k:${col}"><div class="ln mk" style="min-height:0"><span></span><span class="sg">${sg.map(s=>`<b style="flex:${s.w}" class="${s.on?'on':''}">${s.t}</b>`).join('')}</span><span></span></div><div class="ln" style="margin-top:0"><span>${mode==='keep'&&ids.length?ids.map(x=>mini(x.icon)).join(''):'Today'}</span><span class="sg">${sg.map(s=>`<i style="flex:${s.w};--f:${s.f}"></i>`).join('')}</span><span>${n}/${next}</span></div></div>`:'';
+ const v=ids.length?`<div class="vt">${ids.map(x=>mini(x.icon)).join('')}<span class="nw">${n?(ids.some(x=>x.b[k]==='day')?'Voted today':plural(n,'vote')+' today'):'No vote yet today'}</span></div>`:'';
+ return `<button class="beh" data-log="${k}" id="b-${k}">${tile(B[k][0])}<span class="tx"><span class="nm"><span>${B[k][1]}</span><em>${extra?'Just now':ago}</em></span><span class="ln" style="--k:${RK[r]}"><span><span class="rk">${r}</span></span><span class="sg"><i style="flex:1;--f:${Math.min(1,(xp+extra)/of)}"></i></span><span>${xp+extra}/${of}</span></span>${mode==='stars'?target:mode==='keep'?(target||v):v}</span></button>`;
+}
+function routines(mode){
+ const done=CARDS.map(c=>c[5]+st.logs.filter(l=>l===c[0]).length);
+ const stars=CARDS.reduce((a,c,i)=>a+(c[4]||[]).filter(t=>done[i]>=t).length,0),vt=st.ids.reduce((a,x)=>a+info(x).today,0);
+ return stat()+head('Routines')+`<div class="scr"><div class="sec">TODAY <span class="badge num">${mode==='stars'?ic('star')+stars:ic('finger-print')+plural(vt,'vote')}</span></div>${CARDS.map(c=>beh(c,mode)).join('')}</div>`;
+}
+const SCN=[['one','One vote'],['two','Two bars'],['level','Rank up']];
+function play(){stop();st.logs=[];st.extra=st.sc==='level'?2:0;draw(true);const k={one:'water',two:'sis',level:'workout'}[st.sc];later(()=>log(k),500)}
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function log(k){
+ stop();const run=busy,ids=idsOf(k),was=ids.map(info);st.logs.push(k);const now=ids.map(info);draw();
+ const ph=$('phone'),z=+getComputedStyle(ph).getPropertyValue('--z')||1,P=ph.getBoundingClientRect(),sc=P.width/412;
+ const row=(x,a,b)=>`<div class="who" id="w-${x.id}" style="--c:${paint(x,a)};--p:${a.p};--t:${a.t}">${tile(x.icon,50)}<div class="tx"><small>${b.n>a.n?'One more vote. I’m someone':'Already voted today. I’m someone'}</small><strong>${esc(x.say)}</strong>${tr()}<div class="rw num"><span class="lv">${pill(a.l)}</span><span><span class="plus">+1</span> <span class="ct">${a.at}/${a.of}</span></span></div></div></div>`;
+ const thirst=k==='water'?`<div class="who" style="--c:#5aa9f0;--p:45;--t:0" id="w-need">${tile('🥤',50)}<div class="tx"><strong>Thirst</strong>${tr()}</div><span class="num ct" style="font-size:14px;color:#bbb">45%</span></div>`:'';
+ const c=document.createElement('div');c.className='fill';c.setAttribute('role','status');c.innerHTML=ids.map((x,i)=>row(x,was[i],now[i])).join('')+thirst;ph.append(c);
+ c.offsetHeight;c.classList.add('in');
+ const at=(el,fx)=>{const r=el.getBoundingClientRect();return[(r.left-P.left+r.width*fx)/sc-20,(r.top-P.top+r.height/2)/sc-20]};
+ const ok=()=>run===busy&&c.isConnected;
+ later(()=>{if(!ok())return;
+  ids.forEach((x,i)=>{if(now[i].n===was[i].n)return;
+   const el=$('w-'+x.id),t=document.createElement('div');t.className='tok';t.innerHTML=icon(B[k][0]);ph.append(t);
+   const src=document.querySelector('#b-'+k+' .tile'),a=src?at(src,.5):[40,600],b=at(el.querySelector('.tr'),was[i].p/100);
+   t.style.left=a[0]+'px';t.style.top=a[1]+'px';
+   const dx=b[0]-a[0],dy=b[1]-a[1];
+   const an=calm?null:t.animate([{transform:'scale(.6)',opacity:0},{transform:'scale(1.25)',opacity:1,offset:.2},{transform:`translate(${dx*.35+70}px,${dy*.6}px) scale(1.1)`,offset:.6},{transform:`translate(${dx}px,${dy}px) scale(.35)`,opacity:1}],{duration:720,delay:i*220,easing:'ease-in-out',fill:'both'});
+   const land=()=>{t.remove();if(ok())hit(x,el,was[i],now[i])};an?an.onfinish=land:land();
+  });
+  const w=$('w-need');if(w)later(()=>{w.style.setProperty('--p',70);w.querySelector('.ct').textContent='70%'},700);
+ },calm?0:330);
+ later(()=>{if(ok()){c.classList.remove('in');later(()=>c.remove(),400)}},st.sc==='level'||now.some((n,i)=>n.l>was[i].l)?5200:3900+ids.length*200);
+ function hit(x,el,a,b){
+  const set=(p,t)=>{el.style.setProperty('--p',p);el.style.setProperty('--t',t)};el.classList.add('hit');
+  if(b.l===a.l){set(b.p,b.t);el.querySelector('.ct').textContent=b.at+'/'+b.of;return}
+  set(100,(a.t/100*a.of+1)/a.of*100);el.querySelector('.ct').textContent=a.of+'/'+a.of;
+  later(()=>{el.classList.add('flash');el.querySelector('.lv').innerHTML=`${pill(a.l)}<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" d="M4 12h15m-6-6 6 6-6 6"/></svg>${pill(b.l,'up')}`;if(st.paint==='rank')el.style.setProperty('--c',rcol(b.l));el.querySelector('small').textContent=`${b.n} votes say so. I’m someone`;if(!calm)confetti(rcol(b.l),at(el.querySelector('.tr'),.8))},650);
+ }
+ function confetti(col,[x0,y0]){for(let i=0;i<46;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${x0}px;top:${y0}px;background:${[col,'#fff','#fbbf24',col][i%4]}`;ph.append(e);const a=Math.PI*(1+(i*.618%1)),v=90+(i*53%150);e.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*v*1.3-60}px,${Math.sin(a)*v}px) rotate(${i*70}deg)`,opacity:1,offset:.35},{transform:`translate(${Math.cos(a)*v*1.7-60}px,${420+i*5}px) rotate(${i*190}deg)`,opacity:0}],{duration:1900+i*12,easing:'cubic-bezier(.2,.7,.5,1)'}).onfinish=()=>e.remove()}}
+}
+const cur=()=>st.ids.find(x=>x.id===st.open)||st.ids[0];
+function votesScr(){
+ const x=cur(),i=info(x),all=votes(x),f=st.filter in x.b?st.filter:'',v=f?all.filter(a=>a.k===f):all,days=[...new Set(v.map(a=>a.d))];
+ return stat()+`<div class="head sub"><button class="ib" data-go="bars" aria-label="Back">${ic('arrow-back')}</button><b></b><button class="ib" data-edit="${x.id}" aria-label="Edit identity">${ic('create-outline')}</button><button class="ib" aria-label="Menu" data-toast="Opens the sidebar">${ic('menu')}</button></div><div class="scr"><div class="hero" style="${vars(x,i)}"><button class="ed" data-pick="${x.id}" aria-label="Change icon">${tile(x.icon,84)}<span>${ic('create-outline')}</span></button><small>I’m someone</small><strong>${esc(x.say)}</strong>${tr()}<div class="rw num" style="font-size:14px"><span class="rk2">${pill(i.l)}${i.at}/${i.of}</span><span>${todayT(i)}</span></div></div>
+ <div class="chips"><button class="chip num" aria-pressed="${!f}" data-f="">All ${plural(all.length,'vote')}</button>${Object.keys(x.b).map(k=>`<button class="chip num" aria-pressed="${f===k}" data-f="${k}"><span>${B[k][0]}</span>${B[k][1]} ${all.filter(a=>a.k===k).length}</button>`).join('')}</div>
+ ${days.length?days.map(d=>{const r=v.filter(a=>a.d===d);return `<div class="day"><span>${dayName(d)}</span><span class="num">${plural(r.length,'vote')}</span></div>${r.map((a,n)=>`<button class="vote ${n===r.length-1?'z':''}" data-toast="Opens this log">${tile(B[a.k][0],34)}<span>${B[a.k][1]}</span><span class="num">${clock(a.m)}</span></button>`).join('')}`}).join(''):'<p style="color:#aaa;text-align:center">No votes yet. Add a behavior that proves it.</p>'}</div>`;
+}
+const blank=()=>({id:'new'+Date.now(),icon:'🧭',say:'',c:COL[6],b:{},isNew:true});
+function editScr(){
+ const x=st.edit,i=info(x),rest=Object.keys(B).filter(k=>!(k in x.b));
+ return stat()+`<div class="head sub"><button class="ib" data-go="${x.isNew?'bars':'votes'}" aria-label="Close">${ic('close')}</button><b>${x.isNew?'New identity':'Edit identity'}</b>${x.isNew?'':`<button class="ib" data-del="1" aria-label="Delete identity">${ic('trash-outline')}</button>`}</div><div class="scr">
+ <div class="full" style="${vars(x,i)};margin:0 0 16px" id="pv"><i></i><i class="t"></i><span class="in">${tile(x.icon,54)}<span class="tx"><small>I’m someone</small><strong id="pvs">${esc(x.say||'…')}</strong></span></span><span class="ft num"><span>${plural(i.n,'vote')}</span><span class="rk2">${pill(i.l)}${i.at}/${i.of}</span></span></div>
+ <div class="say"><button data-pick="draft" aria-label="Choose icon">${tile(x.icon,62)}</button><label><small>I’m someone</small><input id="say" maxlength="48" value="${esc(x.say)}" placeholder="who…" autocomplete="off"></label></div>
+ ${x.say?'':`<div class="chips wrap" style="margin-top:10px">${['who takes care of','who finishes','people can count on'].map(t=>`<button class="chip" data-start="${t}">${t}${t.startsWith('who')?'…':''}</button>`).join('')}</div>`}
+ <div class="lab">Colour</div><div class="sws">${COL.map((c,n)=>`<button style="--c:${c}" data-col="${c}" aria-label="Colour ${n+1}" aria-pressed="${c===x.c}"></button>`).join('')}</div>
+ <div class="lab">What counts as a vote</div>${Object.entries(x.b).map(([k,m])=>`<div class="src">${tile(B[k][0],38)}<div class="tx"><b>${B[k][1]}</b><span class="num">${plural(logsOf(k,m).length,'vote')}</span></div><div class="seg" role="group" aria-label="${B[k][1]} counts">${[['each','Each log'],['day','1 a day']].map(([v,n])=>`<button data-m="${k}:${v}" aria-pressed="${m===v}">${n}</button>`).join('')}</div><button class="ib" data-rm="${k}" aria-label="Remove ${B[k][1]}">${ic('close')}</button></div>`).join('')}
+ <div class="lab" style="margin-top:12px">Add a behavior. Its past logs count too.</div><div class="chips wrap">${rest.map(k=>`<button class="chip num" data-add="${k}"><span>${B[k][0]}</span>${B[k][1]} +${logsOf(k,B[k][5]>1?'day':'each').length}</button>`).join('')}</div></div>
+ <div class="foot"><button class="big" data-save="1" id="save" ${x.say.trim()?'':'disabled'}>Save</button></div>`;
+}
+const EMO='🌱💪🧠❤️🎮📖🎨🎸🏃🧘🥗😴🧹💰🤝👨‍👩‍👧🐶🌍✍️🎓🔥⭐🌙☀️🦉🐢🦁🦋🌊⛰️🧭🔨🎬📷🎯🏆🚲🏊🧩🪴🍳🫶'.match(/\p{RI}{2}|\p{Emoji}(\uFE0F|\p{EMod})?(\u200D\p{Emoji}\uFE0F?)*/gu);
+const pickScr=()=>`<div class="dim"><div class="pick" role="dialog" aria-label="Choose icon"><div class="top"><button class="ib" data-px="1" aria-label="Close">${ic('close')}</button><div class="seg">${['Emoji','Mix','Image','Apps'].map(t=>`<button data-pt="${t}" aria-pressed="${picker.t===t}">${t}</button>`).join('')}</div></div>${picker.t==='Emoji'?`<div class="find">${ic('search')}Search emoji</div><div class="grid">${EMO.map(e=>`<button data-use="${e}" aria-label="Use ${e}">${e}</button>`).join('')}</div>`:picker.t==='Image'?`<div class="find">${ic('search')}Search images or paste a link</div><div class="grid im">${PICS.map((p,n)=>`<button data-usep="${n}" aria-label="Use picture ${n+1}"><img src="${p}" alt=""></button>`).join('')}</div>`:`<p>${picker.t==='Mix'?'Kitchen and Stack, same as for behaviors.':'Icons of your installed apps, same as for behaviors.'}</p>`}</div></div>`;
+
+const TABS=[['bars','Bars'],['log','After a log'],['votes','Votes'],['edit','Edit'],['stars','Instead of stars']];
+const SIDE={
+bars:()=>`<h2>Two ways to draw the bars</h2><p>A button at the top of the screen switches between them. It opens on <b>Tubes</b>.</p><h3>How a bar fills</h3><ul><li>One log is one vote. The brighter end is what you added today.</li><li>A full bar takes you to the next rank. Your votes never decay.</li><li>Bad habits don’t take votes away. You need a majority, not a perfect record.</li></ul><h3>Votes for each rank</h3><div class="ladder">${RANKS.map((_,l)=>`<div class="num">${pill(l)}${STEP.slice(0,l).reduce((a,b)=>a+b,0)}</div>`).join('')}</div><p>Same ranks and colours as your behaviors, with smaller steps, because one log is only one vote. After SSS+, every 100 votes add another plus, so the bar keeps filling.</p><h3>Bar colour</h3><p>Each identity has its <b>own colour</b>, so you can tell the bars apart. The pill shows the rank.</p><p>It gets its own screen under Habit loop in the sidebar. Tap a bar to see its votes.</p>`,
+log:()=>`<h2>The log flies into the bar</h2><p>Press Play, or tap any behavior on the phone to log it. The card drops in where your needs already fill up after a log, and it goes away by itself.</p><ul><li><b>One vote:</b> a need and an identity share the same card.</li><li><b>Two bars:</b> one behavior can vote for more than one identity.</li><li><b>Rank up:</b> the bar fills to the end, flashes, and the new rank pops in. The next vote starts the next bar. It waits its turn if the behavior also ranks up.</li></ul><p style="margin-top:12px">Logs made in the background, such as auto-tracked apps, play the next time you open Routines.</p>`,
+votes:()=>`<h2>Every vote, newest first</h2><p>This is what opens when you tap a bar. Filter by behavior to see what really builds this identity, and tap a vote to open that log.</p><p>Tap the big icon to change it in your Icon Editor, and the pencil to edit the rest.</p>`,
+edit:()=>`<h2>Your sentence, and what proves it</h2><p>Finish “I’m someone…”, pick an icon, and choose which behaviors count. The preview on top fills as you add them, because past logs count.</p><h3>Each log or 1 a day</h3><p>Try “Each log” on the glass of water. Five glasses a day would drown out your workouts, so small frequent things can count once a day. Auto-tracked behaviors would start on that setting.</p><p>An urge you rode out on the Cravings screen can count too.</p>`,
+stars:()=>`<h2>Targets instead of stars</h2><p>Switch above the phone to compare. The star goes, but “2 of 3 today” stays, now in the identity’s colour.</p><div class="swap"><div><b>Star bar on Routines cards</b>${st.star==='votes'?'Gone. A line says if you voted today.':'Same targets, coloured by identity, with its icon in front.'}</div><div><b>Stars next to Today</b>Votes today. Tasks have their own stars, which can stay as they are.</div><div><b>Stars in the behavior header and on Stats</b>The identity icons it votes for.</div><div><b>Extra money for reaching a star</b>${st.star==='votes'?'Would stop, since there is no target left to reach.':'Keeps paying when you reach the same target.'}</div></div><h3>What happens to your stars</h3><ul><li>Nothing is deleted. Your star settings stay saved and hidden.</li><li>Past stars are counted from your logs, so switching back would show them all again.</li></ul>`};
+function ctl(){
+ const seg=(o,c,d)=>`<div class="seg" role="group">${o.map(([k,n])=>`<button aria-pressed="${k===c}" data-${d}="${k}">${n}</button>`).join('')}</div>`;
+ if(st.tab==='bars')return seg([['tube','Tubes'],['full','Full cards']],st.lay,'lay');
+ if(st.tab==='log')return `<button class="play" data-play="1">${ic('play')}Play</button>`+seg(SCN,st.sc,'sc');
+ if(st.tab==='stars')return seg([['stars','Before'],['keep','After']],st.star,'star');
+ return '';
+}
+function draw(top){
+ const o=document.querySelector('.scr'),y=o&&!top?o.scrollTop:0,ch=document.querySelector('.chips:not(.wrap)'),cx=ch&&!top?ch.scrollLeft:0;
+ $('tabs').innerHTML=TABS.map(([k,n])=>`<button data-go="${k}" aria-pressed="${k===st.tab}">${n}</button>`).join('');
+ const c=ctl();$('ctl').innerHTML=c;$('ctl').style.display=c?'':'none';
+ if(st.tab==='edit'&&!st.edit)st.edit=JSON.parse(JSON.stringify(cur()));
+ $('phone').innerHTML={bars,log:()=>routines('keep'),votes:votesScr,edit:editScr,stars:()=>routines(st.star)}[st.tab]()+(picker?pickScr():'')+(toast?`<div class="toast">${toast}</div>`:'');
+ $('side').innerHTML=SIDE[st.tab]();
+ const s=document.querySelector('.scr');if(s)s.scrollTop=y;const c2=document.querySelector('.chips:not(.wrap)');if(c2)c2.scrollLeft=cx;
+}
+function go(k,auto){stop();picker=null;toast='';if(k!=='edit'||st.tab!=='edit')st.edit=k==='edit'?st.edit:null;st.tab=k;draw(true);$('tabs').querySelector('[aria-pressed=true]').scrollIntoView({block:'nearest',inline:'center'});if(auto)play()}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.play)return play();
+ if(d.go)return go(d.go,d.go==='log');
+ if(d.sc){st.sc=d.sc;return play()}
+ if(d.log)return log(d.log);
+ if(d.open){st.open=d.open;st.filter='';return go('votes')}
+ if(d.new){st.edit=blank();return go('edit')}
+ if(d.edit){st.open=d.edit;st.edit=null;return go('edit')}
+ if(d.toast){toast=d.toast;draw();later(()=>{toast='';draw()},1500);return}
+ if(d.save){const x=st.edit;delete x.isNew;x.say=x.say.trim();const n=st.ids.findIndex(i=>i.id===x.id);n<0?st.ids.push(x):st.ids[n]=x;st.open=x.id;st.filter='';return go(n<0?'bars':'votes')}
+ if(d.del){if(st.ids.length>1)st.ids=st.ids.filter(i=>i.id!==st.edit.id);st.open=st.ids[0].id;return go('bars')}
+ if(d.lay)st.lay=d.lay;else if(d.paint)st.paint=d.paint;else if(d.star)st.star=d.star;
+ else if('f' in d)st.filter=d.f;
+ else if(d.pick)picker={for:d.pick,t:'Emoji'};
+ else if(d.px)picker=null;
+ else if(d.pt)picker.t=d.pt;
+ else if(d.use||d.usep){(picker.for==='draft'?st.edit:cur()).icon=d.use||PICS[+d.usep];picker=null}
+ else if(d.col)st.edit.c=d.col;
+ else if(d.m){const[k,v]=d.m.split(':');st.edit.b[k]=v}
+ else if(d.add)st.edit.b[d.add]=B[d.add][5]>1?'day':'each';
+ else if(d.rm)delete st.edit.b[d.rm];
+ else if(d.start){st.edit.say=d.start+(d.start.startsWith('who')?' ':'');draw();const i=$('say');i.focus();i.setSelectionRange(99,99);return}
+ else return;
+ draw();
+});
+document.addEventListener('input',e=>{if(e.target.id!=='say')return;st.edit.say=e.target.value;$('pvs').textContent=e.target.value||'…';$('save').disabled=!e.target.value.trim()});
+const fit=()=>$('phone').style.setProperty('--z',Math.min(1,$('view').clientWidth/412));
+addEventListener('resize',fit);
+const start=s=>{if(s&&s.ids)st={...st,...s};draw();fit()};
+window.claude?.hot?.snapshot?.(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
