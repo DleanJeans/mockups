@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REC-186 Journal time gaps</title>
+<meta name="mockup-date" content="2027-01-01T21:25:00+07:00">
+<meta name="mockup-tag" content="Journal">
+<meta name="claude:search" content="A mockup of a journal screen where the space between lines grows with the time between them. Switch between today's even spacing, space only, and space with the duration written in it, on a phone and a wide screen.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0b0b;color:#e9e9e9;font:15px/1.5 system-ui,sans-serif;padding:16px}
+h1{font-size:19px;margin:0 0 4px}h2{font-size:14px;color:#aaa;margin:24px 0 8px}p{margin:0 0 10px;color:#aaa;font-size:13px;max-width:640px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0;position:sticky;top:0;background:#0b0b0b;padding:8px 0;z-index:2}
+button{background:#2a2a2a;color:#ddd;border:1px solid #333;border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+button[aria-pressed=true]{background:#fbbf24;border-color:#fbbf24;color:#000;font-weight:700}
+.screen{background:#121212;border:1px solid #333;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.phone{width:412px;max-width:100%;height:760px}
+.wide{width:100%;max-width:900px;height:520px;border-radius:12px}
+.col{width:100%;max-width:720px;margin:0 auto;flex:1;display:flex;flex-direction:column;min-height:0}
+.head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px;font-weight:700}
+.bar{height:6px;background:#2a2a2a;border-radius:3px;margin:0 16px 4px}.bar i{display:block;height:100%;width:18%;background:#fbbf24;border-radius:3px}
+.sub{font-size:12px;color:#777;padding:0 16px 8px}
+.page{flex:1;overflow:auto;padding:6px 16px 24px;font-size:16px;line-height:1.6}
+.line{display:flow-root;padding:1px 0}
+.time{float:right;margin-left:8px;font-size:12px;line-height:25px;color:#777;white-space:nowrap}
+.gap{display:flex;align-items:center;justify-content:center;font-size:11px;color:#5f5f5f;white-space:nowrap;overflow:hidden}
+.tools{display:flex;justify-content:space-around;background:#1e1e1e;padding:12px;color:#999;font-size:16px}
+table{border-collapse:collapse;font-size:13px}td{padding:3px 14px 3px 0;white-space:nowrap}
+</style></head><body>
+<h1>Journal: space lines by time</h1>
+<p>The longer you waited before a line, the more space above it. Text is made up.</p>
+<div class="tabs" id="tabs">
+<button data-m="now">Today's app</button>
+<button data-m="space" aria-pressed="true">A · Space only (recommended)</button>
+<button data-m="label">B · Space + duration</button>
+</div>
+<h2>Phone</h2><div class="screen phone"></div>
+<h2>Web and landscape</h2><div class="screen wide"></div>
+<h2>How much space</h2>
+<table id="scale"></table>
+<p style="margin-top:10px">Under 5 minutes there is no extra space, and it stops growing at 48 px, so an overnight break never pushes the page away. The space appears as soon as you start a new line, so nothing moves while you type. Lines without a time get none.</p>
+<script>
+const lines=[[983,'Woke up foggy and scrolled for a bit.'],[985,'Made coffee.'],[1025,'Sat down to write. Today I want to finish the small thing first.'],[1027,'Then lunch.'],[1252,'Back. Lost a few hours, and that is fine.'],[1254,'One thing before dinner: reply to the email.'],[1330,'Done. Feeling lighter.']];
+const extra=m=>m>5?Math.min(48,Math.round(7*Math.log2(m/5))):0;
+const clock=t=>`${Math.floor(t/60)%12||12}:${String(t%60).padStart(2,'0')} PM`;
+const dur=m=>m<60?`${m} min`:`${Math.floor(m/60)} h${m%60?` ${m%60} min`:''}`;
+function draw(mode){
+ const page=lines.map(([t,s],i)=>{const m=i?t-lines[i-1][0]:0,g=mode==='now'?0:extra(m);
+  const gap=g?`<div class="gap" style="height:${mode==='label'?Math.max(g,18):g}px">${mode==='label'&&m>=30?dur(m):''}</div>`:'';
+  return `${gap}<div class="line"><span class="time">${clock(t)}</span>${s}</div>`}).join('');
+ for(const el of document.querySelectorAll('.screen'))el.innerHTML=`<div class="col"><div class="head"><span>‹</span><span>‹ Today ›</span><span>⚙ ☰</span></div><div class="bar"><i></i></div><div class="sub">48 of 250 words</div><div class="page">${page}</div><div class="tools"><span>☑</span><span>•</span><span><b>B</b></span><span><i>I</i></span><span>H</span><span>@</span></div></div>`;
+ for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-pressed',b.dataset.m===mode);
+}
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)draw(b.dataset.m)});
+document.getElementById('scale').innerHTML=[5,15,30,60,180,480].map(m=>`<tr><td>${dur(m)}</td><td>${extra(m)} px extra</td></tr>`).join('');
+draw('space');
+</script></body></html>
