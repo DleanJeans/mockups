@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REC-189 Day cutoff Save button</title>
+<meta name="claude:search" content="Mockup of a Settings screen where dragging the Day Cutoff slider only previews a new hour until Save is tapped. Shown as a phone and a wide landscape window, with a working slider, Undo and Save.">
+<style>
+body{margin:0;background:#000;color:#ccc;font:14px system-ui,sans-serif;padding:16px}
+h1{font-size:16px;color:#fff;margin:28px 0 0}
+h2{font-size:13px;color:#888;margin:20px 0 8px}
+p{margin:0 0 8px;max-width:520px}
+.scroll{overflow-x:auto}
+.phone{width:412px;height:560px;background:#121212;border:1px solid #333;border-radius:24px;overflow:hidden;box-sizing:content-box}
+.wide{width:915px;background:#121212;border:1px solid #333;border-radius:24px;overflow:hidden;padding-bottom:20px}
+.cols{display:flex;gap:8px}.cols>div{flex:1;min-width:0}
+.head{display:flex;align-items:center;padding:18px 16px 10px;color:#fff;font-size:22px;font-weight:700;gap:12px}
+.head .sp{flex:1}
+.tabs{display:flex;margin:0 16px;background:#1e1e1e;border-radius:8px;padding:3px}
+.tabs span{flex:1;text-align:center;padding:7px 0;border-radius:6px;font-weight:600;color:#888}.tabs span.on{background:#333;color:#fff}
+.sec{margin:24px 16px 0}
+.sec h3{font-size:12px;color:#666;letter-spacing:.5px;margin:0 0 8px 4px}
+.card{background:#1e1e1e;border-radius:8px;padding:14px}
+.row{display:flex;align-items:center;gap:8px;height:32px;white-space:nowrap}
+.row .l{flex:1;font-size:15px}
+.val{color:#fff;font-size:18px;font-weight:700;min-width:74px;text-align:right}
+.dirty .val{color:#fbbf24}
+.act{display:none;align-items:center;gap:4px}.dirty .act{display:flex}
+.undo{background:none;border:0;color:#aaa;width:32px;height:32px;padding:6px;cursor:pointer}
+.save{background:#fff;color:#000;border:0;border-radius:6px;height:32px;padding:0 14px;font-weight:700;font-size:14px;cursor:pointer}
+.slider{height:44px;position:relative;touch-action:none;cursor:pointer}
+.track{position:absolute;top:19px;left:0;right:0;height:6px;border-radius:3px;background:#2a2a2a}
+.fill{height:100%;background:#fff;border-radius:3px}
+.thumb{position:absolute;top:10px;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #1e1e1e;margin-left:-12px}
+.card[data-v=b] .range{height:32px}
+.card[data-v=b] .act{position:absolute;left:50%;transform:translateX(-50%);gap:8px}
+.range{display:flex;justify-content:space-between;align-items:center;position:relative;color:#666;font-size:12px;font-weight:600}
+.other{height:64px;background:#1e1e1e;border-radius:8px;opacity:.5}
+.saved{color:#4ade80;margin:8px 0}
+</style></head><body>
+<p>Drag the slider: the new hour is only a preview, shown in amber. <b>Save</b> keeps it and the arrow puts the old hour back. Leaving Settings with an unsaved hour asks "Discard changes?". Nothing below moves when the buttons appear.</p>
+<div class="saved">Saved cutoff right now: <b id="saved">4 AM</b></div>
+<h1>B · under the bar, centered</h1><h2>Phone (412 dp) · drag me</h2>
+<div class="scroll"><div class="phone">
+<div class="head">‹ <span class="sp">Settings</span> ☰</div>
+<div class="tabs"><span class="on">General</span><span>XP</span><span>Tracking</span><span>App</span></div>
+<div class="sec"><h3>DATE FORMAT</h3><div class="other"></div></div>
+<div class="sec picker" data-v="b"></div>
+<div class="sec"><h3>PRIVATE BEHAVIORS</h3><div class="other"></div></div>
+</div></div>
+<h2>Web / landscape</h2>
+<div class="scroll"><div class="wide">
+<div class="head">‹ <span class="sp">Settings</span> ☰</div>
+<div class="tabs"><span class="on">General</span><span>XP</span><span>Tracking</span><span>App</span></div>
+<div class="cols"><div><div class="sec picker" data-v="b"></div></div><div><div class="sec"><h3>PRIVATE BEHAVIORS</h3><div class="other"></div></div></div></div>
+</div></div>
+<h1>A · next to the hour</h1><h2>Phone (412 dp) · drag me</h2>
+<div class="scroll"><div class="phone">
+<div class="head">‹ <span class="sp">Settings</span> ☰</div>
+<div class="tabs"><span class="on">General</span><span>XP</span><span>Tracking</span><span>App</span></div>
+<div class="sec"><h3>DATE FORMAT</h3><div class="other"></div></div>
+<div class="sec picker" data-v="a"></div>
+<div class="sec"><h3>PRIVATE BEHAVIORS</h3><div class="other"></div></div>
+</div></div>
+<h2>Web / landscape</h2>
+<div class="scroll"><div class="wide">
+<div class="head">‹ <span class="sp">Settings</span> ☰</div>
+<div class="tabs"><span class="on">General</span><span>XP</span><span>Tracking</span><span>App</span></div>
+<div class="cols"><div><div class="sec picker" data-v="a"></div></div><div><div class="sec"><h3>PRIVATE BEHAVIORS</h3><div class="other"></div></div></div></div>
+</div></div>
+<script>
+let saved=4,draft=4;
+const f=h=>h===0?'Midnight':h+' AM';
+const pickers=[...document.querySelectorAll('.picker')];
+const undo=`<button class="undo" aria-label="Undo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>`;
+pickers.forEach(p=>{const v=p.dataset.v,act=`<span class="act">${undo}<button class="save">Save</button></span>`;p.innerHTML=`<h3>DAY CUTOFF</h3><div class="card" data-v="${v}"><div class="row"><span class="l">Start new day at</span>${v==='a'?act:''}<span class="val"></span></div><div class="slider"><div class="track"><div class="fill"></div></div><div class="thumb"></div></div><div class="range"><span>Midnight</span>${v==='b'?act:''}<span>8 AM</span></div></div>`;
+const s=p.querySelector('.slider');
+const set=e=>{const r=s.getBoundingClientRect();draft=Math.max(0,Math.min(8,Math.round((e.clientX-r.left)/r.width*8)));draw()};
+s.onpointerdown=e=>{s.setPointerCapture(e.pointerId);set(e)};
+s.onpointermove=e=>{if(s.hasPointerCapture(e.pointerId))set(e)};
+p.querySelector('.save').onclick=()=>{saved=draft;draw()};
+p.querySelector('.undo').onclick=()=>{draft=saved;draw()};
+});
+function draw(){document.getElementById('saved').textContent=f(saved);pickers.forEach(p=>{p.querySelector('.card').classList.toggle('dirty',draft!==saved);p.querySelector('.val').textContent=f(draft);p.querySelector('.fill').style.width=draft/8*100+'%';p.querySelector('.thumb').style.left=draft/8*100+'%'})}
+draft=7;draw();
+</script></body></html>
