@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REC-185 Search behaviours by category</title>
+<meta name="mockup-date" content="2027-01-01T20:40:00+07:00">
+<meta name="mockup-tag" content="Behaviors &amp; log">
+<meta name="claude:search" content="Mockup of a behaviour search dialog with category chips that filter the list. Two chip layouts, phone and wide views.">
+<style>
+body{margin:0;background:#0b0b0b;color:#eee;font:14px system-ui,sans-serif;padding:16px}
+h1{font-size:18px;margin:0 0 4px}h2{font-size:15px;margin:24px 0 8px}p{color:#aaa;margin:0 0 10px;max-width:640px}
+.tg{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.tg button{background:#222;color:#ccc;border:1px solid #444;border-radius:16px;padding:7px 14px;font:inherit;cursor:pointer}
+.tg button.on{background:#fbbf24;color:#111;border-color:#fbbf24;font-weight:700}
+.stage{overflow:hidden}
+.scr{position:relative;background:#121212;border:1px solid #333;border-radius:24px;overflow:hidden;transform-origin:top left}
+.bg{position:absolute;inset:0;padding:40px 16px;color:#555;font-size:22px;font-weight:700}
+.ov{position:absolute;inset:0;background:rgba(0,0,0,.6);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;box-sizing:border-box}
+.ov.kb{justify-content:flex-start}
+.sheet{width:100%;max-width:520px;height:80%;background:#1e1e1e;border-radius:12px;padding:12px;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;min-height:0}
+.kb .sheet{height:55%}
+.search{display:flex;background:#2a2a2a;border-radius:8px;padding:0 12px;align-items:center;gap:8px}
+.search input{flex:1;background:none;border:0;color:#fff;font-size:15px;padding:10px 0;outline:0;min-width:0}
+.chips{display:flex;gap:6px;flex-shrink:0}
+.chips.a{overflow-x:auto;scrollbar-width:none}.chips.b{flex-wrap:wrap}
+.chip{flex-shrink:0;white-space:nowrap;height:32px;display:flex;align-items:center;gap:5px;padding:0 11px;border-radius:16px;border:1px solid #333;background:#1e1e1e;color:#888;font:700 13px system-ui;cursor:pointer}
+.chip small{color:#555;font-size:12px}
+.chip.on{background:rgba(74,222,128,.12);border-color:rgba(74,222,128,.4);color:#4ade80}.chip.on small{color:#4ade80}
+.chip.more{color:#4ade80;border-color:rgba(74,222,128,.3)}
+.list{overflow-y:auto;flex:1;min-height:0}
+.gl{color:#888;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:10px 4px 2px}
+.row{display:flex;align-items:center;gap:10px;padding:10px 4px;cursor:pointer;font-size:15px}
+.row span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.box{width:22px;height:22px;box-sizing:border-box;border:2px solid #555;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.box.on{background:#4ade80;border-color:#4ade80}
+.ic{width:22px;text-align:center;font-size:18px;flex-shrink:0}
+.add{background:#eee;color:#111;border:0;border-radius:10px;padding:12px;font:700 15px system-ui}.add:disabled{opacity:.4}
+.empty{text-align:center;color:#888;padding:24px}.empty b{color:#4ade80;display:block;margin-top:8px;cursor:pointer}
+.keys{position:absolute;left:0;right:0;bottom:0;height:36%;background:#262626;display:flex;align-items:center;justify-content:center;color:#666}
+</style></head><body>
+<h1>Behaviour search dialog: filter by category</h1>
+<p>The shared "pick a behaviour" dialog (Stack, checklists, cravings, meals, merge logs and so on). Tap a category to narrow the list; typing searches inside it. Tap the same chip again or All to clear. The dialog keeps one height. Categories with nothing to pick are hidden. Sample data.</p>
+<div class="tg" id="var"><button data-v="a" class="on">A · one scrolling row (recommended)</button><button data-v="b">B · like Routines, +N to expand</button></div>
+<div class="tg" id="kbt"><button data-k="">Keyboard hidden</button><button data-k="1">Keyboard showing</button></div>
+<h2>Phone (S20 FE, 412 × 915)</h2><div class="stage" id="s1"></div>
+<h2>Web and landscape</h2><div class="stage" id="s2"></div>
+<script>
+const C=[['health','💪','Health'],['food','🍜','Food'],['home','🧹','Home'],['mind','🧘','Mind'],['work','💻','Work'],['social','💬','Social'],['rest','😴','Rest']];
+const B=[['Drink water','💧','health','s'],['Take vitamins','💊','health','s'],['Stretch','🤸','health','c'],['Evening walk','🚶','health','c'],['Push-ups','🏋️','health','c'],['Brush teeth','🪥','health','c'],['Cook rice and stir-fried vegetables for two days','🍚','food'],['Oatmeal','🥣','food'],['Coffee','☕','food'],['Wash dishes','🍽️','home'],['Laundry','🧺','home'],['Meditate','🧘','mind'],['Journal','📓','mind'],['Deep work','💻','work'],['Call family','📞','social'],['Nap','😴','rest']];
+const G={s:'Stacked before',c:'Same category',o:'Other behaviours'};
+let v='a',kb=false,cat=null,q='',open=false,picked=[];
+const chip=(id,ic,n,c)=>`<button class="chip ${cat===id?'on':''}" data-c="${id||''}">${ic?`<span>${ic}</span>`:''}${n}<small>${c}</small></button>`;
+function view(wide){
+ const m=B.filter(b=>(!cat||b[2]===cat)&&b[0].toLowerCase().includes(q.toLowerCase()));
+ const count=id=>B.filter(b=>b[2]===id).length;
+ let chips=chip(null,'','All',B.length),list=C;
+ if(v==='b'&&!open){list=C.slice(0,wide?3:2);if(cat&&!list.some(c=>c[0]===cat))list=[...list.slice(0,-1),C.find(c=>c[0]===cat)];}
+ chips+=list.map(c=>chip(c[0],c[1],c[2],count(c[0]))).join('');
+ if(v==='b')chips+=`<button class="chip more" data-more="1">${open?'Less ▴':'+'+(C.length-list.length)+' ▾'}</button>`;
+ let rows='',last='';
+ const head=m.some(b=>b[3]);
+ for(const b of m){const g=b[3]||'o';if(head&&g!==last){rows+=`<div class="gl">${G[g]}</div>`;last=g}
+  const on=picked.includes(b[0]);rows+=`<div class="row" data-p="${b[0]}"><span class="box ${on?'on':''}">${on?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="4"><path d="M4 12l5 5L20 6"/></svg>':''}</span><span class="ic">${b[1]}</span><span>${b[0]}</span></div>`}
+ if(!m.length)rows=`<div class="empty">No behaviours found${cat?' in '+C.find(c=>c[0]===cat)[2]+'<b data-c="">Search all categories</b>':''}</div>`;
+ return `<div class="bg">Log behaviour</div><div class="ov ${kb?'kb':''}"><div class="sheet"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#777" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input placeholder="Search behaviours" value="${q}"></div><div class="chips ${v}">${chips}</div><div class="list">${rows}</div><button class="add" ${picked.length?'':'disabled'}>Add${picked.length?' '+picked.length:''}</button></div></div>${kb?'<div class="keys">keyboard</div>':''}`;
+}
+function render(){
+ for(const [id,w,h,wide] of [['s1',412,915,false],['s2',960,540,true]]){
+  const st=document.getElementById(id),old=st.querySelector('.chips'),x=old?old.scrollLeft:0;
+  const s=Math.min(1,(document.body.clientWidth)/w,id==='s1'?.85:1);
+  st.innerHTML=`<div class="scr" style="width:${w}px;height:${h}px;transform:scale(${s})">${view(wide)}</div>`;
+  st.style.height=h*s+2+'px';st.querySelector('.chips').scrollLeft=x;
+ }
+ for(const b of document.querySelectorAll('#var button'))b.className=b.dataset.v===v?'on':'';
+ for(const b of document.querySelectorAll('#kbt button'))b.className=!!b.dataset.k===kb?'on':'';
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-v],[data-k],[data-c],[data-more],[data-p]');if(!t)return;const d=t.dataset;
+ if(d.v){v=d.v;open=false}else if(d.k!==undefined)kb=!!d.k;else if(d.more)open=!open;else if(d.p)picked=picked.includes(d.p)?picked.filter(n=>n!==d.p):[...picked,d.p];else cat=d.c&&d.c!==cat?d.c:null;render()});
+document.addEventListener('input',e=>{const st=e.target.closest('.stage').id,p=e.target.selectionStart;q=e.target.value;render();const i=document.querySelector('#'+st+' input');i.focus();i.setSelectionRange(p,p)});
+addEventListener('resize',render);render();
+</script></body></html>
