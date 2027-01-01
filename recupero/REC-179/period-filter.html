@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Identity strength by period</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0b;color:#fff;font:15px/1.4 system-ui,sans-serif;padding:16px}
+h1{font-size:18px}p.n{color:#aaa;max-width:720px;margin:4px 0 12px}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.opts button{background:#2a2a2a;border-radius:18px;padding:7px 14px;color:#ccc}.opts button.on{background:#fff;color:#111}
+h2{font-size:13px;color:#888;text-transform:uppercase;letter-spacing:.05em;margin:18px 0 8px}
+.screen{background:#121212;border:1px solid #333;border-radius:28px;padding:16px;overflow:hidden}
+.phone{width:100%;max-width:412px;height:915px}.wide{width:100%;max-width:1100px;min-height:520px;border-radius:14px}
+.head{display:flex;align-items:center;gap:14px;font-size:24px;font-weight:700;margin-bottom:14px}.head .s{flex:1}.head span{font-weight:400}
+.seg{display:flex;background:#1e1e1e;border-radius:12px;padding:4px;margin-bottom:14px;max-width:520px;margin-inline:auto}
+.seg button{flex:1;padding:8px 0;border-radius:9px;color:#aaa;font-weight:600;white-space:nowrap}.seg button.on{background:#333;color:#fff}
+.sum{display:flex;justify-content:space-between;margin:0 2px 14px;font-weight:700;font-size:17px}.sum small{font-weight:400;color:#aaa;font-size:15px}
+.tubes{display:flex;flex-wrap:wrap;gap:22px 8px}.col{flex:1;min-width:76px;max-width:140px;display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer}
+.tube{width:64px;height:370px;border-radius:32px;position:relative;overflow:hidden;margin-bottom:10px}.wide .tube{height:240px}
+.fill{position:absolute;left:0;right:0;bottom:0;transition:height .4s}
+.ic{position:absolute;left:9px;bottom:10px;width:46px;height:46px;border-radius:23px;background:rgba(0,0,0,.4);display:grid;place-items:center;font-size:26px}
+.big{font-size:18px;font-weight:700;white-space:nowrap}.sub{font-size:13px;color:#ccc;white-space:nowrap}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:7px;padding:2px 10px;margin-bottom:4px}
+.name{font-size:14px;font-weight:700;margin-top:4px;line-height:18px}
+.strip{display:flex;gap:2px;margin-top:8px;width:100%;justify-content:center;height:20px;align-items:flex-end}.strip i{display:block;flex:1;max-width:8px;border-radius:2px;background:#2a2a2a}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}.card{display:flex;align-items:center;gap:12px;border-radius:20px;padding:12px;min-height:112px}.ci{width:54px;height:54px;border-radius:15px;background:rgba(0,0,0,.35);display:grid;place-items:center;font-size:28px;flex:none}.ct{flex:1;min-width:0}.cv{text-align:right;flex:none}.view{font-size:24px}
+.screen{overflow-y:auto}.card{cursor:pointer}.hero{text-align:center;padding-bottom:14px}.hi{width:84px;height:84px;border-radius:24px;display:grid;place-items:center;font-size:46px;margin:0 auto 10px}.ht{font-size:22px;font-weight:700;line-height:28px}.track{height:14px;border-radius:7px;overflow:hidden;margin:12px 0 8px}.track div{height:100%}.hn{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chips{display:flex;gap:8px;overflow-x:auto}.chips button{background:#2a2a2a;border-radius:18px;height:36px;padding:0 13px;color:#ccc;font-weight:600;white-space:nowrap;font-size:14px}.chips button.on{background:#fff;color:#000}
+.day{display:flex;justify-content:space-between;margin:16px 4px 8px}.rows{border-radius:16px;overflow:hidden;background:#1e1e1e}.row{display:flex;align-items:center;gap:12px;min-height:54px;padding:0 12px}.row b{flex:1;font-size:16px}.ri{width:34px;height:34px;border-radius:10px;background:#2a2a2a;display:grid;place-items:center;font-size:19px}.more{color:#aaa;text-align:center;padding:24px}
+.wide{height:600px}.wide .panes{display:flex;gap:24px}.wide .side{width:340px;flex:none}.wide .list{flex:1;min-width:0}.side .seg{margin-bottom:18px}
+</style></head><body>
+<h1>Identity strength for a week, month or year</h1>
+<p class="n">Tap Week, Month, Year or All in the screen, and tap an identity to see its votes. The button next to ＋ switches between tubes and cards. Then try the two ways to measure strength below. Made-up sample data.</p>
+<div class="opts"><button data-m="days" class="on">A · Days with a vote (recommended)</button><button data-m="count">B · Number of votes</button></div>
+<p class="n" id="why"></p>
+<h2>Phone</h2><div class="screen phone"></div>
+<h2>Web and landscape</h2><div class="screen wide"></div>
+<script>
+const ids=[['🏋️','takes care of my body','#4ade80',[6,24,96],[11,46,132],157,[['💪','Pistol Squats'],['🚶','Walk']]],['📖','keeps learning','#60a5fa',[5,17,48],[5,19,61],74,[['📚','Read'],['🗣️','Japanese']]],['🤝','my sister can count on','#f472b6',[2,6,8],[2,7,9],9,[['📞','Call'],['🛒','Errand']]],['🔨','finishes what I start','#fbbf24',[3,21,110],[8,63,180],212,[['✅','Finish a task'],['🧹','Tidy up']]]];
+// Made-up votes per day (0 = today), matching the totals above
+const pick=(a,b,k,off)=>Array.from({length:k},(_,i)=>a+(Math.floor((i+.5)*(b-a)/k)+off)%(b-a));
+const logs=ids.map(([,,,d,v,all],n)=>{const m=new Map(),add=(ds,total)=>ds.forEach((day,i)=>m.set(day,Math.floor(total/ds.length)+(i<total%ds.length?1:0)));
+ add(pick(0,7,d[0],n),v[0]);add(pick(7,30,d[1]-d[0],n),v[1]-v[0]);add(pick(30,365,d[2]-d[1],n),v[2]-v[1]);if(all>v[2])add(pick(365,500,Math.min(135,all-v[2]),n),all-v[2]);
+ return[...m].filter(x=>x[1]>0).sort((a,b)=>a[0]-b[0])});
+const RC={F:'#a3a3ad',E:'#d4a373',D:'#60a5fa',C:'#4ade80',B:'#e2e8f0',A:'#b388ff',S:'#f472b6',SS:'#fb923c',SSS:'#ff5a5a','SSS+':'#fbbf24'};
+const pill=r=>`<div class="pill" style="color:${RC[r]};background:${RC[r]}26">${r}</div>`;
+const pctRank=p=>[['SSS+',100],['SSS',95],['SS',85],['S',75],['A',65],['B',50],['C',35],['D',20],['E',10],['F',0]].find(x=>p>=x[1])[0];
+const countRank=n=>{let r=[['F',10],['E',15],['D',20],['C',30],['B',40],['A',50],['S',60],['SS',75],['SSS',100]],i=0;while(i<r.length&&n>=r[i][1])n-=r[i++][1];return i<r.length?r[i][0]:'SSS+'};
+const days={week:7,month:30,year:365},label={week:'last 7 days',month:'last 30 days',year:'last 365 days'};
+const why={days:'A: the tube shows the share of days with at least one vote, and the rank follows that share (50% is B, 75% is S, 100% is SSS+). The same rank means the same consistency in any period.',count:'B: the tube compares vote counts, and the rank uses only the votes of that period, with the same steps as All (10 votes reach E). A week will usually rank low.'};
+const mix=(c,a)=>{const f=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const x=f(c),y=f('#151515');return'rgb('+x.map((v,i)=>Math.round(v*a+y[i]*(1-a)))+')'};
+let period='week',mode='days',view='tubes',open=null,voter=null;
+function col([ic,name,c,d,v,all],k){
+ let h,big,sub,extra='';
+ if(period=='all'){let r=[['F',10],['E',15],['D',20],['C',30],['B',40],['A',50],['S',60],['SS',75],['SSS',100]],at=all,i=0;while(at>=r[i][1])at-=r[i++][1];h=at/r[i][1];extra=pill(r[i][0]);big='';sub=`${at}/${r[i][1]}`}
+ else{const p=['week','month','year'].indexOf(period),n=days[period];
+  if(mode=='days'){h=d[p]/n;big=Math.round(h*100)+'%';sub=`${d[p]}/${n} days`}else{h=v[p]/Math.max(...ids.map(x=>x[4][p]));big=v[p];sub='votes'}
+  const bars=period=='week'?7:period=='month'?10:12;extra=pill(mode=='days'?pctRank(Math.round(h*100)):countRank(v[p]));
+  const has=new Map(logs[k]),n2=period=='week'?1:period=='month'?3:365/12;
+  var strip='<div class="strip">'+Array.from({length:bars},(_,j)=>{const a=Math.round((bars-1-j)*n2),b=Math.round((bars-j)*n2);let on=0;for(let x=a;x<b;x++)if(has.has(x))on++;const s=on/(b-a);return`<i style="height:${s?Math.max(4,s*20):4}px${s?';background:'+c:''}"></i>`}).join('')+'</div>'}
+ if(view=='cards')return`<div data-i="${k}" class="card" style="background:linear-gradient(90deg,${mix(c,.42)} ${h*100}%,${mix(c,.14)} ${h*100}%)"><div class="ci">${ic}</div><div class="ct"><div class="sub">I'm someone who</div><div class="name">${name}</div></div><div class="cv">${extra}<div class="big">${big===''?sub:big}</div>${big===''?'':`<div class="sub">${sub}</div>`}</div></div>`;
+ return`<div data-i="${k}" class="col"><div class="tube" style="background:${mix(c,.14)}"><div class="fill" style="height:${h*100}%;background:${mix(c,.6)}"></div><div class="ic">${ic}</div></div>${extra}${big!==''?`<div class="big">${big}</div>`:''}<div class="sub">${sub}</div><div class="name">${name}</div>${period=='all'?'':strip}</div>`}
+const seg=()=>`<div class="seg">${['week','month','year','all'].map(p=>`<button data-p="${p}" class="${p==period?'on':''}">${p[0].toUpperCase()+p.slice(1)}</button>`).join('')}</div>`;
+const plural=n=>n+(n==1?' vote':' votes');
+const dayName=a=>a==0?'Today':a==1?'Yesterday':new Date(Date.UTC(2027,0,1-a)).toLocaleDateString('en-US',{weekday:'short',day:'numeric',month:'short',year:a>0?'numeric':undefined,timeZone:'UTC'});
+const inPeriod=k=>logs[k].filter(([a])=>period=='all'||a<days[period]);
+// Each day's votes are split between the identity's two behaviors
+const split=(a,n)=>{const first=n>1?Math.ceil(n/2):(a%2?0:1);return[first,n-first]};
+function hero(k){const[ic,name,c,d,v,all]=ids[k];let h,badge,line;
+ if(period=='all'){const m=col(ids[k],k),r=m.match(/<div class="pill".*?<\/div>/)[0],f=m.match(/class="fill" style="height:([\d.]+)%/)[1];h=f/100;badge=r;line=m.match(/class="sub">(.*?)<\/div>/)[1]+' · '+plural(all)}
+ else{const p=['week','month','year'].indexOf(period),n=days[period];h=mode=='days'?d[p]/n:v[p]/Math.max(...ids.map(x=>x[4][p]));badge=pill(mode=='days'?pctRank(Math.round(h*100)):countRank(v[p]));line=(mode=='days'?`${Math.round(h*100)}% · ${d[p]}/${n} days · `:'')+plural(v[p])}
+ return`<div class="hero"><div class="hi" style="background:${mix(c,.3)}">${ic}</div><div class="sub">I'm someone who</div><div class="ht">${name}</div><div class="track" style="background:${mix(c,.14)}"><div style="width:${h*100}%;background:${c}"></div></div><div class="hn">${badge}<span class="sub">${line}</span></div></div>`}
+function votes(k){const vs=ids[k][6],list=inPeriod(k),tot=[0,0];list.forEach(([a,n])=>split(a,n).forEach((x,i)=>tot[i]+=x));
+ const chips=`<div class="chips"><button data-v="" class="${voter==null?'on':''}">All ${plural(tot[0]+tot[1])}</button>${vs.map((x,i)=>`<button data-v="${i}" class="${voter===i?'on':''}">${x[0]} ${x[1]} ${tot[i]}</button>`).join('')}</div>`;
+ let out='',shown=0;for(const[a,n] of list){const s=split(a,n).map((x,i)=>voter!=null&&voter!==i?0:x),sum=s[0]+s[1];if(!sum)continue;if(++shown>40){out+='<p class="more">Older votes continue below</p>';break}
+  out+=`<div class="day"><b>${dayName(a)}</b><span class="sub">${plural(sum)}</span></div><div class="rows">${s.map((x,i)=>x?`<div class="row"><span class="ri">${vs[i][0]}</span><b>${vs[i][1]}</b><span class="sub">${x>1?'×'+x:(7+(a+i*5)%13)+':'+String((a*17+i*9)%60).padStart(2,'0')}</span></div>`:'').join('')}</div>`}
+ return chips+(out||'<p class="more">No votes in this period.</p>')}
+function draw(){document.querySelector('#why').textContent=why[mode];
+ const today=logs.reduce((s,l)=>s+(l[0]&&l[0][0]==0?l[0][1]:0),0);
+ for(const s of document.querySelectorAll('.screen'))s.innerHTML=open==null?`<div class="head">‹<div class="s">Identity</div><button class="view">${view=='tubes'?'≡':'▥'}</button><span>＋</span></div>${seg()}<div class="sum"><span>${period=='all'?today+' votes today':'Strength'}</span><small>${period=='all'?'4 identities':label[period]}</small></div><div class="${view}">${ids.map(col).join('')}</div>`:`<div class="head"><button class="back">‹</button><div class="s">Votes</div><span>✎</span></div><div class="panes"><div class="side">${seg()}${hero(open)}</div><div class="list">${votes(open)}</div></div>`}
+addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(t){open=+t.dataset.i;voter=null;document.querySelectorAll('.screen').forEach(s=>s.scrollTop=0);return draw()}const b=e.target.closest('button');if(!b)return;if(b.classList.contains('back'))open=null;if(b.dataset.v!==undefined)voter=b.dataset.v===''?null:+b.dataset.v;if(b.classList.contains('view'))view=view=='tubes'?'cards':'tubes';if(b.dataset.p)period=b.dataset.p;if(b.dataset.m){mode=b.dataset.m;document.querySelectorAll('.opts button').forEach(x=>x.classList.toggle('on',x==b));if(period=='all')period='week'}draw()});
+draw();
+</script></body></html>
