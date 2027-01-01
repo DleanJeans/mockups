@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2-minute timer mockup</title>
+<meta name="claude:search" content="Phone, web and landscape mockup of a 2-minute timer for a habit app: a start button on a behaviour, a countdown that ends by itself, and a quick reps entry with a Log button. Includes a playable preview and three button placements.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0b;color:#ccc;font:15px/1.45 system-ui,Roboto,sans-serif;padding:20px 12px 60px}
+main{max-width:1320px;margin:0 auto}
+h1{color:#fff;font-size:22px}
+h2{color:#fff;font-size:17px;margin:34px 0 4px}
+p.sub{color:#888;max-width:70ch}
+.row{display:flex;flex-wrap:wrap;gap:20px;margin-top:14px;align-items:flex-start}
+.col{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cap{font-size:13px;color:#aaa;font-weight:600;max-width:300px;text-align:center}
+.bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.ctl{background:#2a2a2a;color:#fff;border:1px solid #444;border-radius:10px;padding:8px 14px;font:600 14px system-ui;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ctl.on{background:#fbbf24;color:#000;border-color:#fbbf24}
+.wrap{width:calc(412px*var(--z));height:calc(915px*var(--z))}
+.phone{width:412px;height:915px;transform:scale(var(--z));transform-origin:0 0;background:#121212;border:1px solid #444;border-radius:34px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:38px 16px 24px;gap:14px}
+:root{--z:.72}
+.hdr{display:flex;align-items:center;justify-content:space-between;color:#fff;min-height:44px}
+.hdr b{font-size:20px}
+.ib{width:40px;height:40px;border-radius:12px;background:#1e1e1e;display:flex;align-items:center;justify-content:center;flex:none}
+.card{background:#1e1e1e;border-radius:12px;padding:12px}
+.muted{color:#888;font-size:13px}
+.ico{width:44px;height:44px;border-radius:12px;background:#2a2a2a;display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+.flex{display:flex;align-items:center;gap:10px}
+.nw{white-space:nowrap}
+.grow{flex:1;min-width:0}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:16px;background:#fff;color:#000;border:0;cursor:pointer;font-family:inherit;white-space:nowrap;width:100%}
+.btn.sec{background:#2a2a2a;color:#fff}
+.btn.gold{background:#fbbf24}
+.btn.ghost{background:none;color:#888;height:36px;font-size:14px;font-weight:600}
+.split{display:flex;height:48px;border-radius:12px;overflow:hidden;flex:1;color:#000;font-weight:700}
+.split span{display:flex;align-items:center;justify-content:center;gap:6px;background:#fff}
+.split .m{flex:1}
+.split .s{width:58px;background:#e4e4e4;border-left:1px solid #c4c4c4;color:#2a2a2a}
+.bottom{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.chip{background:#1e1e1e;border:1px solid #333;border-radius:99px;padding:8px 14px;display:flex;gap:10px;align-items:center;align-self:center;color:#fff;font-weight:700}
+.ring{width:270px;height:270px;border-radius:50%;align-self:center;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;flex:none}
+.ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--c,#fbbf24) calc(var(--p)*1turn),#2a2a2a 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 15px),#000 calc(100% - 14px));mask:radial-gradient(farthest-side,transparent calc(100% - 15px),#000 calc(100% - 14px))}
+.clock{font-size:60px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap}
+.stats{display:flex;gap:10px}
+.stat{flex:1;background:#1e1e1e;border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;color:#fff;font-size:22px}
+.reps{display:flex;align-items:center;justify-content:center;gap:18px}
+.step{width:64px;height:64px;border-radius:18px;background:#2a2a2a;border:0;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.step svg.i{width:30px;height:30px}
+.num{min-width:130px;text-align:center;color:#fff;font-size:76px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.quick{display:flex;gap:8px;justify-content:center}
+.quick button{background:#2a2a2a;border:1px solid #333;color:#aaa;border-radius:16px;padding:7px 14px;font:600 14px system-ui;cursor:pointer;white-space:nowrap}
+.best{color:#fbbf24;font-weight:800;text-align:center}
+.log{display:flex;justify-content:space-between;gap:8px}
+.notif{background:#2d2f33;border-radius:22px;padding:14px 16px;color:#fff}
+.sw{width:46px;height:28px;border-radius:99px;background:#fbbf24;position:relative;flex:none}
+.sw::after{content:"";position:absolute;right:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff}
+ul{margin:8px 0 0 20px;max-width:75ch}
+li{margin-top:4px}
+.wrapw{width:calc(1200px*var(--zw));height:calc(700px*var(--zw))}
+.wrapl{width:calc(915px*var(--zl));height:calc(412px*var(--zl))}
+.desk,.land{transform-origin:0 0;background:#121212;border:1px solid #444;overflow:hidden;display:flex;flex-direction:column;gap:14px}
+.desk{width:1200px;height:700px;transform:scale(var(--zw));border-radius:14px;padding:16px 24px}
+.land{width:915px;height:412px;transform:scale(var(--zl));border-radius:30px;padding:12px 40px;gap:10px}
+.panes{display:flex;gap:16px;flex:1;min-height:0}
+.side{width:320px;display:flex;flex-direction:column;gap:10px;flex:none}
+.land .side{width:300px;gap:8px}
+.land .side .btn{height:46px}
+.col2{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+.bar2{background:#1e1e1e;border-radius:16px;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.bar2 .btn{width:auto;height:44px;padding:0 20px;font-size:15px;border-radius:12px}
+.ringcard{background:#1e1e1e;border-radius:16px;display:flex;align-items:center;justify-content:center;width:400px;flex:none}
+.land .ringcard{width:300px}
+.land .ring{width:230px;height:230px}
+.land .clock{font-size:46px}
+.land .num{font-size:56px}
+.land .step{width:52px;height:52px}
+.kbd{border:1px solid #555;border-radius:6px;padding:1px 7px;font-size:12px;color:#aaa;white-space:nowrap}
+</style>
+</head>
+<body>
+<main>
+<h1>2-minute timer</h1>
+<p class="sub">Start it from a behavior, it ends by itself, then you log how many reps you did. Sample data.</p>
+
+<h2>Try it</h2>
+<p class="sub">Press Play. The 2 minutes run in 8 seconds here.</p>
+<div class="row">
+  <div class="col">
+    <div class="bar">
+      <button class="ctl" id="play"><svg class="i" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg><span id="playTxt">Play</span></button>
+    </div>
+    <div class="wrap"><div class="phone" id="live"></div></div>
+  </div>
+</div>
+
+<h2>Where the Start button goes</h2>
+<p class="sub">Tap A, B or C. I recommend A: it is the clearest, and it shows the score to beat.</p>
+<div class="row">
+  <div class="col">
+    <div class="bar" id="tabs">
+      <button class="ctl on" data-v="a">A · Own row</button>
+      <button class="ctl" data-v="b">B · In Log button</button>
+      <button class="ctl" data-v="c">C · Main button</button>
+    </div>
+    <div class="wrap"><div class="phone" id="place"></div></div>
+  </div>
+  <div class="col">
+    <div class="cap">Turned on per category or behavior (like the rest timer)</div>
+    <div class="wrap"><div class="phone" id="setting"></div></div>
+  </div>
+  <div class="col">
+    <div class="cap">Time ends while you're in another app</div>
+    <div class="wrap"><div class="phone" id="away"></div></div>
+  </div>
+</div>
+
+<h2>Web and landscape</h2>
+<p class="sub">Same feature, laid out like the wide behavior and timer screens. Press Play, or tap a step.</p>
+<div class="bar" style="justify-content:flex-start;margin-top:12px" id="wbar">
+  <button class="ctl" id="wplay"><svg class="i" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg>Play</button>
+  <button class="ctl on" data-w="start">Start</button>
+  <button class="ctl" data-w="run">Counting</button>
+  <button class="ctl" data-w="done">Time's up</button>
+</div>
+<div class="row"><div class="col" style="align-items:flex-start"><div class="cap">Web / desktop</div><div class="wrapw"><div class="desk" id="desk"></div></div></div></div>
+<div class="row"><div class="col" style="align-items:flex-start"><div class="cap">Phone in landscape</div><div class="wrapl"><div class="land" id="land"></div></div></div></div>
+<ul>
+<li>Wide Start screen: the button sits in the side panel, above Log.</li>
+<li>Keyboard on web: <span class="kbd">↑</span> <span class="kbd">↓</span> change reps, type a number, <span class="kbd">Enter</span> logs.</li>
+<li>The web has no notifications, so at 0:00 it beeps and the tab title reads "Time's up".</li>
+</ul>
+
+<h2>How it works</h2>
+<ul>
+<li>A 3-second "Get ready" first, so you can get into position.</li>
+<li>At 0:00 the phone buzzes and rings, and the clock stops at exactly 2:00.</li>
+<li>Reps start at your last score. − and + adjust it, or tap the number to type.</li>
+<li>Best and last only compare 2-minute logs, not your other workout logs.</li>
+<li>Stop early still lets you log, but it does not count for best.</li>
+<li>A behavior with no number field just shows Log, with a link to add Reps.</li>
+<li>It logs like any timed log (XP, money, rest timer).</li>
+</ul>
+</main>
+<script>
+const I = p => `<svg class="i" viewBox="0 0 24 24">${p}</svg>`;
+const back = I('<path d="M15 5l-7 7 7 7"/>'), menu = I('<path d="M4 7h16M4 12h16M4 17h16"/>');
+const watch = I('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>');
+const dots = I('<path d="M5 12h.01M12 12h.01M19 12h.01"/>');
+const minus = I('<path d="M5 12h14"/>'), plus = I('<path d="M12 5v14M5 12h14"/>');
+const hdr = t => `<div class="hdr"><div class="ib">${back}</div><b>${t}</b><div class="ib">${menu}</div></div>`;
+const chip = s => `<div class="chip"><div class="ico">💪</div><span class="nw">Push-ups</span><span style="color:#4ade80;font-size:12px">${s}</span></div>`;
+
+/* behavior screen */
+const logs = [['Today 8:10 AM','24 reps'],['Yesterday 7:55 AM','22 reps'],['Wed 8:30 AM','32 reps']];
+function behaviorScreen(v, live){
+  const dotsBtn = `<div class="ib" style="width:48px;height:48px;background:#2a2a2a">${dots}</div>`;
+  let actions;
+  if (v==='a') actions = `<button class="btn gold" data-start>${watch} 2-min timer · best 32</button><div class="flex">${dotsBtn}<div class="split"><span class="m">Log +1 XP</span><span class="s">${watch}</span></div></div>`;
+  if (v==='b') actions = `<div class="flex">${dotsBtn}<div class="split"><span class="m">Log +1 XP</span><span class="s" style="width:84px;background:#fbbf24" data-start>${watch}<b>2m</b></span><span class="s">${watch}</span></div></div>`;
+  if (v==='c') actions = `<div class="flex">${dotsBtn}<div class="split"><span class="m" data-start>${watch} Start 2 min</span><span class="s">Log</span></div></div>`;
+  return hdr('') + `<div class="flex"><div class="ico">💪</div><div class="grow"><div style="color:#fff;font-size:20px;font-weight:800">Push-ups</div><div class="muted">Workout</div></div></div>
+  <div class="stats"><div class="stat"><span class="muted">2-min best</span><b>32</b></div><div class="stat"><span class="muted">Last</span><b>24</b></div></div>
+  ${logs.map(l=>`<div class="card log"><span class="nw">${l[0]}</span><b class="nw" style="color:#fff">${l[1]}</b></div>`).join('')}
+  <div class="bottom">${actions}</div>`;
+}
+const ready = n => hdr('2-min timer') + chip('Get ready') + `<div class="ring" style="--p:0"><div class="clock" style="font-size:110px">${n}</div><div class="muted">Get into position</div></div><div class="bottom"><button class="btn sec" data-reset>Cancel</button></div>`;
+const running = (sec) => hdr('2-min timer') + chip('Running') + `<div class="ring" style="--p:${sec/120}"><div class="clock">${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}</div><div class="muted">left of 2:00</div></div>
+<div class="stats"><div class="stat"><span class="muted">Beat last</span><b>24</b></div><div class="stat"><span class="muted">Best</span><b>32</b></div></div>
+<div class="bottom"><button class="btn sec" data-end>Stop early</button><button class="btn ghost" data-reset>Discard</button></div>`;
+const done = reps => hdr('2-min timer') + chip('Done') + `<div class="ring" style="--p:1;--c:#4ade80;width:190px;height:190px"><div class="clock" style="font-size:46px">2:00</div><div style="color:#4ade80;font-weight:800">Time's up</div></div>
+<div class="card" style="display:flex;flex-direction:column;gap:14px;padding:18px 12px">
+<div class="muted" style="text-align:center">How many reps?</div>
+<div class="reps"><button class="step" data-add="-1" aria-label="Less">${minus}</button><div class="num">${reps}</div><button class="step" data-add="1" aria-label="More">${plus}</button></div>
+<div class="quick"><button data-set="24">Last 24</button><button data-set="32">Best 32</button><button data-add="5">+5</button></div>
+${reps>32?`<div class="best">New best, +${reps-32}</div>`:''}</div>
+<div class="bottom"><button class="btn" data-log>Log ${reps} reps · +2 XP</button><button class="btn ghost" data-reset>Discard</button></div>`;
+const logged = reps => {
+  const s = behaviorScreen('a');
+  return s.replace('<b>32</b>',`<b style="color:${reps>32?'#fbbf24':'#fff'}">${Math.max(32,reps)}</b>`).replace('<b>24</b>',`<b>${reps}</b>`)
+   .replace('best 32',`best ${Math.max(32,reps)}`)
+   .replace('<div class="card log">',`<div class="card log" style="outline:2px solid #4ade80"><span class="nw">Just now · 2 min</span><b class="nw" style="color:#fff">${reps} reps</b></div><div class="card log">`);
+};
+
+const live = document.getElementById('live');
+let timer, reps = 24;
+const show = h => live.innerHTML = h;
+const reset = () => { clearInterval(timer); reps = 24; show(behaviorScreen('a')); document.getElementById('playTxt').textContent='Play'; };
+const finish = () => { clearInterval(timer); show(done(reps)); };
+function start(){
+  clearInterval(timer); reps = 24;
+  document.getElementById('playTxt').textContent='Replay';
+  let n = 3; show(ready(n));
+  timer = setInterval(()=>{
+    if (--n > 0) return show(ready(n));
+    clearInterval(timer);
+    let left = 120; show(running(left));
+    timer = setInterval(()=>{ left -= 3; if (left <= 0) finish(); else show(running(left)); }, 200);
+  }, 700);
+}
+live.addEventListener('click', e=>{
+  const t = e.target.closest('[data-start],[data-reset],[data-end],[data-add],[data-set],[data-log]');
+  if (!t) return;
+  const d = t.dataset;
+  if ('start' in d) start();
+  else if ('reset' in d) reset();
+  else if ('end' in d) finish();
+  else if ('log' in d) { show(logged(reps)); }
+  else { reps = 'set' in d ? +d.set : Math.max(0, reps + +d.add); show(done(reps)); }
+});
+document.getElementById('play').addEventListener('click', start);
+reset();
+
+const place = document.getElementById('place');
+place.innerHTML = behaviorScreen('a');
+document.getElementById('tabs').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#tabs .ctl').forEach(x=>x.classList.toggle('on', x===b));
+  place.innerHTML = behaviorScreen(b.dataset.v);
+});
+document.getElementById('setting').innerHTML = hdr('Edit category') + `<div class="card flex"><div class="ico">🏋️</div><b style="color:#fff">Workout</b></div>
+<div class="card flex"><div class="grow"><div style="color:#fff;font-weight:700">2-minute timer</div><div class="muted">Adds the button to behaviors here</div></div><div class="sw"></div></div>
+<div class="card flex"><div class="grow"><div style="color:#fff;font-weight:700">Count in</div><div class="muted">Number field to fill at the end</div></div><b class="nw" style="color:#fff">Reps</b></div>
+<div class="bottom"><button class="btn">Save</button></div>`;
+document.getElementById('away').innerHTML = `<div style="text-align:center;color:#fff;font-size:56px;margin-top:60px">8:12</div>
+<div class="notif"><div class="muted" style="color:#aaa">Recupero · now</div><div style="font-weight:700">Time's up · Push-ups</div><div>Tap to log your reps</div></div>`;
+
+/* web + landscape */
+const desk=document.getElementById('desk'), land=document.getElementById('land');
+let wstate='start', wsec=84, wreps=24, wt;
+const repsCard=(r,web)=>`<div class="card" style="display:flex;flex-direction:column;gap:12px;padding:16px">
+<div class="muted" style="text-align:center">How many reps?</div>
+<div class="reps"><button class="step" data-wadd="-1" aria-label="Less">${minus}</button><div class="num">${r}</div><button class="step" data-wadd="1" aria-label="More">${plus}</button></div>
+<div class="quick"><button data-wset="24">Last 24</button><button data-wset="32">Best 32</button><button data-wadd="5">+5</button></div>
+${r>32?`<div class="best">New best, +${r-32}</div>`:''}
+<button class="btn" data-wlog style="border:1px solid #ccc">Log ${r} reps · +2 XP ${web?'<span class="kbd" style="color:#444">Enter</span>':''}</button></div>`;
+function wide(web){
+  const dotsBtn=`<div class="ib" style="width:48px;height:48px;background:#2a2a2a">${dots}</div>`;
+  if(wstate==='start') return hdr('Push-ups')+`<div class="panes"><div class="side">
+  <div class="stats"><div class="stat"><span class="muted">2-min best</span><b>32</b></div><div class="stat"><span class="muted">Last</span><b>24</b></div></div>
+  <button class="btn gold" data-wstart>${watch} 2-min timer · best 32</button>
+  <div class="flex">${dotsBtn}<div class="split"><span class="m">Log +1 XP</span><span class="s">${watch}</span></div></div></div>
+  <div class="col2">${logs.map(l=>`<div class="card log"><span class="nw">${l[0]}</span><b class="nw" style="color:#fff">${l[1]}</b></div>`).join('')}</div></div>`;
+  const done=wstate==='done';
+  const bar=`<div class="bar2"><div class="ico">💪</div><div class="grow"><b style="color:#fff">Push-ups</b> <span style="color:#4ade80;font-size:13px;font-weight:700">${done?'Done':'Running'}</span><div class="muted">Workout</div></div>
+  ${done?'':'<button class="btn sec" data-wdone>Stop early</button>'}<button class="btn sec" data-wreset>Discard</button></div>`;
+  const ring=done?`<div class="ring" style="--p:1;--c:#4ade80"><div class="clock">2:00</div><div style="color:#4ade80;font-weight:800">Time's up</div></div>`
+   :`<div class="ring" style="--p:${wsec/120}"><div class="clock">${Math.floor(wsec/60)}:${String(wsec%60).padStart(2,'0')}</div><div class="muted">left of 2:00</div></div>`;
+  const right=done?repsCard(wreps,web):`<div class="stats"><div class="stat"><span class="muted">Beat last</span><b>24</b></div><div class="stat"><span class="muted">Best</span><b>32</b></div></div>
+  ${(web?logs:logs.slice(0,2)).map(l=>`<div class="card log"><span class="nw">${l[0]}</span><b class="nw" style="color:#fff">${l[1]}</b></div>`).join('')}`;
+  return hdr('2-min timer')+bar+`<div class="panes"><div class="ringcard">${ring}</div><div class="col2">${right}</div></div>`;
+}
+function wshow(){desk.innerHTML=wide(true);land.innerHTML=wide(false);
+  document.querySelectorAll('#wbar [data-w]').forEach(b=>b.classList.toggle('on',b.dataset.w===wstate));}
+function wgo(st){clearInterval(wt);wstate=st;if(st==='run')wsec=84;wshow();}
+function wplay(){clearInterval(wt);wstate='run';wsec=120;wreps=24;wshow();
+  wt=setInterval(()=>{wsec-=3;if(wsec<=0){clearInterval(wt);wstate='done';}wshow();},200);}
+document.getElementById('wplay').addEventListener('click',wplay);
+document.getElementById('wbar').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b)wgo(b.dataset.w)});
+[desk,land].forEach(el=>el.addEventListener('click',e=>{
+  const t=e.target.closest('[data-wstart],[data-wdone],[data-wreset],[data-wadd],[data-wset],[data-wlog]');if(!t)return;
+  const d=t.dataset;
+  if('wstart' in d)wplay();else if('wdone' in d)wgo('done');else if('wreset' in d||'wlog' in d){wreps=24;wgo('start')}
+  else{wreps='wset' in d?+d.wset:Math.max(0,wreps+ +d.wadd);wshow()}
+}));
+wshow();
+
+const fit = () => { const r=document.documentElement.style, w=innerWidth-28;
+  r.setProperty('--z', Math.min(.72, w/412)); r.setProperty('--zw', Math.min(.8, w/1200)); r.setProperty('--zl', Math.min(.8, w/915)); };
+addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>
