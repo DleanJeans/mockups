@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guided routines</title>
-<meta name="mockup-date" content="2027-01-02T04:05:00+07:00">
+<meta name="mockup-date" content="2027-01-02T17:05:00+07:00">
 <meta name="mockup-tag" content="Routines">
 <meta name="claude:search" content="A clickable mockup of guided routines in a habit app, with Quick nap as the example. Press one big Start button, an audiobook app opens, and opening Instagram, YouTube or reddit.com brings you back. Shows phone, sideways phone and web versions, the editor and the list. Dark screens with a yellow accent.">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
@@ -157,6 +157,8 @@ h1{font-size:32px;line-height:1.1;margin:0 0 6px}
 .fact{display:flex;justify-content:space-between;gap:10px;padding:12px 0;font-size:16px;border-bottom:1px solid #2c2c2c}.fact:last-child{border:0}.fact span:first-child{color:#aaa}
 .box{background:var(--card);border-radius:18px;padding:4px 16px}
 
+.pill .dimb{margin-left:6px}
+.offs.faint b{color:#4d4d4d;font-size:56px;font-weight:300;transition:transform .6s}.offs.faint span{color:#333;font-size:13px}.offs.faint svg{width:18px;height:18px}
 .offs{flex:1;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#8a8a8a;width:100%}
 .offs b{font-size:44px;font-weight:400;color:#b5b5b5;font-variant-numeric:tabular-nums}
 .tag{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 11px;border-radius:16px;background:#1f3a35;color:#9fe5d4;font-size:13px;font-weight:500;white-space:nowrap;flex:none}
@@ -214,7 +216,7 @@ h1{font-size:32px;line-height:1.1;margin:0 0 6px}
     <h2>What each device allows</h2>
     <div class="cols">
       <section><h3>Android: can do all of this</h3><ul>
-        <li><b>Needs a new APK:</b> bringing you back, counting only while the screen is off, the card, pressing play and pause for you, and the full-screen alarm. They must work while Recupero is closed.</li>
+        <li><b>Needs a new APK:</b> bringing you back, counting only while the screen is off, the dim clock, the card, pressing play and pause for you, and the full-screen alarm. They must work while Recupero is closed.</li>
         <li><b>Normal update:</b> the screens, opening your app, the timer with a notification at the end, and the offer after a meal.</li>
         <li><b>Uses access you may already have on:</b> Accessibility (to see which app is open), Display over other apps, and Notification access (to play and pause). If one is off, Start says so first.</li></ul></section>
       <section><h3>Android: the limits</h3><ul>
@@ -246,12 +248,13 @@ const DEV=[['phone','Android','phone-portrait-outline'],['iphone','iPhone','logo
 const STY=[['now','Straight back'],['count','Countdown'],['ask','Ask me']];
 const APPS={Instagram:['logo-instagram','#c13584'],YouTube:['logo-youtube','#d11'],'reddit.com':['logo-reddit','#ff4500'],TikTok:['musical-notes','#222'],Maps:['map','#2e7d52'],Messages:['chatbubble','#2f6fd6']};
 const BOOKS=['Audible','Spotify','Libby'];
-let st={tab:'nap',dev:'phone',style:'count',app:'Audible',min:25,guard:{Instagram:true,YouTube:true,'reddit.com':true,TikTok:false},only:true,note:'You’re tired, not bored. Ten minutes of lying down beats an hour of this.',press:true,stop:true,meal:true,caught:true,offer:'meal',off:true,cap:false,copy:{iPhone:false,Web:false},opt:{wake:true,log:false},skip:{wake:false,log:false}};
+let st={tab:'nap',dev:'phone',style:'count',app:'Audible',min:25,guard:{Instagram:true,YouTube:true,'reddit.com':true,TikTok:false},only:true,note:'You’re tired, not bored. Ten minutes of lying down beats an hour of this.',press:true,stop:true,meal:true,caught:true,offer:'meal',off:true,cap:false,dim:true,copy:{iPhone:false,Web:false},opt:{wake:true,log:false},skip:{wake:false,log:false}};
 const os=()=>st.dev==='iphone'?'iPhone':st.dev==='web'?'Web':'Android',ios=()=>st.dev==='iphone';
 const can=()=>os()==='Android'||st.copy[os()];
 const noAlarm=()=>st.opt.wake&&st.skip.wake,noLog=()=>st.opt.log&&st.skip.log;
 const optSw=(k,l)=>st.opt[k]?`<button class="sw" role="switch" aria-checked="${!st.skip[k]}" aria-label="${l}" data-skip="${k}"></button>`:'';
 const quiet=()=>st.off&&!ios(); // the countdown only runs while the screen is off
+const dimOk=()=>quiet()&&!web()&&st.dim; // the dim clock counts as screen off
 const offer=()=>ios()?'meal':st.offer;
 let run={s:'start'},timers=[],clock=null;
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
@@ -259,7 +262,7 @@ const stop=()=>{timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers=[];
 const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 const guarded=w=>ios()?false:st.only?!!st.guard[w]:w!=='Messages';
 const web=()=>st.dev==='web';
-const stat=()=>web()||run.s==='dark'?'':`<div class="stat"><span>1:40</span><span>64%</span></div>`;
+const stat=()=>web()||run.s==='dark'||run.s==='dim'?'':`<div class="stat"><span>1:40</span><span>64%</span></div>`;
 const home=()=>web()?'':`<button class="homebar" data-a="home" aria-label="Go to the phone’s home screen"></button>`;
 const big=(a,l,c='',i='')=>`<button class="big ${c}" data-a="${a}">${i?ic(i):''}${l}</button>`;
 const names=()=>{const g=Object.keys(st.guard).filter(k=>st.guard[k]);return st.only?(g.length>3?g.slice(0,2).join(', ')+' +'+(g.length-2):g.join(', ')||'Nothing yet'):'Every other app'};
@@ -274,13 +277,14 @@ app:()=>`<div class="player"><div class="cover"></div><div class="now"><div clas
 home:()=>`<div class="wall"><div class="clock">1:40<small>Friday, January 1</small></div><div class="icons">${icon(st.app,'headset','#e08a1e','back')}${Object.entries(APPS).filter(([k])=>k!=='TikTok').map(([k,a])=>icon(k,a[0],a[1],'open:'+k)).join('')}${icon('Recupero','repeat','#1e1e1e','run')}</div></div>`,
 drift:()=>feed(run.w),
 dark:()=>`<button class="offs" data-a="wake"><span>Screen off</span>${noAlarm()?`<b>No alarm</b>`:`<b data-left>${mmss(run.left)}</b>`}<span>Tap to turn it on</span><span style="font-size:13px;margin-top:22px">A real screen is black here. Time is sped up.</span></button>`,
+dim:()=>`<button class="offs faint" data-a="wake" aria-label="Leave the dim clock">${noAlarm()?`<b>1:40</b>`:`<b data-left>${mmss(run.left)}</b>`}<span>Tap to leave</span></button>`,
 alarm:()=>ios()?`<div class="wall"><div class="push"><div class="a">${ic('repeat')}Recupero · now</div><b>Time to get up</b><p>${st.min} minutes since you pressed Start.</p><div class="acts"><button data-a="up">I’m up</button><button data-a="ten">10 more minutes</button></div></div><div class="clock" style="margin-top:220px">2:05<small>Friday, January 1</small></div></div>`:`<div class="mid alarm"><div class="center"><div class="t">2:05</div><p style="font-size:24px;font-weight:700;margin:16px 0 4px">Time to get up</p><p class="h" style="color:#dcc9a5">${Math.round(run.goal/60)} minutes${quiet()?(web()?' hands-off':' with the screen off'):''}, done.${st.stop?' The audiobook is paused.':''}</p></div><div class="fit stack">${big('up','I’m up','sun')}${big('ten','10 more minutes','dark')}</div></div>`,
 done:()=>{const m=run.full?Math.round(run.goal/60):noAlarm()&&quiet()?Math.round((run.best||0)/60):quiet()?Math.round((run.best||0)/60):Math.max(1,Math.round((run.goal-run.left)/60)),n=(run.pulls||[]).length;return `<div class="head"><b></b><button class="ib" data-a="reset" aria-label="Close">${ic('close')}</button></div><div class="mid"><div class="ttl"><i>${run.full?'🌤️':'😴'}</i><b>${run.full?'Nap done':'Nap ended'}</b><p class="h">${noLog()?'Not logged, as you chose.':run.full?'Logged for you.':m?'Logged what you did. It still counts.':web()?'You didn’t let go yet, so nothing was logged.':'The screen never went off, so nothing was logged.'}</p></div><div class="fit stack"><div class="box"><div class="fact"><span>Nap</span><span>${m} min</span></div><div class="fact"><span>Earned</span><span>+${noLog()?0:m} XP</span></div><div class="fact"><span>${ios()?'Started':'Brought back'}</span><span>${ios()?'1:40 PM':n?n+(n>1?' times':' time'):'Not needed'}</span></div></div>${run.full?`<p class="h center" style="margin-top:4px">How do you feel?</p><div class="two">${['Groggy','Okay','Fresh'].map(x=>`<button class="big dark" data-a="reset">${x}</button>`).join('')}</div>`:`${big('resume','Keep napping','sun')}${big('reset','Close','dark')}`}</div></div>`}
 };
 const icon=(n,i,b,a)=>`<button data-a="${a}"><span class="ai" style="--b:${b};${n==='Recupero'?'--f:#fbbf24':''}">${ic(i)}</span>${n}</button>`;
 const feed=w=>`<div class="feed"><div><div class="appbar" style="color:${w==='TikTok'||w==='Maps'||w==='Messages'?'#fff':'#fff'}">${ic(APPS[w][0])}${w}</div>${guarded(w)?'':`<div class="ok">${ios()?'iPhone doesn’t tell Recupero what you open, so nothing happens here. The nap timer keeps going.':w+' isn’t on the list, so you can use it.'+(quiet()?' The nap countdown waits.':' The nap timer keeps going.')}</div>`}${[230,0,200,160].map((h,i)=>`<div class="post"><i style="width:34%"></i><i style="width:${88-i*6}%;height:17px"></i>${h?`<i style="height:${h}px;border-radius:14px;background:${['#31423c','#3b3548','#45392f','#2c3c4a'][i]}"></i>`:'<i></i><i style="width:70%"></i>'}</div>`).join('')}</div></div>`;
 const pc=()=>run.left/run.goal*100;
-const pill=()=>{if(ios())return '';const stay=run.s==='drift'&&run.stay>0;return `<div class="pill"><button data-a="pill" aria-expanded="${!!run.open}"><span>😴</span>${stay?'Back in':noAlarm()?'Quick nap · no alarm':quiet()&&!run.still?(web()?'Hands off to start':'Screen off to start'):'Quick nap'}${noAlarm()&&!stay?'':` <b ${stay?'data-stay':'data-left'}>${mmss(stay?run.stay:run.left)}</b>`}</button>${run.open?`<div>${noAlarm()?'':'<button data-a="add">+5 min</button>'}<button data-a="end">End nap</button></div>`:''}</div>`};
+const pill=()=>{if(ios())return '';const stay=run.s==='drift'&&run.stay>0;return `<div class="pill"><button data-a="pill" aria-expanded="${!!run.open}"><span>😴</span>${stay?'Back in':noAlarm()?'Quick nap · no alarm':quiet()&&!run.still?(web()?'Hands off to start':'Screen off to start'):'Quick nap'}${noAlarm()&&!stay?'':` <b ${stay?'data-stay':'data-left'}>${mmss(stay?run.stay:run.left)}</b>`}</button>${dimOk()&&!stay?'<button class="dimb" data-a="dim">Dim clock</button>':''}${run.open?`<div>${noAlarm()?'':'<button data-a="add">+5 min</button>'}<button data-a="end">End nap</button></div>`:''}</div>`};
 const card=()=>{const c=st.style==='count';return `<div class="dim"><div class="sheet"><div><div class="top">${c?`<div class="cd" id="cd" style="--p:${run.cd/4*100}">${run.cd}</div>`:'<div style="font-size:44px;line-height:1">😴</div>'}<div><b>${c?'Going back to '+st.app:'You’re on a Quick nap'}</b><span>${run.w} can wait. ${noAlarm()?'No alarm this time.':quiet()?'The countdown hasn’t started.':mmss(run.left)+' left.'}</span></div></div>${st.note.trim()?`<p class="self">${esc(st.note)}</p>`:''}</div><div class="stack">${big('back',c?'Go now':'Back to '+st.app,'sun')}<div class="two">${big('stay','Stay 2 min','dark')}${big('end','End nap','dark')}</div></div></div></div>`};
 const toast=()=>`<div class="toast"><span>${run.msg||`Brought you back from ${run.w}.`}</span><button data-a="end">End nap</button></div>`;
 
@@ -294,7 +298,7 @@ const sw2=k=>`<div class="line"><span>Optional: switch it on Start</span><button
 const edit=()=>`<div class="head bk"><button class="ib" data-go="nap" aria-label="Close">${ic('close')}</button><b>😴 Quick nap</b><span class="tag" style="margin-right:12px">${ic(DI[os()])}${os()} only</span></div><div class="scr"><div class="wide2">
  <div class="mo"><h4>When I press Start</h4>
   <div class="step" style="--c:#fbbf24">${ic('headset')}<div><b>Open an app</b>${chips(BOOKS.map(b=>[b,b]),k=>k===st.app,'app')}<button class="chip">${ic('apps')}Any app</button></div>${ios()?'':sw('press','Press play for me')}</div><span class="grip">${ic('reorder-three')}</span></div>
-  <div class="step" style="--c:#b98cf0">${ic('alarm')}<div><b>Wake me after</b><div class="num"><button data-min="-5" aria-label="5 minutes less">${ic('remove')}</button><span>${st.min} min</span><button data-min="5" aria-label="5 minutes more">${ic('add')}</button></div>${ios()?'<p style="margin:10px 0 0">Counts from Start. iPhone doesn’t tell Recupero when the screen goes off.</p>':sw('off',web()?'Count only while I’m hands-off':'Count only while the screen is off')+(st.off?`<p style="margin:0 0 6px">${web()?'Touching the mouse or keyboard':'Turning the screen on'} sets it back to ${st.min}.</p>`+sw('cap','Wake me 1 hour after Start, whatever happens'):'')+sw('stop','Pause the audio then')}${sw2('wake')}</div><span class="grip">${ic('reorder-three')}</span></div>
+  <div class="step" style="--c:#b98cf0">${ic('alarm')}<div><b>Wake me after</b><div class="num"><button data-min="-5" aria-label="5 minutes less">${ic('remove')}</button><span>${st.min} min</span><button data-min="5" aria-label="5 minutes more">${ic('add')}</button></div>${ios()?'<p style="margin:10px 0 0">Counts from Start. iPhone doesn’t tell Recupero when the screen goes off.</p>':sw('off',web()?'Count only while I’m hands-off':'Count only while the screen is off')+(st.off?`<p style="margin:0 0 6px">${web()?'Touching the mouse or keyboard':'Turning the screen on'} sets it back to ${st.min}.</p>`+sw('cap','Wake me 1 hour after Start, whatever happens')+(web()?'':sw('dim','Dim clock button on the floating timer')+'<p style="margin:0 0 6px">A black screen with a faint countdown. It counts as screen off.</p>'):'')+sw('stop','Pause the audio then')}${sw2('wake')}</div><span class="grip">${ic('reorder-three')}</span></div>
   <div class="step" style="--c:#4ade80">${ic('checkmark-circle')}<div><b style="margin:0">Log it as Nap</b>${sw2('log')}</div><span class="grip">${ic('reorder-three')}</span></div>
   <button class="add" style="min-height:46px;margin-top:6px">${ic('add')}Add a step</button></div>
  ${ios()?`<div class="mo"><h4>Bring me back</h4><p>Not on iPhone: it doesn’t let Recupero see which app is open.</p></div>`:`<div class="mo"><h4>Bring me back from</h4>${chips([['1','Only these'],['0','All other apps']],k=>(k==='1')===st.only,'only')}</div><div style="height:12px"></div>
@@ -326,7 +330,7 @@ function view(){
  }
  const s=run.s,out=s==='app'||s==='home'||s==='drift';
  const over=(out&&!run.card?pill():'')+(run.card?card():'')+(run.toast&&s==='app'?toast():'');
- let h=shell(S[s](),over,s!=='alarm'&&s!=='dark');
+ let h=shell(S[s](),over,s!=='alarm'&&s!=='dark'&&s!=='dim');
  return h;
 }
 const SIDE={
@@ -335,6 +339,7 @@ nap:()=>ios()?`<section><h2>On iPhone: Start and a plain timer</h2><p>Quick nap 
 <section><h3>Opening your app</h3><p>Common apps open directly. For any other, you make a one-step shortcut in Apple’s Shortcuts app and Start runs it.</p></section>`
 :`<section><h2>${web()?'The countdown waits until you let go':'The countdown waits for the screen to go off'}</h2><p>${web()?'A browser can’t see your screen turn off, so here it counts while you don’t touch the mouse or keyboard. Touch them and it’s back to 25:00.':'Scrolling no longer eats the nap. Screen off starts the 25 minutes, and screen on sets it back to 25:00.'} Press Play to watch it, or use the button next to Play.</p>${web()?'':'<p>A notification can light the screen by itself, so I’d ignore anything under 10 seconds. That also lets you check the time.</p>'}<p>One risk: if you keep ${web()?'coming back':'waking the phone'}, the alarm never comes. There’s a switch for that in Edit, “Wake me 1 hour after Start, whatever happens”. It’s off for now.</p></section>
 ${web()?'<section><h3>Made for one device</h3><p>A routine that opens or guards apps starts only where you set it up. Here, Quick nap says “Android only” and offers to make a web one. Routines with no apps start anywhere.</p></section>':''}
+${web()?'':`<section><h3>Dim clock</h3><p>A switched-off screen can’t show anything. “Dim clock” on the floating timer shows a black screen with a faint countdown instead, which barely lights an OLED panel. Tapping it leaves and sets 25:00 back.</p><p>The phone stays unlocked meanwhile and uses a bit more battery than with the screen off. The digits shift now and then so they don’t burn in.</p></section>`}
 <section><h3>Optional steps</h3><p>Mark a step “Optional” in Edit and it gets a switch on the Start screen. Try turning off the alarm there, for a night’s sleep.</p><p>With no alarm, the apps stay blocked until you tap End. I’d also end it by itself when the screen comes on after 3 hours or more off, so a forgotten nap doesn’t block your morning.</p></section>
 <section><h3>How it brings you back</h3><ul><li><b>Countdown</b> is my pick. It needs no tap, so it works when you’re half asleep, and the way out is right there.</li><li><b>Straight back</b> is closest to what you wrote, and the strictest.</li><li><b>Ask me</b> waits for you to choose, which is easy to ignore.</li></ul></section>
 <section><h3>You can always end it</h3><p>“End nap” is one tap on the card, on the small timer that floats over your apps, and in Recupero. It logs your longest stretch ${web()?'hands-off':'with the screen off'}.</p></section>
@@ -356,7 +361,7 @@ function ctl(){
  const seg=(o,cur,d)=>`<div class="seg" role="group">${o.map(([k,n,i])=>`<button aria-pressed="${k===cur}" data-${d}="${k}">${i?ic(i):''}${n}</button>`).join('')}</div>`;
  const play=`<button class="play" data-play="1">${ic('play')}Play</button>`;
  const dev=seg(DEV,st.dev,'dev');
- if(st.tab==='nap')return dev+(ios()?'':seg(STY,st.style,'style'))+play+(quiet()?`<button class="skip" data-a="${run.s==='dark'||run.still?'wake':'dark'}" ${live()?'':'disabled'}>${web()?(run.still?'Touch the mouse':'Let go of the mouse'):run.s==='dark'?'Turn screen on':'Turn screen off'}</button>`:noAlarm()?'':`<button class="skip" data-a="skip" ${live()?'':'disabled'}>Skip to the alarm</button>`);
+ if(st.tab==='nap')return dev+(ios()?'':seg(STY,st.style,'style'))+play+(quiet()?`<button class="skip" data-a="${run.s==='dark'||run.s==='dim'||run.still?'wake':'dark'}" ${live()?'':'disabled'}>${web()?(run.still?'Touch the mouse':'Let go of the mouse'):run.s==='dim'?'Tap the dim clock':run.s==='dark'?'Turn screen on':'Turn screen off'}</button>`:noAlarm()?'':`<button class="skip" data-a="skip" ${live()?'':'disabled'}>Skip to the alarm</button>`);
  if(st.tab==='offer')return dev+seg(ios()?[['meal','After a meal']]:[['meal','After a meal'],['caught','Caught scrolling']],offer(),'offer')+play;
  return dev;
 }
@@ -369,7 +374,7 @@ function draw(top){
 }
 const go=(s,x={})=>{run={...run,s,card:false,toast:false,open:false,...x};draw()};
 function begin(){stop();st.tab='nap';if(os()!=='Android')st.copy[os()]=true;const g=noAlarm()?12*3600:st.min*60;run={s:'app',left:g,goal:g,best:0,pulls:[]};draw()}
-function dark(){stop();if(web())go('app',{still:true,stay:0});else go('dark',{stay:0});
+function dark(view='dark'){stop();if(web())go('app',{still:true,stay:0});else go(view,{stay:0});
  const t=setInterval(()=>{run.left=Math.max(0,run.left-10);document.querySelectorAll('[data-left]').forEach(x=>x.textContent=mmss(run.left));if(!run.left){stop();run.still=false;go('alarm')}},100);timers.push(t)}
 // Screen back on: hold the time it had reached for a moment, then run it back up to the full length
 function refill(){
@@ -378,8 +383,8 @@ function refill(){
  const t0=performance.now()+450,t=setInterval(()=>{const k=Math.min(1,Math.max(0,(performance.now()-t0)/1100));
   run.left=Math.round(from+(run.goal-from)*(1-Math.pow(1-k,3)));show();if(k===1){run.fill=false;clearInterval(t)}},30);timers.push(t);
 }
-function wake(){stop();run.best=Math.max(run.best,run.goal-run.left);run.still=false;run.fill=!noAlarm();if(noAlarm())run.left=run.goal;
- go('app',{toast:true,msg:(web()?'You’re back. ':'Screen on. ')+(noAlarm()?'':'Back to '+mmss(run.goal)+'.')});if(!noAlarm())refill();later(()=>{if(run.s==='app')go('app')},4500)}
+function wake(){const wasDim=run.s==='dim';stop();run.best=Math.max(run.best,run.goal-run.left);run.still=false;run.fill=!noAlarm();if(noAlarm())run.left=run.goal;
+ go('app',{toast:true,msg:(web()?'You’re back. ':wasDim?'Dim clock closed. ':'Screen on. ')+(noAlarm()?'':'Back to '+mmss(run.goal)+'.')});if(!noAlarm())refill();later(()=>{if(run.s==='app')go('app')},4500)}
 function back(pulled){stop();go('app',{toast:!!pulled,msg:'',stay:0});if(pulled)later(()=>{if(run.s==='app')go('app')},4500)}
 function drift(w){
  stop();if(run.left==null)return;
@@ -400,11 +405,12 @@ function play(){
  if(os()!=='Android')st.copy[os()]=true;run={s:'start'};draw();
  later(()=>{const g=document.querySelector('.go');if(g)g.style.transform='scale(.93)'},900);
  later(()=>{begin();const w=web()?'reddit.com':(Object.keys(st.guard).find(k=>st.guard[k]&&k!=='TikTok')||'Instagram');
-  if(!web())later(()=>go('home'),1700);later(()=>{drift(w);if(quiet())later(()=>dark(),st.style==='count'?8000:3800)},web()?1900:2900)},1150);
+  if(!web())later(()=>go('home'),1700);later(()=>{drift(w);if(quiet())later(()=>dark(dimOk()?'dim':'dark'),st.style==='count'?8000:3800)},web()?1900:2900)},1150);
 }
 function act(a){
  if(a==='start')return begin();
  if(a==='dark')return dark();
+ if(a==='dim')return dark('dim');
  if(a==='wake')return wake();
  if(a==='copy'){st.copy[os()]=true;st.tab='edit';return draw(true)}
  if(a==='home'){if(st.tab==='nap'&&run.left!=null&&run.s!=='done'){stop();go('home',{stay:0})}return}
@@ -439,6 +445,7 @@ document.addEventListener('click',e=>{
  draw();
 });
 document.addEventListener('input',e=>{if(e.target.id==='note')st.note=e.target.value});
+setInterval(()=>{const b=document.querySelector('.faint b');if(b)b.style.transform=`translate(${Math.round(Math.random()*24-12)}px,${Math.round(Math.random()*40-20)}px)`},2500);
 clock=setInterval(()=>{if(!quiet()&&run.left>0&&['app','home','drift','run'].includes(run.s)){run.left--;document.querySelectorAll('[data-left]').forEach(x=>x.textContent=mmss(run.left));const r=document.querySelector('[data-ring]');if(r)r.style.setProperty('--p',Math.min(100,pc()))}},1000);
 const W={phone:412,iphone:412,side:915,web:1200},MIN={phone:0,iphone:0,side:.62,web:.6};
 function fit(){const w=$('view').clientWidth-6;$('frame').style.setProperty('--z',Math.max(MIN[st.dev],Math.min(1,w/W[st.dev])))}
