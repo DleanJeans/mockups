@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="mockup-date" content="2027-01-02T19:48:00+07:00"><meta name="mockup-tag" content="Review setup &amp; results"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LYR-680 Review setup rows</title>
+<meta name="claude:search" content="Interactive mockup of Lyricsionary's Review setup. Each language row ticks with a checkbox that stays in place when the row opens, and reviewing until the next level is one of the How many choices. Dark app design, at phone size and in the wide two-column layout.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0F0F1A;--card:#25253D;--line:#2D2D44;--sub:#A0A0B8;--mute:#8585a0;--pri:#6C5CE7;--lite:#A29BFE;--sel:#322f5a}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:#08080f;color:#fff;font:15px/1.45 'Google Sans',system-ui,sans-serif;padding:24px 16px 48px;overflow-x:clip}
+main{max-width:1240px;margin:auto}
+h1{font-size:26px;line-height:1.15}
+.intro{color:var(--sub);max-width:66ch;margin-top:8px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+button:focus-visible{outline:2px solid var(--lite);outline-offset:2px}
+#phones{display:grid;grid-template-columns:repeat(3,minmax(0,390px));gap:24px;justify-content:space-between;margin-top:24px;align-items:start}
+h2{font-size:18px;line-height:1.25}
+.opt>p{color:var(--sub);margin-top:4px;min-height:44px}
+.app{background:var(--bg);border:1px solid #33334d;border-radius:28px;padding:16px 12px;margin-top:12px;position:relative;overflow:hidden}
+.head{font-size:18px;font-weight:700;margin:0 4px 10px}
+.list,.group{background:var(--card);border-radius:12px;overflow:hidden}
+.row{display:flex;width:100%;align-items:stretch;border-top:1px solid var(--line);position:relative}
+.row:first-child{border-top:0}
+.row{transition:background-color .22s}.row.on{background:var(--sel)}
+.fold{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .24s cubic-bezier(.3,0,.2,1),opacity .2s,visibility .24s}.fold>div{overflow:hidden}.fold.open{grid-template-rows:1fr;opacity:1;visibility:visible}
+.hit{position:absolute;inset:0;width:100%;height:100%;border-radius:0}
+.hit:focus-visible{outline-offset:-3px}
+.in{flex:1;padding:11px 0 11px 12px;pointer-events:none}
+.in button{pointer-events:auto;position:relative}
+.name{display:flex;align-items:center;gap:8px;padding-left:44px;font-size:15px;line-height:20px}
+.name b{font-weight:400;flex:1}
+.due{font-size:13px;color:var(--sub);white-space:nowrap}.due b{color:var(--lite);font-weight:700}
+.flag{width:16px;height:16px;border-radius:50%;flex:none}
+.bar{display:flex;align-items:center;gap:8px;margin:5px 0}
+.lvl{width:36px;flex:none;text-align:center;border-radius:8px;font-size:11px;line-height:16px;font-weight:700;text-shadow:0 1px 2px #0008}
+.track{flex:1;height:4px;border-radius:2px;background:#ffffff1f;overflow:hidden}.track i{display:block;height:100%;border-radius:2px}
+.to{font-size:12px;line-height:16px;font-weight:700;flex:none}
+.ln{display:flex;align-items:center;gap:7px;padding-left:44px;color:var(--sub);font-size:12px;line-height:18px}
+.nx{display:flex;gap:8px;color:var(--sub);font-size:12px;line-height:18px;padding-bottom:1px}.nx .ln{padding-left:0;flex:1}
+.k,.m{font-variant-numeric:tabular-nums;white-space:nowrap;flex:none;font-weight:700}.k{width:36px;display:flex;justify-content:center;color:#d5d5e4}
+.ic{width:17px;flex:none;display:flex}
+.g{width:44px;height:5px;border-radius:3px;background:#ffffff1f;overflow:hidden}.g i{display:block;height:100%;background:var(--pri)}
+.tick{width:56px;flex:none;display:flex;justify-content:center;align-items:flex-start;padding-top:31px;pointer-events:none}
+.box{width:24px;height:24px;border:2px solid var(--mute);border-radius:5px;display:grid;place-items:center}
+.box{transition:background-color .16s,border-color .16s;color:#1A1A2E}.box path{stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .12s}
+.on .box{background:var(--lite);border-color:var(--lite)}.on .box path{stroke-dashoffset:0;transition:stroke-dashoffset .22s .06s}
+@keyframes come{from{opacity:0;transform:scale(.8)}}
+.group{margin-top:6px}
+.opts{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;font-size:14px;color:#fff}.opts span{flex:1}
+.cnt{padding-top:12px}
+.ch{display:flex;justify-content:space-between;align-items:baseline;color:var(--sub);font-size:13px}.ch b{color:var(--lite);font-size:16px}
+input[type=range]{width:100%;height:32px;display:block;margin:0;appearance:none;-webkit-appearance:none;background:linear-gradient(90deg,var(--pri) var(--v),#3a3a55 var(--v)) center/100% 5px no-repeat;border-radius:3px}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--lite);border:0}input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--lite);border:0}
+.dim{opacity:.35}
+.ns{display:flex;justify-content:space-between;align-items:center;gap:2px}
+.ns button{min-width:38px;min-height:36px;padding:0 8px;text-align:center;border-radius:10px;font-size:13px;font-weight:700;color:var(--lite)}
+.ns .u{display:flex;align-items:center;gap:5px;border:1px solid;border-radius:10px;padding:0 10px}.live .ns .u{animation:come .24s cubic-bezier(.3,0,.2,1)}.ns button{transition:background-color .16s,color .16s}input{transition:opacity .2s}
+.ns [aria-pressed=true]{background:var(--pri);color:#fff;border-color:var(--pri)}
+.go{display:flex;padding-top:10px}
+.go button{flex:1;min-height:54px;border-radius:12px;text-align:center;font-weight:700;font-size:15px;line-height:19px;padding:4px 8px}
+.go small{display:block;font-weight:400;font-size:12px;line-height:16px}
+.goal{background:var(--pri);display:flex;align-items:center;justify-content:center;gap:5px;padding:4px!important}.goal span{text-align:left}.goal small{font-size:11px;white-space:nowrap}
+.start{border:1px solid var(--pri)!important;color:var(--lite);margin-left:10px;white-space:nowrap;overflow:hidden;transition:flex-grow .24s cubic-bezier(.3,0,.2,1),margin .24s,opacity .2s}.go button.start{flex-basis:0}.go button.start.off{flex-grow:0;margin:0;padding:0;opacity:0;border-width:0!important;visibility:hidden}
+.run{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center;padding:24px}
+.run b{font-size:20px;line-height:1.25}.run p{color:var(--sub);max-width:32ch}
+.run .track{width:200px;flex:none;height:6px;margin:6px 0}
+.run button{min-height:44px;padding:0 20px;border-radius:12px;border:1px solid var(--pri);color:var(--lite);font-weight:700;margin-top:8px}
+.facts{list-style:none;padding:0;margin-top:14px;border-top:1px solid #33334d}
+.facts li{padding:9px 0;border-bottom:1px solid #26263b;color:#d5d5e4}
+.facts b{display:block;font-size:13px;color:var(--sub);font-weight:400}
+#wide{margin-top:44px}
+.scroll{overflow-x:auto}.scroll .app{width:860px;max-width:none;margin:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.sk{padding:8px 12px 10px;color:var(--sub);font-size:12px}.sk>div{display:flex;gap:8px;margin-top:6px}.sk span{flex:1;text-align:center;border:1px solid var(--pri);background:#6c5ce72e;border-radius:12px;padding:8px 2px;color:#fff}
+.cols .group:first-child{margin-top:0}
+.note{color:var(--mute);font-size:13px;margin-top:28px}
+@media(max-width:1080px){#phones{display:block;max-width:420px}.opt+.opt{display:none}}
+@media(max-width:380px){body{padding-inline:8px}.ns button{min-width:32px;padding:0 5px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<h1>Review setup: room for the checkbox, Reach as a length</h1>
+<p class="intro">Tap anywhere on a row to tick its language. The checkbox stays where it is, the tick draws in, and the details slide open. The words you know sit under your level and the words to reach sit under the next one. Reviewing until the next level is now a choice beside 5, 10 and 20, with the same Start button.</p>
+<div id="phones"></div>
+<section id="wide"><h2>On a wide screen</h2><p class="intro">Same rows on the left with all their details showing, and everything else beside them, as now.</p><div class="scroll" id="w" style="margin-top:12px"></div><ul class="facts" id="facts"></ul></section>
+<p class="note">Sample numbers. The sidebar's Progress rows stay as they are.</p>
+</main><script>{
+const D=[
+{id:'de',n:'German',l:'A0.2',c:'#8a8a94',to:'A0.3',tc:'#d9ab26',p:12,k:'131',m:'190',left:59,q:940,s:2,t:4,g:10,due:312,ok:1,f:'linear-gradient(#2b2b2b 33%,#d32f2f 33% 66%,#ffce3a 66%)'},
+{id:'it',n:'Italian',l:'A0',c:'#8a8a94',to:'A0.1',tc:'#d9ab26',p:48,k:'24',m:'50',left:26,q:410,s:2,t:0,g:5,due:85,f:'linear-gradient(90deg,#4c9a4c 33%,#f3f3f3 33% 66%,#d33c3c 66%)'},
+{id:'fr',n:'French',l:'B1.8',c:'#2fb866',to:'B1.9',tc:'#a47bea',p:82,k:'3,812',m:'3,850',left:38,q:560,s:2,t:1,g:10,due:240,ok:1,f:'linear-gradient(90deg,#2a52a8 33%,#f3f3f3 33% 66%,#d83a3a 66%)'},
+{id:'pt',n:'Portuguese',l:'A0',c:'#8a8a94',to:'A0.1',tc:'#d9ab26',p:60,k:'30',m:'50',left:20,q:320,s:2,t:0,g:5,due:74,f:'radial-gradient(circle at 40% 50%,#ffd84a 18%,transparent 20%),linear-gradient(90deg,#1f7a3a 40%,#e02b2b 40%)'}];
+const O=[
+{k:'1',h:'Nothing ticked',d:'Tick German: the tick draws in and its details slide open.',s:{on:[]}},
+{k:'2',h:'German ticked',d:'Until A0.3 joins the quick picks.',s:{on:['de']}},
+{k:'3',h:'Until A0.3 picked',d:'Start review keeps going until the level is reached.',s:{on:['de'],until:true}}];
+const X=[['To start a level-up review','Tick the language, tap “Until A0.3”, then Start review'],['When the due words can’t get you there','The choice isn’t shown, as with Italian and Portuguese here'],['With several languages ticked','The choice hides, since a level belongs to one language'],['What goes away','The Reach buttons in the rows, and the Reach card under the list']];
+const up=(s=15)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>`;
+const fire=(s,f)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${f?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 2 3 4 1-2 2-5 1-9z"/></svg>`;
+const num=x=>x.toLocaleString('en-US');
+const flag=d=>`<span class="flag" style="background:${d.f}"></span>`;
+const S={};
+const fresh=o=>({on:['de'],n:10,until:false,run:null,...o});
+const shareOf=(s)=>{const on=D.filter(d=>s.on.includes(d.id));if(on.length>1)return Object.fromEntries(on.map(d=>[d.id,Math.min(s.n,d.due)]));return on.length?{[on[0].id]:Math.min(s.n,on[0].due)}:{}};
+function app(key,k,wide,init){
+ const s=S[key]??=fresh(init),on=D.filter(d=>s.on.includes(d.id)),sh=shareOf(s),multi=on.length>1;
+ const single=on.length===1&&on[0].ok?on[0]:null;
+ const until=k==='A'&&s.until&&single;
+ const total=Object.values(sh).reduce((a,b)=>a+b,0),max=multi?Math.max(...on.map(d=>d.due)):on[0]?.due||1;
+ const rows=D.map(d=>{const t=s.on.includes(d.id),open=t||wide;
+  return `<div class="row ${t?'on':''}"><button class="hit" role="checkbox" aria-checked="${t}" aria-label="${d.n}, ${d.due} due" data-a="tick" data-v="${d.id}" id="${key}-${d.id}"></button><div class="in">
+  <div class="name">${flag(d)}<b>${d.n}</b><span class="due">${t?`<b>${until?'until '+d.to:sh[d.id]+' /'}</b> `:''}${until&&t?'':num(d.due)+' due'}</span></div>
+  <div class="bar"><span class="lvl" style="background:${d.c}">${d.l}</span><span class="track"><i style="width:${d.p}%;background:${d.c}"></i></span><span class="to" style="color:${d.tc}">${d.to}</span></div>
+  <div class="fold ${open?'open':''}"><div><div class="nx"><span class="k">${d.k}</span><span class="ln"><span class="ic" style="color:${d.tc}">${up(14)}</span>${d.left} words ≈ ${num(d.q)} quizzes</span><span class="m">${d.m}</span></div></div></div>
+  <div class="ln"><span class="ic">${fire(14)}</span><span class="g"><i style="width:${d.t/d.g*100}%"></i></span><b>${d.s}</b>${d.t} of ${d.g} today</div></div>
+  <div class="tick"><span class="box"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></div></div>`}).join('');
+ const ticks=(multi?[3,5,10]:[5,10,20]).filter(x=>x<max).concat(max);
+ const pos=max>1?Math.round(Math.log(Math.min(s.n,max))/Math.log(max)*100):100;
+ if(on.length)s.cnt=`<div class="cnt"><div class="ch"><span>${multi?`Each language <b>× ${on.length}</b>`:'How many'}</span><span>${until?`<b>Until ${single.to}</b>, ≈${num(single.q)} quizzes`:`Total: <b>${num(total)} words</b>`}</span></div>
+  <input type="range" class="${until?'dim':''}" min="0" max="100" style="--v:${pos}%" value="${pos}" data-max="${max}" aria-label="How many words" id="${key}-r">
+  <div class="ns">${ticks.map(x=>`<button data-a="n" data-v="${x}" aria-pressed="${!until&&Math.min(s.n,max)===x}">${num(x)}</button>`).join('')}${k==='A'&&single?`<button class="u" data-a="until" aria-pressed="${!!until}">${up(15)}Until ${single.to}</button>`:''}</div></div>`;
+ const cnt=`<div class="fold ${on.length?'open':''}"><div>${s.cnt||''}</div></div>`;
+ const go=`<div class="go"><button class="goal" data-a="goal">${fire(20,1)}<span>${on.length?'Finish goals':"Finish today's goals"}<small>25 words in 4 languages</small></span></button><button class="start ${on.length?'':'off'}" data-a="start">Start review<small>${until?'until '+single.to:num(total)+' words'}</small></button></div>`;
+ const optl=`<div class="group opts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A29BFE" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h10M19 7h2M3 17h2M11 17h10"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg><span>All skills · Most due · Newest first</span></div>`;
+ const skills=`<div class="group sk">Skills<div>${['Meaning','Listening','Typing','Speaking'].map(x=>`<span>${x}</span>`).join('')}</div></div><div class="group opts"><span>Most due · Newest first</span></div>`;
+ const r=s.run,run=r?`<div class="run"><b>${r.b}</b>${r.bar?`<span class="track"><i style="width:${r.bar.p}%;background:${r.bar.tc}"></i></span>`:''}<p>${r.p}</p><button data-a="back">Back to setup</button></div>`:'';
+ return `<div class="app ${s.live?'live':''}" data-key="${key}"><p class="head">Choose languages to review</p>${wide?`<div class="cols"><div class="list">${rows}</div><div>${skills}${cnt}${go}</div></div>`:`<div class="list">${rows}</div>${optl}${cnt}${go}`}${run}</div>`}
+const $=i=>document.getElementById(i);
+// Changes the page in place, so what's already there can animate
+const same=(a,b)=>a.nodeType===b.nodeType&&a.nodeName===b.nodeName&&(a.nodeType!==1||(a.dataset.a===b.dataset.a));
+const morph=(a,b)=>{
+ if(a.nodeType!==1){if(a.data!==b.data)a.data=b.data;return}
+ for(const t of [...a.attributes])if(!b.hasAttribute(t.name))a.removeAttribute(t.name);
+ for(const t of b.attributes)if(a.getAttribute(t.name)!==t.value)a.setAttribute(t.name,t.value);
+ if(a.type==='range')a.value=b.getAttribute('value');
+ const x=[...a.childNodes],y=[...b.childNodes];
+ y.forEach((n,i)=>{if(!x[i])a.append(n);else if(same(x[i],n))morph(x[i],n);else x[i].replaceWith(n)});
+ x.slice(y.length).forEach(n=>n.remove())};
+const put=(el,html)=>{const c=el.cloneNode(false);c.innerHTML=html;morph(el,c)};
+const draw=()=>{
+ put($('phones'),O.map(o=>`<section class="opt"><h2>${o.h}</h2><p>${o.d}</p>${app('p'+o.k,'A',false,o.s)}</section>`).join(''));
+ put($('w'),app('w','A',true))};
+$('facts').innerHTML=X.map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ const key=b.closest('.app')?.dataset.key,s=S[key],v=b.dataset.v;if(!s)return;b.closest('.app').classList.add('live');s.live=1;
+ const level=d=>({b:`${d.n} until ${d.to}`,bar:d,p:`Keeps asking due words until you reach ${d.to}: ${d.left} words to go.`});
+ const one=D.find(d=>d.id===s.on[0]);
+ ({tick(){s.on=s.on.includes(v)?s.on.filter(x=>x!==v):[...s.on,v];s.until=false;s.n=s.on.length>1?Math.min(s.n,5):Math.max(s.n,10)},
+ n(){s.n=+v;s.until=false},until(){s.until=!s.until},back(){s.run=null},
+ goal(){s.run={b:'Today’s goals',p:'Asks only the words left of today’s goals, as now.'}},
+ start(){s.run=s.until&&one?.ok?level(one):{b:`${Object.values(shareOf(s)).reduce((a,c)=>a+c,0)} words`,p:`An ordinary review of ${s.on.map(i=>D.find(d=>d.id===i).n).join(', ')}.`}}})[b.dataset.a]?.();draw()});
+document.addEventListener('change',e=>{if(e.target.type!=='range')return;const s=S[e.target.closest('.app').dataset.key],m=+e.target.dataset.max;s.n=Math.max(1,Math.round(m**(e.target.value/100)));s.until=false;draw()});
+draw();
+}</script></body></html>
