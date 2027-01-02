@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word voice setting</title>
+<meta name="claude:search" content="A mockup of two Lyricsionary settings screens in a dark theme: picking the voice that says words, and a bar counting the characters used this month. Tap a voice or a tab to see it change.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
+<style>
+  :root{--bg:#0F0F1A;--surface:#1A1A2E;--light:#25253D;--primary:#6C5CE7;--plight:#A29BFE;--text:#fff;--sub:#A0A0B8;--muted:#6C6C80;--border:#2D2D44;--ok:#00B894}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#08080f;color:var(--text);font-family:'Google Sans',system-ui,sans-serif;padding:24px 12px 40px}
+  h1{font-size:18px;text-align:center}
+  .intro{color:var(--sub);font-size:13px;text-align:center;margin:6px auto 22px;max-width:520px;line-height:1.5}
+  .wrap{display:flex;flex-wrap:wrap;gap:28px;justify-content:center;align-items:flex-start}
+  .col{width:360px;max-width:100%}
+  .cap{font-size:13px;color:var(--sub);margin-bottom:8px;text-align:center}
+  .phone{background:var(--bg);border:1px solid var(--border);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;min-height:680px}
+  .bar{display:flex;align-items:center;gap:12px;padding:18px 16px 10px;font-size:22px;font-weight:700}
+  .tabs{display:flex;border-bottom:1px solid var(--border)}
+  .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;font-size:11px;color:var(--sub);border-bottom:2px solid transparent}
+  .tab.on{color:var(--plight);border-color:var(--primary)}
+  .body{padding:16px;display:flex;flex-direction:column;gap:16px;flex:1}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+  .card h2{font-size:13px;color:var(--sub);text-transform:uppercase;letter-spacing:.5px}
+  .dim{opacity:.45}
+  .line{height:12px;border-radius:6px;background:var(--light)}
+  .label{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+  .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+  .chip{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 8px;border-radius:12px;border:1px solid var(--border);background:var(--surface);font-size:14px;font-weight:500}
+  .chip.on{border-color:var(--primary);background:rgba(108,92,231,.2)}
+  .chip svg{color:var(--sub)}
+  .chip.on svg{color:var(--plight)}
+  .hint{font-size:12px;color:var(--sub);line-height:1.5}
+  .count{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px}
+  .count b{font-size:22px;color:var(--plight)}
+  .count span{font-size:13px;color:var(--sub)}
+  .track{height:10px;border-radius:5px;background:var(--light);overflow:hidden}
+  .fill{height:100%;width:0;background:var(--primary);border-radius:5px;transition:width .8s ease}
+  .nav{height:24px;display:flex;align-items:center;justify-content:center}
+  .nav i{width:110px;height:4px;border-radius:2px;background:#555}
+</style>
+</head>
+<body>
+<h1>Word voice setting</h1>
+<p class="intro">Tap a voice to pick it. In the app, that also plays the word. This mockup has no sound.</p>
+<div class="wrap">
+  <div class="col">
+    <div class="cap">Settings, Learning tab</div>
+    <div class="phone">
+      <div class="bar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>Settings</div>
+      <div class="tabs" data-on="1"></div>
+      <div class="body">
+        <div class="card dim"><h2>Languages</h2><div class="line" style="width:70%"></div><div class="line" style="width:52%"></div></div>
+        <div class="card">
+          <h2>Word voice</h2>
+          <div class="label">Male</div>
+          <div class="chips" data-voices="Charon,Puck,Fenrir,Orus"></div>
+          <div class="label">Female</div>
+          <div class="chips" data-voices="Aoede,Kore,Leda,Zephyr"></div>
+          <p class="hint">Says words that have no recording. Used for every language and on all your devices.</p>
+        </div>
+      </div>
+      <div class="nav"><i></i></div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="cap">Settings, Dev tab (only when signed in as you)</div>
+    <div class="phone">
+      <div class="bar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>Settings</div>
+      <div class="tabs" data-on="5"></div>
+      <div class="body">
+        <div class="card">
+          <h2>Google voice this month</h2>
+          <div class="count"><b>12,480</b><span>of 900,000 characters</span></div>
+          <div class="track"><div class="fill" id="fill"></div></div>
+          <p class="hint">1.4% used. The server stops at 900,000, and Google's free allowance is 1,000,000. Starts again on 1 February.</p>
+        </div>
+        <div class="card dim"><h2>Load times</h2><div class="line" style="width:80%"></div><div class="line" style="width:60%"></div></div>
+      </div>
+      <div class="nav"><i></i></div>
+    </div>
+  </div>
+</div>
+<script>
+  const P = {
+    General:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+    Learning:'<path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5"/>',
+    Books:'<path d="M4 4v16M9 4v16M13 5l6 15"/>',
+    Anki:'<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M6 5h12"/>',
+    Data:'<path d="M3 5h18v4H3zM5 9v11h14V9M10 13h4"/>',
+    Dev:'<path d="M14 6a4 4 0 0 0 5 5l-9 9-3-3 9-9M14 6l3-3"/>'
+  };
+  const svg = (d, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${d}</svg>`;
+  document.querySelectorAll('.tabs').forEach(t => {
+    t.innerHTML = Object.keys(P).map((k, i) => `<div class="tab${i === +t.dataset.on ? ' on' : ''}">${svg(P[k])}${k}</div>`).join('');
+  });
+  const speaker = '<path d="M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 0 1 0 6"/>';
+  document.querySelectorAll('.chips').forEach(c => {
+    c.innerHTML = c.dataset.voices.split(',').map(v => `<button class="chip${v === 'Charon' ? ' on' : ''}" aria-pressed="${v === 'Charon'}">${svg(speaker, 18)}${v}</button>`).join('');
+  });
+  document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.chip').forEach(o => { o.classList.toggle('on', o === b); o.setAttribute('aria-pressed', o === b); });
+  }));
+  requestAnimationFrame(() => setTimeout(() => { document.getElementById('fill').style.width = '1.4%'; }, 200));
+</script>
+</body>
+</html>
