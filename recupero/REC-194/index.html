@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Screen use mockup</title>
+<meta name="claude:search" content="A mockup of a screen that lists an app's screens with how often each was opened, when, and for how long, so neglected ones stand out. Sort chips and a time range change the list, and tapping a row previews that screen. Dark phone and wide web layouts.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0a0a;color:#fff;font:14px/1.35 system-ui,Roboto,sans-serif;padding:16px}
+h2{font-size:13px;color:#888;margin:8px 0;font-weight:600}
+p.note{color:#aaa;max-width:760px;margin-bottom:10px}
+.frame{overflow:hidden;position:relative;background:#121212;border:1px solid #333;margin:0 auto 24px}
+.fit{margin:0 auto}
+#phone{width:412px;height:915px;border-radius:28px;display:flex;flex-direction:column}
+#web{width:1180px;height:680px;border-radius:12px;display:flex}
+.head{display:flex;align-items:center;gap:10px;padding:14px 14px 8px}
+.head h1{font-size:21px;flex:1}
+.ib{width:40px;height:40px;border-radius:20px;background:#2a2a2a;border:0;color:#fff;display:grid;place-items:center;cursor:pointer}
+.bar{display:flex;gap:6px;padding:4px 14px;flex-wrap:wrap}
+.seg{display:flex;background:#1e1e1e;border-radius:10px;padding:3px;width:100%}
+.seg button{flex:1;background:none;border:0;color:#aaa;padding:7px 0;border-radius:8px;cursor:pointer;font:inherit}
+.seg button.on{background:#333;color:#fff;font-weight:700}
+.chip{background:#1e1e1e;border:1px solid #333;color:#ccc;border-radius:16px;padding:6px 11px;font:inherit;font-size:13px;white-space:nowrap;cursor:pointer}
+.chip.on{background:#fbbf24;border-color:#fbbf24;color:#121212;font-weight:700}
+.scroll{overflow:auto;flex:1;padding:8px 14px 20px}
+.list{display:grid;gap:6px;grid-template-columns:1fr}
+#web .list{grid-template-columns:repeat(3,minmax(0,1fr))}
+.row{display:flex;align-items:center;gap:11px;background:#1e1e1e;border:0;border-radius:14px;padding:10px 12px;color:#fff;text-align:left;font:inherit;cursor:pointer;width:100%;height:60px}
+.row svg{flex:none}
+.mid{flex:1;min-width:0}
+.mid b,.mid span,.val b,.val span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mid b{font-size:15px}
+.mid span,.val span{font-size:12px;color:#888}
+.val{flex:none;text-align:right;min-width:58px}
+.val b{font-size:15px}
+.red{color:#f87171!important}.amber{color:#fbbf24!important}
+.side{width:200px;background:#191919;padding:12px 10px;overflow:hidden}
+.side div{display:flex;gap:10px;align-items:center;padding:7px 8px;border-radius:9px;color:#ccc}
+.side div.on{background:#2a2a2a;color:#fff}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+#web .bar{align-items:center}
+#web .seg{width:280px}
+.preview{position:absolute;inset:0;background:#121212;display:flex;flex-direction:column}
+.preview[hidden]{display:none}
+.banner{margin:0 14px;background:#2a2a2a;border-radius:10px;padding:8px 12px;color:#ccc;font-size:13px}
+.ph{margin:10px 14px;height:90px;border-radius:14px;background:#1e1e1e}
+.foot{color:#666;font-size:12px;text-align:center;padding-top:12px}
+</style></head><body>
+<p class="note">Sample numbers. "Screen use" is a new sidebar entry. Only openings from the sidebar count. Tap a row to preview that screen: nothing is recorded. Tap a sort chip again to flip its order.</p>
+<h2>Phone (S20 FE)</h2><div class="fit" data-w="412" data-h="915"><div class="frame" id="phone"></div></div>
+<h2>Web and landscape</h2><div class="fit" data-w="1180" data-h="680"><div class="frame" id="web"></div></div>
+<script>
+const P={eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6',flame:'M12 3c1 4 6 6 6 11a6 6 0 11-12 0c0-3 2-4 2-7 2 1 3 2 4 4 1-3 0-5 0-8z',repeat:'M4 11V9a3 3 0 013-3h12M16 3l3 3-3 3M20 13v2a3 3 0 01-3 3H5M8 21l-3-3 3-3',book:'M4 5a3 3 0 013-2h13v15H7a3 3 0 00-3 3zM4 5v16',timer:'M12 7a8 8 0 100 16 8 8 0 000-16zM12 11v4M9 2h6',heart:'M12 20S4 15 4 9a4 4 0 018-2 4 4 0 018 2c0 6-8 11-8 11z',people:'M9 12a4 4 0 100-8 4 4 0 000 8zM2 21c0-4 3-6 7-6s7 2 7 6M17 5a3.5 3.5 0 010 7M18 15c3 .5 4 3 4 6',cube:'M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10',sun:'M12 7a5 5 0 100 10 5 5 0 000-10zM12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2M18 18l2 2M4 20l2-2M18 6l2-2',grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',git:'M6 3v12M6 15a3 3 0 100 6 3 3 0 000-6M18 3a3 3 0 100 6 3 3 0 000-6M18 9a9 9 0 01-9 9',chart:'M4 20V10M10 20V4M16 20v-7M22 20H2'};
+const svg=(k,c='#fff',s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${P[k]}"/></svg>`;
+// name, icon, hours since last open (null = never), [7d opens, minutes], [30d], [all]
+const S=[['Routines','repeat',0.3,[41,96],[160,410],[212,560]],['Dashboard','grid',2,[30,22],[118,90],[150,120]],['Timer','timer',5,[12,214],[52,900],[60,1040]],['Journal','book',20,[6,48],[21,190],[25,220]],['Cues','eye',27,[5,9],[24,41],[31,55]],['Inventory','cube',96,[1,1],[7,12],[9,15]],['Cravings','flame',150,[1,2],[3,6],[6,14]],['Health','heart',264,[0,0],[2,3],[5,9]],['Social','people',500,[0,0],[2,11],[4,24]],['Projects','git',1100,[0,0],[0,0],[3,8]],['Sunlight','sun',null,[0,0],[0,0],[0,0]]];
+const dur=m=>m>=60?`${Math.floor(m/60)}h ${m%60}m`:`${m}m`;
+const ago=h=>h==null?'Never opened':h<1?'18 min ago':h<24?`${Math.round(h)}h ago`:`${Math.round(h/24)} day${Math.round(h/24)==1?'':'s'} ago`;
+const tone=h=>h==null||h>=168?'red':h>=72?'amber':'';
+const st={range:1,sort:'last',flip:false};
+const SORTS=[['last','Longest ago'],['opens','Fewest opens'],['time','Least time']];
+function body(){
+ const r=st.range+3;
+ const key={last:s=>s[2]==null?-1e9:-s[2],opens:s=>s[r][0],time:s=>s[r][1]}[st.sort];
+ const rows=[...S].sort((a,b)=>(key(a)-key(b))*(st.flip?-1:1));
+ return `<div class="bar"><div class="seg">${['7 days','30 days','All time'].map((t,i)=>`<button data-r="${i}" class="${i==st.range?'on':''}">${t}</button>`).join('')}</div>${SORTS.map(([k,t])=>`<button class="chip ${k==st.sort?'on':''}" data-s="${k}">${t}${k==st.sort?(st.flip?' ↓':' ↑'):''}</button>`).join('')}</div>
+ <div class="scroll"><div class="list">${rows.map(s=>`<button class="row" data-open="${s[0]}">${svg(s[1],'#ccc')}<div class="mid"><b>${s[0]}</b><span class="${tone(s[2])}">${ago(s[2])}</span></div><div class="val"><b>${s[r][0]} open${s[r][0]==1?'':'s'}</b><span>${dur(s[r][1])}</span></div></button>`).join('')}</div><div class="foot">Counting since 2 Jan. Openings from the sidebar only.</div></div>`;
+}
+const head=`<div class="head"><h1>Screen use</h1><button class="ib" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" stroke="#fff" stroke-width="2" fill="none"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>`;
+const preview=`<div class="preview" hidden><div class="head"><button class="ib" data-back aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" stroke="#fff" stroke-width="2" fill="none"><path d="M15 5l-7 7 7 7"/></svg></button><h1></h1></div><div class="banner">Preview. This visit isn't counted.</div><div class="ph"></div><div class="ph"></div><div class="ph"></div></div>`;
+const phone=document.getElementById('phone'),web=document.getElementById('web');
+phone.innerHTML=head+'<div class="main" style="min-height:0"></div>'+preview;
+web.innerHTML=`<div class="side">${[['Routines','repeat'],['Dashboard','grid'],['Journal','book'],['Timer','timer'],['Screen use','chart']].map(([n,i])=>`<div class="${n=='Screen use'?'on':''}">${svg(i,'#ccc',18)}${n}</div>`).join('')}</div><div class="main" style="position:relative">${head}<div class="main" style="min-height:0" data-body></div>${preview}</div>`;
+const bodies=[phone.querySelector('.main'),web.querySelector('[data-body]')];
+function render(){bodies.forEach(b=>{const y=b.querySelector('.scroll')?.scrollTop||0;b.innerHTML=body();b.querySelector('.scroll').scrollTop=y})}
+[phone,web].forEach(f=>f.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const p=f.querySelector('.preview');
+ if(t.dataset.r){st.range=+t.dataset.r;render()}else if(t.dataset.s){st.flip=t.dataset.s==st.sort&&!st.flip;st.sort=t.dataset.s;render()}
+ else if(t.dataset.open){p.querySelector('h1').textContent=t.dataset.open;p.hidden=false}else if('back' in t.dataset)p.hidden=true}));
+function fit(){document.querySelectorAll('.fit').forEach(w=>{const s=Math.min(1,(document.body.clientWidth-32)/w.dataset.w),f=w.firstElementChild;f.style.transform=`scale(${s})`;f.style.transformOrigin='top left';w.style.width=w.dataset.w*s+'px';w.style.height=w.dataset.h*s+24+'px'})}
+render();fit();addEventListener('resize',fit);
+</script></body></html>
