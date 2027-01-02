@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REC-200 Ties tab</title>
+<meta name="mockup-date" content="2027-01-02T18:57:00+07:00">
+<meta name="mockup-tag" content="Social">
+<meta name="claude:search" content="Mockup of a Ties tab on the profile screen in Recupero, in the dark app look. Three layouts side by side on phones, with working filters for relation and for each parent's side of the family. The people are made up.">
+<style>
+/* tokens: the app's own dark colours; layout: three phones in a row, stacked when narrow */
+:root{--bg:#0b0b0b;--app:#121212;--card:#1e1e1e;--input:#2a2a2a;--line:#333;--text:#fff;--sub:#ccc;--light:#aaa;--muted:#888;--good:#86e3a5;--great:#4ade80;--okay:#8a8a8a;--font:Roboto,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font);padding:20px 16px 40px}
+header{max-width:1300px;margin:0 auto 18px}
+h1{font-size:22px}
+header p{color:var(--light);font-size:14px;margin-top:6px;max-width:68ch;line-height:1.5}
+main{display:flex;flex-wrap:wrap;gap:28px;justify-content:center}
+figure{display:flex;flex-direction:column;gap:8px;align-items:center}
+figcaption{width:var(--w);font-size:14px;color:var(--light);line-height:1.4;min-height:58px}
+figcaption b{display:block;color:var(--text);font-size:16px}
+.frame{width:var(--w);height:calc(915px*var(--s));}
+.phone{width:412px;height:915px;transform:scale(var(--s));transform-origin:top left;background:var(--app);border:1px solid var(--line);border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
+:root{--s:.92;--w:calc(412px*var(--s))}
+@media (max-width:420px){:root{--s:.86}}
+@media (max-width:380px){:root{--s:.78}}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid #5ab0ff;outline-offset:1px}
+.top{display:flex;align-items:center;gap:8px;padding:28px 14px 10px}
+.top h2{flex:1;font-size:20px}
+.top span{font-size:26px;line-height:1;color:var(--text)}
+.tabs{display:flex;gap:8px;padding:0 16px 12px}
+.pill{height:44px;padding:0 18px;border-radius:22px;background:var(--card);color:var(--light);font-size:14px;font-weight:600}
+.pill.on{background:#fff;color:#000}
+.body{flex:1;overflow-y:auto;padding:0 16px 16px;display:flex;flex-direction:column;gap:6px}
+.seg{display:flex;background:var(--card);border-radius:10px;padding:3px;margin:0 16px 10px;flex-shrink:0}
+.seg button{flex:1;padding:8px 4px;border-radius:8px;font-size:13px;color:var(--light);font-weight:600;white-space:nowrap}
+.seg button.on{background:var(--input);color:#fff}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;flex-shrink:0;scrollbar-width:none}
+.chips button{flex-shrink:0;padding:7px 12px;border-radius:16px;background:var(--input);font-size:13px;color:var(--sub);white-space:nowrap}
+.chips button.on{background:#fff;color:#000;font-weight:600}
+.chips em{font-style:normal;opacity:.6;margin-left:4px}
+.search{margin:0 16px 10px;background:var(--input);border:0;border-radius:10px;color:#fff;padding:10px 12px;font:15px var(--font);flex-shrink:0}
+.row{display:flex;align-items:center;gap:8px;background:var(--input);border-radius:10px;padding:9px 10px;flex-shrink:0;width:100%;text-align:left}
+.row .face{width:22px;height:22px;border-radius:11px;background:#e8b84a;color:#222;font-size:11px;font-weight:700;display:grid;place-items:center;flex-shrink:0}
+.row .name{flex:1;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .kind{color:var(--muted);font-size:12px;white-space:nowrap}
+.row .feel{font-size:12px;font-weight:600;white-space:nowrap}
+.bars{display:flex;gap:2px}
+.bars i{width:4px;height:12px;border-radius:1px;background:#444}
+.bars i.on{background:var(--sub)}
+.head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.4px;padding:10px 0 2px;width:100%;text-align:left;flex-shrink:0;text-transform:uppercase}
+.empty{color:var(--muted);font-size:13px;padding:16px 0;text-align:center}
+.foot{border-top:1px solid var(--line);padding:12px 16px 20px}
+.foot button{width:100%;padding:12px;border-radius:10px;background:var(--input);font-weight:600;font-size:15px}
+</style>
+</head>
+<body>
+<header>
+<h1>Ties in their own tab</h1>
+<p>Your profile gets two tabs, Profile and Ties. Ties lists your whole family, set by you or worked out from the tree, plus friends at the end. Try the filters. All names are made up.</p>
+</header>
+<main id="phones"></main>
+<script>
+// kind, side (0 close family, 1 Dad's, 2 Mom's, 3 not family), feeling, strength
+const P=[
+['Mom','Parent',0,'Great',3],['Dad','Parent',0,'Good',2],['Leo','Sibling',0,'Good',2],
+['Grandpa Joe','Grandparent',1,'Good',1],['Grandma Ann','Grandparent',1,'Good',2],
+['Aunt May','Aunt/Uncle',1,'Good',1],['Uncle Ray','Aunt/Uncle',1,'Okay',1],['Aunt June','Aunt/Uncle',1,'Okay',1],
+['Max','Cousin',1,'Good',2],['Zoe','Cousin',1,'Okay',1],['Finn','Cousin',1,'Okay',1],
+['Grandma Rose','Grandparent',2,'Great',2],['Aunt Kim','Aunt/Uncle',2,'Good',1],
+['Ben','Cousin',2,'Great',3],['Mia','Cousin',2,'Good',1],
+['Sam','Friend',3,'Great',3],['Nina','Friend',3,'Good',2]];
+const KINDS=[['Parent','Parents'],['Sibling','Siblings'],['Grandparent','Grandparents'],['Aunt/Uncle','Aunts/Uncles'],['Cousin','Cousins'],['Friend','Friends']];
+const SIDES=['Close family',"Dad's side","Mom's side",'Friends and others'];
+const SEG=[['all','Everyone'],[1,"Dad's side"],[2,"Mom's side"]];
+const color={Good:'var(--good)',Great:'var(--great)',Okay:'var(--okay)'};
+const esc=s=>s.replace(/'/g,'&#39;');
+const row=([n,k,,f,s])=>`<button class="row"><span class="face">${n.split(' ').pop()[0]}</span><span class="name">${n}</span><span class="kind">${k}</span><span class="feel" style="color:${color[f]}">${f}</span><span class="bars">${[1,2,3].map(i=>`<i class="${i<=s?'on':''}"></i>`).join('')}</span></button>`;
+const onSide=(side)=>P.filter(p=>side==='all'||p[2]===side);
+const head=(label,n,extra='')=>`<div class="head"><span>${label}</span><span>${n}${extra}</span></div>`;
+const seg=(s)=>`<div class="seg">${SEG.map(([v,l])=>`<button data-side="${v}" class="${s.side===v?'on':''}">${esc(l)}</button>`).join('')}</div>`;
+const chips=(s,list)=>`<div class="chips"><button data-kind="all" class="${s.kind==='all'?'on':''}">All<em>${list.length}</em></button>${KINDS.map(([k,l])=>{const n=list.filter(p=>p[1]===k).length;return n?`<button data-kind="${k}" class="${s.kind===k?'on':''}">${l}<em>${n}</em></button>`:''}).join('')}</div>`;
+const byKind=(list,s)=>s.kind==='all'?list:list.filter(p=>p[1]===s.kind);
+
+const LAYOUTS=[
+{id:'A',title:'A. Filters on top',note:'A side switch, then relation chips. One plain list, closest relations first.',
+ draw(s){const list=onSide(s.side);return seg(s)+chips(s,list)+`<div class="body">${byKind(list,s).map(row).join('')}</div>`}},
+{id:'B',title:'B. Grouped by relation',note:'A side switch and search. Tap a heading to fold that group.',
+ draw(s){const q=s.q.toLowerCase();const list=onSide(s.side).filter(p=>p[0].toLowerCase().includes(q));
+  const groups=KINDS.map(([k,l])=>{const m=list.filter(p=>p[1]===k);if(!m.length)return'';const shut=s.shut[k];
+   return `<button class="head" data-fold="${k}" aria-expanded="${!shut}"><span>${l}</span><span>${m.length} ${shut?'&#9656;':'&#9662;'}</span></button>${shut?'':m.map(row).join('')}`}).join('');
+  return seg(s)+`<input class="search" id="q" placeholder="Search your family" value="${s.q}" aria-label="Search">`+`<div class="body">${groups||'<div class="empty">Nobody by that name.</div>'}</div>`}},
+{id:'C',title:'C. Sections by side',note:'Each side of the family has its own section. The chips narrow all of them.',
+ draw(s){const body=SIDES.map((name,i)=>{const m=byKind(P.filter(p=>p[2]===i),s);return m.length?head(esc(name),m.length)+m.map(row).join(''):''}).join('');
+  return chips(s,P)+`<div class="body">${body}</div>`}}];
+
+const root=document.getElementById('phones');
+LAYOUTS.forEach(L=>{
+ const s={side:'all',kind:'all',q:'',shut:{}};
+ const fig=document.createElement('figure');
+ fig.innerHTML=`<figcaption><b>${L.title}</b>${L.note}</figcaption><div class="frame"><div class="phone"><div class="top"><span aria-hidden="true">&#8249;</span><h2>You</h2><span aria-hidden="true">&#9776;</span></div><div class="tabs"><button class="pill">Profile</button><button class="pill on">Ties</button></div><div class="view" style="display:flex;flex-direction:column;flex:1;min-height:0"></div><div class="foot"><button>Add ties</button></div></div></div>`;
+ root.appendChild(fig);
+ const view=fig.querySelector('.view');
+ const draw=()=>{const y=view.querySelector('.body')?.scrollTop||0;const x=view.querySelector('.chips')?.scrollLeft||0;view.innerHTML=L.draw(s);view.querySelector('.body').scrollTop=y;const c=view.querySelector('.chips');if(c)c.scrollLeft=x};
+ view.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.side){s.side=d.side==='all'?'all':Number(d.side);if(s.kind!=='all'&&!onSide(s.side).some(p=>p[1]===s.kind))s.kind='all'}
+  else if(d.kind)s.kind=d.kind;else if(d.fold)s.shut[d.fold]=!s.shut[d.fold];else return;draw()});
+ view.addEventListener('input',e=>{if(e.target.id!=='q')return;s.q=e.target.value.replace(/["<>&]/g,'');draw();const q=view.querySelector('#q');q.focus();q.setSelectionRange(q.value.length,q.value.length)});
+ draw();
+});
+</script>
+</body>
+</html>
